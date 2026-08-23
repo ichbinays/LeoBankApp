@@ -1,0 +1,197 @@
+<resources>
+    <string name="nav_home">Главная</string>
+    <string name="nav_savings">Накопления</string>
+    <string name="nav_investments">Инвестиции</string>
+    <string name="nav_vat">Возврат НДС</string>
+    <string name="nav_menu">Меню</string>
+
+    <string name="home_balance_add">Пополнение баланса</string>
+    <string name="home_card_transfer">Перевод на карту</string>
+    <string name="home_other_payments">Другие платежи</string>
+    <string name="home_birthday_greeting">Айс, с днем рождения!</string>
+    <string name="home_birthday_offer">У нас есть для вас подарок — двойной кешбэк</string>
+    <string name="home_category_grocery">Продукты и супермаркеты</string>
+    <string name="home_category_mobile">Мобильные платежи</string>
+
+    <string name="card_block_title">Заблокировать карту</string>
+    <string name="card_block_desc">Вы можете разблокировать её в любое время</string>
+    <string name="card_reissue_title">Перевыпуск карты</string>
+    <string name="card_reissue_desc">Физическая или виртуальная</string>
+    <string name="card_credit_limit_title">Увеличить кредитный лимит</string>
+    <string name="card_credit_limit_current">Текущий лимит: 0 ₼</string>
+    <string name="card_limits_title">Лимиты</string>
+    <string name="card_limits_desc">На переводы и снятие наличных</string>
+    <string name="card_upgrade_status">Улучшите статус вашей карты 😎</string>
+    <string name="card_change_pin_title">Изменить PIN-код</string>
+    <string name="card_change_pin_desc">Карта и приложения</string>
+    <string name="card_security_settings_title">Настройки безопасности</string>
+    <string name="card_security_settings_desc">Параметры платежей</string>
+    <string name="card_subscriptions_title">Управление подписками</string>
+    <string name="card_subscriptions_desc">Все сервисы, привязанные к карте</string>
+    <string name="card_statements_title">Выписки и справки</string>
+    <string name="card_account_details_title">Реквизиты счета</string>
+    <string name="card_account_details_desc">Внутри страны и SWIFT</string>
+
+    <string name="savings_total_label">Сумма накоплений</string>
+    <string name="savings_open_deposit">Открыть депозитный счет</string>
+    <string name="savings_create_treasury">Создать сокровищницу</string>
+    <string name="savings_section_treasuries">СОКРОВИЩНИЦЫ</string>
+    <string name="savings_future_investment">Инвестиция в будущее</string>
+    <string name="savings_target">Цель</string>
+
+    <string name="savings_info_deposits_header">Депозиты</string>
+    <string name="savings_info_deposit_term">Можно открыть на срок от 3 до 24 месяцев с годовой процентной ставкой до 11%</string>
+    <string name="savings_info_deposit_withdraw">Получайте проценты в любое время: ежемесячно или в конце срока (с повышенной процентной ставкой)</string>
+    <string name="savings_info_deposit_protection">Ваши деньги надежно защищены Фондом страхования вкладов Азербайджанской Республики</string>
+
+    <string name="savings_info_treasuries_header">Сокровищницы</string>
+    <string name="savings_info_treasuries_desc">Позволяет незаметно накопить крупные суммы денег</string>
+    <string name="savings_info_treasuries_rate">Зарабатывайте ежемесячные проценты: 6% годовых для карт Leo Black и Kids, и 7% для держателей карт Leo Prime</string>
+    <string name="savings_info_treasuries_access">Открывайте в любое время, пополняйте баланс когда захотите и снимайте накопленную сумму без потери процентов</string>
+
+    <string name="savings_info_balance_interest_header">Проценты на баланс</string>
+    <string name="savings_info_balance_interest_desc">Просто держите деньги на карте Leo и зарабатывайте проценты</string>
+    <string name="savings_info_balance_interest_black">Процентная ставка для карт Black и Kids: 5% годовых (для баланса от 10₼ до 999.99₼) или 6% годовых (для баланса 1000₼ и более)</string>
+    <string name="savings_info_balance_interest_prime">Для карты Leo Prime — 7% годовых на весь баланс</string>
+
+    <string name="invest_tab_portfolio">Портфель</string>
+    <string name="invest_tab_stocks">Акции</string>
+    <string name="invest_tab_crypto">Крипто</string>
+    <string name="invest_tab_funds">Фонды</string>
+    <string name="invest_total_invested">Инвестировано</string>
+    <string name="invest_total_earned">Заработано</string>
+    <string name="invest_course_title">Основы инвестирования</string>
+    <string name="invest_course_subtitle">Курс для начинающих инвесторов</string>
+    <string name="invest_top_stocks">АКЦИИ ОТ 5 ₼</string>
+    <string name="invest_main_selections">ОСНОВНОЙ ВЫБОР</string>
+    <string name="invest_buy_btc_50">Купить Bitcoin на 50₼</string>
+    <string name="invest_buy_eth_50">Купить Ethereum на 50₼</string>
+    <string name="invest_buy_doge_50">Купить Dogecoin на 50₼</string>
+    <string name="invest_buy_ton_50">Купить TONCOIN на 50₼</string>
+
+    <string name="invest_terms_title">Инвестиции</string>
+    <string name="invest_terms_account_fee_title">Открытие инвестиционного счета и плата за обслуживание</string>
+    <string name="invest_terms_account_fee_value">Бесплатно</string>
+    <string name="invest_terms_stock_commission_title">Комиссия за покупку/продажу акций компаний или индексов</string>
+    <string name="invest_terms_stock_commission_high">Для активов ценой 10 USD и более — 0.25% от суммы сделки (минимум 1 USD);</string>
+    <string name="invest_terms_stock_commission_low">Для активов ценой менее 10 USD — 0.06 USD за единицу (минимум 1 USD).</string>
+    <string name="invest_terms_crypto_commission_title">Комиссия за куплю-продажу криптовалюты</string>
+    <string name="invest_terms_crypto_commission_value">2% от суммы сделки (мин 1 USD)</string>
+    <string name="invest_terms_credit_commission_title">Комиссия за использование кредитных средств в сделках купли-продажи</string>
+    <string name="invest_terms_crypto_holding_title">Комиссия за хранение криптовалюты (CFD)</string>
+    <string name="invest_terms_crypto_holding_30days">Первые 30 дней — бесплатно</string>
+    <string name="invest_terms_crypto_holding_daily">С 31-го дня — рассчитывается ежедневно:</string>
+    <string name="invest_terms_crypto_holding_other">Все остальные криптовалютные активы — 1.25% в месяц</string>
+    <string name="invest_terms_provider_info">Инвестиционные услуги предоставляются ОАО Unicapital Investment Company.</string>
+    <string name="invest_terms_cfd_disclaimer">Криптоактивы предоставляются в форме контрактов на разницу (CFD) на базе криптовалюты.</string>
+    <string name="invest_terms_sandbox_title">Regulatory Sandbox</string>
+    <string name="invest_terms_sandbox_desc">В рамках программы Regulatory Sandbox Центрального Банка Азербайджана мы тестируем торговлю спотовыми криптовалютами. Тестирование доступно ограниченному числу пользователей</string>
+    <string name="invest_terms_tx_commission">Транзакционная комиссия: 1% (минимум 1 USD)</string>
+    <string name="invest_terms_credit_use_commission">Комиссия за использование кредитных средств: 2% (минимум 0.01 ₼)</string>
+    <string name="invest_terms_storage_commission">Комиссия за хранение: Нет</string>
+    <string name="invest_terms_monthly_buy_limit">Ежемесячный лимит покупок: 1 000 ₼</string>
+
+    <string name="vat_screen_title">Отсканируйте чек и верните НДС</string>
+    <string name="vat_screen_desc">Leobank сотрудничает с ABB по возврату НДС. Вы можете зарегистрироваться или войти на следующей странице. Это займет всего несколько минут.</string>
+    <string name="vat_btn_start">Начать</string>
+
+    <string name="menu_grid_black_card">Черная карта</string>
+    <string name="menu_grid_status_upgrade">Улучшите статус вашей карты</string>
+    <string name="menu_grid_sole_proprietor">Счет индивидуального предпринимателя и кредит</string>
+    <string name="menu_grid_kids_card">Открыть детскую карту</string>
+    <string name="menu_grid_cashback">Кешбэк</string>
+    <string name="menu_grid_credits">Кредиты</string>
+    <string name="menu_grid_credits_sub">До 50 000 ₼</string>
+    <string name="menu_grid_savings">Накопления</string>
+    <string name="menu_grid_expense_stats">Статистика расходов</string>
+    <string name="menu_grid_invite">Пригласить</string>
+    <string name="menu_grid_invite_sub">По 3 ₼ каждому</string>
+    <string name="menu_grid_invite_business">Пригласить ИП</string>
+    <string name="menu_grid_invite_business_sub">По 20 ₼ каждому</string>
+    <string name="menu_invite_banner_text">Пригласи друга, получите по 3 каждый</string>
+
+    <string name="menu_list_profile">Профиль и настройки</string>
+    <string name="menu_list_exchange">Курсы валют</string>
+
+    <string name="menu_list_tips">Подсказки</string>
+    <string name="menu_list_faq">Часто задаваемые вопросы</string>
+    <string name="menu_list_tariffs">Тарифы</string>
+    <string name="menu_list_support">Поддержка 24/7</string>
+    <string name="menu_list_instagram">Leobank в Instagram</string>
+    <string name="menu_list_atms">Филиалы и банкоматы</string>
+    <string name="menu_list_open_banking">Открытый банкинг</string>
+    <string name="menu_list_open_banking_sub">Управление счетами Leo</string>
+
+    <string name="profile_edit_btn">Редактировать</string>
+    <string name="profile_name_label">Как нам к вам обращаться?</string>
+    <string name="profile_phone_label">Телефон</string>
+    <string name="profile_email_label">E-mail</string>
+    <string name="profile_google_toggle">Вход через Google</string>
+    <string name="profile_biometrics_toggle">Вход по биометрии</string>
+    <string name="profile_contacts_toggle">Показывать в контактах других пользователей</string>
+    <string name="profile_lang_label">Язык</string>
+    <string name="profile_lang_val">Русский</string>
+    <string name="profile_theme_label">Режим приложения</string>
+    <string name="profile_theme_val">Светлый</string>
+    <string name="profile_logout_btn">Выход</string>
+
+    <string name="currency_dialog_title">КУРСЫ ВАЛЮТ</string>
+
+    <string name="tips_screen_title">Подсказки</string>
+    <string name="tips_screen_subtitle">Полезные функции приложения, которые облегчат вашу жизнь</string>
+    <string name="tips_section_earning">ЗАРАБОТОК</string>
+    <string name="tips_item_treasury_deposits">Сокровищница и Депозиты</string>
+    <string name="tips_item_investments">Инвестиции</string>
+    <string name="tips_item_referral">Реферальная программа</string>
+    <string name="tips_item_vat">Возврат НДС</string>
+
+    <string name="tips_section_payments">ПЛАТЕЖИ</string>
+    <string name="tips_item_payment_tips">Подсказки по платежам</string>
+    <string name="tips_item_shake_to_pay">Встряхни и плати</string>
+    <string name="tips_item_payment_reactions">Реакции на платежи</string>
+    <string name="tips_item_utilities">Коммунальные услуги</string>
+
+    <string name="tips_section_everyday">КАЖДЫЙ ДЕНЬ</string>
+    <string name="tips_item_pay_design">Дизайн карты в Apple/Google Pay</string>
+    <string name="tips_item_achievements">Достижения</string>
+
+    <string name="tips_section_security">БЕЗОПАСНОСТЬ</string>
+    <string name="tips_item_privacy">Конфиденциальность</string>
+    <string name="tips_item_security_settings">Настройки безопасности</string>
+
+    <string name="tips_section_expense_management">УПРАВЛЕНИЕ РАСХОДАМИ</string>
+    <string name="tips_item_expense_analytics">Аналитика расходов</string>
+    <string name="tips_item_manage_subscriptions">Управление подписками</string>
+
+    <string name="tariffs_title">Тарифы</string>
+    <string name="tariffs_black_card">Черная карта</string>
+    <string name="tariffs_prime_card">Карта Prime</string>
+    <string name="tariffs_credits">Кредиты</string>
+    <string name="tariffs_payments">Платежи</string>
+    <string name="tariffs_deposits">Вклады</string>
+    <string name="tariffs_cashout">Снятие наличных</string>
+    <string name="tariffs_investments">Инвестиции</string>
+    <string name="tariffs_business">Бизнес-счет</string>
+    <string name="tariffs_terms">Правила и условия</string>
+    <string name="tariffs_kids_card">Детская карта</string>
+
+    <string name="support_title">Поддержка 24/7</string>
+    <string name="support_section_messengers">МЕССЕНДЖЕРЫ</string>
+    <string name="support_whatsapp">WhatsApp</string>
+    <string name="support_telegram">Telegram</string>
+    <string name="support_facebook">Facebook</string>
+    <string name="support_viber">Viber</string>
+    <string name="support_section_phone">ТЕЛЕФОН</string>
+    <string name="support_local_phone">В Азербайджане (*7773)</string>
+    <string name="support_int_phone">Для звонков из-за границы (+994 12 310 14 88)</string>
+
+    <string name="location_permission_title">Разрешите доступ к вашему местоположению</string>
+    <string name="location_permission_desc">Вы сможете увидеть пункты выдачи карт рядом с вами</string>
+    <string name="location_btn_allow">Разрешить</string>
+    <string name="location_btn_later">Позже</string>
+    <string name="location_tab_map">Карта</string>
+    <string name="location_tab_list">Список</string>
+    <string name="location_filter_all">Все</string>
+    <string name="location_filter_atm">Терминалы, банкоматы</string>
+    <string name="location_filter_branches">Филиалы</string>
+</resources>
