@@ -9,23 +9,23 @@ import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 
 
-val GolosText = FontFamily(
-    Font(R.font.golostext_regular, FontWeight.Normal),
-    Font(R.font.golostext_medium, FontWeight.Medium),
-    Font(R.font.golostext_semibold, FontWeight.SemiBold),
-    Font(R.font.golostext_bold, FontWeight.Bold)
+val EuclidCircularBText = FontFamily(
+    Font(R.font.euclid_circular_b_regular, FontWeight.Normal),
+    Font(R.font.euclid_circular_b_medium, FontWeight.Medium),
+    Font(R.font.euclid_circular_b_semibold, FontWeight.SemiBold),
+    Font(R.font.euclid_circular_b_bold, FontWeight.Bold)
 )
 
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Bold,
         fontSize = 40.sp,
         lineHeight = 46.sp,
         letterSpacing = 0.sp
     ),
     displayMedium = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         lineHeight = 38.sp,
@@ -33,21 +33,21 @@ val Typography = Typography(
     ),
 
     headlineLarge = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
         lineHeight = 34.sp,
         letterSpacing = 0.sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
         letterSpacing = 0.sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
@@ -55,21 +55,21 @@ val Typography = Typography(
     ),
 
     titleLarge = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.sp
     ),
     titleMedium = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 22.sp,
         letterSpacing = 0.15.sp
     ),
     titleSmall = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
@@ -77,21 +77,21 @@ val Typography = Typography(
     ),
 
     bodyLarge = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
     bodyMedium = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
         letterSpacing = 0.25.sp
     ),
     bodySmall = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
@@ -99,21 +99,21 @@ val Typography = Typography(
     ),
 
     labelLarge = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
         letterSpacing = 0.1.sp
     ),
     labelMedium = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
         letterSpacing = 0.5.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = GolosText,
+        fontFamily = EuclidCircularBText,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,

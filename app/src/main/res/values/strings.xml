@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">LeoBank</string>
     <string name="nav_home">Əsas səhifə</string>
     <string name="nav_savings">Yığım</string>
     <string name="nav_investments">Sərmayələr</string>
@@ -193,4 +194,22 @@
     <string name="location_filter_all">Hamısı</string>
     <string name="location_filter_atm">Terminallar, ATM</string>
     <string name="location_filter_branches">Filiallar</string>
+
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay —\nödəməyin əyləncəli\nvə rahat yolu</string>
+    <string name="onboarding_analytics_title">Maliyyənizə nəzarət\netmək üçün gözəl\nanalitika</string>
+    <string name="onboarding_support_title">24/7 müştəri dəstəyi\nsürətli və həmişə sizin\ntərəfinizdədir</string>
+    <string name="onboarding_cashback_title">Baqqal, restoranlar, taksi\nvə digər kateqoriyalarda\n10%-ə qədər ani cashback</string>
+    <string name="onboarding_card_title">Gündəlik istifadəniz üçün\n2-in-1 debet və kredit\nkartı</string>
+    <string name="onboarding_btn_start">Başla</string>
+    <string name="onboarding_category_cafe">Kafe və restoran</string>
+    <string name="onboarding_category_beauty">Gözəllik və tibb</string>
+    <string name="onboarding_category_sport">İdman və əyləncə</string>
+    <string name="onboarding_cashback_max">Maks. 10%</string>
+    <string name="onboarding_own_funds">Şəxsi vəsaitlər</string>
+    <string name="onboarding_credit_limit">Kredit limiti</string>
+    <string name="onboarding_today">BU GÜN</string>
+    <string name="onboarding_yesterday">DÜNƏN</string>
+    <string name="onboarding_nav_home">Ana səhifə</string>
+    <string name="onboarding_nav_more">Digər</string>
+    <string name="onboarding_nav_category">KATEQORİYALAR</string>
 </resources>

@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">LeoBank</string>
     <string name="nav_home">Home</string>
     <string name="nav_savings">Savings</string>
     <string name="nav_investments">Investments</string>
@@ -194,4 +195,22 @@
     <string name="location_filter_all">All</string>
     <string name="location_filter_atm">Terminals, ATM</string>
     <string name="location_filter_branches">Branches</string>
+
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay — a fun and convenient way to pay</string>
+    <string name="onboarding_analytics_title">Great analytics to control your finances</string>
+    <string name="onboarding_support_title">24/7 customer support is fast and always by your side</string>
+    <string name="onboarding_cashback_title">Up to 10% instant cashback on groceries, restaurants, taxis and other categories</string>
+    <string name="onboarding_card_title">2-in-1 debit and credit card for your daily use</string>
+    <string name="onboarding_btn_start">Start</string>
+    <string name="onboarding_category_cafe">Cafe and restaurant</string>
+    <string name="onboarding_category_beauty">Beauty and medicine</string>
+    <string name="onboarding_category_sport">Sport and entertainment</string>
+    <string name="onboarding_cashback_max">Max. 10%</string>
+    <string name="onboarding_own_funds">Personal funds</string>
+    <string name="onboarding_credit_limit">Credit limit</string>
+    <string name="onboarding_today">TODAY</string>
+    <string name="onboarding_yesterday">YESTERDAY</string>
+    <string name="onboarding_nav_home">Home</string>
+    <string name="onboarding_nav_more">More</string>
+    <string name="onboarding_nav_category">CATEGORIES</string>
 </resources>

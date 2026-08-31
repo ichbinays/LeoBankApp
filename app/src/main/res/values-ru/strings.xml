@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">LeoBank</string>
     <string name="nav_home">Главная</string>
     <string name="nav_savings">Накопления</string>
     <string name="nav_investments">Инвестиции</string>
@@ -194,4 +195,22 @@
     <string name="location_filter_all">Все</string>
     <string name="location_filter_atm">Терминалы, банкоматы</string>
     <string name="location_filter_branches">Филиалы</string>
+
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay — веселый и удобный способ оплаты</string>
+    <string name="onboarding_analytics_title">Отличная аналитика для контроля ваших финансов</string>
+    <string name="onboarding_support_title">Поддержка клиентов 24/7 быстрая и всегда на вашей стороне</string>
+    <string name="onboarding_cashback_title">Мгновенный кешбэк до 10% в бакалеях, ресторанах, такси и других категориях</string>
+    <string name="onboarding_card_title">Дебетовая и кредитная карта 2-в-1 для ежедневного использования</string>
+    <string name="onboarding_btn_start">Начать</string>
+    <string name="onboarding_category_cafe">Кафе и ресторан</string>
+    <string name="onboarding_category_beauty">Красота и медицина</string>
+    <string name="onboarding_category_sport">Спорт и развлечения</string>
+    <string name="onboarding_cashback_max">Макс. 10%</string>
+    <string name="onboarding_own_funds">Личные средства</string>
+    <string name="onboarding_credit_limit">Кредитный лимит</string>
+    <string name="onboarding_today">СЕГОДНЯ</string>
+    <string name="onboarding_yesterday">ВЧЕРА</string>
+    <string name="onboarding_nav_home">Главная</string>
+    <string name="onboarding_nav_more">Другое</string>
+    <string name="onboarding_nav_category">КАТЕГОРИИ</string>
 </resources>
