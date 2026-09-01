@@ -1,200 +1,7 @@
 <resources>
     <string name="app_name">LeoBank</string>
-    <string name="nav_home">Əsas səhifə</string>
-    <string name="nav_savings">Yığım</string>
-    <string name="nav_investments">Sərmayələr</string>
-    <string name="nav_vat">ƏDV geri al</string>
-    <string name="nav_menu">Menyu</string>
-
-    <string name="home_balance_add">Balansın artırılması</string>
-    <string name="home_card_transfer">Karta köçürmə</string>
-    <string name="home_other_payments">Digər ödənişlər</string>
-    <string name="home_birthday_greeting">Ays, doğum gününüz mübarək!</string>
-    <string name="home_birthday_offer">Sizə hədiyyəmiz var — ikiqat kəşbek</string>
     <string name="home_category_grocery">Ərzaq və supermarket</string>
-    <string name="home_category_mobile">Mobil ödənişlər</string>
-
-    <string name="card_block_title">Plastik kartı blokla</string>
-    <string name="card_block_desc">İstənilən vaxt onu blokdan çıxara bilərsiniz</string>
-    <string name="card_reissue_title">Kartın təkrar buraxılışı</string>
-    <string name="card_reissue_desc">Fiziki və ya virtual</string>
-    <string name="card_credit_limit_title">Kredit limitini artırmaq</string>
-    <string name="card_credit_limit_current">Cari limit: 0 ₼</string>
-    <string name="card_limits_title">Limitlər</string>
-    <string name="card_limits_desc">Köçürmə və nağdlaşdırma üzrə</string>
-    <string name="card_upgrade_status">Kartınızın statusunu təkmilləşdirin 😎</string>
-    <string name="card_change_pin_title">PIN-kod dəyişmək</string>
-    <string name="card_change_pin_desc">Kart və tətbiqlər</string>
-    <string name="card_security_settings_title">Təhlükəsizlik ayarları</string>
-    <string name="card_security_settings_desc">Ödəniş parametrləri</string>
-    <string name="card_subscriptions_title">Abunə idarəetməsi</string>
-    <string name="card_subscriptions_desc">Karta bağlı olan bütün servislər</string>
-    <string name="card_statements_title">Çıxarışlar və arayışlar</string>
-    <string name="card_account_details_title">Hesab rekvizitləri</string>
-    <string name="card_account_details_desc">Ölkədaxili və SWIFT</string>
-
-    <string name="savings_total_label">Əmanət məbləği</string>
-    <string name="savings_open_deposit">Depozit hesabı aç</string>
-    <string name="savings_create_treasury">Xəzinə yarat</string>
-    <string name="savings_section_treasuries">XƏZİNƏLƏR</string>
-    <string name="savings_future_investment">Gələcəyə yatırım</string>
-    <string name="savings_target">Hədəf</string>
-
-    <string name="savings_info_deposits_header">Depozitlər</string>
-    <string name="savings_info_deposit_term">3 aydan 24 aya qədər müddətə, 11%-ə qədər illik faiz dərəcəsi ilə açmaq mümkündür</string>
-    <string name="savings_info_deposit_withdraw">Faizləri istədiyiniz vaxt alın: aylıq və ya müddətin sonunda (artırılmış faiz dərəcəsi ilə)</string>
-    <string name="savings_info_deposit_protection">Pulunuz Azərbaycan Respublikasının Əmanətlərin Sığortalanması Fondu tərəfindən etibarlı şəkildə qorunur</string>
-
-    <string name="savings_info_treasuries_header">Xəzinələr</string>
-    <string name="savings_info_treasuries_desc">Fərqinə varmadan belə böyük məbləğdə pul yığmağınıza imkan verir</string>
-    <string name="savings_info_treasuries_rate">Aylıq faiz qazanın: Leo Black və Uşaq kartları üçün illik 6%, Leo Prime kart sahibləri üçün isə 7%</string>
-    <string name="savings_info_treasuries_access">İstənilən müddətdə açın, istənilən vaxt balansınızı artırın və yığılmış faizi itirmədən yığılmış məbləği çəkə bilərsiniz</string>
-
-    <string name="savings_info_balance_interest_header">Balansa faiz</string>
-    <string name="savings_info_balance_interest_desc">Sadəcə pulunuzu Leo kartında saxlasanız, faiz qazanırsınız</string>
-    <string name="savings_info_balance_interest_black">Qara və Uşaq kartları üçün faiz dərəcəsi: illik 5% (10₼-dan 999.99₼-a qədər balanslar üçün) və ya illik 6% (1000₼ və daha çox balanslar üçün)</string>
-    <string name="savings_info_balance_interest_prime">Leo Prime kartı üçün — bütün balans üzrə illik 7%</string>
-
-    <string name="invest_tab_portfolio">Portfel</string>
-    <string name="invest_tab_stocks">Səhmlər</string>
-    <string name="invest_tab_crypto">Kripto</string>
-    <string name="invest_tab_funds">Fondlar</string>
-    <string name="invest_total_invested">Yatırım edilib</string>
-    <string name="invest_total_earned">Qazanılıb</string>
-    <string name="invest_course_title">İnvestisiyanın əsasları</string>
-    <string name="invest_course_subtitle">Yeni başlayan investorlar üçün kurs</string>
-    <string name="invest_top_stocks">5 ₼-DAN BAŞLAYAN SƏHMLƏR</string>
-    <string name="invest_main_selections">ƏSAS SEÇİMLƏR</string>
-    <string name="invest_buy_btc_50">50₼ dəyərində Bitcoin almaq</string>
-    <string name="invest_buy_eth_50">50₼ dəyərində Ethereum almaq</string>
-    <string name="invest_buy_doge_50">50₼ dəyərində Dogecoin almaq</string>
-    <string name="invest_buy_ton_50">50₼ dəyərində TONCOIN almaq</string>
-
-    <string name="invest_terms_title">Sərmayələr</string>
-    <string name="invest_terms_account_fee_title">İnvestisiya hesabının açılması və xidmət haqqı</string>
-    <string name="invest_terms_account_fee_value">Pulsuz</string>
-    <string name="invest_terms_stock_commission_title">Şirkət səhmlərinin və ya indekslərin alqı-satqısı üzrə komissiya haqqı</string>
-    <string name="invest_terms_stock_commission_high">Qiyməti 10 ABS dolları və daha çox olan aktivlər üçün — əməliyyat məbləğinin 0.25%-i (minimum 1 USD);</string>
-    <string name="invest_terms_stock_commission_low">Qiyməti 10 ABS dollarından az olan aktivlər üçün — hər vahid üçün 0,06 ABS dolları (minimum 1 USD).</string>
-    <string name="invest_terms_crypto_commission_title">Kriptovalyuta alqı-verişi üçün komissiya</string>
-    <string name="invest_terms_crypto_commission_value">Əməliyyat məbləğinin 2%-i (min 1 USD)</string>
-    <string name="invest_terms_credit_commission_title">Alqı-satqı əməliyyatlarında kredit vəsaitlərinin istifadəsinə görə komissiya</string>
-    <string name="invest_terms_crypto_holding_title">Kriptovalyutanın (CFD) saxlanması üçün komissiya</string>
-    <string name="invest_terms_crypto_holding_30days">İlk 30 gün — pulsuz</string>
-    <string name="invest_terms_crypto_holding_daily">31-ci gündən etibarən — gündəlik əsasla hesablanır:</string>
-    <string name="invest_terms_crypto_holding_other">Digər bütün kriptovalyuta aktivləri — aylıq 1,25%</string>
-    <string name="invest_terms_provider_info">İnvestisiya xidmətləri Unicapital İŞ ASC tərəfindən təqdim edilir.</string>
-    <string name="invest_terms_cfd_disclaimer">Crypto aktivlər, kriptovalyuta əsaslı fərq müqavilələri (CFD) şəklində təqdim olunur.</string>
-    <string name="invest_terms_sandbox_title">Regulatory Sandbox</string>
-    <string name="invest_terms_sandbox_desc">Azərbaycan Mərkəzi Bankının Regulatory Sandbox proqramının bir hissəsi olaraq biz spot kriptovalyutalarla ticarəti sınaqdan keçiririk. Test məhdud sayda istifadəçi üçün əlçatandır</string>
-    <string name="invest_terms_tx_commission">Tranzaksiya komissiyası: 1% (minimum 1 USD)</string>
-    <string name="invest_terms_credit_use_commission">Kredit vəsaitlərinin istifadəsi üçün komissiya: 2% (minimum 0,01 ₼)</string>
-    <string name="invest_terms_storage_commission">Saxlama komissiyası: Yoxdur</string>
-    <string name="invest_terms_monthly_buy_limit">Aylıq alış limiti: 1 000 ₼</string>
-
-    <string name="vat_screen_title">Alış-veriş qəbzini skan edin və ƏDV geri alın</string>
-    <string name="vat_screen_desc">Leobank ƏDV qaytarılması üzrə ABB ilə əməkdaşlıq edir. Növbəti səhifədə qeydiyyatdan keçə və ya login edə bilərsiniz. Bu cəmi bir neçə dəqiqə çəkəcək.</string>
-    <string name="vat_btn_start">Başlamaq</string>
-
-    <string name="menu_grid_black_card">Qara kart</string>
-    <string name="menu_grid_status_upgrade">Kartınızın statusunu təkmilləşdirin</string>
-    <string name="menu_grid_sole_proprietor">Fərdi sahibkar hesabı və kredit</string>
-    <string name="menu_grid_kids_card">Uşaq kartı açın</string>
-    <string name="menu_grid_cashback">Cashback</string>
-    <string name="menu_grid_credits">Kreditlər</string>
-    <string name="menu_grid_credits_sub">50 000 ₼-dək</string>
-    <string name="menu_grid_savings">Yığım</string>
-    <string name="menu_grid_expense_stats">Xərcləmə statistikası</string>
-    <string name="menu_grid_invite">Dəvət etmək</string>
-    <string name="menu_grid_invite_sub">Hərənizə 3 ₼</string>
-    <string name="menu_grid_invite_business">Fərdi sahibkar dəvət et</string>
-    <string name="menu_grid_invite_business_sub">Hərənizə 20 ₼</string>
-    <string name="menu_invite_banner_text">Dostunu dəvət et, hərəniz 3 qazanın</string>
-
-    <string name="menu_list_profile">Profil və ayarlar</string>
-    <string name="menu_list_exchange">Valyuta məzənnəsi</string>
-    <string name="menu_list_tips">İpucular</string>
-    <string name="menu_list_faq">Tez-tez verilən suallar</string>
-    <string name="menu_list_tariffs">Tariflər</string>
-    <string name="menu_list_support">Dəstək 24/7</string>
-    <string name="menu_list_instagram">Leobank Instagramda</string>
-    <string name="menu_list_atms">Filiallar və ATM</string>
-    <string name="menu_list_open_banking">Açıq Bankçılıq</string>
-    <string name="menu_list_open_banking_sub">Leo hesablarının idarə olunması</string>
-
-    <string name="profile_edit_btn">Düzəliş et</string>
-    <string name="profile_name_label">Sizə necə müraciət edək?</string>
-    <string name="profile_phone_label">Telefon</string>
-    <string name="profile_email_label">E-poçt</string>
-    <string name="profile_google_toggle">Google vasitəsilə giriş</string>
-    <string name="profile_biometrics_toggle">Biometrik məlumatlarla giriş</string>
-    <string name="profile_contacts_toggle">Digər istifadəçilərin əlaqələr kitabçasında göster</string>
-    <string name="profile_lang_label">Dil</string>
-    <string name="profile_lang_val">Azərbaycan dili</string>
-    <string name="profile_theme_label">Tətbiqin rejimi</string>
-    <string name="profile_theme_val">Açıq</string>
-    <string name="profile_logout_btn">Çıxış</string>
-
-    <string name="currency_dialog_title">VALYUTA MƏZƏNNƏSİ</string>
-
-    <string name="tips_screen_title">İpucular</string>
-    <string name="tips_screen_subtitle">Həyatınızı asanlaşdıracaq faydalı tətbiq xüsusiyyətləri</string>
-    <string name="tips_section_earning">QAZANC</string>
-    <string name="tips_item_treasury_deposits">Xəzinə və Depozitlər</string>
-    <string name="tips_item_investments">Sərmayələr</string>
-    <string name="tips_item_referral">Referal proqramı</string>
-    <string name="tips_item_vat">ƏDV geri al</string>
-
-    <string name="tips_section_payments">ÖDƏNİŞLƏR</string>
-    <string name="tips_item_payment_tips">Ödəniş ipucuları</string>
-    <string name="tips_item_shake_to_pay">Silkələ və ödə</string>
-    <string name="tips_item_payment_reactions">Ödəniş reaksiyaları</string>
-    <string name="tips_item_utilities">Kommunal xidmətlər</string>
-
-    <string name="tips_section_everyday">HƏR GÜN</string>
-    <string name="tips_item_pay_design">Kartın Apple/Google Pay dizaynı</string>
-    <string name="tips_item_achievements">Nailiyyətlər</string>
-
-    <string name="tips_section_security">TƏHLÜKƏSİZLİK</string>
-    <string name="tips_item_privacy">Məxfilik</string>
-    <string name="tips_item_security_settings">Təhlükəsizlik ayarları</string>
-
-    <string name="tips_section_expense_management">XƏRCLƏRİN İDARƏ OLUNMASI</string>
-    <string name="tips_item_expense_analytics">Xərc analitikası</string>
-    <string name="tips_item_manage_subscriptions">Abunəliklərin idarə edilməsi</string>
-
-    <string name="tariffs_title">Tariflər</string>
-    <string name="tariffs_black_card">Qara kart</string>
-    <string name="tariffs_prime_card">Prime kartı</string>
-    <string name="tariffs_credits">Kreditlər</string>
-    <string name="tariffs_payments">Ödənişlər</string>
-    <string name="tariffs_deposits">Əmanətlər</string>
-    <string name="tariffs_cashout">Nağdlaşdırma</string>
-    <string name="tariffs_investments">Sərmayələr</string>
-    <string name="tariffs_business">Biznes hesabı</string>
-    <string name="tariffs_terms">Qaydalar və şərtlər</string>
-    <string name="tariffs_kids_card">Uşaq kartı</string>
-
-    <string name="support_title">Dəstək 24/7</string>
-    <string name="support_section_messengers">MESSENGERLƏR</string>
-    <string name="support_whatsapp">WhatsApp</string>
-    <string name="support_telegram">Telegram</string>
-    <string name="support_facebook">Facebook</string>
-    <string name="support_viber">Viber</string>
-    <string name="support_section_phone">TELEFON</string>
-    <string name="support_local_phone">Azərbaycanda (*7773)</string>
-    <string name="support_int_phone">Xaricdən zəng üçün (+994 12 310 14 88)</string>
-
-    <string name="location_permission_title">Məkanınıza girişə icazə verin</string>
-    <string name="location_permission_desc">Sizə yaxın olan kart verilmə nöqtələrinə görə biləcəksiniz</string>
-    <string name="location_btn_allow">İcazə ver</string>
-    <string name="location_btn_later">Sonra</string>
-    <string name="location_tab_map">Xəritə</string>
-    <string name="location_tab_list">Siyahı</string>
-    <string name="location_filter_all">Hamısı</string>
-    <string name="location_filter_atm">Terminallar, ATM</string>
-    <string name="location_filter_branches">Filiallar</string>
-
+    <string name="support_title">Dəstək</string>
     <string name="onboarding_shake_to_pay_title">Shake-to-pay —\nödəməyin əyləncəli\nvə rahat yolu</string>
     <string name="onboarding_analytics_title">Maliyyənizə nəzarət\netmək üçün gözəl\nanalitika</string>
     <string name="onboarding_support_title">24/7 müştəri dəstəyi\nsürətli və həmişə sizin\ntərəfinizdədir</string>
@@ -204,12 +11,26 @@
     <string name="onboarding_category_cafe">Kafe və restoran</string>
     <string name="onboarding_category_beauty">Gözəllik və tibb</string>
     <string name="onboarding_category_sport">İdman və əyləncə</string>
-    <string name="onboarding_cashback_max">Maks. 10%</string>
-    <string name="onboarding_own_funds">Şəxsi vəsaitlər</string>
-    <string name="onboarding_credit_limit">Kredit limiti</string>
-    <string name="onboarding_today">BU GÜN</string>
-    <string name="onboarding_yesterday">DÜNƏN</string>
-    <string name="onboarding_nav_home">Ana səhifə</string>
-    <string name="onboarding_nav_more">Digər</string>
     <string name="onboarding_nav_category">KATEQORİYALAR</string>
+    <string name="phone_login_title">Telefon nömrənizi daxil edin və ya Google ilə daxil olun</string>
+    <string name="phone_login_terms_prefix">Giriş düymələrini klikləməklə razılaşırsınız  </string>
+    <string name="phone_login_terms_link"> şərtlər və tariflər</string>
+    <string name="phone_login_google_btn">Google vasitəsilə giriş</string>
+    <string name="phone_login_sms_btn">SMS parolu ilə daxil olun</string>
+    <string name="phone_login_delete_content_desc">Silmək</string>
+
+    <string name="support_bottom_sheet_title">DƏSTƏK 24/7</string>
+    <string name="support_whatsapp">WhatsApp</string>
+    <string name="support_telegram">Telegram</string>
+    <string name="support_facebook">Facebook</string>
+    <string name="support_viber">Viber</string>
+    <string name="support_language_label">Dil</string>
+
+    <string name="about_bank_title">Bank haqqında</string>
+    <string name="about_bank_description">Leobank – Azərbaycanın ilk rəqəmsal bankıdır. Biz bütün bank prosedurlarını sadələşdirib, əlverişli bir tətbiqi və sərfəli kredit kartını yaratdıq</string>
+    <string name="about_bank_terms">Şərtlər və xidmət qaydaları</string>
+    <string name="about_bank_credit_bureau">Kredit bürosuna edilən sorğuya razılıq</string>
+    <string name="about_bank_asan_finans">ASAN Finans razılıq ərizəsi</string>
+    <string name="about_bank_rates">Tariflər</string>
+    <string name="about_bank_privacy">Gizlilik siyasəti</string>
 </resources>

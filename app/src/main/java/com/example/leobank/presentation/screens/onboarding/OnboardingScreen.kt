@@ -20,6 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
+import com.example.leobank.presentation.components.LeoButton
+import com.example.leobank.presentation.components.StoryProgressBar
 import kotlinx.coroutines.launch
 
 private const val PAGE_DURATION_MS = 5000L
@@ -65,35 +67,12 @@ fun OnboardingScreen(onFinish: () -> Unit) {
             .background(Brush.verticalGradient(listOf(current.gradientTop, current.gradientBottom)))
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Row(
-                modifier = Modifier
-                    .statusBarsPadding()
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp)
-            ) {
-                onboardingPages.indices.forEach { index ->
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(2.dp)
-                            .padding(horizontal = 3.dp)
-                            .background(Color.Black.copy(alpha = 0.1f), RoundedCornerShape(2.dp))
-                            .clipToBounds()
-                    ) {
-                        val currentProgress = when {
-                            index < pagerState.currentPage -> 1f
-                            index == pagerState.currentPage -> progress.value
-                            else -> 0f
-                        }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(currentProgress)
-                                .fillMaxHeight()
-                                .background(Color.Black)
-                        )
-                    }
-                }
-            }
+            StoryProgressBar(
+                pageCount = onboardingPages.size,
+                currentPage = pagerState.currentPage,
+                progress = progress.value,
+                modifier = Modifier.statusBarsPadding()
+            )
 
             Text(
                 text = stringResource(id = current.titleResId),
@@ -188,22 +167,16 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 }
             }
 
-            Button(
+            LeoButton(
+                text = stringResource(id = R.string.onboarding_btn_start),
                 onClick = onFinish,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.Black, contentColor = Color.White),
-                shape = RoundedCornerShape(28.dp),
+                containerColor = Color.Black,
+                contentColor = Color.White,
                 modifier = Modifier
                     .navigationBarsPadding()
-                    .fillMaxWidth()
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 32.dp)
-                    .height(56.dp)
-            ) {
-                Text(
-                    text = stringResource(id = R.string.onboarding_btn_start),
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
+            )
         }
     }
 }

@@ -274,24 +274,22 @@ fun AnalyticsIllustration() {
                 .padding(vertical = 16.dp)
         ) {
             Column(
-                // Şəkildəki kimi bloklar arası təbii məsafə
                 verticalArrangement = Arrangement.spacedBy(44.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 AnalyticsCategoryCard(
                     modifier = Modifier
-                        .fillMaxWidth(0.92f) // Enini böyüdürük (əvvəlki kimi)
+                        .fillMaxWidth(0.92f)
                         .graphicsLayer { rotationZ = -6f }
                 )
 
                 AnalyticsGraphCard(
                     modifier = Modifier
-                        .fillMaxWidth(0.92f) // Aşağıdakı kartı da eyni enə gətiririk
+                        .fillMaxWidth(0.92f)
                         .graphicsLayer { rotationZ = 6f }
                 )
             }
-            
-            // Nerd Face emoji - şəkildəki mövqeyinə tam uyğun olaraq
+
             Image(
                 painter = painterResource(id = R.drawable.ic_nerd_face),
                 contentDescription = null,
@@ -309,7 +307,7 @@ private fun AnalyticsCategoryCard(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFF0F0F0F))
+            .background(CardBackground)
             .padding(16.dp)
     ) {
         Text(
