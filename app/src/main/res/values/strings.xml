@@ -18,6 +18,10 @@
     <string name="phone_login_google_btn">Google vasitəsilə giriş</string>
     <string name="phone_login_sms_btn">SMS parolu ilə daxil olun</string>
     <string name="phone_login_delete_content_desc">Silmək</string>
+    <string name="phone_login_error_format">Mobil nömrənizi +994 XX XXX XX XX formatında daxil edilməlidir</string>
+    <string name="phone_login_confirm_btn">Telefon nömrəsi düzgündür</string>
+    <string name="phone_login_edit_btn">Redaktə et</string>
+    <string name="unknown_error">Bilinməyən xəta baş verdi</string>
 
     <string name="support_bottom_sheet_title">DƏSTƏK 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>

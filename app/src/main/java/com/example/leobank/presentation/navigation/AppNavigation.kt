@@ -1,15 +1,23 @@
 package com.example.leobank.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.leobank.presentation.components.SupportBottomSheet
+import com.example.leobank.presentation.screens.auth.AboutBankScreen
 import com.example.leobank.presentation.screens.auth.PhoneLoginScreen
 import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
+import com.example.leobank.util.LocaleHelper
 
 @Composable
 fun LeoBankApp() {
     val navController = rememberNavController()
+    var showSupportSheet by remember { mutableStateOf(false) }
 
     NavHost(
         navController = navController,
@@ -26,7 +34,38 @@ fun LeoBankApp() {
         }
 
         composable<Screens.PhoneLoginScreen> {
-            PhoneLoginScreen()
+            PhoneLoginScreen(
+                onTermsClick = {
+                    navController.navigate(Screens.AboutBankScreen)
+                },
+                onSupportClick = {
+                    showSupportSheet = true
+                }
+            )
         }
+
+        composable<Screens.AboutBankScreen> {
+            AboutBankScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onSupportClick = {
+                    showSupportSheet = true
+                }
+            )
+        }
+    }
+
+    if (showSupportSheet) {
+        SupportBottomSheet(
+            onDismissRequest = { showSupportSheet = false },
+            onSupportItemClick = { channel ->
+                showSupportSheet = false
+            },
+            onLanguageSelected = { selectedLang ->
+                LocaleHelper.changeLanguage(selectedLang)
+                showSupportSheet = false
+            }
+        )
     }
 }

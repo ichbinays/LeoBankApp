@@ -9,4 +9,7 @@ sealed class Screens {
 
     @Serializable
     object PhoneLoginScreen : Screens()
+
+    @Serializable
+    object AboutBankScreen : Screens()
 }

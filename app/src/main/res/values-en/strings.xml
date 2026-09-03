@@ -18,6 +18,10 @@
     <string name="phone_login_google_btn">Sign in with Google</string>
     <string name="phone_login_sms_btn">Sign in with SMS password</string>
     <string name="phone_login_delete_content_desc">Delete</string>
+    <string name="phone_login_error_format">Your mobile number must be entered in the format +994 XX XXX XX XX</string>
+    <string name="phone_login_confirm_btn">Phone number is correct</string>
+    <string name="phone_login_edit_btn">Edit</string>
+    <string name="unknown_error">An unknown error occurred</string>
 
     <string name="support_bottom_sheet_title">SUPPORT 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>

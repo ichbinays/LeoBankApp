@@ -1,0 +1,110 @@
+package com.example.leobank.presentation.screens.auth
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.leobank.R
+import com.example.leobank.data.auth.GoogleAuthClient
+import com.example.leobank.domain.repository.AuthRepository
+import com.example.leobank.ui.theme.DarkTextSecondary
+import com.example.leobank.util.PhoneNumberFormatter
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class PhoneLoginViewModel @Inject constructor(
+    private val authRepository: AuthRepository
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
+    val uiState: StateFlow<PhoneLoginUiState> = _uiState.asStateFlow()
+
+    fun onKeyClick(key: String) {
+        _uiState.update { state ->
+            val current = state.phoneNumber
+            if (key == "back") {
+                if (current.isNotEmpty()) {
+                    state.copy(phoneNumber = current.dropLast(1), error = null)
+                } else state
+            } else {
+                if (current.length < 13) {
+                    state.copy(phoneNumber = current + key, error = null)
+                } else state
+            }
+        }
+    }
+
+    fun onSendCode() {
+        val currentNumber = _uiState.value.phoneNumber
+        val digitOnly = currentNumber.removePrefix("+").filter { it.isDigit() }
+        
+        if (currentNumber.startsWith("+994") && digitOnly.length == 12) {
+            _uiState.update { it.copy(showConfirmationSheet = true, error = null) }
+        } else {
+            _uiState.update { it.copy(error = R.string.phone_login_error_format) }
+        }
+    }
+
+    fun onConfirmNumber() {
+        _uiState.update { it.copy(isLoading = true, showConfirmationSheet = false) }
+        _uiState.update { it.copy(isLoading = false, isCodeSent = true) }
+    }
+
+    fun onEditClick() {
+        _uiState.update { it.copy(showConfirmationSheet = false) }
+    }
+
+    fun dismissError() {
+        _uiState.update { it.copy(error = null) }
+    }
+
+    fun onGoogleSignIn(googleAuthClient: GoogleAuthClient) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            val result = googleAuthClient.signIn()
+            
+            result.fold(
+                onSuccess = { credential ->
+                    val authResult = authRepository.signInWithCredential(credential)
+                    authResult.fold(
+                        onSuccess = {
+                            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                        },
+                        onFailure = {
+                            _uiState.update { it.copy(isLoading = false, error = R.string.unknown_error) }
+                        }
+                    )
+                },
+                onFailure = {
+                    _uiState.update { it.copy(isLoading = false, error = R.string.unknown_error) }
+                }
+            )
+        }
+    }
+}
+
+fun getFormattedDisplay(input: String): AnnotatedString {
+    val formatted = PhoneNumberFormatter.getFormattedString(input)
+    val mask = PhoneNumberFormatter.getMask()
+    
+    if (input.isEmpty()) {
+        return buildAnnotatedString {
+            withStyle(style = SpanStyle(color = DarkTextSecondary)) {
+                append(mask)
+            }
+        }
+    }
+
+    return buildAnnotatedString {
+        append(formatted)
+    }
+}

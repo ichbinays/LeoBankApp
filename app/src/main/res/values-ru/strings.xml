@@ -18,6 +18,10 @@
     <string name="phone_login_google_btn">Войти через Google</string>
     <string name="phone_login_sms_btn">Войти с помощью SMS-пароля</string>
     <string name="phone_login_delete_content_desc">Удалить</string>
+    <string name="phone_login_error_format">Ваш мобильный номер должен быть введен в формате +994 XX XXX XX XX</string>
+    <string name="phone_login_confirm_btn">Номер телефона верный</string>
+    <string name="phone_login_edit_btn">Редактировать</string>
+    <string name="unknown_error">Произошла неизвестная ошибка</string>
 
     <string name="support_bottom_sheet_title">ПОДДЕРЖКА 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>
