@@ -22,6 +22,9 @@
     <string name="phone_login_confirm_btn">Telefon nömrəsi düzgündür</string>
     <string name="phone_login_edit_btn">Redaktə et</string>
     <string name="unknown_error">Bilinməyən xəta baş verdi</string>
+    <string name="link_google_title">Leobank-da telefon nömrənizi Google ilə əlaqələndirin</string>
+    <string name="link_google_description">Bundan sonra telefon nömrənizi və SMS-i daxil etmədən Google vasitəsilə daxil ola biləcəksiniz</string>
+    <string name="link_google_btn">İrəli</string>
 
     <string name="support_bottom_sheet_title">DƏSTƏK 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>

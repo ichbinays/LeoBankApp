@@ -6,5 +6,6 @@ data class PhoneLoginUiState(
     val error: Int? = null,
     val isCodeSent: Boolean = false,
     val showConfirmationSheet: Boolean = false,
+    val showLinkGoogleScreen: Boolean = false,
     val isSuccess: Boolean = false
 )

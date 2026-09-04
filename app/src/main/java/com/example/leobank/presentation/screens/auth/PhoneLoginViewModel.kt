@@ -1,6 +1,5 @@
 package com.example.leobank.presentation.screens.auth
 
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -63,6 +62,10 @@ class PhoneLoginViewModel @Inject constructor(
         _uiState.update { it.copy(showConfirmationSheet = false) }
     }
 
+    fun hideLinkGoogleScreen() {
+        _uiState.update { it.copy(showLinkGoogleScreen = false) }
+    }
+
     fun dismissError() {
         _uiState.update { it.copy(error = null) }
     }
@@ -77,7 +80,7 @@ class PhoneLoginViewModel @Inject constructor(
                     val authResult = authRepository.signInWithCredential(credential)
                     authResult.fold(
                         onSuccess = {
-                            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                            _uiState.update { it.copy(isLoading = false, showLinkGoogleScreen = true) }
                         },
                         onFailure = {
                             _uiState.update { it.copy(isLoading = false, error = R.string.unknown_error) }

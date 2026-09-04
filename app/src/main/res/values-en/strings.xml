@@ -22,6 +22,9 @@
     <string name="phone_login_confirm_btn">Phone number is correct</string>
     <string name="phone_login_edit_btn">Edit</string>
     <string name="unknown_error">An unknown error occurred</string>
+    <string name="link_google_title">Link your phone number with Google in Leobank</string>
+    <string name="link_google_description">After this, you will be able to log in via Google without entering your phone number and SMS</string>
+    <string name="link_google_btn">Next</string>
 
     <string name="support_bottom_sheet_title">SUPPORT 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>
