@@ -50,7 +50,7 @@ fun LinkGoogleContent(
     onSupport: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.leobankgif))
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.money))
     val progress by animateLottieCompositionAsState(
         composition = composition,
         iterations = LottieConstants.IterateForever
@@ -81,30 +81,7 @@ fun LinkGoogleContent(
                     modifier = Modifier.size(28.dp)
                 )
             }
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = Color(0xFF1C1C1E),
-                modifier = Modifier.clickable(onClick = onSupport)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_support),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.support_title),
-                        color = Color.White,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
+            SupportButton(onClick = onSupport)
         }
 
         Column(
@@ -114,7 +91,6 @@ fun LinkGoogleContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(20.dp))
-
             LottieAnimation(
                 composition = composition,
                 progress = { progress },

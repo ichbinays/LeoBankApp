@@ -12,4 +12,22 @@ sealed class Screens {
 
     @Serializable
     object AboutBankScreen : Screens()
+
+    @Serializable
+    object HomeScreen : Screens()
+
+    @Serializable
+    object SavingsScreen : Screens()
+
+    @Serializable
+    object InvestScreen : Screens()
+
+    @Serializable
+    object CashbackScreen : Screens()
+
+    @Serializable
+    object MenuScreen : Screens()
+
+    @Serializable
+    object MainScreen : Screens()
 }

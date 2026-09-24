@@ -15,6 +15,7 @@ val DarkAccentPurpleLink = Color(0xFFAE86E1)
 val DarkAccentPurpleDeep = Color(0xFF8E74AF)
 
 val DarkSuccessTeal    = Color(0xFF45FCA5)
+val OtpGlowGreen       = Color(0xFF00FFF0)
 val DarkAlertBadge     = Color(0xFFE37154)
 
 val LightBackground    = Color(0xFFFFFFFF)

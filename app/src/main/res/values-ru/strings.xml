@@ -13,6 +13,8 @@
     <string name="onboarding_category_sport">Спорт и развлечения</string>
     <string name="onboarding_nav_category">КАТЕГОРИИ</string>
     <string name="phone_login_title">Введите номер телефона или войдите через Google</string>
+    <string name="phone_login_verify_title">Введите мобильный номер</string>
+    <string name="phone_login_verify_subtitle">Для получения OTP кода</string>
     <string name="phone_login_terms_prefix">Нажимая кнопки входа, вы соглашаетесь с  </string>
     <string name="phone_login_terms_link"> условиями и тарифами</string>
     <string name="phone_login_google_btn">Войти через Google</string>
@@ -25,6 +27,11 @@
     <string name="link_google_title">Привяжите свой номер телефона к Google в Leobank</string>
     <string name="link_google_description">После этого вы сможете входить через Google, не вводя номер телефона и SMS</string>
     <string name="link_google_btn">Далее</string>
+
+    <string name="otp_title">Введите код из SMS</string>
+    <string name="otp_description">Код отправлен на номер %1$s</string>
+    <string name="otp_footer_prefix">SMS не приходит? </string>
+    <string name="otp_footer_link">Заказать звонок</string>
 
     <string name="support_bottom_sheet_title">ПОДДЕРЖКА 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>
@@ -41,4 +48,39 @@
     <string name="about_bank_asan_finans">Заявление о согласии ASAN Finance</string>
     <string name="about_bank_rates">Тарифы</string>
     <string name="about_bank_privacy">Политика конфиденциальности</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_savings">Копилка</string>
+    <string name="nav_invest">Инвестиции</string>
+    <string name="nav_cashback">Кэшбэк</string>
+    <string name="nav_menu">Меню</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Пополнение\nбаланса</string>
+    <string name="home_action_transfer">Перевод на\nкарту</string>
+    <string name="home_action_payments">Другие\nплатежи</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Награды</string>
+    <string name="rewards_count">Открыто: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Рейтинг наград</string>
+    <string name="rewards_soon">Скоро здесь будут стикеры...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Айс, с днем рождения!</string>
+    <string name="home_promo_gift">У нас есть для вас подарок – двойной кешбэк</string>
+
+    <!-- Months -->
+    <string name="month_jan">Янв</string>
+    <string name="month_feb">Фев</string>
+    <string name="month_mar">Мар</string>
+    <string name="month_apr">Апр</string>
+    <string name="month_may">Май</string>
+    <string name="month_jun">Июн</string>
+    <string name="month_jul">Июл</string>
+    <string name="month_aug">Авг</string>
+    <string name="month_sep">Сен</string>
+    <string name="month_oct">Окт</string>
+    <string name="month_nov">Ноя</string>
+    <string name="month_dec">Дек</string>
 </resources>

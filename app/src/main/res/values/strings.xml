@@ -13,6 +13,8 @@
     <string name="onboarding_category_sport">İdman və əyləncə</string>
     <string name="onboarding_nav_category">KATEQORİYALAR</string>
     <string name="phone_login_title">Telefon nömrənizi daxil edin və ya Google ilə daxil olun</string>
+    <string name="phone_login_verify_title">Mobil nömrənizi daxil edin</string>
+    <string name="phone_login_verify_subtitle">OTP kodunu əldə etmək üçün</string>
     <string name="phone_login_terms_prefix">Giriş düymələrini klikləməklə razılaşırsınız  </string>
     <string name="phone_login_terms_link"> şərtlər və tariflər</string>
     <string name="phone_login_google_btn">Google vasitəsilə giriş</string>
@@ -25,6 +27,11 @@
     <string name="link_google_title">Leobank-da telefon nömrənizi Google ilə əlaqələndirin</string>
     <string name="link_google_description">Bundan sonra telefon nömrənizi və SMS-i daxil etmədən Google vasitəsilə daxil ola biləcəksiniz</string>
     <string name="link_google_btn">İrəli</string>
+
+    <string name="otp_title">SMS-lə gələn kodu daxil edin</string>
+    <string name="otp_description">Kod %1$s nömrəsinə göndərildi</string>
+    <string name="otp_footer_prefix">SMS gəlmir? </string>
+    <string name="otp_footer_link">Zəng sifariş etmək</string>
 
     <string name="support_bottom_sheet_title">DƏSTƏK 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>
@@ -40,4 +47,39 @@
     <string name="about_bank_asan_finans">ASAN Finans razılıq ərizəsi</string>
     <string name="about_bank_rates">Tariflər</string>
     <string name="about_bank_privacy">Gizlilik siyasəti</string>
+
+    <string name="nav_home">Əsas səhifə</string>
+    <string name="nav_savings">Yığım</string>
+    <string name="nav_invest">Sərmayələr</string>
+    <string name="nav_cashback">ƏDV geri al</string>
+    <string name="nav_menu">Menyü</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Balansın\nartırılması</string>
+    <string name="home_action_transfer">Karta\nköçürmə</string>
+    <string name="home_action_payments">Digər\nödənişlər</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Mükafatlar</string>
+    <string name="rewards_count">Açılıb: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Mükafatlar üzrə sıralama</string>
+    <string name="rewards_soon">Tezliklə burada stikerlər olacaq...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Ays, doğum gününüz mübarək!</string>
+    <string name="home_promo_gift">Sizə hədiyyəmiz var – ikiqat keşbek</string>
+
+    <!-- Months -->
+    <string name="month_jan">Yan</string>
+    <string name="month_feb">Fev</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Apr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">İyun</string>
+    <string name="month_jul">İyul</string>
+    <string name="month_aug">Avq</string>
+    <string name="month_sep">Sen</string>
+    <string name="month_oct">Okt</string>
+    <string name="month_nov">Noy</string>
+    <string name="month_dec">Dek</string>
 </resources>

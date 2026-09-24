@@ -26,23 +26,24 @@ fun SupportButton(
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = DarkSurface,
+        color = Color(0xFF1C1C1E),
         modifier = modifier.clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_support),
                 contentDescription = null,
-                modifier = Modifier.size(12.dp)
+                tint = Color.White,
+                modifier = Modifier.size(14.dp)
             )
-            Spacer(modifier = Modifier.width(5.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = stringResource(id = R.string.support_title),
-                color = DarkAccentPurple,
-                fontSize = 10.sp,
+                color = Color.White,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Medium
             )
         }

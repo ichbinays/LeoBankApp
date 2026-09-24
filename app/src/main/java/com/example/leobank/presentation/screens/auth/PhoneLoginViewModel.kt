@@ -12,6 +12,7 @@ import com.example.leobank.domain.repository.AuthRepository
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.PhoneNumberFormatter
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -55,15 +56,63 @@ class PhoneLoginViewModel @Inject constructor(
 
     fun onConfirmNumber() {
         _uiState.update { it.copy(isLoading = true, showConfirmationSheet = false) }
-        _uiState.update { it.copy(isLoading = false, isCodeSent = true) }
+        viewModelScope.launch {
+            delay(1000)
+            _uiState.update { it.copy(isLoading = false, isCodeSent = true, otpTimer = 60) }
+            startOtpTimer()
+        }
+    }
+
+    private fun startOtpTimer() {
+        viewModelScope.launch {
+            while (_uiState.value.otpTimer > 0) {
+                delay(1000)
+                _uiState.update { it.copy(otpTimer = it.otpTimer - 1) }
+            }
+        }
     }
 
     fun onEditClick() {
         _uiState.update { it.copy(showConfirmationSheet = false) }
     }
 
+    fun onBackFromOtp() {
+        _uiState.update { it.copy(isCodeSent = false, otpCode = "") }
+    }
+
     fun hideLinkGoogleScreen() {
         _uiState.update { it.copy(showLinkGoogleScreen = false) }
+    }
+
+    fun onProceedToLinking() {
+        _uiState.update { it.copy(
+            showLinkGoogleScreen = false,
+            isLinkingMode = true,
+            phoneNumber = "+994"
+        ) }
+    }
+
+    fun onOtpKeyClick(key: String) {
+        _uiState.update { state ->
+            val current = state.otpCode
+            if (key == "back") {
+                if (current.isNotEmpty()) state.copy(otpCode = current.dropLast(1)) else state
+            } else {
+                if (current.length < 4) {
+                    val newCode = current + key
+                    if (newCode.length == 4) {
+                        viewModelScope.launch {
+                            _uiState.update { it.copy(otpCode = newCode, isLoading = true) }
+                            delay(2000) // Simulation of processing/spinning
+                            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                        }
+                        state.copy(otpCode = newCode)
+                    } else {
+                        state.copy(otpCode = newCode)
+                    }
+                } else state
+            }
+        }
     }
 
     fun dismissError() {

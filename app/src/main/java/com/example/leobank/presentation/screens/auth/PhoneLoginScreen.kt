@@ -18,7 +18,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,6 +48,7 @@ import com.example.leobank.data.auth.GoogleAuthClient
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.LeoKeypad
 import com.example.leobank.presentation.components.LinkGoogleContent
+import com.example.leobank.presentation.components.OtpContent
 import com.example.leobank.presentation.components.PhoneConfirmationContent
 import com.example.leobank.presentation.components.SupportButton
 import com.example.leobank.ui.theme.DarkAccentPurple
@@ -73,9 +78,27 @@ fun PhoneLoginScreen(
     val context = LocalContext.current
     val webClientId = stringResource(R.string.default_web_client_id)
 
-    if (uiState.showLinkGoogleScreen) {
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            onNavigateHome()
+        }
+    }
+
+    if (uiState.isCodeSent) {
+        OtpContent(
+            phoneNumber = uiState.phoneNumber,
+            otpCode = uiState.otpCode,
+            timerValue = uiState.otpTimer,
+            isVerifying = uiState.isLoading,
+            isSuccess = uiState.isSuccess,
+            onBack = { viewModel.onBackFromOtp() },
+            onKeyClick = { viewModel.onOtpKeyClick(it) },
+            onSupport = { onSupportClick() },
+            onResend = { viewModel.onSendCode() }
+        )
+    } else if (uiState.showLinkGoogleScreen) {
         LinkGoogleContent(
-            onConfirm = { onNavigateHome() },
+            onConfirm = { viewModel.onProceedToLinking() },
             onBack = { viewModel.hideLinkGoogleScreen() },
             onSupport = { onSupportClick() }
         )
@@ -97,20 +120,50 @@ fun PhoneLoginScreen(
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.CenterEnd
                     ) {
-                        SupportButton(onClick = onSupportClick)
+                        if (uiState.isLinkingMode) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                IconButton(onClick = { viewModel.onBackFromOtp() }) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = "Geri",
+                                        tint = Color.White
+                                    )
+                                }
+                                SupportButton(onClick = onSupportClick)
+                            }
+                        } else {
+                            SupportButton(onClick = onSupportClick)
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(if (isSmallScreen) 10.dp else 20.dp))
 
                     Text(
-                        text = stringResource(id = R.string.phone_login_title),
+                        text = stringResource(
+                            id = if (uiState.isLinkingMode) R.string.phone_login_verify_title 
+                                 else R.string.phone_login_title
+                        ),
                         color = Color.White,
-                        fontSize = if (isSmallScreen) 16.sp else 18.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = if (isSmallScreen) 18.sp else 20.sp,
+                        fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
-                        lineHeight = if (isSmallScreen) 20.sp else 24.sp,
-                        modifier = Modifier.padding(horizontal = 10.dp)
+                        lineHeight = if (isSmallScreen) 24.sp else 28.sp,
+                        modifier = Modifier.padding(horizontal = 20.dp)
                     )
+
+                    if (uiState.isLinkingMode) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(R.string.phone_login_verify_subtitle),
+                            color = DarkTextSecondary,
+                            fontSize = 13.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
                 Surface(
                     modifier = Modifier.fillMaxSize(),
@@ -136,47 +189,58 @@ fun PhoneLoginScreen(
 
                         Spacer(modifier = Modifier.height(if (isSmallScreen) 100.dp else 160.dp))
 
-                        Row(
-                            modifier = Modifier.padding(bottom = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Text(
-                                text = stringResource(R.string.phone_login_terms_prefix),
-                                color = DarkTextSecondary,
-                                fontSize = 11.sp,
-                                textAlign = TextAlign.Center
+                        if (!uiState.isLinkingMode) {
+                            Row(
+                                modifier = Modifier.padding(bottom = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.phone_login_terms_prefix),
+                                    color = DarkTextSecondary,
+                                    fontSize = 11.sp,
+                                    textAlign = TextAlign.Center
+                                )
+                                Text(
+                                    text = stringResource(R.string.phone_login_terms_link),
+                                    color = DarkAccentPurpleLink,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.clickable { onTermsClick() }
+                                )
+                            }
+
+                            LeoButton(
+                                text = stringResource(R.string.phone_login_google_btn),
+                                onClick = { 
+                                    val googleAuthClient = GoogleAuthClient(context, webClientId)
+                                    viewModel.onGoogleSignIn(googleAuthClient) 
+                                },
+                                containerColor = Color.White,
+                                contentColor = Color.Black,
+                                iconResId = R.drawable.ic_google,
+                                modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
                             )
-                            Text(
-                                text = stringResource(R.string.phone_login_terms_link),
-                                color = DarkAccentPurpleLink,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.clickable { onTermsClick() }
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            LeoButton(
+                                text = stringResource(R.string.phone_login_sms_btn),
+                                onClick = { viewModel.onSendCode() },
+                                containerColor = Color(0xFF1A1A1A),
+                                contentColor = DarkAccentPurple,
+                                modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
+                            )
+                        } else {
+                            Spacer(modifier = Modifier.height(40.dp))
+                            LeoButton(
+                                text = stringResource(R.string.link_google_btn),
+                                onClick = { viewModel.onSendCode() },
+                                containerColor = DarkAccentPurple,
+                                contentColor = Color.Black,
+                                modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
                             )
                         }
-
-                        LeoButton(
-                            text = stringResource(R.string.phone_login_google_btn),
-                            onClick = { 
-                                val googleAuthClient = GoogleAuthClient(context, webClientId)
-                                viewModel.onGoogleSignIn(googleAuthClient) 
-                            },
-                            containerColor = Color.White,
-                            contentColor = Color.Black,
-                            iconResId = R.drawable.ic_google,
-                            modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        LeoButton(
-                            text = stringResource(R.string.phone_login_sms_btn),
-                            onClick = { viewModel.onSendCode() },
-                            containerColor = Color(0xFF1A1A1A),
-                            contentColor = DarkAccentPurple,
-                            modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
-                        )
                         Spacer(modifier = Modifier.height(if (isSmallScreen) 12.dp else 16.dp))
                         LeoKeypad(
                             onKeyClick = { viewModel.onKeyClick(it) },

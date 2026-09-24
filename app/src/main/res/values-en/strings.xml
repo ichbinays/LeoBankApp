@@ -13,6 +13,8 @@
     <string name="onboarding_category_sport">Sport and entertainment</string>
     <string name="onboarding_nav_category">CATEGORIES</string>
     <string name="phone_login_title">Enter your phone number or sign in with Google</string>
+    <string name="phone_login_verify_title">Enter your mobile number</string>
+    <string name="phone_login_verify_subtitle">To get the OTP code</string>
     <string name="phone_login_terms_prefix">By clicking the sign-in buttons you agree to  </string>
     <string name="phone_login_terms_link"> terms and tariffs</string>
     <string name="phone_login_google_btn">Sign in with Google</string>
@@ -25,6 +27,11 @@
     <string name="link_google_title">Link your phone number with Google in Leobank</string>
     <string name="link_google_description">After this, you will be able to log in via Google without entering your phone number and SMS</string>
     <string name="link_google_btn">Next</string>
+
+    <string name="otp_title">Enter the code received via SMS</string>
+    <string name="otp_description">Code sent to %1$s</string>
+    <string name="otp_footer_prefix">SMS not arriving? </string>
+    <string name="otp_footer_link">Request a call</string>
 
     <string name="support_bottom_sheet_title">SUPPORT 24/7</string>
     <string name="support_whatsapp">WhatsApp</string>
@@ -41,4 +48,39 @@
     <string name="about_bank_asan_finans">ASAN Finance consent application</string>
     <string name="about_bank_rates">Rates</string>
     <string name="about_bank_privacy">Privacy policy</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_savings">Savings</string>
+    <string name="nav_invest">Invest</string>
+    <string name="nav_cashback">VAT back</string>
+    <string name="nav_menu">Menu</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Balance\ntop-up</string>
+    <string name="home_action_transfer">Card\ntransfer</string>
+    <string name="home_action_payments">Other\npayments</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Rewards</string>
+    <string name="rewards_count">Opened: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Rewards ranking</string>
+    <string name="rewards_soon">Soon there will be stickers here...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Ays, happy birthday!</string>
+    <string name="home_promo_gift">We have a gift for you – double cashback</string>
+
+    <!-- Months -->
+    <string name="month_jan">Jan</string>
+    <string name="month_feb">Feb</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Apr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">Jun</string>
+    <string name="month_jul">Jul</string>
+    <string name="month_aug">Aug</string>
+    <string name="month_sep">Sep</string>
+    <string name="month_oct">Oct</string>
+    <string name="month_nov">Nov</string>
+    <string name="month_dec">Dec</string>
 </resources>

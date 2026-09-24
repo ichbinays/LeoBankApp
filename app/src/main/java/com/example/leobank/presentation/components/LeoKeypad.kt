@@ -20,13 +20,14 @@ import com.example.leobank.R
 @Composable
 fun LeoKeypad(
     onKeyClick: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showPlus: Boolean = true
 ) {
     val rows = listOf(
         listOf("1", "2", "3"),
         listOf("4", "5", "6"),
         listOf("7", "8", "9"),
-        listOf("+", "0", "back")
+        listOf(if (showPlus) "+" else "", "0", "back")
     )
 
     Column(
