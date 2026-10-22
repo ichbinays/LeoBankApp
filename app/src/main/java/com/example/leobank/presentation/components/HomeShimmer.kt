@@ -1,4 +1,4 @@
-package com.example.leobank.presentation.screens.home.components
+package com.example.leobank.presentation.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.leobank.presentation.components.shimmerEffect
 
 @Composable
 fun TransactionShimmerItem() {
@@ -58,4 +58,10 @@ fun HomeShimmerLoading() {
             TransactionShimmerItem()
         }
     }
+}
+
+@Preview
+@Composable
+fun TransactionShimmerItemPreview() {
+    TransactionShimmerItem()
 }

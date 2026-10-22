@@ -36,8 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 import com.example.leobank.presentation.components.LeoCard
-import com.example.leobank.presentation.screens.home.components.HomeShimmerLoading
-import com.example.leobank.presentation.screens.home.components.QuickActionsRow
+import com.example.leobank.presentation.components.HomeShimmerLoading
+import com.example.leobank.presentation.components.QuickActionsRow
 import com.example.leobank.ui.theme.DarkBackground
 import com.example.leobank.ui.theme.DarkSurface
 import com.example.leobank.ui.theme.DarkTextSecondary
