@@ -16,8 +16,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
-import com.example.leobank.ui.theme.DarkAccentPurple
-import com.example.leobank.ui.theme.DarkSurface
 
 @Composable
 fun SupportButton(

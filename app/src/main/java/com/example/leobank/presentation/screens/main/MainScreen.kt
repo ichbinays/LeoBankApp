@@ -4,10 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -19,12 +21,16 @@ import com.example.leobank.presentation.navigation.LeoBottomNavigationBar
 import com.example.leobank.presentation.navigation.Screens
 import com.example.leobank.presentation.navigation.bottomNavItems
 import com.example.leobank.presentation.screens.home.HomeScreen
+import com.example.leobank.presentation.screens.home.HomeViewModel
 
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+
+    val homeViewModel: HomeViewModel = hiltViewModel()
+    val isCardDetailVisible by homeViewModel.isCardDetailVisible.collectAsState()
 
     val currentRoute = bottomNavItems.find { item ->
         currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
@@ -41,7 +47,7 @@ fun MainScreen() {
             modifier = Modifier.fillMaxSize()
         ) {
             composable<Screens.HomeScreen> {
-                HomeScreen()
+                HomeScreen(homeViewModel = homeViewModel)
             }
             composable<Screens.SavingsScreen> {
                 // Placeholder
@@ -57,22 +63,24 @@ fun MainScreen() {
             }
         }
 
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-        ) {
-            LeoBottomNavigationBar(
-                currentRoute = currentRoute,
-                onItemClick = { item ->
-                    navController.navigate(item.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
+        // Kart detalları açıqdısa bottom navigation bar gizlədilir, bağlandıqda geri gəlir
+        if (!isCardDetailVisible) {
+            Box(
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) {
+                LeoBottomNavigationBar(
+                    currentRoute = currentRoute,
+                    onItemClick = { item ->
+                        navController.navigate(item.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
-                }
-            )
+                )
+            }
         }
     }
 }
