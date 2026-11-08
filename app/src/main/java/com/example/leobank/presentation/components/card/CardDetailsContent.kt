@@ -14,11 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.leobank.R
 import com.example.leobank.ui.theme.DarkTextSecondary
 
 @Composable
@@ -45,16 +47,16 @@ fun CardDetailsContent(
     ) {
         Spacer(Modifier.height(cardAreaHeight))
 
-        CardActionRow(Icons.Default.Lock, "Plastik kartı blokla", "İstənilən vaxt onu blokdan çıxara bilərsiniz", onBlockCardClick)
-        CardActionRow(Icons.Default.Refresh, "Kartın təkrar buraxılışı", "Fiziki və ya virtual", onReissueClick)
-        CardActionRow(Icons.Default.AccountBalance, "Kredit limiti əldə etmək", "15 000 ₼ qədər", onCreditLimitClick)
-        CardActionRow(Icons.Default.Tune, "Limitlər", "Köçürmə və nağdlaşdırma üzrə", onLimitsClick)
-        CardActionRow(Icons.Default.WorkspacePremium, "Kartınızın statusunu təkmilləşdirin 😎", null, onStatusClick)
-        CardActionRow(Icons.Default.MoreHoriz, "PIN-kod dəyişmək", null, onPinChangeClick)
-        CardActionRow(Icons.Default.Shield, "Təhlükəsizlik ayarları", "Ödəniş parametrləri", onSecuritySettingsClick)
-        CardActionRow(Icons.Default.Notifications, "Abunə idarəetməsi", "Kartla bağlı olan bütün servislər", onSubscriptionsClick)
-        CardActionRow(Icons.Default.Description, "Çıxarışlar və arayışlar", null, onStatementsClick)
-        CardActionRow(Icons.Default.Receipt, "Hesab rekvizitləri", null, onAccountDetailsClick)
+        CardActionRow(Icons.Default.Lock, stringResource(R.string.card_action_block), stringResource(R.string.card_action_block_subtitle), onBlockCardClick)
+        CardActionRow(Icons.Default.Refresh, stringResource(R.string.card_action_reissue), stringResource(R.string.card_action_reissue_subtitle), onReissueClick)
+        CardActionRow(Icons.Default.AccountBalance, stringResource(R.string.card_action_credit_limit), stringResource(R.string.card_action_credit_limit_subtitle), onCreditLimitClick)
+        CardActionRow(Icons.Default.Tune, stringResource(R.string.card_action_limits), stringResource(R.string.card_action_limits_subtitle), onLimitsClick)
+        CardActionRow(Icons.Default.WorkspacePremium, stringResource(R.string.card_action_status), null, onStatusClick)
+        CardActionRow(Icons.Default.MoreHoriz, stringResource(R.string.card_action_pin), null, onPinChangeClick)
+        CardActionRow(Icons.Default.Shield, stringResource(R.string.card_action_security), stringResource(R.string.card_action_security_subtitle), onSecuritySettingsClick)
+        CardActionRow(Icons.Default.Notifications, stringResource(R.string.card_action_subscriptions), stringResource(R.string.card_action_subscriptions_subtitle), onSubscriptionsClick)
+        CardActionRow(Icons.Default.Description, stringResource(R.string.card_action_statements), null, onStatementsClick)
+        CardActionRow(Icons.Default.Receipt, stringResource(R.string.card_action_account_details), null, onAccountDetailsClick)
 
         Spacer(Modifier.height(96.dp))
     }

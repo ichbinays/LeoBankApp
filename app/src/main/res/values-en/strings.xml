@@ -60,6 +60,26 @@
     <string name="home_action_transfer">Card\ntransfer</string>
     <string name="home_action_payments">Other\npayments</string>
 
+    <string name="date_today">TODAY</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Block plastic card</string>
+    <string name="card_action_block_subtitle">You can unblock it anytime</string>
+    <string name="card_action_reissue">Card reissue</string>
+    <string name="card_action_reissue_subtitle">Physical or virtual</string>
+    <string name="card_action_credit_limit">Get credit limit</string>
+    <string name="card_action_credit_limit_subtitle">Up to 15,000 ₼</string>
+    <string name="card_action_limits">Limits</string>
+    <string name="card_action_limits_subtitle">For transfers and cash withdrawals</string>
+    <string name="card_action_status">Upgrade your card status 😎</string>
+    <string name="card_action_pin">Change PIN code</string>
+    <string name="card_action_security">Security settings</string>
+    <string name="card_action_security_subtitle">Payment settings</string>
+    <string name="card_action_subscriptions">Subscription management</string>
+    <string name="card_action_subscriptions_subtitle">All services connected to the card</string>
+    <string name="card_action_statements">Statements and certificates</string>
+    <string name="card_action_account_details">Account details</string>
+
     <!-- Rewards Screen -->
     <string name="rewards_title">Rewards</string>
     <string name="rewards_count">Opened: %1$d/%2$d</string>

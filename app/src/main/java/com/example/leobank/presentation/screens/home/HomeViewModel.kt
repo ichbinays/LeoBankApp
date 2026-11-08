@@ -1,18 +1,113 @@
 package com.example.leobank.presentation.screens.home
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.leobank.data.model.CardEntity
+import com.example.leobank.data.model.TransactionEntity
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FirebaseFirestore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor() : ViewModel() {
+class HomeViewModel @Inject constructor(
+    private val firestore: FirebaseFirestore
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(HomeUiState())
+    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+
     private val _isCardDetailVisible = MutableStateFlow(false)
     val isCardDetailVisible: StateFlow<Boolean> = _isCardDetailVisible.asStateFlow()
 
+    init {
+        fetchFirebaseData()
+    }
+
     fun setCardDetailVisible(visible: Boolean) {
         _isCardDetailVisible.value = visible
+        _uiState.update { it.copy(isCardDetailVisible = visible) }
+    }
+
+    fun fetchFirebaseData() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            try {
+                // 1. Kart məlumatlarının oxunması
+                val cardsSnapshot = firestore.collection("cards").get().await()
+                val cards = cardsSnapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }
+                val currentCard = cards.firstOrNull() ?: CardEntity()
+
+                // 2. Tranzaksiyaların oxunması və vaxta görə azalan sıra ilə düzülməsi
+                val txSnapshot = firestore.collection("transactions").get().await()
+                val rawTransactions = txSnapshot.documents.mapNotNull { it.toObject(TransactionEntity::class.java) }
+                    .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
+
+                // 3. Tarixə görə qruplaşdırma və gündəlik xərcin hesablanması
+                val groupedList = rawTransactions
+                    .groupBy { formatTimestamp(it.timestamp) }
+                    .map { (dateTitle, list) ->
+                        val totalExpense = list.filter { !it.isIncome }.sumOf { it.amount }
+                        val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
+                        DateGroupData(
+                            date = dateTitle,
+                            latestTimestamp = list.firstOrNull()?.timestamp,
+                            transactions = list,
+                            totalAmount = totalStr
+                        )
+                    }
+                    .sortedByDescending { it.latestTimestamp?.toDate()?.time ?: 0L }
+
+                val fullBalance = currentCard.balance
+                val balanceStr = String.format(Locale.US, "%.2f", fullBalance)
+                val parts = balanceStr.split(".")
+                val intPart = parts.getOrNull(0) ?: "0"
+                val fracPart = "." + (parts.getOrNull(1) ?: "00")
+
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        card = currentCard,
+                        integerPart = intPart,
+                        fractionalPart = fracPart,
+                        groupedTransactions = groupedList,
+                        errorMessage = null
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = e.localizedMessage ?: "Məlumat yüklənərkən xəta baş verdi"
+                    )
+                }
+            }
+        }
+    }
+
+    private fun formatTimestamp(timestamp: Timestamp?): String {
+        if (timestamp == null) return "BU GÜN"
+        val date = timestamp.toDate()
+
+        val now = Calendar.getInstance()
+        val txCal = Calendar.getInstance().apply { time = date }
+
+        return if (now.get(Calendar.YEAR) == txCal.get(Calendar.YEAR) &&
+            now.get(Calendar.DAY_OF_YEAR) == txCal.get(Calendar.DAY_OF_YEAR)
+        ) {
+            "BU GÜN"
+        } else {
+            val formatter = SimpleDateFormat("d MMM", Locale.forLanguageTag("az"))
+            formatter.format(date).uppercase()
+        }
     }
 }

@@ -1,8 +1,8 @@
 package com.example.leobank.presentation.screens.home
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,7 +33,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -41,30 +46,42 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.google.firebase.firestore.FirebaseFirestore
 import com.example.leobank.R
 import com.example.leobank.presentation.components.HomeShimmerLoading
 import com.example.leobank.presentation.components.card.CardDetailsContent
+import com.example.leobank.presentation.components.card.CardUiModel
 import com.example.leobank.presentation.components.card.FlippableCard
 import com.example.leobank.ui.theme.DarkBackground
-import com.example.leobank.ui.theme.DarkSurface
 import com.example.leobank.ui.theme.DarkTextSecondary
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
 fun HomeScreen(
-    homeViewModel: HomeViewModel = hiltViewModel()
+    homeViewModel: HomeViewModel = if (LocalInspectionMode.current) HomeViewModel(FirebaseFirestore.getInstance()) else hiltViewModel()
 ) {
     val pagerState = rememberPagerState(initialPage = 1, pageCount = { 2 })
     val collapse = remember { mutableFloatStateOf(0f) }
-    val isCardDetailVisible by homeViewModel.isCardDetailVisible.collectAsState()
+    val uiState by homeViewModel.uiState.collectAsState()
+
+    val dotsAlpha = remember(collapse.floatValue, pagerState) {
+        derivedStateOf {
+            val pageAlpha = if (pagerState.currentPage == 1) {
+                (1f - pagerState.currentPageOffsetFraction * 2f).coerceIn(0f, 1f)
+            } else {
+                (pagerState.currentPageOffsetFraction * 2f).coerceIn(0f, 1f)
+            }
+            val collapseAlpha = (1f - collapse.floatValue * 2f).coerceIn(0f, 1f)
+            pageAlpha * collapseAlpha
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -73,26 +90,23 @@ fun HomeScreen(
     ) {
         HorizontalPager(
             state = pagerState,
-            userScrollEnabled = !isCardDetailVisible,
+            userScrollEnabled = !uiState.isCardDetailVisible,
             modifier = Modifier.fillMaxSize()
         ) { page ->
             if (page == 1) {
-                MainDashboardContent(collapse = collapse, homeViewModel = homeViewModel)
+                MainDashboardContent(uiState = uiState, collapse = collapse, homeViewModel = homeViewModel)
             } else {
                 RewardsScreenPlaceholder()
             }
         }
 
-        if (!isCardDetailVisible) {
+        if (!uiState.isCardDetailVisible) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 55.5.dp)
                     .zIndex(10f)
-                    .graphicsLayer {
-                        alpha = if (pagerState.currentPage == 1)
-                            (1f - collapse.floatValue * 2.5f).coerceIn(0f, 1f) else 1f
-                    },
+                    .graphicsLayer { alpha = dotsAlpha.value },
                 horizontalArrangement = Arrangement.Center
             ) {
                 repeat(2) { index ->
@@ -101,7 +115,7 @@ fun HomeScreen(
                             .padding(horizontal = 3.dp)
                             .size(6.dp)
                             .background(
-                                if (pagerState.currentPage == index) Color(0xFF9F8FED) else Color(0xFF303030),
+                                if (pagerState.currentPage == index) colorResource(R.color.dot_selected) else colorResource(R.color.dot_unselected),
                                 CircleShape
                             )
                     )
@@ -113,32 +127,39 @@ fun HomeScreen(
 
 @Composable
 fun MainDashboardContent(
+    uiState: HomeUiState,
     collapse: MutableFloatState,
-    homeViewModel: HomeViewModel = hiltViewModel()
+    homeViewModel: HomeViewModel
 ) {
-    var isLoading by remember { mutableStateOf(true) }
     val lazyListState = rememberLazyListState()
     val sheet = rememberCardSheetState(lazyListState)
     val detailScroll = rememberScrollState()
 
-    val monthAug = stringResource(R.string.month_aug)
-    val currentHeaderDate = remember(lazyListState, monthAug) {
+    val currentHeaderDate by remember(uiState.groupedTransactions, lazyListState) {
         derivedStateOf {
-            when (lazyListState.firstVisibleItemIndex) {
-                in 0..3 -> "BU GÜN"
-                in 4..7 -> "21 SENTYABR"
-                else -> "15 SENTYABR"
+            if (uiState.groupedTransactions.isEmpty()) return@derivedStateOf "BU GÜN"
+
+            val firstVisibleIndex = lazyListState.firstVisibleItemIndex
+            var currentIndexCounter = 0
+
+            for (group in uiState.groupedTransactions) {
+                if (currentIndexCounter == firstVisibleIndex) {
+                    return@derivedStateOf group.date
+                }
+                currentIndexCounter++
+
+                val groupSize = group.transactions.size
+                if (firstVisibleIndex < currentIndexCounter + groupSize) {
+                    return@derivedStateOf group.date
+                }
+                currentIndexCounter += groupSize
             }
+            uiState.groupedTransactions.firstOrNull()?.date ?: "BU GÜN"
         }
     }
 
     LaunchedEffect(sheet) {
         snapshotFlow { sheet.collapseProgress }.collect { collapse.floatValue = it }
-    }
-
-    LaunchedEffect(Unit) {
-        delay(1500)
-        isLoading = false
     }
 
     val detailVisible by remember { derivedStateOf { sheet.detailProgress > 0f } }
@@ -156,13 +177,22 @@ fun MainDashboardContent(
         sheet.close()
     }
 
+    val cardModel = remember(uiState.card) {
+        CardUiModel(
+            number = uiState.card.cardNumber.ifEmpty { "4098 5844 7831 1465" },
+            expiry = uiState.card.expireDate.ifEmpty { "09/27" },
+            cvvHint = "😎👽"
+        )
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
-        DashboardHeader(sheet, detailScroll)
+        DashboardHeader(sheet, detailScroll, uiState)
 
         FlippableCard(
             progress = { sheet.detailProgress },
             travelPx = travelPx,
             scrollOffset = { detailScroll.value },
+            cardData = cardModel,
             onCvvClick = {},
             restMargin = HomeLayout.CardMargin,
             modifier = Modifier
@@ -192,16 +222,19 @@ fun MainDashboardContent(
             )
         }
 
+        val isSheetHidden = sheet.detailProgress > 0.05f
         DashboardBottomSheet(
             sheet = sheet,
             lazyListState = lazyListState,
-            currentDateText = currentHeaderDate.value,
-            isLoading = isLoading,
+            transactionsByDate = uiState.groupedTransactions,
+            currentDateText = currentHeaderDate,
+            isLoading = uiState.isLoading,
             modifier = Modifier
                 .zIndex(2f)
                 .graphicsLayer {
-                    alpha = (1f - sheet.detailProgress * 4f).coerceIn(0f, 1f)
+                    alpha = if (isSheetHidden) 0f else 1f
                 }
+                .then(if (isSheetHidden) Modifier.size(0.dp) else Modifier)
         )
 
         Box(
@@ -223,7 +256,7 @@ fun MainDashboardContent(
                 .graphicsLayer { alpha = ((sheet.detailProgress - 0.6f) / 0.4f).coerceIn(0f, 1f) }
                 .size(52.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF2C2C2E))
+                .background(colorResource(R.color.close_button_bg))
                 .clickable(enabled = detailOpen) {
                     homeViewModel.setCardDetailVisible(false)
                     sheet.close()
@@ -233,7 +266,7 @@ fun MainDashboardContent(
             Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
                 contentDescription = null,
-                tint = Color(0xFFB085E1),
+                tint = colorResource(R.color.purple_accent),
                 modifier = Modifier.size(28.dp)
             )
         }
@@ -241,7 +274,7 @@ fun MainDashboardContent(
 }
 
 @Composable
-fun DashboardHeader(sheet: CardSheetState, detailScroll: ScrollState) {
+fun DashboardHeader(sheet: CardSheetState, detailScroll: ScrollState, uiState: HomeUiState) {
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -256,7 +289,7 @@ fun DashboardHeader(sheet: CardSheetState, detailScroll: ScrollState) {
                     alpha = (1f - sheet.detailProgress * 2f).coerceIn(0f, 1f)
                 },
             contentAlignment = Alignment.Center
-        ) { BalanceView("0", ".00", "₼") }
+        ) { BalanceView(uiState.integerPart, uiState.fractionalPart, uiState.currency) }
 
         QuickActionsRow(
             modifier = Modifier
@@ -287,7 +320,7 @@ private fun QuickActionItem(icon: ImageVector, label: String, modifier: Modifier
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .background(Color(0xFFAD86E0), CircleShape),
+                .background(colorResource(R.color.quick_action_circle), CircleShape),
             contentAlignment = Alignment.Center
         ) { Icon(icon, null, tint = Color.Black, modifier = Modifier.size(28.dp)) }
 
@@ -295,7 +328,7 @@ private fun QuickActionItem(icon: ImageVector, label: String, modifier: Modifier
 
         Text(
             text = label,
-            color = Color(0xFFE5E3E4),
+            color = colorResource(R.color.text_primary_light),
             fontSize = 13.sp,
             lineHeight = 15.sp,
             textAlign = TextAlign.Center,
@@ -324,6 +357,7 @@ fun BalanceView(integerPart: String, fractionalPart: String, currency: String) {
 fun DashboardBottomSheet(
     sheet: CardSheetState,
     lazyListState: LazyListState,
+    transactionsByDate: List<DateGroupData>,
     currentDateText: String,
     isLoading: Boolean,
     modifier: Modifier = Modifier
@@ -340,7 +374,7 @@ fun DashboardBottomSheet(
                 state = dragState,
                 onDragStopped = { velocity -> sheet.settle(velocity) }
             ),
-        color = Color(0xFF242424),
+        color = colorResource(R.color.sheet_bg),
         shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
     ) {
         Box(
@@ -355,14 +389,14 @@ fun DashboardBottomSheet(
                     HomeShimmerLoading()
                 }
             } else {
-                TransactionHistory(lazyListState = lazyListState)
+                TransactionHistory(lazyListState = lazyListState, transactionsByDate = transactionsByDate)
             }
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
-                    .background(Color(0xFF242424))
+                    .background(colorResource(R.color.sheet_bg))
                     .padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -393,8 +427,12 @@ fun DashboardBottomSheet(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun TransactionHistory(lazyListState: LazyListState) {
+fun TransactionHistory(
+    lazyListState: LazyListState,
+    transactionsByDate: List<DateGroupData>
+) {
     LazyColumn(
         state = lazyListState,
         modifier = Modifier
@@ -402,59 +440,42 @@ fun TransactionHistory(lazyListState: LazyListState) {
             .padding(horizontal = 20.dp),
         contentPadding = PaddingValues(top = 50.dp, bottom = 120.dp)
     ) {
-        stickyHeader {
-            DateHeader("BU GÜN")
-        }
-        item {
-            TransactionItemPlaceholder("Bravo", stringResource(R.string.home_category_grocery), "2.15")
-        }
-        item {
-            TransactionItemPlaceholder(
-                title = "Leo",
-                subtitle = stringResource(R.string.home_promo_birthday),
-                amount = "Bonus",
-                isPromo = true
-            )
-        }
-
-        stickyHeader {
-            DateHeader("21 SENTYABR")
-        }
-        item {
-            TransactionItemPlaceholder("Nar", "+994773939919", "1.00")
-        }
-        item {
-            TransactionItemPlaceholder(
-                title = "Bank of Baku",
-                subtitle = "Transfer",
-                amount = "3.21",
-            )
-        }
-
-        stickyHeader {
-            DateHeader("15 SENTYABR")
-        }
-        item {
-            TransactionItemPlaceholder("Artim «Gələcəyə yatırım»", "Xəzinə", "100.00")
-        }
-
-        items(10) { index ->
-            TransactionItemPlaceholder("Extra Shop $index", "Shopping", "$index.99", isIncome = index % 2 == 0)
+        transactionsByDate.forEachIndexed { groupIndex, group ->
+            if (groupIndex > 0) {
+                stickyHeader {
+                    DateHeader(group.date, group.totalAmount)
+                }
+            }
+            items(group.transactions.size) { index ->
+                val tx = group.transactions[index]
+                TransactionItemPlaceholder(
+                    title = tx.title.ifEmpty { "Transaction" },
+                    subtitle = tx.category.ifEmpty { "Payment" },
+                    amount = String.format(Locale.US, "%.2f", tx.amount),
+                    iconName = tx.iconName,
+                    isPromo = tx.title == "Leo",
+                    isIncome = tx.isIncome,
+                    isDeclined = tx.isDeclined
+                )
+            }
         }
     }
 }
 
 @Composable
-fun DateHeader(text: String) {
-    Box(
+fun DateHeader(text: String, rightText: String? = null) {
+    val displayText = if (rightText != null) "$text, $rightText" else text
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF242424))
-            .padding(vertical = 8.dp)
+            .background(colorResource(R.color.sheet_bg))
+            .padding(horizontal = 0.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = text,
-            color =DarkTextSecondary,
+            text = displayText,
+            color = DarkTextSecondary,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -466,9 +487,20 @@ fun TransactionItemPlaceholder(
     title: String,
     subtitle: String,
     amount: String,
+    iconName: String = "",
     isPromo: Boolean = false,
-    isIncome: Boolean = false
+    isIncome: Boolean = false,
+    isDeclined: Boolean = false
 ) {
+    val context = LocalContext.current
+    val drawableResId = remember(iconName) {
+        if (iconName.isNotEmpty()) {
+            context.resources.getIdentifier(iconName, "drawable", context.packageName).takeIf { it != 0 } ?: 0
+        } else {
+            0
+        }
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -478,13 +510,22 @@ fun TransactionItemPlaceholder(
         Box(
             modifier = Modifier
                 .size(40.dp)
-                .background(Color(0xFFCDA967), CircleShape),
+                .clip(CircleShape)
+                .background(colorResource(R.color.card_circle_bg)),
             contentAlignment = Alignment.Center
         ) {
+            if (drawableResId != 0) {
+                Image(
+                    painter = painterResource(id = drawableResId),
+                    contentDescription = title,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            }
         }
         Spacer(Modifier.width(20.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = Color(0xFFE5E3E4), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(text = title, color = colorResource(R.color.text_primary_light), fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Text(text = subtitle, color = DarkTextSecondary, fontSize = 12.sp)
         }
         Text(
@@ -496,9 +537,9 @@ fun TransactionItemPlaceholder(
                 } else append(amount)
             },
             color = when {
-                isPromo -> Color(0xFFB085E1)
-                isIncome -> Color(0xFF05C050)
-                else -> Color(0xFFE5E5E5)
+                isDeclined -> colorResource(R.color.declined_red)
+                isIncome -> colorResource(R.color.income_green)
+                else -> colorResource(R.color.text_primary_light)
             },
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium
@@ -538,9 +579,8 @@ fun RewardsScreenPlaceholder() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF000000)
+@Preview(showBackground = true, backgroundColor = 0xFF000000, device = "spec:width=411dp,height=891dp")
 @Composable
 fun HomeScreenPreview() {
-    DarkTextSecondary
     HomeScreen()
 }

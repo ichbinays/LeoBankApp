@@ -53,12 +53,32 @@
     <string name="nav_savings">Копилка</string>
     <string name="nav_invest">Инвестиции</string>
     <string name="nav_cashback">Кэшбэк</string>
-    <string name="nav_menu">Меню</string>
+    <string name="nav_menu">Менyn</string>
 
     <!-- Home Screen Actions -->
     <string name="home_action_topup">Пополнение\nбаланса</string>
     <string name="home_action_transfer">Перевод на\nкарту</string>
     <string name="home_action_payments">Другие\nплатежи</string>
+
+    <string name="date_today">СЕГОДНЯ</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Заблокировать пластиковую карту</string>
+    <string name="card_action_block_subtitle">Вы можете разблокировать ее в любое время</string>
+    <string name="card_action_reissue">Перевыпуск карты</string>
+    <string name="card_action_reissue_subtitle">Физическая или виртуальная</string>
+    <string name="card_action_credit_limit">Получить кредитный лимит</string>
+    <string name="card_action_credit_limit_subtitle">До 15 000 ₼</string>
+    <string name="card_action_limits">Лимиты</string>
+    <string name="card_action_limits_subtitle">Для переводов и снятия наличных</string>
+    <string name="card_action_status">Улучшите статус вашей карты 😎</string>
+    <string name="card_action_pin">Изменить PIN-код</string>
+    <string name="card_action_security">Настройки безопасности</string>
+    <string name="card_action_security_subtitle">Платежные настройки</string>
+    <string name="card_action_subscriptions">Управление подписками</string>
+    <string name="card_action_subscriptions_subtitle">Все сервисы, привязанные к карте</string>
+    <string name="card_action_statements">Выписки и справки</string>
+    <string name="card_action_account_details">Реквизиты счета</string>
 
     <!-- Rewards Screen -->
     <string name="rewards_title">Награды</string>

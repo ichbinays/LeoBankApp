@@ -59,6 +59,26 @@
     <string name="home_action_transfer">Karta\nköçürmə</string>
     <string name="home_action_payments">Digər\nödənişlər</string>
 
+    <string name="date_today">BU GÜN</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Plastik kartı blokla</string>
+    <string name="card_action_block_subtitle">İstənilən vaxt onu blokdan çıxara bilərsiniz</string>
+    <string name="card_action_reissue">Kartın təkrar buraxılışı</string>
+    <string name="card_action_reissue_subtitle">Fiziki və ya virtual</string>
+    <string name="card_action_credit_limit">Kredit limiti əldə etmək</string>
+    <string name="card_action_credit_limit_subtitle">15 000 ₼ qədər</string>
+    <string name="card_action_limits">Limitlər</string>
+    <string name="card_action_limits_subtitle">Köçürmə və nağdlaşdırma üzrə</string>
+    <string name="card_action_status">Kartınızın statusunu təkmilləşdirin 😎</string>
+    <string name="card_action_pin">PIN-kod dəyişmək</string>
+    <string name="card_action_security">Təhlükəsizlik ayarları</string>
+    <string name="card_action_security_subtitle">Ödəniş parametrləri</string>
+    <string name="card_action_subscriptions">Abunə idarəetməsi</string>
+    <string name="card_action_subscriptions_subtitle">Kartla bağlı olan bütün servislər</string>
+    <string name="card_action_statements">Çıxarışlar və arayışlar</string>
+    <string name="card_action_account_details">Hesab rekvizitləri</string>
+
     <!-- Rewards Screen -->
     <string name="rewards_title">Mükafatlar</string>
     <string name="rewards_count">Açılıb: %1$d/%2$d</string>
