@@ -1,4 +1,4 @@
-package com.example.leobank.presentation.components.card
+package com.example.leobank.presentation.screens.home.card
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable

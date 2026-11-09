@@ -52,14 +52,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.Timestamp
+import java.util.Calendar
 import com.example.leobank.R
 import com.example.leobank.presentation.components.HomeShimmerLoading
-import com.example.leobank.presentation.components.card.CardDetailsContent
-import com.example.leobank.presentation.components.card.CardUiModel
-import com.example.leobank.presentation.components.card.FlippableCard
+import com.example.leobank.presentation.screens.home.card.CardDetailsContent
+import com.example.leobank.presentation.screens.home.card.CardUiModel
+import com.example.leobank.presentation.screens.home.card.FlippableCard
 import com.example.leobank.ui.theme.DarkBackground
 import com.example.leobank.ui.theme.DarkTextSecondary
-import kotlinx.coroutines.flow.collect
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -135,28 +136,32 @@ fun MainDashboardContent(
     val sheet = rememberCardSheetState(lazyListState)
     val detailScroll = rememberScrollState()
 
-    val currentHeaderDate by remember(uiState.groupedTransactions, lazyListState) {
+    val currentHeaderGroup by remember(uiState.groupedTransactions, lazyListState) {
         derivedStateOf {
-            if (uiState.groupedTransactions.isEmpty()) return@derivedStateOf "BU GÜN"
+            if (uiState.groupedTransactions.isEmpty()) return@derivedStateOf null
 
             val firstVisibleIndex = lazyListState.firstVisibleItemIndex
             var currentIndexCounter = 0
 
             for (group in uiState.groupedTransactions) {
                 if (currentIndexCounter == firstVisibleIndex) {
-                    return@derivedStateOf group.date
+                    return@derivedStateOf group
                 }
                 currentIndexCounter++
 
                 val groupSize = group.transactions.size
                 if (firstVisibleIndex < currentIndexCounter + groupSize) {
-                    return@derivedStateOf group.date
+                    return@derivedStateOf group
                 }
                 currentIndexCounter += groupSize
             }
-            uiState.groupedTransactions.firstOrNull()?.date ?: "BU GÜN"
+            uiState.groupedTransactions.firstOrNull()
         }
     }
+
+    val dateTitleStr = formatDateTitle(currentHeaderGroup?.latestTimestamp, currentHeaderGroup?.date ?: "")
+    val groupTotalStr = currentHeaderGroup?.totalAmount
+    val currentDateText = if (!groupTotalStr.isNullOrEmpty()) "$dateTitleStr, $groupTotalStr" else dateTitleStr
 
     LaunchedEffect(sheet) {
         snapshotFlow { sheet.collapseProgress }.collect { collapse.floatValue = it }
@@ -227,7 +232,7 @@ fun MainDashboardContent(
             sheet = sheet,
             lazyListState = lazyListState,
             transactionsByDate = uiState.groupedTransactions,
-            currentDateText = currentHeaderDate,
+            currentDateText = currentDateText,
             isLoading = uiState.isLoading,
             modifier = Modifier
                 .zIndex(2f)
@@ -443,7 +448,10 @@ fun TransactionHistory(
         transactionsByDate.forEachIndexed { groupIndex, group ->
             if (groupIndex > 0) {
                 stickyHeader {
-                    DateHeader(group.date, group.totalAmount)
+                    DateHeader(
+                        text = formatDateTitle(group.latestTimestamp, group.date),
+                        rightText = group.totalAmount
+                    )
                 }
             }
             items(group.transactions.size) { index ->
@@ -459,6 +467,40 @@ fun TransactionHistory(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun formatDateTitle(timestamp: Timestamp?, fallbackDate: String = ""): String {
+    if (timestamp == null) {
+        return if (fallbackDate.isNotEmpty() && fallbackDate != "BU GÜN") fallbackDate else stringResource(R.string.date_today)
+    }
+    val date = timestamp.toDate()
+    val now = Calendar.getInstance()
+    val txCal = Calendar.getInstance().apply { time = date }
+
+    return if (now.get(Calendar.YEAR) == txCal.get(Calendar.YEAR) &&
+        now.get(Calendar.DAY_OF_YEAR) == txCal.get(Calendar.DAY_OF_YEAR)
+    ) {
+        stringResource(R.string.date_today)
+    } else {
+        val day = txCal.get(Calendar.DAY_OF_MONTH)
+        val monthRes = when (txCal.get(Calendar.MONTH)) {
+            Calendar.JANUARY -> R.string.month_jan
+            Calendar.FEBRUARY -> R.string.month_feb
+            Calendar.MARCH -> R.string.month_mar
+            Calendar.APRIL -> R.string.month_apr
+            Calendar.MAY -> R.string.month_may
+            Calendar.JUNE -> R.string.month_jun
+            Calendar.JULY -> R.string.month_jul
+            Calendar.AUGUST -> R.string.month_aug
+            Calendar.SEPTEMBER -> R.string.month_sep
+            Calendar.OCTOBER -> R.string.month_oct
+            Calendar.NOVEMBER -> R.string.month_nov
+            Calendar.DECEMBER -> R.string.month_dec
+            else -> R.string.month_jan
+        }
+        "$day ${stringResource(monthRes)}".uppercase()
     }
 }
 

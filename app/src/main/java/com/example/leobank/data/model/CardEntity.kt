@@ -1,5 +1,7 @@
 package com.example.leobank.data.model
 
+import com.google.firebase.firestore.PropertyName
+
 data class CardEntity(
     val cardId: String = "",
     val cardHolderName: String = "",
@@ -7,6 +9,6 @@ data class CardEntity(
     val cvv: String = "",
     val expireDate: String = "",
     val balance: Double = 0.0,
-    val isBlocked: Boolean = false,
+    @get:PropertyName("isBlocked") @set:PropertyName("isBlocked") var isBlocked: Boolean = false,
     val userId: String = ""
 )

@@ -42,25 +42,23 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             try {
-                // 1. Kart məlumatlarının oxunması
                 val cardsSnapshot = firestore.collection("cards").get().await()
                 val cards = cardsSnapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }
                 val currentCard = cards.firstOrNull() ?: CardEntity()
 
-                // 2. Tranzaksiyaların oxunması və vaxta görə azalan sıra ilə düzülməsi
                 val txSnapshot = firestore.collection("transactions").get().await()
                 val rawTransactions = txSnapshot.documents.mapNotNull { it.toObject(TransactionEntity::class.java) }
                     .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
 
-                // 3. Tarixə görə qruplaşdırma və gündəlik xərcin hesablanması
                 val groupedList = rawTransactions
-                    .groupBy { formatTimestamp(it.timestamp) }
-                    .map { (dateTitle, list) ->
-                        val totalExpense = list.filter { !it.isIncome }.sumOf { it.amount }
+                    .groupBy { formatGroupKey(it.timestamp) }
+                    .map { (_, list) ->
+                        val firstTx = list.firstOrNull()
+                        val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.sumOf { it.amount }
                         val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
                         DateGroupData(
-                            date = dateTitle,
-                            latestTimestamp = list.firstOrNull()?.timestamp,
+                            date = formatTimestamp(firstTx?.timestamp),
+                            latestTimestamp = firstTx?.timestamp,
                             transactions = list,
                             totalAmount = totalStr
                         )
@@ -94,6 +92,13 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private fun formatGroupKey(timestamp: Timestamp?): String {
+        if (timestamp == null) return "today"
+        val date = timestamp.toDate()
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        return sdf.format(date)
+    }
+
     private fun formatTimestamp(timestamp: Timestamp?): String {
         if (timestamp == null) return "BU GÜN"
         val date = timestamp.toDate()
@@ -106,7 +111,7 @@ class HomeViewModel @Inject constructor(
         ) {
             "BU GÜN"
         } else {
-            val formatter = SimpleDateFormat("d MMM", Locale.forLanguageTag("az"))
+            val formatter = SimpleDateFormat("d MMM", Locale.getDefault())
             formatter.format(date).uppercase()
         }
     }

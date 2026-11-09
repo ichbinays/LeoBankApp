@@ -1,4 +1,4 @@
-package com.example.leobank.presentation.components.card
+package com.example.leobank.presentation.screens.home.card
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,19 +25,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalDensity
 import com.example.leobank.presentation.components.LeoCard
+import com.example.leobank.presentation.screens.home.animation.card3DFlipAnimation
+import com.example.leobank.presentation.screens.home.animation.calculateCardMargin
 import com.example.leobank.ui.theme.DarkTextSecondary
 
 const val CARD_ASPECT = 1.586f
 private val CardShape = RoundedCornerShape(28.dp)
-
-data class CardUiModel(
-    val number: String = "4098 5844 7831 1465",
-    val expiry: String = "09/27",
-    val cvvHint: String = "😎👽"
-)
 
 @Composable
 fun FlippableCard(
@@ -50,19 +46,21 @@ fun FlippableCard(
     detailMargin: Dp = 23.dp,
     modifier: Modifier = Modifier
 ) {
-    val showBack by remember { derivedStateOf { progress() > 0.5f } }
+    val density = LocalDensity.current
+    val p = progress()
+    val showBack by remember { derivedStateOf { p > 0.5f } }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .graphicsLayer {
-                val p = progress()
-                rotationY = 180f * p
-                translationY = -travelPx * p - scrollOffset() * p
-                cameraDistance = 300f * density
-            }
+            .card3DFlipAnimation(
+                progress = p,
+                travelPx = travelPx,
+                scrollOffset = scrollOffset(),
+                density = density
+            )
             .layout { measurable, constraints ->
-                val margin = lerp(restMargin, detailMargin, progress()).roundToPx()
+                val margin = calculateCardMargin(p, restMargin, detailMargin).roundToPx()
                 val placeable = measurable.measure(
                     Constraints.fixedWidth(constraints.maxWidth - margin * 2)
                 )

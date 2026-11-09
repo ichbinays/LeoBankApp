@@ -17,10 +17,7 @@ data class HomeUiState(
     val integerPart: String = "0",
     val fractionalPart: String = ".00",
     val currency: String = "₼",
-    val card: CardEntity = CardEntity(
-        cardNumber = "4098 5844 7831 1465",
-        expireDate = "09/27"
-    ),
+    val card: CardEntity = CardEntity(),
     val groupedTransactions: List<DateGroupData> = emptyList(),
     val errorMessage: String? = null
 )
