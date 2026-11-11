@@ -184,9 +184,10 @@ fun MainDashboardContent(
 
     val cardModel = remember(uiState.card) {
         CardUiModel(
-            number = uiState.card.cardNumber.ifEmpty { "4098 5844 7831 1465" },
-            expiry = uiState.card.expireDate.ifEmpty { "09/27" },
-            cvvHint = "😎👽"
+            number = uiState.card.cardNumber,
+            expiry = uiState.card.expireDate,
+            cvvHint = "😎👽",
+            cvvCode = uiState.card.cvv
         )
     }
 
@@ -201,7 +202,7 @@ fun MainDashboardContent(
             onCvvClick = {},
             restMargin = HomeLayout.CardMargin,
             modifier = Modifier
-                .zIndex(0f)
+                .zIndex(if (detailVisible) 1.5f else 0f)
                 .offset(y = HomeLayout.CardRestTop)
         )
 

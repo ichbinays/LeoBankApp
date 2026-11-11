@@ -11,9 +11,11 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.leobank.presentation.screens.home.animation.CvvRevealAnimation
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,20 +49,20 @@ fun FlippableCard(
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
-    val p = progress()
-    val showBack by remember { derivedStateOf { p > 0.5f } }
+    val currentProgress = progress()
+    val showBack = currentProgress > 0.5f
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .card3DFlipAnimation(
-                progress = p,
+                progress = progress,
                 travelPx = travelPx,
-                scrollOffset = scrollOffset(),
+                scrollOffset = scrollOffset,
                 density = density
             )
             .layout { measurable, constraints ->
-                val margin = calculateCardMargin(p, restMargin, detailMargin).roundToPx()
+                val margin = calculateCardMargin(progress(), restMargin, detailMargin).roundToPx()
                 val placeable = measurable.measure(
                     Constraints.fixedWidth(constraints.maxWidth - margin * 2)
                 )
@@ -86,6 +88,12 @@ fun CardBackFace(
     cardData: CardUiModel,
     onCvvClick: () -> Unit = {}
 ) {
+    val formattedNumber = if (cardData.number.contains(" ")) {
+        cardData.number
+    } else {
+        cardData.number.chunked(4).joinToString(" ")
+    }.ifEmpty { "•••• •••• •••• ••••" }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -111,7 +119,7 @@ fun CardBackFace(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(19.dp)) {
-                cardData.number.split(" ").forEach { group ->
+                formattedNumber.split(" ").forEach { group ->
                     Text(
                         text = group,
                         color = Color.White,
@@ -134,45 +142,43 @@ fun CardBackFace(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(35.dp)
+            horizontalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             Column {
-                Box(Modifier.height(29.dp), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.height(32.dp), contentAlignment = Alignment.CenterStart) {
                     Text(
-                        text = cardData.expiry,
+                        text = cardData.expiry.ifEmpty { "••/••" },
                         color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Medium
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
                 Text(
                     text = "TARİX",
                     color = DarkTextSecondary,
-                    fontSize = 11.sp,
+                    fontSize = 10.sp,
                     lineHeight = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
 
             Column {
-                Box(
-                    modifier = Modifier
-                        .height(29.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF2E2B2E))
-                        .clickable(onClick = onCvvClick)
-                        .padding(horizontal = 5.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = cardData.cvvHint, fontSize = 16.sp)
-                }
+                var isCvvRevealed by remember { mutableStateOf(false) }
+                CvvRevealAnimation(
+                    isRevealed = isCvvRevealed,
+                    cvvCode = cardData.cvvCode,
+                    emojiHint = cardData.cvvHint,
+                    onCvvClick = {
+                        isCvvRevealed = !isCvvRevealed
+                        onCvvClick()
+                    }
+                )
                 Text(
                     text = "CVV",
                     color = DarkTextSecondary,
-                    fontSize = 11.sp,
+                    fontSize = 10.sp,
                     lineHeight = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(start = 3.dp)
+                    fontWeight = FontWeight.Medium
                 )
             }
         }

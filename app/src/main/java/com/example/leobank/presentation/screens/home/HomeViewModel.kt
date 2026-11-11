@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.data.model.CardEntity
 import com.example.leobank.data.model.TransactionEntity
+import com.example.leobank.util.Resource
+import com.example.leobank.util.safeApiCall
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,15 +42,22 @@ class HomeViewModel @Inject constructor(
 
     fun fetchFirebaseData() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            try {
-                val cardsSnapshot = firestore.collection("cards").get().await()
-                val cards = cardsSnapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }
-                val currentCard = cards.firstOrNull() ?: CardEntity()
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
+            val cardsResult = safeApiCall {
+                val cardsSnapshot = firestore.collection("cards").get().await()
+                cardsSnapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }
+            }
+
+            val txResult = safeApiCall {
                 val txSnapshot = firestore.collection("transactions").get().await()
-                val rawTransactions = txSnapshot.documents.mapNotNull { it.toObject(TransactionEntity::class.java) }
+                txSnapshot.documents.mapNotNull { it.toObject(TransactionEntity::class.java) }
                     .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
+            }
+
+            if (cardsResult is Resource.Success && txResult is Resource.Success) {
+                val currentCard = cardsResult.data.firstOrNull() ?: CardEntity()
+                val rawTransactions = txResult.data
 
                 val groupedList = rawTransactions
                     .groupBy { formatGroupKey(it.timestamp) }
@@ -81,11 +90,14 @@ class HomeViewModel @Inject constructor(
                         errorMessage = null
                     )
                 }
-            } catch (e: Exception) {
+            } else {
+                val errorMsg = (cardsResult as? Resource.Error)?.message
+                    ?: (txResult as? Resource.Error)?.message
+                    ?: "Məlumat yüklənərkən xəta baş verdi"
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Məlumat yüklənərkən xəta baş verdi"
+                        errorMessage = errorMsg
                     )
                 }
             }
