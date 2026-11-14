@@ -103,4 +103,14 @@
     <string name="month_oct">Oct</string>
     <string name="month_nov">Nov</string>
     <string name="month_dec">Dec</string>
+
+    <!-- PIN & Biometric -->
+    <string name="pin_title">PIN code</string>
+    <string name="pin_confirm_title">Confirm PIN code</string>
+    <string name="pin_forgot">Forgot PIN code?</string>
+    <string name="pin_mismatch">PIN codes do not match</string>
+    <string name="biometric_title">Allow «LeoBank» to use biometric authentication?</string>
+    <string name="biometric_desc">Biometric authentication will be used for faster and more secure sign-in.</string>
+    <string name="biometric_allow">Allow</string>
+    <string name="biometric_skip">Don\'t Allow</string>
 </resources>

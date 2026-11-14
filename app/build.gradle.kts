@@ -72,6 +72,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
+    implementation("androidx.biometric:biometric:1.1.0")
     implementation(libs.googleid)
     implementation(libs.lottie.compose)
     testImplementation(libs.junit)

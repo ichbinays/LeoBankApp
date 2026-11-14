@@ -102,4 +102,14 @@
     <string name="month_oct">Okt</string>
     <string name="month_nov">Noy</string>
     <string name="month_dec">Dek</string>
+
+    <!-- PIN & Biometric -->
+    <string name="pin_title">PIN kod</string>
+    <string name="pin_confirm_title">PIN kodu təkrarlayın</string>
+    <string name="pin_forgot">PIN kodu unutmusunuz?</string>
+    <string name="pin_mismatch">PIN kodlar üst-üstə düşmür</string>
+    <string name="biometric_title">«LeoBank» tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
+    <string name="biometric_desc">Tətbiqə daha sürətli və təhlükəsiz daxil olmaq üçün biometrik məlumatlarınızdan istifadə olunacaq.</string>
+    <string name="biometric_allow">İcazə ver</string>
+    <string name="biometric_skip">İmtina et</string>
 </resources>

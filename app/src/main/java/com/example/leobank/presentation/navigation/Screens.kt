@@ -11,6 +11,9 @@ sealed class Screens {
     object PhoneLoginScreen : Screens()
 
     @Serializable
+    object PinSetupScreen : Screens()
+
+    @Serializable
     object AboutBankScreen : Screens()
 
     @Serializable

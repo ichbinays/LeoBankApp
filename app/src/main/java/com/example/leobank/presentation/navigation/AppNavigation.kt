@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.leobank.presentation.components.SupportBottomSheet
 import com.example.leobank.presentation.screens.auth.AboutBankScreen
 import com.example.leobank.presentation.screens.auth.PhoneLoginScreen
+import com.example.leobank.presentation.screens.auth.PinSetupScreen
 import com.example.leobank.presentation.screens.main.MainScreen
 import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
 import com.example.leobank.util.LocaleHelper
@@ -43,9 +44,22 @@ fun LeoBankApp() {
                     showSupportSheet = true
                 },
                 onNavigateHome = {
-                    navController.navigate(Screens.MainScreen) {
+                    navController.navigate(Screens.PinSetupScreen) {
                         popUpTo(Screens.PhoneLoginScreen) { inclusive = true }
                     }
+                }
+            )
+        }
+
+        composable<Screens.PinSetupScreen> {
+            PinSetupScreen(
+                onNavigateHome = {
+                    navController.navigate(Screens.MainScreen) {
+                        popUpTo(Screens.PinSetupScreen) { inclusive = true }
+                    }
+                },
+                onSupportClick = {
+                    showSupportSheet = true
                 }
             )
         }
