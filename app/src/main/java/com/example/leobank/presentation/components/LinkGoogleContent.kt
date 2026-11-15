@@ -1,7 +1,6 @@
 package com.example.leobank.presentation.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,9 +47,10 @@ fun LinkGoogleContent(
     onConfirm: () -> Unit,
     onBack: () -> Unit,
     onSupport: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isLoading: Boolean = false
 ) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.money))
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.zipzipmoney))
     val progress by animateLottieCompositionAsState(
         composition = composition,
         iterations = LottieConstants.IterateForever
@@ -73,11 +73,11 @@ fun LinkGoogleContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(onClick = onBack, enabled = !isLoading) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Geri",
-                    tint = DarkAccentPurple,
+                    tint = if (isLoading) DarkAccentPurple.copy(alpha = 0.5f) else DarkAccentPurple,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -126,6 +126,8 @@ fun LinkGoogleContent(
         LeoButton(
             text = stringResource(R.string.link_google_btn),
             onClick = onConfirm,
+            isLoading = isLoading,
+            enabled = !isLoading,
             containerColor = DarkAccentPurple,
             contentColor = Color.Black,
             modifier = Modifier

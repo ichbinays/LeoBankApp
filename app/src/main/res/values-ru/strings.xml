@@ -113,4 +113,37 @@
     <string name="biometric_desc">Биометрические данные будут использоваться для более быстрого и безопасного входа.</string>
     <string name="biometric_allow">Разрешить</string>
     <string name="biometric_skip">Запретить</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Сканируйте чек и получайте НДС обратно</string>
+    <string name="edv_description">Leobank сотрудничает с ABB по возврату НДС. На следующей странице вы можете зарегистрироваться или войти. Это займет всего минуту</string>
+    <string name="edv_start_btn">Начать</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Основной</string>
+    <string name="menu_upgrade_status">Улучшить статус карты</string>
+    <string name="menu_business_account">Счет ИП и кредит</string>
+    <string name="menu_child_card">Открыть детскую карту</string>
+    <string name="menu_cashback">Кэшбэк</string>
+    <string name="menu_credits">Кредиты</string>
+    <string name="menu_credits_sub">До 50 000 ₼</string>
+    <string name="menu_savings">Накопления</string>
+    <string name="menu_expenses">Статистика расходов</string>
+    <string name="menu_invite">Пригласить</string>
+    <string name="menu_invite_sub">По 3 ₼ каждому</string>
+    <string name="menu_invite_business">Пригласить ИП</string>
+    <string name="menu_invite_business_sub">По 20 ₼ каждому</string>
+    <string name="menu_invite_banner_title">Пригласи друга, получите по 3 ₼</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Профиль и настройки</string>
+    <string name="menu_rates">Курсы валют</string>
+    <string name="menu_tips">Советы</string>
+    <string name="menu_faq">Часто задаваемые вопросы</string>
+    <string name="menu_tariffs">Тарифы</string>
+    <string name="menu_support">Поддержка 24/7</string>
+    <string name="menu_instagram">Leobank в Instagram</string>
+    <string name="menu_atms">Отделения и банкоматы</string>
+    <string name="menu_open_banking">Открытый банкинг</string>
+    <string name="menu_open_banking_sub">Управление счетами Leo</string>
+    <string name="menu_credit_settings">Настройки кредитования</string>
 </resources>

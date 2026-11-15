@@ -113,4 +113,37 @@
     <string name="biometric_desc">Biometric authentication will be used for faster and more secure sign-in.</string>
     <string name="biometric_allow">Allow</string>
     <string name="biometric_skip">Don\'t Allow</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Scan shopping receipt and get VAT back</string>
+    <string name="edv_description">Leobank cooperates with ABB for VAT refund. You can register or log in on the next page. This will only take a minute.</string>
+    <string name="edv_start_btn">Start</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Main</string>
+    <string name="menu_upgrade_status">Upgrade card status</string>
+    <string name="menu_business_account">Individual entrepreneur account &amp; credit</string>
+    <string name="menu_child_card">Open child card</string>
+    <string name="menu_cashback">Cashback</string>
+    <string name="menu_credits">Credits</string>
+    <string name="menu_credits_sub">Up to 50 000 ₼</string>
+    <string name="menu_savings">Savings</string>
+    <string name="menu_expenses">Expense statistics</string>
+    <string name="menu_invite">Invite</string>
+    <string name="menu_invite_sub">3 ₼ each</string>
+    <string name="menu_invite_business">Invite entrepreneur</string>
+    <string name="menu_invite_business_sub">20 ₼ each</string>
+    <string name="menu_invite_banner_title">Invite a friend, get 3 ₼ each</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Profile &amp; settings</string>
+    <string name="menu_rates">Exchange rates</string>
+    <string name="menu_tips">Tips</string>
+    <string name="menu_faq">Frequently asked questions</string>
+    <string name="menu_tariffs">Tariffs</string>
+    <string name="menu_support">Support 24/7</string>
+    <string name="menu_instagram">Leobank on Instagram</string>
+    <string name="menu_atms">Branches &amp; ATMs</string>
+    <string name="menu_open_banking">Open Banking</string>
+    <string name="menu_open_banking_sub">Manage Leo accounts</string>
+    <string name="menu_credit_settings">Credit settings</string>
 </resources>

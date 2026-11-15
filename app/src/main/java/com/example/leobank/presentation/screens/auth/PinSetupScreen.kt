@@ -162,7 +162,8 @@ fun PinSetupContent(
             ) {
                 LeoKeypad(
                     onKeyClick = onKeyClick,
-                    showPlus = false
+                    showPlus = false,
+                    enabled = !uiState.isLoading
                 )
 
                 Spacer(modifier = Modifier.height(28.dp))

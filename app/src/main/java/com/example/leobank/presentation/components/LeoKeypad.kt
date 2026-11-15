@@ -21,7 +21,8 @@ import com.example.leobank.R
 fun LeoKeypad(
     onKeyClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-    showPlus: Boolean = true
+    showPlus: Boolean = true,
+    enabled: Boolean = true
 ) {
     val rows = listOf(
         listOf("1", "2", "3"),
@@ -43,20 +44,20 @@ fun LeoKeypad(
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
-                            .clickable { onKeyClick(key) },
+                            .clickable(enabled = enabled && key.isNotEmpty()) { onKeyClick(key) },
                         contentAlignment = Alignment.Center
                     ) {
                         if (key == "back") {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Backspace,
                                 contentDescription = stringResource(R.string.phone_login_delete_content_desc),
-                                tint = Color.White,
+                                tint = if (enabled) Color.White else Color.White.copy(alpha = 0.5f),
                                 modifier = Modifier.size(24.dp)
                             )
                         } else {
                             Text(
                                 text = key,
-                                color = Color.White,
+                                color = if (enabled) Color.White else Color.White.copy(alpha = 0.5f),
                                 fontSize = 30.sp,
                                 fontWeight = FontWeight.Normal,
                                 textAlign = TextAlign.Center

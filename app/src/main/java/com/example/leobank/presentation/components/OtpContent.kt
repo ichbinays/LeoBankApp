@@ -55,11 +55,11 @@ fun OtpContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(onClick = onBack, enabled = !isVerifying) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Geri",
-                    tint = DarkAccentPurple,
+                    tint = if (isVerifying) DarkAccentPurple.copy(alpha = 0.5f) else DarkAccentPurple,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -115,12 +115,17 @@ fun OtpContent(
             Text(
                 text = footerText,
                 fontSize = 12.sp,
-                modifier = Modifier.clickable { onResend() }
+                modifier = Modifier.clickable(enabled = !isVerifying) { onResend() }
             )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
-        LeoKeypad(onKeyClick = onKeyClick, modifier = Modifier.fillMaxWidth(), showPlus = false)
+        LeoKeypad(
+            onKeyClick = onKeyClick,
+            modifier = Modifier.fillMaxWidth(),
+            showPlus = false,
+            enabled = !isVerifying
+        )
         Spacer(modifier = Modifier.height(20.dp))
     }
 }

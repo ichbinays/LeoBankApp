@@ -29,6 +29,7 @@ class PhoneLoginViewModel @Inject constructor(
     val uiState: StateFlow<PhoneLoginUiState> = _uiState.asStateFlow()
 
     fun onKeyClick(key: String) {
+        if (_uiState.value.isLoading) return
         _uiState.update { state ->
             val current = state.phoneNumber
             if (key == "back") {
@@ -44,6 +45,7 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     fun onSendCode() {
+        if (_uiState.value.isLoading) return
         val currentNumber = _uiState.value.phoneNumber
         val digitOnly = currentNumber.removePrefix("+").filter { it.isDigit() }
         
@@ -55,10 +57,11 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     fun onConfirmNumber() {
-        _uiState.update { it.copy(isLoading = true, showConfirmationSheet = false) }
+        if (_uiState.value.isLoading) return
+        _uiState.update { it.copy(isSmsLoading = true, showConfirmationSheet = false) }
         viewModelScope.launch {
             delay(1000)
-            _uiState.update { it.copy(isLoading = false, isCodeSent = true, otpTimer = 60) }
+            _uiState.update { it.copy(isSmsLoading = false, isCodeSent = true, otpTimer = 60) }
             startOtpTimer()
         }
     }
@@ -73,18 +76,22 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     fun onEditClick() {
+        if (_uiState.value.isLoading) return
         _uiState.update { it.copy(showConfirmationSheet = false) }
     }
 
     fun onBackFromOtp() {
+        if (_uiState.value.isLoading) return
         _uiState.update { it.copy(isCodeSent = false, otpCode = "") }
     }
 
     fun hideLinkGoogleScreen() {
+        if (_uiState.value.isLoading) return
         _uiState.update { it.copy(showLinkGoogleScreen = false) }
     }
 
     fun onProceedToLinking() {
+        if (_uiState.value.isLoading) return
         _uiState.update { it.copy(
             showLinkGoogleScreen = false,
             isLinkingMode = true,
@@ -93,6 +100,7 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     fun onOtpKeyClick(key: String) {
+        if (_uiState.value.isLoading) return
         _uiState.update { state ->
             val current = state.otpCode
             if (key == "back") {
@@ -102,9 +110,9 @@ class PhoneLoginViewModel @Inject constructor(
                     val newCode = current + key
                     if (newCode.length == 4) {
                         viewModelScope.launch {
-                            _uiState.update { it.copy(otpCode = newCode, isLoading = true) }
+                            _uiState.update { it.copy(otpCode = newCode, isSmsLoading = true) }
                             delay(2000) // Simulation of processing/spinning
-                            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                            _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
                         }
                         state.copy(otpCode = newCode)
                     } else {
@@ -120,8 +128,9 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     fun onGoogleSignIn(googleAuthClient: GoogleAuthClient) {
+        if (_uiState.value.isLoading) return
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            _uiState.update { it.copy(isGoogleLoading = true) }
             val result = googleAuthClient.signIn()
             
             result.fold(
@@ -129,15 +138,15 @@ class PhoneLoginViewModel @Inject constructor(
                     val authResult = authRepository.signInWithCredential(credential)
                     authResult.fold(
                         onSuccess = {
-                            _uiState.update { it.copy(isLoading = false, showLinkGoogleScreen = true) }
+                            _uiState.update { it.copy(isGoogleLoading = false, showLinkGoogleScreen = true) }
                         },
                         onFailure = {
-                            _uiState.update { it.copy(isLoading = false, error = R.string.unknown_error) }
+                            _uiState.update { it.copy(isGoogleLoading = false, error = R.string.unknown_error) }
                         }
                     )
                 },
                 onFailure = {
-                    _uiState.update { it.copy(isLoading = false, error = R.string.unknown_error) }
+                    _uiState.update { it.copy(isGoogleLoading = false, error = R.string.unknown_error) }
                 }
             )
         }

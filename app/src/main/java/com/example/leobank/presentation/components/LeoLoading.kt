@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -22,12 +23,27 @@ fun LeoLoadingIndicator(
     modifier: Modifier = Modifier,
     size: Dp = 100.dp
 ) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.loadingpaws))
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.animaloading))
 
     LottieAnimation(
         composition = composition,
         iterations = LottieConstants.IterateForever,
         modifier = modifier.size(size)
+    )
+}
+
+@Composable
+fun LeoCircularProgressIndicator(
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    strokeWidth: Dp = 2.5.dp,
+    color: Color = Color(0xFF9E69FD)
+) {
+    CircularProgressIndicator(
+        modifier = modifier.size(size),
+        color = color,
+        strokeWidth = strokeWidth,
+        trackColor = color.copy(alpha = 0.2f)
     )
 }
 

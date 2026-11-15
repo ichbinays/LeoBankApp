@@ -100,7 +100,8 @@ fun PhoneLoginScreen(
         LinkGoogleContent(
             onConfirm = { viewModel.onProceedToLinking() },
             onBack = { viewModel.hideLinkGoogleScreen() },
-            onSupport = { onSupportClick() }
+            onSupport = { onSupportClick() },
+            isLoading = uiState.isLoading
         )
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -126,11 +127,11 @@ fun PhoneLoginScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                IconButton(onClick = { viewModel.onBackFromOtp() }) {
+                                IconButton(onClick = { viewModel.onBackFromOtp() }, enabled = !uiState.isLoading) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                         contentDescription = "Geri",
-                                        tint = Color.White
+                                        tint = if (uiState.isLoading) Color.White.copy(alpha = 0.5f) else Color.White
                                     )
                                 }
                                 SupportButton(onClick = onSupportClick)
@@ -206,7 +207,7 @@ fun PhoneLoginScreen(
                                     color = DarkAccentPurpleLink,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.clickable { onTermsClick() }
+                                    modifier = Modifier.clickable(enabled = !uiState.isLoading) { onTermsClick() }
                                 )
                             }
 
@@ -216,6 +217,8 @@ fun PhoneLoginScreen(
                                     val googleAuthClient = GoogleAuthClient(context, webClientId)
                                     viewModel.onGoogleSignIn(googleAuthClient) 
                                 },
+                                isLoading = uiState.isGoogleLoading,
+                                enabled = !uiState.isLoading,
                                 containerColor = Color.White,
                                 contentColor = Color.Black,
                                 iconResId = R.drawable.ic_google,
@@ -227,6 +230,8 @@ fun PhoneLoginScreen(
                             LeoButton(
                                 text = stringResource(R.string.phone_login_sms_btn),
                                 onClick = { viewModel.onSendCode() },
+                                isLoading = uiState.isSmsLoading,
+                                enabled = !uiState.isLoading,
                                 containerColor = Color(0xFF1A1A1A),
                                 contentColor = DarkAccentPurple,
                                 modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
@@ -236,6 +241,8 @@ fun PhoneLoginScreen(
                             LeoButton(
                                 text = stringResource(R.string.link_google_btn),
                                 onClick = { viewModel.onSendCode() },
+                                isLoading = uiState.isSmsLoading,
+                                enabled = !uiState.isLoading,
                                 containerColor = DarkAccentPurple,
                                 contentColor = Color.Black,
                                 modifier = Modifier.height(if (isSmallScreen) 50.dp else 56.dp)
@@ -244,7 +251,8 @@ fun PhoneLoginScreen(
                         Spacer(modifier = Modifier.height(if (isSmallScreen) 12.dp else 16.dp))
                         LeoKeypad(
                             onKeyClick = { viewModel.onKeyClick(it) },
-                            modifier = Modifier.padding(bottom = 56.dp)
+                            modifier = Modifier.padding(bottom = 56.dp),
+                            enabled = !uiState.isLoading
                         )
                     }
                 }
@@ -293,7 +301,8 @@ fun PhoneLoginScreen(
                     PhoneConfirmationContent(
                         phoneNumber = uiState.phoneNumber,
                         onConfirm = { viewModel.onConfirmNumber() },
-                        onEdit = { viewModel.onEditClick() }
+                        onEdit = { viewModel.onEditClick() },
+                        isLoading = uiState.isSmsLoading
                     )
                 }
             }

@@ -56,10 +56,16 @@ fun MainScreen() {
                 // Placeholder
             }
             composable<Screens.CashbackScreen> {
-                // Placeholder
+                com.example.leobank.presentation.screens.edv.EdvScreen(
+                    onStartClick = {}
+                )
             }
             composable<Screens.MenuScreen> {
-                // Placeholder
+                com.example.leobank.presentation.screens.menu.MenuScreen(
+                    onSupportClick = {
+                        // Support sheet handler
+                    }
+                )
             }
         }
 

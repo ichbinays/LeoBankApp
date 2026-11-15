@@ -2,7 +2,8 @@ package com.example.leobank.presentation.screens.auth
 
 data class PhoneLoginUiState(
     val phoneNumber: String = "",
-    val isLoading: Boolean = false,
+    val isGoogleLoading: Boolean = false,
+    val isSmsLoading: Boolean = false,
     val error: Int? = null,
     val isCodeSent: Boolean = false,
     val showConfirmationSheet: Boolean = false,
@@ -11,4 +12,6 @@ data class PhoneLoginUiState(
     val otpCode: String = "",
     val otpTimer: Int = 60,
     val isSuccess: Boolean = false
-)
+) {
+    val isLoading: Boolean get() = isGoogleLoading || isSmsLoading
+}

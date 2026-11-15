@@ -20,6 +20,7 @@ class PinSetupViewModel @Inject constructor() : ViewModel() {
     val uiState: StateFlow<PinSetupUiState> = _uiState.asStateFlow()
 
     fun onKeyClick(key: String) {
+        if (_uiState.value.isLoading) return
         val current = _uiState.value.pinCode
         if (key == "back") {
             if (current.isNotEmpty()) {

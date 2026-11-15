@@ -30,7 +30,8 @@ import com.example.leobank.ui.theme.DarkAccentPurple
 fun PhoneConfirmationContent(
     phoneNumber: String,
     onConfirm: () -> Unit,
-    onEdit: () -> Unit
+    onEdit: () -> Unit,
+    isLoading: Boolean = false
 ) {
     Column(
         modifier = Modifier
@@ -67,6 +68,8 @@ fun PhoneConfirmationContent(
         LeoButton(
             text = stringResource(R.string.phone_login_confirm_btn),
             onClick = onConfirm,
+            isLoading = isLoading,
+            enabled = !isLoading,
             containerColor = DarkAccentPurple,
             contentColor = Color.Black
         )
@@ -75,8 +78,8 @@ fun PhoneConfirmationContent(
 
         Text(
             text = stringResource(R.string.phone_login_edit_btn),
-            color = DarkAccentPurple,
-            modifier = Modifier.clickable { onEdit() },
+            color = if (isLoading) DarkAccentPurple.copy(alpha = 0.5f) else DarkAccentPurple,
+            modifier = Modifier.clickable(enabled = !isLoading) { onEdit() },
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium
         )

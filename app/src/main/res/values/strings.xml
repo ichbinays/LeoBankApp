@@ -112,4 +112,37 @@
     <string name="biometric_desc">Tətbiqə daha sürətli və təhlükəsiz daxil olmaq üçün biometrik məlumatlarınızdan istifadə olunacaq.</string>
     <string name="biometric_allow">İcazə ver</string>
     <string name="biometric_skip">İmtina et</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Alış-veriş qəbzini skan edin və ƏDV geri alın</string>
+    <string name="edv_description">Leobank ƏDV qaytarılması üzrə ABB ilə əməkdaşlıq edir. Növbəti səhifədə qeydiyyatdan keçə və ya login edə bilərsiniz. Bu cəmi bir dəqiqə çəkəcək</string>
+    <string name="edv_start_btn">Başlamaq</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Əsas</string>
+    <string name="menu_upgrade_status">Kartınızın statusunu təkmilləşdirin</string>
+    <string name="menu_business_account">Fərdi sahibkar hesabı və kredit</string>
+    <string name="menu_child_card">Uşaq kartı açın</string>
+    <string name="menu_cashback">Cashback</string>
+    <string name="menu_credits">Kreditlər</string>
+    <string name="menu_credits_sub">50 000 ₼-dək</string>
+    <string name="menu_savings">Yığım</string>
+    <string name="menu_expenses">Xərcləmə statistikası</string>
+    <string name="menu_invite">Dəvət etmək</string>
+    <string name="menu_invite_sub">Hərəyə 3 ₼</string>
+    <string name="menu_invite_business">Fərdi sahibkar dəvət et</string>
+    <string name="menu_invite_business_sub">Hərəyə 20 ₼</string>
+    <string name="menu_invite_banner_title">Dostunu dəvət et, hərəniz 3 qazanın</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Profil və ayarlar</string>
+    <string name="menu_rates">Valyuta məzənnəsi</string>
+    <string name="menu_tips">İpucular</string>
+    <string name="menu_faq">Tez-tez verilən suallar</string>
+    <string name="menu_tariffs">Tariflər</string>
+    <string name="menu_support">Dəstək 24/7</string>
+    <string name="menu_instagram">Leobank Instagramda</string>
+    <string name="menu_atms">Filiallar və ATM</string>
+    <string name="menu_open_banking">Açıq Bankçılıq</string>
+    <string name="menu_open_banking_sub">Leo hesablarının idarə olunması</string>
+    <string name="menu_credit_settings">Kreditləşmə ayarları</string>
 </resources>
