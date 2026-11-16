@@ -136,7 +136,7 @@ fun PinSetupContent(
                         Icon(
                             imageVector = Icons.Default.Pets,
                             contentDescription = null,
-                            tint = if (isEntered) Color(0xFF4C19A1) else Color(0xFF3B3349),
+                            tint = if (isEntered) Color(0xFF723DD5) else Color(0xFF3B3349),
                             modifier = Modifier
                                 .offset(y = yOffset)
                                 .graphicsLayer { rotationZ = rotationAngle }

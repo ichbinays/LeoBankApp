@@ -145,4 +145,24 @@
     <string name="menu_open_banking">Açıq Bankçılıq</string>
     <string name="menu_open_banking_sub">Leo hesablarının idarə olunması</string>
     <string name="menu_credit_settings">Kreditləşmə ayarları</string>
+
+    <!-- Savings / Yığım Screen -->
+    <string name="savings_amount_subtitle">Əmanət məbləği</string>
+    <string name="savings_action_open_deposit">Depozit\nhesabı aç</string>
+    <string name="savings_action_create_treasure">Xəzinə\nyarat</string>
+    <string name="savings_title_deposits">Depozitlər</string>
+    <string name="savings_deposits_desc_1">Leobank depozit hesabı ilə pulunuzu etibarlı şəkildə saxlayın və artırın. Depozit hesabı açmaq pulunuzu evdə saxlamaqdan daha sərfəli və təhlükəsizdir</string>
+    <string name="savings_deposits_desc_2">Depozit şərtlərini məqsədlərinizə uyğun şəkildə təyin edin. Maksimum mənfəət əldə etmək üçün Leobank tətbiqində sizə uyğun şərtləri seçərək artırılma imkanı olan və ya olmayan müddətli depozit aça bilərsiniz.</string>
+    <string name="savings_deposits_desc_3">Evinizi belə tərk etmədən depozit hesabı açın! Siz Sima İmza vasitəsilə kimliyinizi təsdiq edə və kartınızdan depozit hesabınıza pul yatıra biləcəksiniz</string>
+    <string name="savings_deposits_desc_4">Biz təhlükəsizlik tədbirləri də görmüşük. Əmanətləriniz Azərbaycan Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+
+    <string name="savings_title_treasures">Xəzinələr</string>
+    <string name="savings_treasures_desc_1">Fərqinə varmadan belə böyük məbləğdə pul yığmağınıza imkan verir</string>
+    <string name="savings_treasures_desc_2">Aylıq faiz qazanın: Leo Black və Uşaq kartları üçün illik 6%, Leo Prime kart sahibləri üçün isə 7%</string>
+    <string name="savings_treasures_desc_3">İstənilən müddətə aça, istənilən vaxt balansınızı artıra və yığılmış faizi itirmədən yığılmış məbləği çəkə bilərsiniz</string>
+
+    <string name="savings_title_interest">Balansa faiz</string>
+    <string name="savings_interest_desc_1">Sadəcə pulunuzu Leo kartında saxlasanız, faiz qazanırsınız</string>
+    <string name="savings_interest_desc_2">Qara və Uşaq kartları üçün faiz dərəcəsi: illik 5% (10₼-dan 999.99₼-a qədər balanslar üçün) və ya illik 6% (1000₼ və daha çox balanslar üçün)</string>
+    <string name="savings_interest_desc_3">Leo Prime kartı üçün — bütün balans üzrə illik 7%</string>
 </resources>

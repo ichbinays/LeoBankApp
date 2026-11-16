@@ -146,4 +146,24 @@
     <string name="menu_open_banking">Открытый банкинг</string>
     <string name="menu_open_banking_sub">Управление счетами Leo</string>
     <string name="menu_credit_settings">Настройки кредитования</string>
+
+    <!-- Savings Screen -->
+    <string name="savings_amount_subtitle">Сумма вклада</string>
+    <string name="savings_action_open_deposit">Открыть\nдепозит</string>
+    <string name="savings_action_create_treasure">Создать\nкопилку</string>
+    <string name="savings_title_deposits">Депозиты</string>
+    <string name="savings_deposits_desc_1">Надежно храните и приумножайте свои деньги с депозитом Leobank. Открыть депозит выгоднее и безопаснее, чем хранить деньги дома</string>
+    <string name="savings_deposits_desc_2">Настраивайте условия депозита под свои цели. Выбирайте подходящие условия в приложении Leobank и открывайте срочный депозит с возможностью пополнения или без нее.</string>
+    <string name="savings_deposits_desc_3">Откройте депозит, не выходя из дома! Подтвердите личность с помощью Sima İmza и переводите деньги с карты на депозит</string>
+    <string name="savings_deposits_desc_4">Мы позаботились о безопасности. Ваши вклады защищены Азербайджанским Фондом Страхования Вкладов</string>
+
+    <string name="savings_title_treasures">Копилки</string>
+    <string name="savings_treasures_desc_1">Позволяет незаметно копить даже крупные суммы денег</string>
+    <string name="savings_treasures_desc_2">Получайте ежемесячный процент: 6% годовых для карт Leo Black и Детской, и 7% для владельцев карт Leo Prime</string>
+    <string name="savings_treasures_desc_3">Открывайте на любой срок, пополняйте баланс в любое время и снимайте накопления без потери начисленных процентов</string>
+
+    <string name="savings_title_interest">Процент на остаток</string>
+    <string name="savings_interest_desc_1">Просто храните деньги на карте Leo и получайте процент</string>
+    <string name="savings_interest_desc_2">Процентная ставка для карт Black и Детской: 5% годовых (от 10₼ до 999.99₼) или 6% годовых (от 1000₼ и выше)</string>
+    <string name="savings_interest_desc_3">Для карты Leo Prime — 7% годовых на весь остаток</string>
 </resources>

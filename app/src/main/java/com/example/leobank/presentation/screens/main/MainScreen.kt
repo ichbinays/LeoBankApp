@@ -50,7 +50,9 @@ fun MainScreen() {
                 HomeScreen(homeViewModel = homeViewModel)
             }
             composable<Screens.SavingsScreen> {
-                // Placeholder
+                com.example.leobank.presentation.screens.savings.SavingsScreen(
+                    onInfoClick = {}
+                )
             }
             composable<Screens.InvestScreen> {
                 // Placeholder

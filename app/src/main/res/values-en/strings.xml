@@ -146,4 +146,24 @@
     <string name="menu_open_banking">Open Banking</string>
     <string name="menu_open_banking_sub">Manage Leo accounts</string>
     <string name="menu_credit_settings">Credit settings</string>
+
+    <!-- Savings Screen -->
+    <string name="savings_amount_subtitle">Deposit amount</string>
+    <string name="savings_action_open_deposit">Open deposit\naccount</string>
+    <string name="savings_action_create_treasure">Create\ntreasure</string>
+    <string name="savings_title_deposits">Deposits</string>
+    <string name="savings_deposits_desc_1">Keep and grow your money securely with a Leobank deposit account. Opening a deposit account is more profitable and safer than keeping your money at home</string>
+    <string name="savings_deposits_desc_2">Set deposit terms according to your goals. To get maximum benefit, choose the terms that suit you in the Leobank app and open a fixed deposit with or without top-up option.</string>
+    <string name="savings_deposits_desc_3">Open a deposit account without leaving your home! Verify your identity using Sima Sign and transfer funds from your card to your deposit account</string>
+    <string name="savings_deposits_desc_4">We have also taken security measures. Your deposits are protected by the Azerbaijan Deposit Insurance Fund</string>
+
+    <string name="savings_title_treasures">Treasures</string>
+    <string name="savings_treasures_desc_1">Allows you to save large amounts of money without even noticing</string>
+    <string name="savings_treasures_desc_2">Earn monthly interest: 6% per annum for Leo Black and Child cards, and 7% for Leo Prime cardholders</string>
+    <string name="savings_treasures_desc_3">Open for any period, top up your balance anytime, and withdraw accumulated funds without losing accrued interest</string>
+
+    <string name="savings_title_interest">Interest on balance</string>
+    <string name="savings_interest_desc_1">Earn interest simply by keeping your money in your Leo card</string>
+    <string name="savings_interest_desc_2">Interest rate for Black and Child cards: 5% per annum (for balances from 10₼ to 999.99₼) or 6% per annum (for balances of 1000₼ or more)</string>
+    <string name="savings_interest_desc_3">For Leo Prime card — 7% per annum on the entire balance</string>
 </resources>
