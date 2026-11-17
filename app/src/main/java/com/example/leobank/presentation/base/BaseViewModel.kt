@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+import com.example.leobank.util.ErrorHandler
+
 abstract class BaseViewModel<State, Event>(initialState: State) : ViewModel() {
 
     private val _uiState = MutableStateFlow(initialState)
@@ -40,7 +42,8 @@ abstract class BaseViewModel<State, Event>(initialState: State) : ViewModel() {
                 val result = call()
                 onSuccess(result)
             } catch (e: Exception) {
-                onError(e.localizedMessage, null)
+                val messageResId = ErrorHandler.getErrorMessageResId(e)
+                onError(e.localizedMessage, messageResId)
             }
         }
     }

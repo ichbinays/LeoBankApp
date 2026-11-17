@@ -35,7 +35,7 @@ class GoogleAuthClient(
                 val firebaseCredential = GoogleAuthProvider.getCredential(googleIdTokenCredential.idToken, null)
                 Result.success(firebaseCredential)
             } else {
-                Result.failure(Exception("Naməlum xəta növü"))
+                Result.failure(Exception())
             }
         } catch (e: Exception) {
             Result.failure(e)

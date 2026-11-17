@@ -17,12 +17,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -30,13 +33,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.leobank.R
 import com.example.leobank.ui.theme.LeoBankTheme
+import com.google.firebase.firestore.FirebaseFirestore
 
 private data class MenuSettingItemData(
     val id: String,
     val icon: ImageVector,
-    val iconBgColor: Color,
     val iconTint: Color,
     val titleRes: Int,
     val subtitleRes: Int? = null
@@ -46,63 +50,54 @@ private val menuSettingsItems = listOf(
     MenuSettingItemData(
         id = "profile",
         icon = Icons.Default.Person,
-        iconBgColor = Color(0xFF3A3A3C),
         iconTint = Color.White,
         titleRes = R.string.menu_profile
     ),
     MenuSettingItemData(
         id = "rates",
         icon = Icons.Default.Language,
-        iconBgColor = Color(0xFF1E293B),
         iconTint = Color(0xFF60A5FA),
         titleRes = R.string.menu_rates
     ),
     MenuSettingItemData(
         id = "tips",
         icon = Icons.Default.Lightbulb,
-        iconBgColor = Color(0xFF332A15),
         iconTint = Color(0xFFF59E0B),
         titleRes = R.string.menu_tips
     ),
     MenuSettingItemData(
         id = "faq",
         icon = Icons.AutoMirrored.Filled.HelpOutline,
-        iconBgColor = Color(0xFF1E293B),
         iconTint = Color(0xFF3B82F6),
         titleRes = R.string.menu_faq
     ),
     MenuSettingItemData(
         id = "tariffs",
         icon = Icons.AutoMirrored.Filled.Article,
-        iconBgColor = Color(0xFF14382B),
         iconTint = Color(0xFF10B981),
         titleRes = R.string.menu_tariffs
     ),
     MenuSettingItemData(
         id = "support",
         icon = Icons.AutoMirrored.Filled.Chat,
-        iconBgColor = Color(0xFF2E2042),
         iconTint = Color(0xFFB497E7),
         titleRes = R.string.menu_support
     ),
     MenuSettingItemData(
         id = "instagram",
         icon = Icons.Default.CameraAlt,
-        iconBgColor = Color(0xFF3B1D2D),
         iconTint = Color(0xFFEC4899),
         titleRes = R.string.menu_instagram
     ),
     MenuSettingItemData(
         id = "atms",
         icon = Icons.Default.LocationOn,
-        iconBgColor = Color(0xFF133534),
         iconTint = Color(0xFF14B8A6),
         titleRes = R.string.menu_atms
     ),
     MenuSettingItemData(
         id = "open_banking",
         icon = Icons.Default.AccountBalance,
-        iconBgColor = Color(0xFF2C2C2E),
         iconTint = Color(0xFF9CA3AF),
         titleRes = R.string.menu_open_banking,
         subtitleRes = R.string.menu_open_banking_sub
@@ -110,7 +105,6 @@ private val menuSettingsItems = listOf(
     MenuSettingItemData(
         id = "credit_settings",
         icon = Icons.Default.Shield,
-        iconBgColor = Color(0xFF352415),
         iconTint = Color(0xFFD97706),
         titleRes = R.string.menu_credit_settings
     )
@@ -119,9 +113,11 @@ private val menuSettingsItems = listOf(
 @Composable
 fun MenuScreen(
     onSupportClick: () -> Unit = {},
-    onItemClick: (String) -> Unit = {}
+    onItemClick: (String) -> Unit = {},
+    menuViewModel: MenuViewModel = if (LocalInspectionMode.current) MenuViewModel(FirebaseFirestore.getInstance()) else hiltViewModel()
 ) {
     val scrollState = rememberScrollState()
+    val uiState by menuViewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -143,7 +139,7 @@ fun MenuScreen(
                 icon = null,
                 isMainCard = true,
                 title = stringResource(R.string.menu_card_main),
-                subtitle = "100.00 ₼",
+                subtitle = uiState.mainBalanceFormatted,
                 onClick = { onItemClick("main_card") },
                 modifier = Modifier.weight(1f)
             )
@@ -194,7 +190,7 @@ fun MenuScreen(
                     iconBgColor = Color(0xFFE86F88),
                     hasNotificationDot = true,
                     title = stringResource(R.string.menu_cashback),
-                    subtitle = "3.99 ₼",
+                    subtitle = uiState.cashbackBalanceFormatted,
                     onClick = { onItemClick("cashback") },
                     modifier = Modifier.weight(1f)
                 )
@@ -210,7 +206,7 @@ fun MenuScreen(
                     icon = Icons.Default.Lock,
                     iconBgColor = Color(0xFFDFAB56),
                     title = stringResource(R.string.menu_savings),
-                    subtitle = "754.45 ₼",
+                    subtitle = uiState.savingsBalanceFormatted,
                     onClick = { onItemClick("savings") },
                     modifier = Modifier.weight(1f)
                 )
@@ -333,7 +329,6 @@ fun MenuScreen(
                 menuSettingsItems.forEach { item ->
                     MenuSettingsItem(
                         icon = item.icon,
-                        iconBgColor = item.iconBgColor,
                         iconTint = item.iconTint,
                         title = stringResource(item.titleRes),
                         subtitle = item.subtitleRes?.let { stringResource(it) },
@@ -510,7 +505,6 @@ private fun MenuFeatureItem(
 @Composable
 private fun MenuSettingsItem(
     icon: ImageVector,
-    iconBgColor: Color,
     iconTint: Color,
     title: String,
     onClick: () -> Unit,
@@ -524,17 +518,14 @@ private fun MenuSettingsItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(iconBgColor),
+            modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
                 tint = iconTint,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
 

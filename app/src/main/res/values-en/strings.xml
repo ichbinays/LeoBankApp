@@ -24,6 +24,10 @@
     <string name="phone_login_confirm_btn">Phone number is correct</string>
     <string name="phone_login_edit_btn">Edit</string>
     <string name="unknown_error">An unknown error occurred</string>
+    <string name="error_network">Please check your internet connection</string>
+    <string name="error_timeout">Connection timed out. Please try again</string>
+    <string name="error_auth_failed">Authentication error occurred. Please verify your details</string>
+    <string name="error_data_load">An error occurred while loading data</string>
     <string name="link_google_title">Link your phone number with Google in Leobank</string>
     <string name="link_google_description">After this, you will be able to log in via Google without entering your phone number and SMS</string>
     <string name="link_google_btn">Next</string>

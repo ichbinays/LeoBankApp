@@ -31,6 +31,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieClipSpec
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -38,15 +39,18 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.leobank.R
+import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.ui.theme.LeoBankTheme
 
 @Composable
 fun SavingsScreen(
     onInfoClick: () -> Unit = {},
     onOpenDepositClick: () -> Unit = {},
-    onCreateTreasureClick: () -> Unit = {}
+    onCreateTreasureClick: () -> Unit = {},
+    savingsViewModel: SavingsViewModel = hiltViewModel()
 ) {
     val scrollState = rememberScrollState()
+    val uiState by savingsViewModel.uiState.collectAsState()
 
     val collapseProgress by remember {
         derivedStateOf {
@@ -54,71 +58,78 @@ fun SavingsScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .statusBarsPadding()
+    Box(
+        modifier = Modifier.fillMaxSize()
     ) {
-        SavingsHeader(
-            collapseProgress = collapseProgress,
-            onInfoClick = onInfoClick,
-            onOpenDepositClick = onOpenDepositClick,
-            onCreateTreasureClick = onCreateTreasureClick
-        )
-
-        Surface(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = Color(0xFF242426)
+                .fillMaxSize()
+                .background(Color.Black)
+                .statusBarsPadding()
         ) {
-            Column(
+            SavingsHeader(
+                collapseProgress = collapseProgress,
+                onInfoClick = onInfoClick,
+                onOpenDepositClick = onOpenDepositClick,
+                onCreateTreasureClick = onCreateTreasureClick
+            )
+
+            Surface(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 24.dp)
-                    .verticalScroll(scrollState)
-                    .padding(bottom = 110.dp)
+                    .fillMaxWidth()
+                    .weight(1f),
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                color = Color(0xFF242426)
             ) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp)
+                        .verticalScroll(scrollState)
+                        .padding(bottom = 110.dp)
+                ) {
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                SavingsSection(
-                    lottieResId = R.raw.cashregister,
-                    title = stringResource(R.string.savings_title_deposits),
-                    items = listOf(
-                        "🤓" to stringResource(R.string.savings_deposits_desc_1),
-                        "💳" to stringResource(R.string.savings_deposits_desc_2),
-                        "🏛️" to stringResource(R.string.savings_deposits_desc_3),
-                        "🔒" to stringResource(R.string.savings_deposits_desc_4)
+                    SavingsSection(
+                        lottieResId = R.raw.cashregister,
+                        title = stringResource(R.string.savings_title_deposits),
+                        items = listOf(
+                            "🤓" to stringResource(R.string.savings_deposits_desc_1),
+                            "💳" to stringResource(R.string.savings_deposits_desc_2),
+                            "🏛️" to stringResource(R.string.savings_deposits_desc_3),
+                            "🔒" to stringResource(R.string.savings_deposits_desc_4)
+                        )
                     )
-                )
 
-                HorizontalDivider(color = Color(0xFF333336), thickness = 0.8.dp)
+                    HorizontalDivider(color = Color(0xFF333336), thickness = 0.8.dp)
 
-                SavingsSection(
-                    lottieResId = R.raw.treasure,
-                    title = stringResource(R.string.savings_title_treasures),
-                    items = listOf(
-                        "💰" to stringResource(R.string.savings_treasures_desc_1),
-                        "👌" to stringResource(R.string.savings_treasures_desc_2),
-                        "🤑" to stringResource(R.string.savings_treasures_desc_3)
+                    SavingsSection(
+                        lottieResId = R.raw.treasure,
+                        title = stringResource(R.string.savings_title_treasures),
+                        items = listOf(
+                            "💰" to stringResource(R.string.savings_treasures_desc_1),
+                            "👌" to stringResource(R.string.savings_treasures_desc_2),
+                            "🤑" to stringResource(R.string.savings_treasures_desc_3)
+                        )
                     )
-                )
 
-                HorizontalDivider(color = Color(0xFF333336), thickness = 0.8.dp)
+                    HorizontalDivider(color = Color(0xFF333336), thickness = 0.8.dp)
 
-                SavingsSection(
-                    lottieResId = R.raw.goldcoin ,
-                    title = stringResource(R.string.savings_title_interest),
-                    items = listOf(
-                        "💰" to stringResource(R.string.savings_interest_desc_1),
-                        "👌" to stringResource(R.string.savings_interest_desc_2),
-                        "🤑" to stringResource(R.string.savings_interest_desc_3)
-                    ),
-                )
+                    SavingsSection(
+                        lottieResId = R.raw.goldcoin,
+                        title = stringResource(R.string.savings_title_interest),
+                        items = listOf(
+                            "💰" to stringResource(R.string.savings_interest_desc_1),
+                            "👌" to stringResource(R.string.savings_interest_desc_2),
+                            "🤑" to stringResource(R.string.savings_interest_desc_3)
+                        )
+                    )
+                }
             }
         }
+
+        // Fullscreen Screen Loading Overlay when entering Savings tab
+        LeoLoadingOverlay(isLoading = uiState.isScreenLoading)
     }
 }
 
@@ -142,6 +153,7 @@ private fun SavingsHeader(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Info Icon (i) Top Right
         Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.CenterEnd
@@ -150,9 +162,7 @@ private fun SavingsHeader(
                 Box(
                     modifier = Modifier
                         .alpha(elementsAlpha)
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF242426))
+                        .size(32.dp)
                         .clickable(enabled = elementsAlpha > 0.5f) { onInfoClick() },
                     contentAlignment = Alignment.Center
                 ) {
@@ -160,7 +170,7 @@ private fun SavingsHeader(
                         imageVector = Icons.Default.Info,
                         contentDescription = "Info",
                         tint = Color(0xFFB497E7),
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                 }
             }

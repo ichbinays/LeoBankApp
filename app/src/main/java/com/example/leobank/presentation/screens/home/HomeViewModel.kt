@@ -42,7 +42,7 @@ class HomeViewModel @Inject constructor(
 
     fun fetchFirebaseData() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isLoading = true, errorResId = null) }
 
             val cardsResult = safeApiCall {
                 val cardsSnapshot = firestore.collection("cards").get().await()
@@ -87,17 +87,17 @@ class HomeViewModel @Inject constructor(
                         integerPart = intPart,
                         fractionalPart = fracPart,
                         groupedTransactions = groupedList,
-                        errorMessage = null
+                        errorResId = null
                     )
                 }
             } else {
-                val errorMsg = (cardsResult as? Resource.Error)?.message
-                    ?: (txResult as? Resource.Error)?.message
-                    ?: "Məlumat yüklənərkən xəta baş verdi"
+                val errorResId = (cardsResult as? Resource.Error)?.messageResId
+                    ?: (txResult as? Resource.Error)?.messageResId
+                    ?: com.example.leobank.R.string.error_data_load
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = errorMsg
+                        errorResId = errorResId
                     )
                 }
             }

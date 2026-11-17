@@ -6,8 +6,10 @@ suspend inline fun <T> safeApiCall(
     return try {
         Resource.Success(call())
     } catch (e: Exception) {
+        val messageResId = ErrorHandler.getErrorMessageResId(e)
         Resource.Error(
             message = e.localizedMessage,
+            messageResId = messageResId,
             exception = e
         )
     }

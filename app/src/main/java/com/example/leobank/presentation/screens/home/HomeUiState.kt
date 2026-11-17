@@ -19,5 +19,5 @@ data class HomeUiState(
     val currency: String = "₼",
     val card: CardEntity = CardEntity(),
     val groupedTransactions: List<DateGroupData> = emptyList(),
-    val errorMessage: String? = null
+    val errorResId: Int? = null
 )

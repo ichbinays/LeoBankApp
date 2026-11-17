@@ -30,7 +30,8 @@ import com.example.leobank.ui.theme.LeoBankTheme
 @Composable
 fun EdvContent(
     modifier: Modifier = Modifier,
-    onStartClick: () -> Unit = {}
+    onStartClick: () -> Unit = {},
+    isLoading: Boolean = false
 ) {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.phonescan))
     val progress by animateLottieCompositionAsState(
@@ -82,6 +83,8 @@ fun EdvContent(
         LeoButton(
             text = stringResource(R.string.edv_start_btn),
             onClick = onStartClick,
+            isLoading = isLoading,
+            enabled = !isLoading,
             containerColor = Color(0xFF9E82DF),
             contentColor = Color.Black,
             modifier = Modifier

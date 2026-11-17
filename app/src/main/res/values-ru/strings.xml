@@ -24,6 +24,10 @@
     <string name="phone_login_confirm_btn">Номер телефона верный</string>
     <string name="phone_login_edit_btn">Редактировать</string>
     <string name="unknown_error">Произошла неизвестная ошибка</string>
+    <string name="error_network">Проверьте подключение к интернету</string>
+    <string name="error_timeout">Превышено время ожидания. Попробуйте снова</string>
+    <string name="error_auth_failed">Произошла ошибка аутентификации. Проверьте данные</string>
+    <string name="error_data_load">Произошла ошибка при загрузке данных</string>
     <string name="link_google_title">Привяжите свой номер телефона к Google в Leobank</string>
     <string name="link_google_description">После этого вы сможете входить через Google, не вводя номер телефона и SMS</string>
     <string name="link_google_btn">Далее</string>

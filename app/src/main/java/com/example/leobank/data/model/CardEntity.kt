@@ -9,6 +9,8 @@ data class CardEntity(
     val cvv: String = "",
     val expireDate: String = "",
     val balance: Double = 0.0,
+    val cashbackBalance: Double = 0.0,
+    val savingsBalance: Double = 0.0,
     @get:PropertyName("isBlocked") @set:PropertyName("isBlocked") var isBlocked: Boolean = false,
     val userId: String = ""
 )

@@ -9,7 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -29,7 +29,12 @@ fun MainScreen() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
-    val homeViewModel: HomeViewModel = hiltViewModel()
+    val homeViewModel: HomeViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
+        checkNotNull(LocalViewModelStoreOwner.current) {
+                "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+            },
+        null
+    )
     val isCardDetailVisible by homeViewModel.isCardDetailVisible.collectAsState()
 
     val currentRoute = bottomNavItems.find { item ->
@@ -66,12 +71,42 @@ fun MainScreen() {
                 com.example.leobank.presentation.screens.menu.MenuScreen(
                     onSupportClick = {
                         // Support sheet handler
+                    },
+                    onItemClick = { itemId ->
+                        when (itemId) {
+                            "main_card" -> {
+                                navController.navigate(Screens.HomeScreen) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                            "savings" -> {
+                                navController.navigate(Screens.SavingsScreen) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                            "cashback" -> {
+                                navController.navigate(Screens.CashbackScreen) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                        }
                     }
                 )
             }
         }
 
-        // Kart detalları açıqdısa bottom navigation bar gizlədilir, bağlandıqda geri gəlir
         if (!isCardDetailVisible) {
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter)

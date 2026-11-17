@@ -24,6 +24,10 @@
     <string name="phone_login_confirm_btn">Telefon nömrəsi düzgündür</string>
     <string name="phone_login_edit_btn">Redaktə et</string>
     <string name="unknown_error">Bilinməyən xəta baş verdi</string>
+    <string name="error_network">İnternet bağlantınızı yoxlayın</string>
+    <string name="error_timeout">Bağlantı vaxtı bitdi. Yenidən cəhd edin</string>
+    <string name="error_auth_failed">Giriş xətası baş verdi. Məlumatları yoxlayın</string>
+    <string name="error_data_load">Məlumat yüklənərkən xəta baş verdi</string>
     <string name="link_google_title">Leobank-da telefon nömrənizi Google ilə əlaqələndirin</string>
     <string name="link_google_description">Bundan sonra telefon nömrənizi və SMS-i daxil etmədən Google vasitəsilə daxil ola biləcəksiniz</string>
     <string name="link_google_btn">İrəli</string>

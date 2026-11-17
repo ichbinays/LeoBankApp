@@ -14,45 +14,61 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.leobank.presentation.components.EdvContent
+import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.ui.theme.LeoBankTheme
 
 @Composable
 fun EdvScreen(
-    onStartClick: () -> Unit = {}
+    onStartClick: () -> Unit = {},
+    viewModel: EdvViewModel = hiltViewModel()
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .statusBarsPadding()
-    ) {
-        Spacer(modifier = Modifier.height(28.dp))
+    val uiState by viewModel.uiState.collectAsState()
 
-        Surface(
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp),
-            color = Color(0xFF242426)
+                .fillMaxSize()
+                .background(Color.Black)
+                .statusBarsPadding()
         ) {
-            Box(
+            Spacer(modifier = Modifier.height(28.dp))
+
+            Surface(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth()
+                    .weight(1f),
+                shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp),
+                color = Color(0xFF242426)
             ) {
-                EdvContent(
-                    modifier = Modifier.padding(bottom = 80.dp),
-                    onStartClick = onStartClick
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
+                    contentAlignment = Alignment.Center
+                ) {
+                    EdvContent(
+                        modifier = Modifier.padding(bottom = 80.dp),
+                        isLoading = uiState.isButtonLoading,
+                        onStartClick = {
+                            viewModel.onStartClick(onSuccess = onStartClick)
+                        }
+                    )
+                }
             }
         }
+
+        LeoLoadingOverlay(isLoading = uiState.isScreenLoading)
     }
 }
 
