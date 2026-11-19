@@ -51,9 +51,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.Timestamp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
 import java.util.Calendar
+import java.util.Date
 import com.example.leobank.R
 import com.example.leobank.presentation.components.HomeShimmerLoading
 import com.example.leobank.presentation.components.LeoLoadingOverlay
@@ -67,7 +71,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun HomeScreen(
-    homeViewModel: HomeViewModel = if (LocalInspectionMode.current) HomeViewModel(FirebaseFirestore.getInstance()) else hiltViewModel()
+    homeViewModel: HomeViewModel = hiltViewModel()
 ) {
     val pagerState = rememberPagerState(initialPage = 1, pageCount = { 2 })
     val collapse = remember { mutableFloatStateOf(0f) }
@@ -473,11 +477,11 @@ fun TransactionHistory(
 }
 
 @Composable
-fun formatDateTitle(timestamp: Timestamp?, fallbackDate: String = ""): String {
-    if (timestamp == null) {
+fun formatDateTitle(timestampMillis: Long?, fallbackDate: String = ""): String {
+    if (timestampMillis == null) {
         return if (fallbackDate.isNotEmpty() && fallbackDate != "BU GÜN") fallbackDate else stringResource(R.string.date_today)
     }
-    val date = timestamp.toDate()
+    val date = Date(timestampMillis)
     val now = Calendar.getInstance()
     val txCal = Calendar.getInstance().apply { time = date }
 

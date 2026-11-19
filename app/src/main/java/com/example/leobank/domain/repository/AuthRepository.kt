@@ -1,10 +1,10 @@
 package com.example.leobank.domain.repository
 
-import com.google.firebase.auth.AuthCredential
-import com.google.firebase.auth.FirebaseUser
+import com.example.leobank.domain.model.User
 
 interface AuthRepository {
-    suspend fun signInWithCredential(credential: AuthCredential): Result<FirebaseUser?>
-    fun getCurrentUser(): FirebaseUser?
+    suspend fun signInWithGoogleToken(idToken: String): Result<User?>
+    suspend fun getUserByPhone(phone: String): Result<User?>
+    fun getCurrentUser(): User?
     fun signOut()
 }

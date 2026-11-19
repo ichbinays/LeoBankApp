@@ -1,15 +1,15 @@
 package com.example.leobank.domain.model
 
-import androidx.compose.ui.graphics.Color
-
 data class Transaction(
-    val id: String,
-    val title: String,
-    val category: String,
-    val amount: Double,
+    val id: String = "",
+    val title: String = "",
+    val category: String = "",
+    val amount: Double = 0.0,
     val currency: String = "₼",
-    val date: String,
-    val isPromo: Boolean = false,
-    val iconRes: Int? = null,
-    val promoColor: Color? = null
+    val cardId: String = "",
+    val iconName: String = "",
+    val isIncome: Boolean = false,
+    val isDeclined: Boolean = false,
+    val timestampMillis: Long? = null,
+    val userId: String = ""
 )

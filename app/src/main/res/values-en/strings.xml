@@ -111,6 +111,7 @@
     <!-- PIN & Biometric -->
     <string name="pin_title">PIN code</string>
     <string name="pin_confirm_title">Confirm PIN code</string>
+    <string name="pin_unlock_title">Enter PIN code to open app</string>
     <string name="pin_forgot">Forgot PIN code?</string>
     <string name="pin_mismatch">PIN codes do not match</string>
     <string name="biometric_title">Allow «LeoBank» to use biometric authentication?</string>
@@ -170,4 +171,38 @@
     <string name="savings_interest_desc_1">Earn interest simply by keeping your money in your Leo card</string>
     <string name="savings_interest_desc_2">Interest rate for Black and Child cards: 5% per annum (for balances from 10₼ to 999.99₼) or 6% per annum (for balances of 1000₼ or more)</string>
     <string name="savings_interest_desc_3">For Leo Prime card — 7% per annum on the entire balance</string>
+
+    <!-- Savings Info / About Savings -->
+    <string name="savings_about_title">About Savings</string>
+    <string name="savings_about_topic_deposit">Deposit</string>
+    <string name="savings_about_topic_treasure">Treasure</string>
+    <string name="savings_about_topic_interest">Interest on card balance</string>
+
+    <string name="savings_detail_deposit_title">Deposits</string>
+    <string name="savings_detail_deposit_item1">Keep and grow your money securely with a Leobank deposit account. Opening a deposit account is more profitable and safer than keeping your money at home</string>
+    <string name="savings_detail_deposit_item2">Set deposit terms according to your goals. To get maximum benefit, choose the term, rate and method convenient for you for interest payment</string>
+    <string name="savings_detail_deposit_item3">Open a deposit account without even leaving your home! You can verify your identity via video call with a bank officer and deposit money from your card to your deposit account</string>
+    <string name="savings_detail_deposit_item4">We have also taken security measures. Your deposits are protected by the Azerbaijan Deposit Insurance Fund</string>
+
+    <string name="savings_detail_treasure_title">Treasures</string>
+    <string name="savings_detail_treasure_item1">Using your Leo card, you can save money for a new phone, long-awaited trip and other goals</string>
+    <string name="savings_detail_treasure_item2">In addition, you will earn interest on your savings: 6% per annum for Leo Black cardholders and 7% per annum for Prime cardholders. Interest is paid once a month to your Treasure balance</string>
+    <string name="savings_detail_treasure_item3">Set up convenient savings rules, for example: percentage of expenses, rounding up expenses or balance, regular payments</string>
+    <string name="savings_detail_treasure_item4">In addition to selected rules, add any amount to your Treasure at any time</string>
+    <string name="savings_detail_treasure_item5">Create one or multiple Treasures, set your goal and target amount</string>
+    <string name="savings_detail_treasure_item6">You can close the Treasure at any time. In this case, you will not lose accrued interest. Just press the "Break the piggy bank" button and the accumulated money together with interest will be immediately transferred to your card</string>
+
+    <string name="savings_detail_interest_title">Interest on personal balance</string>
+    <string name="savings_detail_interest_item1">Earn income on the balance of personal funds in your Leobank card! Simply keep money in your Leo card and earn rewards</string>
+    <string name="savings_detail_interest_item2">Interest is calculated daily on amounts over 10₼ and paid on the 1st of each month</string>
+    <string name="savings_detail_interest_black_header">For Leo Black and Child Card:</string>
+    <string name="savings_detail_interest_black_bullet1">From 10₼ to 999.99₼ — 5% per annum</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ and above — 6% per annum</string>
+    <string name="savings_detail_interest_black_bullet3">Minimum payout — 1₼</string>
+    <string name="savings_detail_interest_prime_header">For Leo Prime Card:</string>
+    <string name="savings_detail_interest_prime_bullet1">7% per annum — on the entire personal balance</string>
+    <string name="savings_detail_interest_prime_bullet2">Minimum payout — 0.05₼</string>
+    <string name="savings_detail_interest_tip">The more funds you keep on your card, the higher your income will be</string>
+    <string name="menu_logout">Log out</string>
+    <string name="home_no_transactions">No transactions yet</string>
 </resources>

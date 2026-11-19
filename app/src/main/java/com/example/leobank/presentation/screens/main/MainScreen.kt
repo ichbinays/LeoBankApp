@@ -17,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.example.leobank.presentation.navigation.LeoBottomNavigationBar
 import com.example.leobank.presentation.navigation.Screens
 import com.example.leobank.presentation.navigation.bottomNavItems
@@ -24,7 +25,9 @@ import com.example.leobank.presentation.screens.home.HomeScreen
 import com.example.leobank.presentation.screens.home.HomeViewModel
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    onLogout: () -> Unit = {}
+) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -41,6 +44,9 @@ fun MainScreen() {
         currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
     }?.route
 
+    val isSavingsSubScreen = currentDestination?.hasRoute(Screens.SavingsAboutScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.SavingsDetailScreen::class) == true
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -56,7 +62,24 @@ fun MainScreen() {
             }
             composable<Screens.SavingsScreen> {
                 com.example.leobank.presentation.screens.savings.SavingsScreen(
-                    onInfoClick = {}
+                    onInfoClick = {
+                        navController.navigate(Screens.SavingsAboutScreen)
+                    }
+                )
+            }
+            composable<Screens.SavingsAboutScreen> {
+                com.example.leobank.presentation.screens.savings.SavingsAboutScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onTopicClick = { topicId ->
+                        navController.navigate(Screens.SavingsDetailScreen(topicId = topicId))
+                    }
+                )
+            }
+            composable<Screens.SavingsDetailScreen> { backStackEntry ->
+                val detail = backStackEntry.toRoute<Screens.SavingsDetailScreen>()
+                com.example.leobank.presentation.screens.savings.SavingsDetailScreen(
+                    topicId = detail.topicId,
+                    onBackClick = { navController.popBackStack() }
                 )
             }
             composable<Screens.InvestScreen> {
@@ -74,6 +97,7 @@ fun MainScreen() {
                     },
                     onItemClick = { itemId ->
                         when (itemId) {
+                            "logout" -> onLogout()
                             "main_card" -> {
                                 navController.navigate(Screens.HomeScreen) {
                                     popUpTo(navController.graph.findStartDestination().id) {
@@ -107,7 +131,7 @@ fun MainScreen() {
             }
         }
 
-        if (!isCardDetailVisible) {
+        if (!isCardDetailVisible && !isSavingsSubScreen) {
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter)
             ) {

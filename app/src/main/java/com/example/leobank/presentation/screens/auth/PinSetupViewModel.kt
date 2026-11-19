@@ -4,6 +4,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.util.BiometricHelper
+import com.example.leobank.util.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,12 +15,41 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class PinSetupViewModel @Inject constructor() : ViewModel() {
+class PinSetupViewModel @Inject constructor(
+    private val sessionManager: SessionManager
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PinSetupUiState())
     val uiState: StateFlow<PinSetupUiState> = _uiState.asStateFlow()
 
-    fun onKeyClick(key: String) {
+    val isUnlockMode: Boolean = sessionManager.hasPin()
+    val isBiometricEnabled: Boolean = sessionManager.isBiometricEnabled()
+    val userProfileImage: String = sessionManager.getProfileImageUrl().ifEmpty {
+        if (sessionManager.getUserId() == "user_ays" || sessionManager.getUserPhone().contains("507523023")) {
+            "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
+        } else ""
+    }
+
+    fun triggerBiometricUnlock(activity: FragmentActivity, onNavigateHome: () -> Unit) {
+        if (isUnlockMode && BiometricHelper.isBiometricAvailable(activity)) {
+            BiometricHelper.showBiometricPrompt(
+                activity = activity,
+                title = activity.getString(com.example.leobank.R.string.biometric_title),
+                subtitle = activity.getString(com.example.leobank.R.string.biometric_desc),
+                negativeButtonText = activity.getString(com.example.leobank.R.string.biometric_skip),
+                onSuccess = {
+                    _uiState.update { it.copy(isLoading = true) }
+                    viewModelScope.launch {
+                        delay(50)
+                        onNavigateHome()
+                    }
+                },
+                onError = {}
+            )
+        }
+    }
+
+    fun onKeyClick(key: String, activity: FragmentActivity? = null, onNavigateHome: () -> Unit = {}) {
         if (_uiState.value.isLoading) return
         val current = _uiState.value.pinCode
         if (key == "back") {
@@ -31,22 +61,56 @@ class PinSetupViewModel @Inject constructor() : ViewModel() {
             _uiState.update { it.copy(pinCode = newCode, errorResId = null) }
 
             if (newCode.length == 4) {
-                handlePinEntered()
+                if (isUnlockMode) {
+                    handlePinUnlock(newCode, onNavigateHome)
+                } else {
+                    handlePinEntered(activity, onNavigateHome)
+                }
             }
         }
     }
 
-    private fun handlePinEntered() {
+    private fun handlePinUnlock(enteredPin: String, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
-            delay(150) // Ensure 4th paw print turns purple visibly before loading
+            delay(50)
             _uiState.update { it.copy(isLoading = true) }
-            delay(800) // Show Leobank Lottie loading animation
-            _uiState.update {
-                it.copy(
-                    isLoading = false,
-                    showBiometricConfirmation = true,
-                    errorResId = null
-                )
+            delay(100)
+
+            if (sessionManager.verifyPin(enteredPin)) {
+                _uiState.update { it.copy(isLoading = false) }
+                onNavigateHome()
+            } else {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        pinCode = "",
+                        errorResId = com.example.leobank.R.string.pin_mismatch
+                    )
+                }
+            }
+        }
+    }
+
+    private fun handlePinEntered(activity: FragmentActivity?, onNavigateHome: () -> Unit) {
+        viewModelScope.launch {
+            delay(50)
+            _uiState.update { it.copy(isLoading = true) }
+            delay(300)
+
+            sessionManager.savePin(_uiState.value.pinCode)
+
+            val isBiometricAvailable = activity != null && BiometricHelper.isBiometricAvailable(activity)
+            if (isBiometricAvailable) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        showBiometricConfirmation = true,
+                        errorResId = null
+                    )
+                }
+            } else {
+                _uiState.update { it.copy(isLoading = false) }
+                onNavigateHome()
             }
         }
     }
@@ -59,15 +123,23 @@ class PinSetupViewModel @Inject constructor() : ViewModel() {
         _uiState.update { it.copy(showBiometricConfirmation = false) }
 
         if (accepted && activity != null && BiometricHelper.isBiometricAvailable(activity)) {
+            sessionManager.setBiometricEnabled(true)
             BiometricHelper.showBiometricPrompt(
                 activity = activity,
                 title = activity.getString(com.example.leobank.R.string.biometric_title),
                 subtitle = activity.getString(com.example.leobank.R.string.biometric_desc),
                 negativeButtonText = activity.getString(com.example.leobank.R.string.biometric_skip),
-                onSuccess = { onNavigateHome() },
+                onSuccess = {
+                    _uiState.update { it.copy(isLoading = true) }
+                    viewModelScope.launch {
+                        delay(100)
+                        onNavigateHome()
+                    }
+                },
                 onError = { onNavigateHome() }
             )
         } else {
+            sessionManager.setBiometricEnabled(false)
             onNavigateHome()
         }
     }

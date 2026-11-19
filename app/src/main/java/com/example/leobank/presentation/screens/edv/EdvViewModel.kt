@@ -1,13 +1,17 @@
 package com.example.leobank.presentation.screens.edv
 
 import com.example.leobank.R
+import com.example.leobank.domain.usecase.edv.GetEdvUseCase
+import com.example.leobank.domain.usecase.edv.StartEdvUseCase
 import com.example.leobank.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import javax.inject.Inject
 
 @HiltViewModel
-class EdvViewModel @Inject constructor() : BaseViewModel<EdvUiState, Unit>(EdvUiState()) {
+class EdvViewModel @Inject constructor(
+    private val getEdvUseCase: GetEdvUseCase,
+    private val startEdvUseCase: StartEdvUseCase
+) : BaseViewModel<EdvUiState, Unit>(EdvUiState()) {
 
     init {
         loadScreenData()
@@ -16,13 +20,14 @@ class EdvViewModel @Inject constructor() : BaseViewModel<EdvUiState, Unit>(EdvUi
     fun loadScreenData() {
         executeSafe(
             call = {
-                delay(1200)
+                val result = getEdvUseCase()
+                result.getOrThrow()
             },
             onLoading = {
                 updateState { it.copy(isScreenLoading = true, errorResId = null) }
             },
-            onSuccess = {
-                updateState { it.copy(isScreenLoading = false) }
+            onSuccess = { edvInfo ->
+                updateState { it.copy(isScreenLoading = false, edvInfo = edvInfo) }
             },
             onError = { _, resId ->
                 updateState {
@@ -40,7 +45,8 @@ class EdvViewModel @Inject constructor() : BaseViewModel<EdvUiState, Unit>(EdvUi
 
         executeSafe(
             call = {
-                delay(2000)
+                val result = startEdvUseCase()
+                result.getOrThrow()
             },
             onLoading = {
                 updateState { it.copy(isButtonLoading = true) }

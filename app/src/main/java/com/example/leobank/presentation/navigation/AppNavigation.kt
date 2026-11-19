@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -15,15 +16,27 @@ import com.example.leobank.presentation.screens.auth.PinSetupScreen
 import com.example.leobank.presentation.screens.main.MainScreen
 import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
 import com.example.leobank.util.LocaleHelper
+import com.example.leobank.util.SessionManager
 
 @Composable
 fun LeoBankApp() {
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
 
+    val context = LocalContext.current
+    val sessionManager = remember(context) { SessionManager(context.applicationContext) }
+
+    val startDestination: Screens = remember(sessionManager) {
+        if (sessionManager.isLoggedIn()) {
+            Screens.PinSetupScreen
+        } else {
+            Screens.OnboardingScreen
+        }
+    }
+
     NavHost(
         navController = navController,
-        startDestination = Screens.OnboardingScreen
+        startDestination = startDestination
     ) {
         composable<Screens.OnboardingScreen> {
             OnboardingScreen(
@@ -76,7 +89,13 @@ fun LeoBankApp() {
         }
 
         composable<Screens.MainScreen> {
-            MainScreen()
+            MainScreen(
+                onLogout = {
+                    navController.navigate(Screens.PhoneLoginScreen) {
+                        popUpTo(Screens.MainScreen) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 
@@ -93,5 +112,3 @@ fun LeoBankApp() {
         )
     }
 }
-
-

@@ -111,6 +111,7 @@
     <!-- PIN & Biometric -->
     <string name="pin_title">PIN-код</string>
     <string name="pin_confirm_title">Повторите PIN-код</string>
+    <string name="pin_unlock_title">Введите PIN-код для входа в приложение</string>
     <string name="pin_forgot">Забыли PIN-код?</string>
     <string name="pin_mismatch">PIN-коды не совпадают</string>
     <string name="biometric_title">Разрешить приложению «LeoBank» использовать биометрическую аутентификацию?</string>
@@ -170,4 +171,38 @@
     <string name="savings_interest_desc_1">Просто храните деньги на карте Leo и получайте процент</string>
     <string name="savings_interest_desc_2">Процентная ставка для карт Black и Детской: 5% годовых (от 10₼ до 999.99₼) или 6% годовых (от 1000₼ и выше)</string>
     <string name="savings_interest_desc_3">Для карты Leo Prime — 7% годовых на весь остаток</string>
+
+    <!-- Savings Info / О накоплениях -->
+    <string name="savings_about_title">О накоплениях</string>
+    <string name="savings_about_topic_deposit">Депозит</string>
+    <string name="savings_about_topic_treasure">Копилка</string>
+    <string name="savings_about_topic_interest">Процент на остаток карты</string>
+
+    <string name="savings_detail_deposit_title">Депозиты</string>
+    <string name="savings_detail_deposit_item1">Надежно храните и приумножайте свои деньги с депозитом Leobank. Открыть депозит выгоднее и безопаснее, чем хранить деньги дома</string>
+    <string name="savings_detail_deposit_item2">Настраивайте условия депозита под свои цели. Для получения максимальной выгоды выбирайте срок, ставку и удобный способ выплаты процентов</string>
+    <string name="savings_detail_deposit_item3">Откройте депозит, даже не выходя из дома! Вы сможете подтвердить личность по видеосвязи с сотрудником банка и перевести деньги с карты на депозит</string>
+    <string name="savings_detail_deposit_item4">Мы позаботились и о безопасности. Ваши вклады защищены Азербайджанским Фондом Страхования Вкладов</string>
+
+    <string name="savings_detail_treasure_title">Копилки</string>
+    <string name="savings_detail_treasure_item1">Используя карту Leo, вы можете копить деньги на новый телефон, долгожданное путешествие и другие цели</string>
+    <string name="savings_detail_treasure_item2">Кроме того, вы будете получать процент на свои накопления: 6% годовых для владельцев карт Leo Black и 7% годовых для владельцев карт Prime. Проценты выплачиваются раз в месяц на ваш баланс Копилки</string>
+    <string name="savings_detail_treasure_item3">Настройте удобные правила накопления, например: процент от трат, округление трат или остатка, регулярные платежи</string>
+    <string name="savings_detail_treasure_item4">Помимо выбранных правил, добавляйте любую сумму в Копилку в любое время</string>
+    <string name="savings_detail_treasure_item5">Создайте одну или несколько Копилок, укажите свою цель и целевую сумму</string>
+    <string name="savings_detail_treasure_item6">Вы можете закрыть Копилку в любое время. При этом вы не потеряете начисленные проценты. Просто нажмите кнопку "Разбить копилку", и накопленные деньги вместе с процентами мгновенно переведутся на вашу карту</string>
+
+    <string name="savings_detail_interest_title">Процент на остаток личных средств</string>
+    <string name="savings_detail_interest_item1">Получайте доход на остаток личных средств на вашей карте Leobank! Просто храните деньги на карте Leo и получайте вознаграждения</string>
+    <string name="savings_detail_interest_item2">Проценты начисляются ежедневно на суммы свыше 10₼ и выплачиваются 1-го числа каждого месяца</string>
+    <string name="savings_detail_interest_black_header">Для карт Leo Black и Детской:</string>
+    <string name="savings_detail_interest_black_bullet1">От 10₼ до 999.99₼ — 5% годовых</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ и выше — 6% годовых</string>
+    <string name="savings_detail_interest_black_bullet3">Минимальная выплата — 1₼</string>
+    <string name="savings_detail_interest_prime_header">Для карты Leo Prime:</string>
+    <string name="savings_detail_interest_prime_bullet1">7% годовых — на весь остаток личных средств</string>
+    <string name="savings_detail_interest_prime_bullet2">Минимальная выплата — 0.05₼</string>
+    <string name="savings_detail_interest_tip">Чем больше средств вы храните на карте, тем выше ваш доход</string>
+    <string name="menu_logout">Выйти</string>
+    <string name="home_no_transactions">Пока нет транзакций</string>
 </resources>

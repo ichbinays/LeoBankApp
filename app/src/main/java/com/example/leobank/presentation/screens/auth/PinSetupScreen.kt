@@ -13,6 +13,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -29,7 +31,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import coil.compose.AsyncImage
 import com.example.leobank.R
 import com.example.leobank.presentation.components.LeoKeypad
 import com.example.leobank.presentation.components.LeoLoadingOverlay
@@ -43,15 +46,28 @@ import com.example.leobank.ui.theme.LeoBankTheme
 fun PinSetupScreen(
     onNavigateHome: () -> Unit,
     onSupportClick: () -> Unit,
-    viewModel: PinSetupViewModel = hiltViewModel()
+    viewModel: PinSetupViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
+        checkNotNull(LocalViewModelStoreOwner.current) {
+                "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+            },
+        null
+    )
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val activity = context as? FragmentActivity
 
+    LaunchedEffect(Unit) {
+        if (viewModel.isUnlockMode && activity != null && viewModel.isBiometricEnabled) {
+            viewModel.triggerBiometricUnlock(activity, onNavigateHome)
+        }
+    }
+
     PinSetupContent(
         uiState = uiState,
-        onKeyClick = { key -> viewModel.onKeyClick(key) },
+        isUnlockMode = viewModel.isUnlockMode,
+        userProfileImage = viewModel.userProfileImage,
+        onKeyClick = { key -> viewModel.onKeyClick(key, activity, onNavigateHome) },
         onDismissError = { viewModel.dismissError() },
         onBiometricChoice = { accepted ->
             viewModel.onBiometricConfirmationChoice(accepted, activity, onNavigateHome)
@@ -63,6 +79,8 @@ fun PinSetupScreen(
 @Composable
 fun PinSetupContent(
     uiState: PinSetupUiState,
+    isUnlockMode: Boolean = false,
+    userProfileImage: String = "",
     onKeyClick: (String) -> Unit,
     onDismissError: () -> Unit,
     onBiometricChoice: (Boolean) -> Unit,
@@ -105,21 +123,33 @@ fun PinSetupContent(
                         .background(Color(0xFF242424)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Person,
-                        contentDescription = null,
-                        tint = Color(0xFF666666),
-                        modifier = Modifier.size(44.dp)
-                    )
+                    if (userProfileImage.isNotEmpty()) {
+                        AsyncImage(
+                            model = userProfileImage,
+                            contentDescription = "Profile",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = null,
+                            tint = Color(0xFF666666),
+                            modifier = Modifier.size(44.dp)
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(48.dp))
 
                 Text(
-                    text = stringResource(R.string.pin_title),
+                    text = if (isUnlockMode) stringResource(R.string.pin_unlock_title) else stringResource(R.string.pin_title),
                     color = DarkTextSecondary,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
+                    textAlign = TextAlign.Center
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))

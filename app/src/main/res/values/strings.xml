@@ -43,6 +43,7 @@
     <string name="support_facebook">Facebook</string>
     <string name="support_viber">Viber</string>
     <string name="support_language_label">Dil</string>
+    <string name="support_language_current">Azərbaycan dili</string>
 
     <string name="about_bank_title">Bank haqqında</string>
     <string name="about_bank_description">Leobank – Azərbaycanın ilk rəqəmsal bankıdır. Biz bütün bank prosedurlarını sadələşdirib, əlverişli bir tətbiqi və sərfəli kredit kartını yaratdıq</string>
@@ -110,6 +111,7 @@
     <!-- PIN & Biometric -->
     <string name="pin_title">PIN kod</string>
     <string name="pin_confirm_title">PIN kodu təkrarlayın</string>
+    <string name="pin_unlock_title">Tətbiqə daxil olmaq üçün PIN kodu daxil edin</string>
     <string name="pin_forgot">PIN kodu unutmusunuz?</string>
     <string name="pin_mismatch">PIN kodlar üst-üstə düşmür</string>
     <string name="biometric_title">«LeoBank» tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
@@ -169,4 +171,38 @@
     <string name="savings_interest_desc_1">Sadəcə pulunuzu Leo kartında saxlasanız, faiz qazanırsınız</string>
     <string name="savings_interest_desc_2">Qara və Uşaq kartları üçün faiz dərəcəsi: illik 5% (10₼-dan 999.99₼-a qədər balanslar üçün) və ya illik 6% (1000₼ və daha çox balanslar üçün)</string>
     <string name="savings_interest_desc_3">Leo Prime kartı üçün — bütün balans üzrə illik 7%</string>
+
+    <!-- Savings Info / Pul yığmaq haqqında -->
+    <string name="savings_about_title">Pul yığmaq haqqında</string>
+    <string name="savings_about_topic_deposit">Depozit</string>
+    <string name="savings_about_topic_treasure">Xəzinə</string>
+    <string name="savings_about_topic_interest">Kart qalığı üzrə faiz</string>
+
+    <string name="savings_detail_deposit_title">Depozitlər</string>
+    <string name="savings_detail_deposit_item1">Leobank depozit hesabı ilə pulunuzu etibarlı şəkildə saxlayın və artırın. Depozit hesabı açmaq pulunuzu evdə saxlamaqdan daha sərfəli və təhlükəsizdir</string>
+    <string name="savings_detail_deposit_item2">Depozit şərtlərini məqsədlərinizə uyğun şəkildə təyin edin. Maksimum mənfəət əldə etmək üçün faiz ödənişinin müddətini, dərəcəsini və sizə rahat üsulu seçin</string>
+    <string name="savings_detail_deposit_item3">Evinizi belə tərk etmədən depozit hesabı açın! Siz bank işçisi ilə video zəng vasitəsilə kimliyinizi təsdiq edə və kartınızdan depozit hesabınıza pul yatıra biləcəksiniz</string>
+    <string name="savings_detail_deposit_item4">Biz təhlükəsizlik tədbirləri də görmüşük. Əmanətləriniz Azərbaycan Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+
+    <string name="savings_detail_treasure_title">Xəzinələr</string>
+    <string name="savings_detail_treasure_item1">Leo kartdan istifadə edərək yeni telefon, çoxdan gözlənilən səyahət və digər məqsədlər üçün pul yığa bilərsiniz</string>
+    <string name="savings_detail_treasure_item2">Bundan əlavə, siz əmanətlərinizə faiz qazanacaqsınız: Leo qara kart sahibləri illik 6%, Prime kart sahibləri isə illik 7%. Faizlər ayda bir dəfə Xəzinə balansınıza ödənilir</string>
+    <string name="savings_detail_treasure_item3">Rahat yığım qaydalarını təyin edin, məsələn: xərclərdən faiz, xərc və ya qalığın yuvarlaqlaşdırılması, müntəzam ödənişlər</string>
+    <string name="savings_detail_treasure_item4">Seçilmiş qaydalardan əlavə, istənilən vaxt istənilən məbləği Xəzinəyə əlavə edin</string>
+    <string name="savings_detail_treasure_item5">Bir və ya bir neçə Xəzinə yaradın, məqsədinizi və hədəf məbləği təyin edin</string>
+    <string name="savings_detail_treasure_item6">İstənilən vaxt Xəzinəni bağlaya bilərsiniz. Bu halda, siz hesablanmış faizləri itirməyəcəksiniz. Sadəcə "Xəzinəni sındır" düyməsinə basın və yığılmış pullar faizləri ilə birgə dərhal kartınıza köçürüləcək</string>
+
+    <string name="savings_detail_interest_title">Şəxsi vəsait qalığına faiz</string>
+    <string name="savings_detail_interest_item1">Leobank kartınızdakı şəxsi vəsait qalığı üzrə gəlir əldə edin! Sadəcə Leo kartınızda pul saxlayın və mükafatlar qazanın</string>
+    <string name="savings_detail_interest_item2">Faizlər 10₼-dan çox məbləğlərə gündəlik hesablanır və hər ayın 1-də ödənilir</string>
+    <string name="savings_detail_interest_black_header">Leo Black və Uşaq Kartı üçün:</string>
+    <string name="savings_detail_interest_black_bullet1">10₼-dan 999.99₼-a qədər — illik 5%</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ və yuxarı — illik 6%</string>
+    <string name="savings_detail_interest_black_bullet3">Minimum ödəniş — 1₼</string>
+    <string name="savings_detail_interest_prime_header">Leo Prime Kartı üçün:</string>
+    <string name="savings_detail_interest_prime_bullet1">İllik 7% — bütün şəxsi vəsait qalığına</string>
+    <string name="savings_detail_interest_prime_bullet2">Minimum ödəniş — 0.05₼</string>
+    <string name="savings_detail_interest_tip">Kartınızda nə qədər çox vəsait saxlasanız, gəliriniz bir o qədər yüksək olur</string>
+    <string name="menu_logout">Çıxış</string>
+    <string name="home_no_transactions">Hələ ki heç bir əməliyyat yoxdur</string>
 </resources>

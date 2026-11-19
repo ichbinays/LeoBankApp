@@ -9,8 +9,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.leobank.R
 import com.example.leobank.data.auth.GoogleAuthClient
 import com.example.leobank.domain.repository.AuthRepository
+import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.PhoneNumberFormatter
+import com.example.leobank.util.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,10 +21,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class PhoneLoginViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    private val googleSignInUseCase: GoogleSignInUseCase,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
@@ -60,7 +65,7 @@ class PhoneLoginViewModel @Inject constructor(
         if (_uiState.value.isLoading) return
         _uiState.update { it.copy(isSmsLoading = true, showConfirmationSheet = false) }
         viewModelScope.launch {
-            delay(1000)
+            delay(1000.milliseconds)
             _uiState.update { it.copy(isSmsLoading = false, isCodeSent = true, otpTimer = 60) }
             startOtpTimer()
         }
@@ -69,7 +74,7 @@ class PhoneLoginViewModel @Inject constructor(
     private fun startOtpTimer() {
         viewModelScope.launch {
             while (_uiState.value.otpTimer > 0) {
-                delay(1000)
+                delay(1000.milliseconds)
                 _uiState.update { it.copy(otpTimer = it.otpTimer - 1) }
             }
         }
@@ -111,7 +116,26 @@ class PhoneLoginViewModel @Inject constructor(
                     if (newCode.length == 4) {
                         viewModelScope.launch {
                             _uiState.update { it.copy(otpCode = newCode, isSmsLoading = true) }
-                            delay(2000) // Simulation of processing/spinning
+
+                            val formattedPhone = _uiState.value.phoneNumber
+                            val digitsOnly = formattedPhone.filter { it.isDigit() }
+
+                            if (digitsOnly.contains("507523023")) {
+                                sessionManager.saveUserSession(
+                                    userId = "user_1",
+                                    phoneNumber = "+994507523023",
+                                    userName = "Ays",
+                                    profileImageUrl = "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
+                                )
+                            } else {
+                                sessionManager.saveUserSession(
+                                    userId = "user_2",
+                                    phoneNumber = formattedPhone,
+                                    userName = "User 2",
+                                    profileImageUrl = ""
+                                )
+                            }
+
                             _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
                         }
                         state.copy(otpCode = newCode)
@@ -134,10 +158,26 @@ class PhoneLoginViewModel @Inject constructor(
             val result = googleAuthClient.signIn()
             
             result.fold(
-                onSuccess = { credential ->
-                    val authResult = authRepository.signInWithCredential(credential)
+                onSuccess = { idToken ->
+                    val authResult = googleSignInUseCase(idToken)
                     authResult.fold(
-                        onSuccess = {
+                        onSuccess = { user ->
+                            val isUser1 = (user?.email?.contains("aysunagazad") == true) || (user?.uid?.contains("ays") == true)
+                            if (isUser1) {
+                                sessionManager.saveUserSession(
+                                    userId = "user_1",
+                                    phoneNumber = "+994507523023",
+                                    userName = user.displayName ?: "Ays",
+                                    profileImageUrl = "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
+                                )
+                            } else {
+                                sessionManager.saveUserSession(
+                                    userId = "user_2",
+                                    phoneNumber = "+994500000000",
+                                    userName = user?.displayName ?: "User 2",
+                                    profileImageUrl = user?.photoUrl ?: ""
+                                )
+                            }
                             _uiState.update { it.copy(isGoogleLoading = false, showLinkGoogleScreen = true) }
                         },
                         onFailure = {

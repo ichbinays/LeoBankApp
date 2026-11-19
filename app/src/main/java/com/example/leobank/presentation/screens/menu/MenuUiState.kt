@@ -1,11 +1,12 @@
 package com.example.leobank.presentation.screens.menu
 
-import com.example.leobank.data.model.CardEntity
+import com.example.leobank.domain.model.CardInfo
 import java.util.Locale
 
 data class MenuUiState(
     val isLoading: Boolean = false,
-    val card: CardEntity = CardEntity(),
+    val card: CardInfo = CardInfo(),
+    val profileImageUrl: String = "",
     val errorResId: Int? = null
 ) {
     val mainBalanceFormatted: String

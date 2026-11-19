@@ -1,13 +1,12 @@
 package com.example.leobank.presentation.screens.home
 
-import com.example.leobank.data.model.CardEntity
-import com.example.leobank.data.model.TransactionEntity
-import com.google.firebase.Timestamp
+import com.example.leobank.domain.model.CardInfo
+import com.example.leobank.domain.model.Transaction
 
 data class DateGroupData(
     val date: String,
-    val latestTimestamp: Timestamp? = null,
-    val transactions: List<TransactionEntity> = emptyList(),
+    val latestTimestamp: Long? = null,
+    val transactions: List<Transaction> = emptyList(),
     val totalAmount: String? = null
 )
 
@@ -17,7 +16,7 @@ data class HomeUiState(
     val integerPart: String = "0",
     val fractionalPart: String = ".00",
     val currency: String = "₼",
-    val card: CardEntity = CardEntity(),
+    val card: CardInfo = CardInfo(),
     val groupedTransactions: List<DateGroupData> = emptyList(),
     val errorResId: Int? = null
 )

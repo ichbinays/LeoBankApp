@@ -2,27 +2,27 @@ package com.example.leobank.presentation.screens.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.leobank.data.model.CardEntity
-import com.example.leobank.data.model.TransactionEntity
-import com.example.leobank.util.Resource
-import com.example.leobank.util.safeApiCall
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.FirebaseFirestore
+import com.example.leobank.domain.model.CardInfo
+import com.example.leobank.domain.model.Transaction
+import com.example.leobank.domain.usecase.bank.GetCardUseCase
+import com.example.leobank.domain.usecase.bank.GetTransactionsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val firestore: FirebaseFirestore
+    private val getCardUseCase: GetCardUseCase,
+    private val getTransactionsUseCase: GetTransactionsUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -32,7 +32,7 @@ class HomeViewModel @Inject constructor(
     val isCardDetailVisible: StateFlow<Boolean> = _isCardDetailVisible.asStateFlow()
 
     init {
-        fetchFirebaseData()
+        fetchHomeData()
     }
 
     fun setCardDetailVisible(visible: Boolean) {
@@ -40,39 +40,34 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(isCardDetailVisible = visible) }
     }
 
-    fun fetchFirebaseData() {
+    fun fetchHomeData() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorResId = null) }
 
-            val cardsResult = safeApiCall {
-                val cardsSnapshot = firestore.collection("cards").get().await()
-                cardsSnapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }
-            }
+            val cardDeferred = async { getCardUseCase() }
+            val txDeferred = async { getTransactionsUseCase() }
 
-            val txResult = safeApiCall {
-                val txSnapshot = firestore.collection("transactions").get().await()
-                txSnapshot.documents.mapNotNull { it.toObject(TransactionEntity::class.java) }
-                    .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
-            }
+            val cardResult = cardDeferred.await()
+            val txResult = txDeferred.await()
 
-            if (cardsResult is Resource.Success && txResult is Resource.Success) {
-                val currentCard = cardsResult.data.firstOrNull() ?: CardEntity()
-                val rawTransactions = txResult.data
+            if (cardResult.isSuccess && txResult.isSuccess) {
+                val currentCard = cardResult.getOrDefault(CardInfo())
+                val rawTransactions = txResult.getOrDefault(emptyList())
 
                 val groupedList = rawTransactions
-                    .groupBy { formatGroupKey(it.timestamp) }
+                    .groupBy { formatGroupKey(it.timestampMillis) }
                     .map { (_, list) ->
                         val firstTx = list.firstOrNull()
                         val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.sumOf { it.amount }
                         val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
                         DateGroupData(
-                            date = formatTimestamp(firstTx?.timestamp),
-                            latestTimestamp = firstTx?.timestamp,
+                            date = formatTimestamp(firstTx?.timestampMillis),
+                            latestTimestamp = firstTx?.timestampMillis,
                             transactions = list,
                             totalAmount = totalStr
                         )
                     }
-                    .sortedByDescending { it.latestTimestamp?.toDate()?.time ?: 0L }
+                    .sortedByDescending { it.latestTimestamp ?: 0L }
 
                 val fullBalance = currentCard.balance
                 val balanceStr = String.format(Locale.US, "%.2f", fullBalance)
@@ -91,29 +86,26 @@ class HomeViewModel @Inject constructor(
                     )
                 }
             } else {
-                val errorResId = (cardsResult as? Resource.Error)?.messageResId
-                    ?: (txResult as? Resource.Error)?.messageResId
-                    ?: com.example.leobank.R.string.error_data_load
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorResId = errorResId
+                        errorResId = com.example.leobank.R.string.error_data_load
                     )
                 }
             }
         }
     }
 
-    private fun formatGroupKey(timestamp: Timestamp?): String {
-        if (timestamp == null) return "today"
-        val date = timestamp.toDate()
+    private fun formatGroupKey(timestampMillis: Long?): String {
+        if (timestampMillis == null) return "today"
+        val date = Date(timestampMillis)
         val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         return sdf.format(date)
     }
 
-    private fun formatTimestamp(timestamp: Timestamp?): String {
-        if (timestamp == null) return "BU GÜN"
-        val date = timestamp.toDate()
+    private fun formatTimestamp(timestampMillis: Long?): String {
+        if (timestampMillis == null) return "BU GÜN"
+        val date = Date(timestampMillis)
 
         val now = Calendar.getInstance()
         val txCal = Calendar.getInstance().apply { time = date }

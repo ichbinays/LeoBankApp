@@ -1,13 +1,15 @@
 package com.example.leobank.presentation.screens.savings
 
 import com.example.leobank.R
+import com.example.leobank.domain.usecase.savings.GetSavingsUseCase
 import com.example.leobank.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import javax.inject.Inject
 
 @HiltViewModel
-class SavingsViewModel @Inject constructor() : BaseViewModel<SavingsUiState, Unit>(SavingsUiState()) {
+class SavingsViewModel @Inject constructor(
+    private val getSavingsUseCase: GetSavingsUseCase
+) : BaseViewModel<SavingsUiState, Unit>(SavingsUiState()) {
 
     init {
         loadScreenData()
@@ -16,13 +18,14 @@ class SavingsViewModel @Inject constructor() : BaseViewModel<SavingsUiState, Uni
     fun loadScreenData() {
         executeSafe(
             call = {
-                delay(1200)
+                val result = getSavingsUseCase()
+                result.getOrThrow()
             },
             onLoading = {
                 updateState { it.copy(isScreenLoading = true, errorResId = null) }
             },
-            onSuccess = {
-                updateState { it.copy(isScreenLoading = false) }
+            onSuccess = { savingsInfo ->
+                updateState { it.copy(isScreenLoading = false, savingsInfo = savingsInfo) }
             },
             onError = { _, resId ->
                 updateState {

@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.HorizontalDivider
@@ -36,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.leobank.R
 import com.example.leobank.ui.theme.LeoBankTheme
-import com.google.firebase.firestore.FirebaseFirestore
 
 private data class MenuSettingItemData(
     val id: String,
@@ -107,6 +107,12 @@ private val menuSettingsItems = listOf(
         icon = Icons.Default.Shield,
         iconTint = Color(0xFFD97706),
         titleRes = R.string.menu_credit_settings
+    ),
+    MenuSettingItemData(
+        id = "logout",
+        icon = Icons.AutoMirrored.Filled.ExitToApp,
+        iconTint = Color(0xFFEF4444),
+        titleRes = R.string.menu_logout
     )
 )
 
@@ -114,7 +120,7 @@ private val menuSettingsItems = listOf(
 fun MenuScreen(
     onSupportClick: () -> Unit = {},
     onItemClick: (String) -> Unit = {},
-    menuViewModel: MenuViewModel = if (LocalInspectionMode.current) MenuViewModel(FirebaseFirestore.getInstance()) else hiltViewModel()
+    menuViewModel: MenuViewModel = hiltViewModel()
 ) {
     val scrollState = rememberScrollState()
     val uiState by menuViewModel.uiState.collectAsState()
@@ -328,10 +334,12 @@ fun MenuScreen(
             ) {
                 menuSettingsItems.forEach { item ->
                     MenuSettingsItem(
+                        id = item.id,
                         icon = item.icon,
                         iconTint = item.iconTint,
                         title = stringResource(item.titleRes),
                         subtitle = item.subtitleRes?.let { stringResource(it) },
+                        profileImageUrl = uiState.profileImageUrl,
                         onClick = {
                             if (item.id == "support") {
                                 onSupportClick()
@@ -504,11 +512,13 @@ private fun MenuFeatureItem(
 
 @Composable
 private fun MenuSettingsItem(
+    id: String,
     icon: ImageVector,
     iconTint: Color,
     title: String,
     onClick: () -> Unit,
-    subtitle: String? = null
+    subtitle: String? = null,
+    profileImageUrl: String? = null
 ) {
     Row(
         modifier = Modifier
@@ -521,12 +531,23 @@ private fun MenuSettingsItem(
             modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = iconTint,
-                modifier = Modifier.size(24.dp)
-            )
+            if (id == "profile" && !profileImageUrl.isNullOrEmpty()) {
+                coil.compose.AsyncImage(
+                    model = profileImageUrl,
+                    contentDescription = title,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(CircleShape)
+                )
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = iconTint,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
 
         Spacer(modifier = Modifier.width(16.dp))
