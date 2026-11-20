@@ -114,7 +114,7 @@
     <string name="pin_unlock_title">Tətbiqə daxil olmaq üçün PIN kodu daxil edin</string>
     <string name="pin_forgot">PIN kodu unutmusunuz?</string>
     <string name="pin_mismatch">PIN kodlar üst-üstə düşmür</string>
-    <string name="biometric_title">«LeoBank» tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
+    <string name="biometric_title">LeoBank tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
     <string name="biometric_desc">Tətbiqə daha sürətli və təhlükəsiz daxil olmaq üçün biometrik məlumatlarınızdan istifadə olunacaq.</string>
     <string name="biometric_allow">İcazə ver</string>
     <string name="biometric_skip">İmtina et</string>
@@ -205,4 +205,20 @@
     <string name="savings_detail_interest_tip">Kartınızda nə qədər çox vəsait saxlasanız, gəliriniz bir o qədər yüksək olur</string>
     <string name="menu_logout">Çıxış</string>
     <string name="home_no_transactions">Hələ ki heç bir əməliyyat yoxdur</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Profil və ayarlar</string>
+    <string name="profile_edit_btn">Düzəliş et</string>
+    <string name="profile_label_name">Sizə necə müraciət edək?</string>
+    <string name="profile_label_phone">Telefon</string>
+    <string name="profile_label_email">E-poçt</string>
+    <string name="profile_setting_google">Google vasitəsilə giriş</string>
+    <string name="profile_setting_biometric">Biometrik məlumatlarla giriş</string>
+    <string name="profile_setting_contacts">Digər istifadəçilərin əlaqələr kitabçasında göstər</string>
+    <string name="profile_setting_language">Dil</string>
+    <string name="profile_setting_mode">Tətbiqin rejimi</string>
+    <string name="profile_mode_default">Defolt</string>
+    <string name="profile_logout">Çıxış</string>
+    <string name="profile_photo_camera">Şəkil çəkmək</string>
+    <string name="profile_photo_gallery">Qalereyadan yükləmək</string>
 </resources>

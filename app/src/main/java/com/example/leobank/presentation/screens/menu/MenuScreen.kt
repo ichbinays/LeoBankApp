@@ -1,5 +1,6 @@
 package com.example.leobank.presentation.screens.menu
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,7 +27,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -107,12 +110,6 @@ private val menuSettingsItems = listOf(
         icon = Icons.Default.Shield,
         iconTint = Color(0xFFD97706),
         titleRes = R.string.menu_credit_settings
-    ),
-    MenuSettingItemData(
-        id = "logout",
-        icon = Icons.AutoMirrored.Filled.ExitToApp,
-        iconTint = Color(0xFFEF4444),
-        titleRes = R.string.menu_logout
     )
 )
 
@@ -531,11 +528,14 @@ private fun MenuSettingsItem(
             modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            if (id == "profile" && !profileImageUrl.isNullOrEmpty()) {
+            if (id == "profile") {
+                val photoModel: Any = if (!profileImageUrl.isNullOrEmpty()) profileImageUrl else R.drawable.ic_lion
                 coil.compose.AsyncImage(
-                    model = profileImageUrl,
+                    model = photoModel,
+                    placeholder = painterResource(id = R.drawable.ic_lion),
+                    error = painterResource(id = R.drawable.ic_lion),
                     contentDescription = title,
-                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)

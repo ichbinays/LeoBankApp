@@ -18,7 +18,6 @@ class LeoBankApplication : Application() {
                 .build()
             FirebaseFirestore.getInstance().firestoreSettings = settings
         } catch (e: Exception) {
-            // Settings already initialized
         }
     }
 }

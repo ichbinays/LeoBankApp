@@ -37,6 +37,5 @@ fun LeoCard(
             modifier = Modifier.align(Alignment.TopEnd)
         )
         
-        // Add more card details if needed
     }
 }

@@ -47,11 +47,6 @@ fun calculateCardMargin(
     detailMargin: Dp = 23.dp
 ): Dp = lerp(restMargin, detailMargin, progress)
 
-/**
- * Leobank CVV Sticker Fall Animation:
- * Background layer displays white CVV text (matching expiry date font & style).
- * Foreground layer displays emoji sticker pill (😎👽) that falls down like a sticker when tapped.
- */
 @Composable
 fun CvvRevealAnimation(
     isRevealed: Boolean,

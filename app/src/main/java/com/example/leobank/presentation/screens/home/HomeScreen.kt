@@ -399,6 +399,8 @@ fun DashboardBottomSheet(
                 ) {
                     HomeShimmerLoading()
                 }
+            } else if (transactionsByDate.isEmpty()) {
+                EmptyTransactionView()
             } else {
                 TransactionHistory(lazyListState = lazyListState, transactionsByDate = transactionsByDate)
             }
@@ -473,6 +475,37 @@ fun TransactionHistory(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun EmptyTransactionView() {
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.payment))
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = LottieConstants.IterateForever
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 60.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top
+    ) {
+        LottieAnimation(
+            composition = composition,
+            progress = { progress },
+            modifier = Modifier.size(180.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.home_no_transactions),
+            color = DarkTextSecondary,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center
+        )
     }
 }
 

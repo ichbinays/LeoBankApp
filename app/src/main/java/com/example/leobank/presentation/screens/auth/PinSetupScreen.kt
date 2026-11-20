@@ -1,12 +1,12 @@
 package com.example.leobank.presentation.screens.auth
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,10 +25,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
@@ -40,7 +41,7 @@ import com.example.leobank.presentation.components.SupportButton
 import com.example.leobank.ui.theme.DarkBackground
 import com.example.leobank.ui.theme.DarkSurface
 import com.example.leobank.ui.theme.DarkTextSecondary
-import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.util.SessionManager
 
 @Composable
 fun PinSetupScreen(
@@ -56,6 +57,8 @@ fun PinSetupScreen(
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val activity = context as? FragmentActivity
+    val sessionManager = remember(context) { SessionManager(context.applicationContext) }
+    val profileImageUri = remember(sessionManager) { sessionManager.getProfileImageUri() }
 
     LaunchedEffect(Unit) {
         if (viewModel.isUnlockMode && activity != null && viewModel.isBiometricEnabled) {
@@ -66,7 +69,7 @@ fun PinSetupScreen(
     PinSetupContent(
         uiState = uiState,
         isUnlockMode = viewModel.isUnlockMode,
-        userProfileImage = viewModel.userProfileImage,
+        userProfileImage = viewModel.userProfileImage.ifEmpty { profileImageUri },
         onKeyClick = { key -> viewModel.onKeyClick(key, activity, onNavigateHome) },
         onDismissError = { viewModel.dismissError() },
         onBiometricChoice = { accepted ->
@@ -94,7 +97,6 @@ fun PinSetupContent(
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        // Support Button Top Right
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -123,23 +125,17 @@ fun PinSetupContent(
                         .background(Color(0xFF242424)),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (userProfileImage.isNotEmpty()) {
-                        AsyncImage(
-                            model = userProfileImage,
-                            contentDescription = "Profile",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .clip(CircleShape)
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = null,
-                            tint = Color(0xFF666666),
-                            modifier = Modifier.size(44.dp)
-                        )
-                    }
+                    val photoModel: Any = if (userProfileImage.isNotEmpty()) userProfileImage else R.drawable.ic_lion
+                    AsyncImage(
+                        model = photoModel,
+                        placeholder = painterResource(id = R.drawable.ic_lion),
+                        error = painterResource(id = R.drawable.ic_lion),
+                        contentDescription = "Profile",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(48.dp))
@@ -266,50 +262,5 @@ fun PinSetupContent(
         }
 
         LeoLoadingOverlay(isLoading = uiState.isLoading)
-    }
-}
-
-@Preview(name = "PIN Setup - Initial Empty State", showBackground = true)
-@Composable
-fun PinSetupPreviewEmpty() {
-    LeoBankTheme {
-        PinSetupContent(
-            uiState = PinSetupUiState(pinCode = ""),
-            onKeyClick = {},
-            onDismissError = {},
-            onBiometricChoice = {},
-            onSupportClick = {}
-        )
-    }
-}
-
-@Preview(name = "PIN Setup - Entered Digits State", showBackground = true)
-@Composable
-fun PinSetupPreviewEntered() {
-    LeoBankTheme {
-        PinSetupContent(
-            uiState = PinSetupUiState(pinCode = "12"),
-            onKeyClick = {},
-            onDismissError = {},
-            onBiometricChoice = {},
-            onSupportClick = {}
-        )
-    }
-}
-
-@Preview(name = "PIN Setup - Biometric Dialog State", showBackground = true)
-@Composable
-fun PinSetupPreviewBiometric() {
-    LeoBankTheme {
-        PinSetupContent(
-            uiState = PinSetupUiState(
-                pinCode = "1234",
-                showBiometricConfirmation = true
-            ),
-            onKeyClick = {},
-            onDismissError = {},
-            onBiometricChoice = {},
-            onSupportClick = {}
-        )
     }
 }

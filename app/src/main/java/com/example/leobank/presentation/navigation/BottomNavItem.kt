@@ -12,7 +12,7 @@ import com.example.leobank.R
 sealed class BottomNavItem(
     val route: Screens,
     val titleRes: Int,
-    val icon: Any // Can be ImageVector or Int (drawable res)
+    val icon: Any
 ) {
     object Home : BottomNavItem(
         route = Screens.HomeScreen,

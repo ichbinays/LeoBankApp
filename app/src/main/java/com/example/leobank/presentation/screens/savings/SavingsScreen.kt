@@ -128,7 +128,6 @@ fun SavingsScreen(
             }
         }
 
-        // Fullscreen Screen Loading Overlay when entering Savings tab
         LeoLoadingOverlay(isLoading = uiState.isScreenLoading)
     }
 }
@@ -153,7 +152,6 @@ private fun SavingsHeader(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Info Icon (i) Top Right
         Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.CenterEnd

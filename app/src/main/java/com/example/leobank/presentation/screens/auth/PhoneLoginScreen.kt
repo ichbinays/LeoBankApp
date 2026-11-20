@@ -41,9 +41,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.leobank.R
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.example.leobank.data.auth.GoogleAuthClient
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.LeoKeypad
@@ -59,6 +59,7 @@ import com.example.leobank.ui.theme.DarkSurface
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.ui.theme.LeoBankTheme
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +67,12 @@ fun PhoneLoginScreen(
     onTermsClick: () -> Unit = {},
     onSupportClick: () -> Unit = {},
     onNavigateHome: () -> Unit = {},
-    viewModel: PhoneLoginViewModel = hiltViewModel()
+    viewModel: PhoneLoginViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
+        checkNotNull<androidx.lifecycle.ViewModelStoreOwner>(LocalViewModelStoreOwner.current) {
+                "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+            },
+        null
+    )
 ) {
     val configuration = LocalConfiguration.current
     val screenHeight = configuration.screenHeightDp.dp
@@ -284,7 +290,7 @@ fun PhoneLoginScreen(
                     }
                     
                     LaunchedEffect(errorRes) {
-                        delay(3000)
+                        delay(3000.milliseconds)
                         viewModel.dismissError()
                     }
                 }

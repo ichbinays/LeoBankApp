@@ -44,8 +44,9 @@ fun MainScreen(
         currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
     }?.route
 
-    val isSavingsSubScreen = currentDestination?.hasRoute(Screens.SavingsAboutScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.SavingsDetailScreen::class) == true
+    val isSubScreen = currentDestination?.hasRoute(Screens.SavingsAboutScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.SavingsDetailScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.ProfileScreen::class) == true
 
     Box(
         modifier = Modifier
@@ -82,8 +83,13 @@ fun MainScreen(
                     onBackClick = { navController.popBackStack() }
                 )
             }
+            composable<Screens.ProfileScreen> {
+                com.example.leobank.presentation.screens.profile.ProfileScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onLogoutClick = { onLogout() }
+                )
+            }
             composable<Screens.InvestScreen> {
-                // Placeholder
             }
             composable<Screens.CashbackScreen> {
                 com.example.leobank.presentation.screens.edv.EdvScreen(
@@ -93,11 +99,10 @@ fun MainScreen(
             composable<Screens.MenuScreen> {
                 com.example.leobank.presentation.screens.menu.MenuScreen(
                     onSupportClick = {
-                        // Support sheet handler
                     },
                     onItemClick = { itemId ->
                         when (itemId) {
-                            "logout" -> onLogout()
+                            "profile" -> navController.navigate(Screens.ProfileScreen)
                             "main_card" -> {
                                 navController.navigate(Screens.HomeScreen) {
                                     popUpTo(navController.graph.findStartDestination().id) {
@@ -131,7 +136,7 @@ fun MainScreen(
             }
         }
 
-        if (!isCardDetailVisible && !isSavingsSubScreen) {
+        if (!isCardDetailVisible && !isSubScreen) {
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter)
             ) {

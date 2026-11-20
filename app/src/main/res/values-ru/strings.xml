@@ -205,4 +205,20 @@
     <string name="savings_detail_interest_tip">Чем больше средств вы храните на карте, тем выше ваш доход</string>
     <string name="menu_logout">Выйти</string>
     <string name="home_no_transactions">Пока нет транзакций</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Профиль и настройки</string>
+    <string name="profile_edit_btn">Редактировать</string>
+    <string name="profile_label_name">Как к вам обращаться?</string>
+    <string name="profile_label_phone">Телефон</string>
+    <string name="profile_label_email">Эл. почта</string>
+    <string name="profile_setting_google">Вход через Google</string>
+    <string name="profile_setting_biometric">Вход по биометрическим данным</string>
+    <string name="profile_setting_contacts">Показывать в контактах других пользователей</string>
+    <string name="profile_setting_language">Язык</string>
+    <string name="profile_setting_mode">Режим приложения</string>
+    <string name="profile_mode_default">По умолчанию</string>
+    <string name="profile_logout">Выйти</string>
+    <string name="profile_photo_camera">Сделать фото</string>
+    <string name="profile_photo_gallery">Выбрать из галереи</string>
 </resources>

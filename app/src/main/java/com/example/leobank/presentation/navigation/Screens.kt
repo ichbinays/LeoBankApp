@@ -39,4 +39,7 @@ sealed class Screens {
 
     @Serializable
     data class SavingsDetailScreen(val topicId: String) : Screens()
+
+    @Serializable
+    object ProfileScreen : Screens()
 }

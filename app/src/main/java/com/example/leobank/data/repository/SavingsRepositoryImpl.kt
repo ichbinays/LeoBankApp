@@ -14,7 +14,8 @@ class SavingsRepositoryImpl @Inject constructor(
     override suspend fun getSavingsInfo(): Result<SavingsInfo> {
         return try {
             val snapshot = firestore.collection("cards").get().await()
-            val cardEntity = snapshot.documents.mapNotNull { it.toObject(CardEntity::class.java) }.firstOrNull()
+            val cardEntity =
+                snapshot.documents.firstNotNullOfOrNull { it.toObject(CardEntity::class.java) }
             val savingsBalance = cardEntity?.savingsBalance ?: 0.0
             Result.success(
                 SavingsInfo(

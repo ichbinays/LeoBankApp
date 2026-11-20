@@ -14,7 +14,7 @@ object PhoneNumberFormatter {
 
             if (mChar == ' ') {
                 sb.append(" ")
-                if (inputIdx < input.length && input[inputIdx] == ' ') inputIdx++
+                if (input[inputIdx] == ' ') inputIdx++
             } else {
                 sb.append(input[inputIdx])
                 inputIdx++

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class PinSetupViewModel @Inject constructor(
@@ -40,7 +41,7 @@ class PinSetupViewModel @Inject constructor(
                 onSuccess = {
                     _uiState.update { it.copy(isLoading = true) }
                     viewModelScope.launch {
-                        delay(50)
+                        delay(50.milliseconds)
                         onNavigateHome()
                     }
                 },
@@ -72,12 +73,10 @@ class PinSetupViewModel @Inject constructor(
 
     private fun handlePinUnlock(enteredPin: String, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
-            delay(50)
-            _uiState.update { it.copy(isLoading = true) }
-            delay(100)
+            _uiState.update { it.copy(isLoading = true, errorResId = null) }
+            delay(400.milliseconds)
 
             if (sessionManager.verifyPin(enteredPin)) {
-                _uiState.update { it.copy(isLoading = false) }
                 onNavigateHome()
             } else {
                 _uiState.update {
@@ -93,9 +92,9 @@ class PinSetupViewModel @Inject constructor(
 
     private fun handlePinEntered(activity: FragmentActivity?, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
-            delay(50)
+            delay(50.milliseconds)
             _uiState.update { it.copy(isLoading = true) }
-            delay(300)
+            delay(300.milliseconds)
 
             sessionManager.savePin(_uiState.value.pinCode)
 
@@ -132,7 +131,7 @@ class PinSetupViewModel @Inject constructor(
                 onSuccess = {
                     _uiState.update { it.copy(isLoading = true) }
                     viewModelScope.launch {
-                        delay(100)
+                        delay(100.milliseconds)
                         onNavigateHome()
                     }
                 },
