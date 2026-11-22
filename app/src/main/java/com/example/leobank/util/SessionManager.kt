@@ -26,6 +26,9 @@ class SessionManager @Inject constructor(
         private const val KEY_HASHED_PIN = "key_hashed_pin"
         private const val KEY_BIOMETRIC_ENABLED = "key_biometric_enabled"
         private const val KEY_CREATED_AT = "key_created_at"
+        private const val KEY_APP_LANGUAGE = "key_app_language"
+        private const val KEY_APP_THEME_MODE = "key_app_theme_mode"
+        private const val KEY_SHOW_IN_CONTACTS = "key_show_in_contacts"
     }
 
     fun saveUserSession(
@@ -78,6 +81,24 @@ class SessionManager @Inject constructor(
     }
 
     fun isBiometricEnabled(): Boolean = prefs.getBoolean(KEY_BIOMETRIC_ENABLED, true)
+
+    fun saveAppLanguage(language: String) {
+        prefs.edit().putString(KEY_APP_LANGUAGE, language).apply()
+    }
+
+    fun getAppLanguage(): String = prefs.getString(KEY_APP_LANGUAGE, "Azərbaycan dili") ?: "Azərbaycan dili"
+
+    fun saveAppThemeMode(mode: String) {
+        prefs.edit().putString(KEY_APP_THEME_MODE, mode).apply()
+    }
+
+    fun getAppThemeMode(): String = prefs.getString(KEY_APP_THEME_MODE, "SYSTEM") ?: "SYSTEM"
+
+    fun setShowInContacts(show: Boolean) {
+        prefs.edit().putBoolean(KEY_SHOW_IN_CONTACTS, show).apply()
+    }
+
+    fun isShowInContacts(): Boolean = prefs.getBoolean(KEY_SHOW_IN_CONTACTS, true)
 
     fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
 

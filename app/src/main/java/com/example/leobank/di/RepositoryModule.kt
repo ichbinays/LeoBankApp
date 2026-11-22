@@ -4,10 +4,12 @@ import com.example.leobank.data.repository.AuthRepositoryImpl
 import com.example.leobank.data.repository.BankRepositoryImpl
 import com.example.leobank.data.repository.EdvRepositoryImpl
 import com.example.leobank.data.repository.SavingsRepositoryImpl
+import com.example.leobank.data.repository.SessionRepositoryImpl
 import com.example.leobank.domain.repository.AuthRepository
 import com.example.leobank.domain.repository.BankRepository
 import com.example.leobank.domain.repository.EdvRepository
 import com.example.leobank.domain.repository.SavingsRepository
+import com.example.leobank.domain.repository.SessionRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -41,4 +43,10 @@ abstract class RepositoryModule {
     abstract fun bindEdvRepository(
         edvRepositoryImpl: EdvRepositoryImpl
     ): EdvRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSessionRepository(
+        sessionRepositoryImpl: SessionRepositoryImpl
+    ): SessionRepository
 }

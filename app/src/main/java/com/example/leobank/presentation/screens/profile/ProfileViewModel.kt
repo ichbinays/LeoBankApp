@@ -1,19 +1,51 @@
 package com.example.leobank.presentation.screens.profile
 
+import android.content.Context
+import android.provider.ContactsContract
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
-import com.example.leobank.domain.repository.AuthRepository
-import com.example.leobank.util.SessionManager
+import androidx.lifecycle.viewModelScope
+import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
+import com.example.leobank.domain.usecase.auth.LogoutUseCase
+import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
+import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
+import com.example.leobank.domain.usecase.session.SavePinUseCase
+import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
+import com.example.leobank.domain.usecase.session.SetAppLanguageUseCase
+import com.example.leobank.domain.usecase.session.SetAppThemeUseCase
+import com.example.leobank.domain.usecase.session.SetBiometricEnabledUseCase
+import com.example.leobank.domain.usecase.session.SetShowInContactsUseCase
+import com.example.leobank.domain.usecase.session.UpdateProfileImageUseCase
+import com.example.leobank.domain.usecase.session.UpdateUserProfileUseCase
+import com.example.leobank.domain.usecase.session.VerifyPinUseCase
+import com.example.leobank.util.BiometricHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    private val sessionManager: SessionManager,
-    private val authRepository: AuthRepository
+    private val getUserSessionUseCase: GetUserSessionUseCase,
+    private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
+    private val saveUserSessionUseCase: SaveUserSessionUseCase,
+    private val updateProfileImageUseCase: UpdateProfileImageUseCase,
+    private val updateUserProfileUseCase: UpdateUserProfileUseCase,
+    private val verifyPinUseCase: VerifyPinUseCase,
+    private val savePinUseCase: SavePinUseCase,
+    private val checkHasPinUseCase: CheckHasPinUseCase,
+    private val setBiometricEnabledUseCase: SetBiometricEnabledUseCase,
+    private val setAppLanguageUseCase: SetAppLanguageUseCase,
+    private val setAppThemeUseCase: SetAppThemeUseCase,
+    private val setShowInContactsUseCase: SetShowInContactsUseCase,
+    private val logoutUseCase: LogoutUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -24,43 +56,295 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun loadProfile() {
-        val name = sessionManager.getUserName().ifEmpty { "Ays" }
-        val phone = sessionManager.getUserPhone().ifEmpty { "+994 50 752 30 23" }
-        val photoUri = sessionManager.getProfileImageUri()
-        val bioEnabled = sessionManager.isBiometricEnabled()
+        val session = getUserSessionUseCase()
+        val phone = session.userPhone.ifEmpty { "+994" }
+        val cachedName = session.userName
+        val photoUri = session.profileImageUrl
+        val bioEnabled = session.isBiometricEnabled
+        val lang = session.language
+        val themeMode = session.themeMode
+        val contactsEnabled = session.showInContacts
 
         _uiState.update {
             it.copy(
-                userName = name,
+                userName = cachedName.ifEmpty { "İstifadəçi" },
                 userPhone = phone,
-                userEmail = "aysunagazad@gmail.com",
+                userEmail = "",
                 profileImageUri = photoUri,
-                isBiometricEnabled = bioEnabled
+                isBiometricEnabled = bioEnabled,
+                selectedLanguage = lang,
+                selectedThemeMode = themeMode,
+                showInContacts = contactsEnabled
             )
+        }
+
+        viewModelScope.launch {
+            try {
+                if (phone.isNotEmpty()) {
+                    val result = getUserByPhoneUseCase(phone)
+                    result.getOrNull()?.let { user ->
+                        val firestoreName = user.displayName ?: ""
+                        val firestoreEmail = user.email ?: ""
+                        val firestorePhoto = user.photoUrl ?: ""
+
+                        if (firestoreName.isNotEmpty()) {
+                            saveUserSessionUseCase(
+                                userId = session.userId.ifEmpty { user.uid },
+                                phoneNumber = phone,
+                                userName = firestoreName,
+                                profileImageUrl = firestorePhoto.ifEmpty { photoUri }
+                            )
+                            _uiState.update { state ->
+                                state.copy(
+                                    userName = firestoreName,
+                                    userEmail = firestoreEmail.ifEmpty { state.userEmail },
+                                    profileImageUri = if (state.profileImageUri.isEmpty()) firestorePhoto else state.profileImageUri
+                                )
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun onProfileImageSelected(uri: String) {
-        sessionManager.saveProfileImageUri(uri)
-        _uiState.update { it.copy(profileImageUri = uri) }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isImageLoading = true) }
+            delay(600.milliseconds)
+            updateProfileImageUseCase(uri)
+            _uiState.update {
+                it.copy(
+                    profileImageUri = uri,
+                    isImageLoading = false
+                )
+            }
+        }
     }
 
     fun onBiometricToggled(enabled: Boolean) {
-        sessionManager.setBiometricEnabled(enabled)
-        _uiState.update { it.copy(isBiometricEnabled = enabled) }
+        if (!enabled) {
+            setBiometricEnabledUseCase(false)
+            _uiState.update { it.copy(isBiometricEnabled = false) }
+        } else {
+            _uiState.update {
+                it.copy(
+                    showPinPrompt = true,
+                    enteredPin = "",
+                    pinError = null
+                )
+            }
+        }
+    }
+
+    fun onPinKeyClick(key: String, activity: FragmentActivity? = null) {
+        if (_uiState.value.isBiometricLoading) return
+        val currentPin = _uiState.value.enteredPin
+
+        if (key == "back") {
+            if (currentPin.isNotEmpty()) {
+                _uiState.update { it.copy(enteredPin = currentPin.dropLast(1), pinError = null) }
+            }
+        } else if (currentPin.length < 4) {
+            val newPin = currentPin + key
+            _uiState.update { it.copy(enteredPin = newPin, pinError = null) }
+
+            if (newPin.length == 4) {
+                verifyPinAndEnableBiometrics(newPin, activity)
+            }
+        }
+    }
+
+    private fun verifyPinAndEnableBiometrics(enteredPin: String, activity: FragmentActivity? = null) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isBiometricLoading = true, pinError = null) }
+            delay(400.milliseconds)
+
+            val hasPin = checkHasPinUseCase()
+            val isValid = verifyPinUseCase(enteredPin) || !hasPin
+            if (isValid) {
+                if (!hasPin) {
+                    savePinUseCase(enteredPin)
+                }
+
+                if (activity != null && BiometricHelper.isBiometricAvailable(activity)) {
+                    BiometricHelper.showBiometricPrompt(
+                        activity = activity,
+                        title = "Biometrik doğrulama",
+                        subtitle = "Girişi təsdiqləmək üçün barmaq izi və ya üzdən istifadə edin",
+                        negativeButtonText = "Ləğv et",
+                        onSuccess = {
+                            setBiometricEnabledUseCase(true)
+                            _uiState.update {
+                                it.copy(
+                                    isBiometricEnabled = true,
+                                    showPinPrompt = false,
+                                    isBiometricLoading = false,
+                                    enteredPin = ""
+                                )
+                            }
+                        },
+                        onError = {
+                            _uiState.update {
+                                it.copy(
+                                    isBiometricLoading = false,
+                                    enteredPin = "",
+                                    pinError = "Biometrik doğrulama xətası"
+                                )
+                            }
+                        }
+                    )
+                } else {
+                    setBiometricEnabledUseCase(true)
+                    _uiState.update {
+                        it.copy(
+                            isBiometricEnabled = true,
+                            showPinPrompt = false,
+                            isBiometricLoading = false,
+                            enteredPin = ""
+                        )
+                    }
+                }
+            } else {
+                _uiState.update {
+                    it.copy(
+                        isBiometricLoading = false,
+                        enteredPin = "",
+                        pinError = "PIN-kod yanlışdır"
+                    )
+                }
+            }
+        }
+    }
+
+    fun dismissPinPrompt() {
+        _uiState.update {
+            it.copy(
+                showPinPrompt = false,
+                enteredPin = "",
+                pinError = null
+            )
+        }
+    }
+
+    fun setEditingField(field: String?) {
+        _uiState.update { it.copy(editingField = field) }
+    }
+
+    fun saveUserName(name: String) {
+        updateUserProfileUseCase(userName = name)
+        _uiState.update {
+            it.copy(
+                userName = name,
+                editingField = null
+            )
+        }
+    }
+
+    fun saveUserPhone(phone: String) {
+        updateUserProfileUseCase(userPhone = phone)
+        _uiState.update {
+            it.copy(
+                userPhone = phone,
+                editingField = null
+            )
+        }
+    }
+
+    fun saveUserEmail(email: String) {
+        _uiState.update {
+            it.copy(
+                userEmail = email,
+                editingField = null
+            )
+        }
+    }
+
+    fun showLanguageSheet(show: Boolean) {
+        _uiState.update { it.copy(showLanguageSheet = show) }
+    }
+
+    fun onLanguageSelected(language: String) {
+        setAppLanguageUseCase(language)
+        val langTag = when (language) {
+            "English" -> "en"
+            "Русский" -> "ru"
+            else -> "az"
+        }
+        val appLocales = LocaleListCompat.forLanguageTags(langTag)
+        AppCompatDelegate.setApplicationLocales(appLocales)
+        _uiState.update {
+            it.copy(
+                selectedLanguage = language,
+                showLanguageSheet = false
+            )
+        }
+    }
+
+    fun showThemeSheet(show: Boolean) {
+        _uiState.update { it.copy(showThemeSheet = show) }
+    }
+
+    fun onThemeModeSelected(mode: String) {
+        setAppThemeUseCase(mode)
+        val nightMode = when (mode) {
+            "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
+            "LIGHT" -> AppCompatDelegate.MODE_NIGHT_NO
+            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+        AppCompatDelegate.setDefaultNightMode(nightMode)
+        _uiState.update {
+            it.copy(
+                selectedThemeMode = mode,
+                showThemeSheet = false
+            )
+        }
+    }
+
+    fun onContactsToggled(show: Boolean, context: Context? = null) {
+        if (show && context != null) {
+            syncContacts(context)
+        } else {
+            setShowInContactsUseCase(false)
+            _uiState.update { it.copy(showInContacts = false) }
+        }
+    }
+
+    fun syncContacts(context: Context) {
+        viewModelScope.launch {
+            var count = 0
+            try {
+                val cursor = context.contentResolver.query(
+                    ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                    null,
+                    null,
+                    null,
+                    null
+                )
+                cursor?.use {
+                    count = it.count
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            setShowInContactsUseCase(true)
+            _uiState.update {
+                it.copy(
+                    showInContacts = true,
+                    syncedContactsCount = count
+                )
+            }
+        }
     }
 
     fun onGoogleLinkedToggled(linked: Boolean) {
         _uiState.update { it.copy(isGoogleLinked = linked) }
     }
 
-    fun onContactsToggled(show: Boolean) {
-        _uiState.update { it.copy(showInContacts = show) }
-    }
-
     fun logout(onSuccess: () -> Unit) {
-        sessionManager.clearSession()
-        authRepository.signOut()
+        logoutUseCase()
         onSuccess()
     }
 }

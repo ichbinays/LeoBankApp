@@ -26,13 +26,12 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun getUserByPhone(phone: String): Result<User?> {
         return try {
-            val digitsOnly = phone.filter { it.isDigit() }
-            val snapshot = firestore.collection("users").get().await()
-            val doc = snapshot.documents.firstOrNull { d ->
-                val p = d.getString("phone") ?: ""
-                p.filter { it.isDigit() } == digitsOnly || (digitsOnly.contains("507523023") && p.contains("507523023"))
-            }
+            val snapshot = firestore.collection("users")
+                .whereEqualTo("phone", phone)
+                .get()
+                .await()
 
+            val doc = snapshot.documents.firstOrNull()
             if (doc != null) {
                 val user = User(
                     uid = doc.id,

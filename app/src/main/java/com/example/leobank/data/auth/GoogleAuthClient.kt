@@ -1,6 +1,7 @@
 package com.example.leobank.data.auth
 
 import android.content.Context
+import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
@@ -36,6 +37,15 @@ class GoogleAuthClient(
             }
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    suspend fun signOut() {
+        try {
+            val clearRequest = ClearCredentialStateRequest()
+            credentialManager.clearCredentialState(clearRequest)
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }

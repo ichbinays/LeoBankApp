@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -16,18 +15,14 @@ import com.example.leobank.presentation.screens.auth.PinSetupScreen
 import com.example.leobank.presentation.screens.main.MainScreen
 import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
 import com.example.leobank.util.LocaleHelper
-import com.example.leobank.util.SessionManager
 
 @Composable
-fun LeoBankApp() {
+fun LeoBankApp(isLoggedIn: Boolean = false) {
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
 
-    val context = LocalContext.current
-    val sessionManager = remember(context) { SessionManager(context.applicationContext) }
-
-    val startDestination: Screens = remember(sessionManager) {
-        if (sessionManager.isLoggedIn()) {
+    val startDestination: Screens = remember(isLoggedIn) {
+        if (isLoggedIn) {
             Screens.PinSetupScreen
         } else {
             Screens.OnboardingScreen

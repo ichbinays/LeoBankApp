@@ -3,8 +3,13 @@ package com.example.leobank.presentation.screens.auth
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
+import com.example.leobank.domain.usecase.session.GetBiometricEnabledUseCase
+import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
+import com.example.leobank.domain.usecase.session.SavePinUseCase
+import com.example.leobank.domain.usecase.session.SetBiometricEnabledUseCase
+import com.example.leobank.domain.usecase.session.VerifyPinUseCase
 import com.example.leobank.util.BiometricHelper
-import com.example.leobank.util.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,19 +22,20 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class PinSetupViewModel @Inject constructor(
-    private val sessionManager: SessionManager
+    private val checkHasPinUseCase: CheckHasPinUseCase,
+    private val getBiometricEnabledUseCase: GetBiometricEnabledUseCase,
+    private val setBiometricEnabledUseCase: SetBiometricEnabledUseCase,
+    private val getUserSessionUseCase: GetUserSessionUseCase,
+    private val verifyPinUseCase: VerifyPinUseCase,
+    private val savePinUseCase: SavePinUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PinSetupUiState())
     val uiState: StateFlow<PinSetupUiState> = _uiState.asStateFlow()
 
-    val isUnlockMode: Boolean = sessionManager.hasPin()
-    val isBiometricEnabled: Boolean = sessionManager.isBiometricEnabled()
-    val userProfileImage: String = sessionManager.getProfileImageUrl().ifEmpty {
-        if (sessionManager.getUserId() == "user_ays" || sessionManager.getUserPhone().contains("507523023")) {
-            "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
-        } else ""
-    }
+    val isUnlockMode: Boolean = checkHasPinUseCase()
+    val isBiometricEnabled: Boolean = getBiometricEnabledUseCase()
+    val userProfileImage: String = getUserSessionUseCase().profileImageUrl
 
     fun triggerBiometricUnlock(activity: FragmentActivity, onNavigateHome: () -> Unit) {
         if (isUnlockMode && BiometricHelper.isBiometricAvailable(activity)) {
@@ -76,7 +82,7 @@ class PinSetupViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, errorResId = null) }
             delay(400.milliseconds)
 
-            if (sessionManager.verifyPin(enteredPin)) {
+            if (verifyPinUseCase(enteredPin)) {
                 onNavigateHome()
             } else {
                 _uiState.update {
@@ -96,7 +102,7 @@ class PinSetupViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true) }
             delay(300.milliseconds)
 
-            sessionManager.savePin(_uiState.value.pinCode)
+            savePinUseCase(_uiState.value.pinCode)
 
             val isBiometricAvailable = activity != null && BiometricHelper.isBiometricAvailable(activity)
             if (isBiometricAvailable) {
@@ -122,7 +128,7 @@ class PinSetupViewModel @Inject constructor(
         _uiState.update { it.copy(showBiometricConfirmation = false) }
 
         if (accepted && activity != null && BiometricHelper.isBiometricAvailable(activity)) {
-            sessionManager.setBiometricEnabled(true)
+            setBiometricEnabledUseCase(true)
             BiometricHelper.showBiometricPrompt(
                 activity = activity,
                 title = activity.getString(com.example.leobank.R.string.biometric_title),
@@ -138,7 +144,7 @@ class PinSetupViewModel @Inject constructor(
                 onError = { onNavigateHome() }
             )
         } else {
-            sessionManager.setBiometricEnabled(false)
+            setBiometricEnabledUseCase(false)
             onNavigateHome()
         }
     }

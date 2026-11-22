@@ -1,25 +1,28 @@
 package com.example.leobank.presentation.screens.profile
 
+import android.Manifest
 import android.content.Context
-import android.graphics.Bitmap
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.widget.Toast
+import com.example.leobank.presentation.components.LeoSingleFieldEditScreen
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -33,20 +36,28 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.example.leobank.R
+import com.example.leobank.presentation.components.LeoPinScreen
 import java.io.File
 import java.io.FileOutputStream
 
@@ -60,17 +71,16 @@ fun ProfileScreen(
     val uiState by viewModel.uiState.collectAsState()
     val scrollState = rememberScrollState()
     val context = LocalContext.current
+    val activity = context as? FragmentActivity
 
-    var pendingCropUri by remember { mutableStateOf<String?>(null) }
     var showPhotoSheet by remember { mutableStateOf(false) }
 
-    val photoFile = remember {
-        File(context.cacheDir, "temp_camera_photo.jpg")
-    }
+    val photoFile = remember { File(context.cacheDir, "temp_camera_photo.jpg") }
     val photoUri = remember {
         try {
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", photoFile)
         } catch (e: Exception) {
+            e.printStackTrace()
             null
         }
     }
@@ -78,12 +88,32 @@ fun ProfileScreen(
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture()
     ) { success: Boolean ->
-        if (success && photoUri != null) {
-            val localUri = copyUriToLocalFile(context, photoUri)
+        if (success) {
+            val localUri = copyUriToLocalFile(context, photoUri ?: return@rememberLauncherForActivityResult)
             if (localUri != null) {
-                pendingCropUri = localUri
+                viewModel.onProfileImageSelected(localUri)
             }
         }
+    }
+
+    fun launchCamera() {
+        if (photoUri == null) {
+            Toast.makeText(context, "Kamera üçün fayl yaradıla bilmədi", Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            cameraLauncher.launch(photoUri)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(context, "Kamera tətbiqi tapılmadı", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) launchCamera()
+        else Toast.makeText(context, "Kamera icazəsi lazımdır", Toast.LENGTH_SHORT).show()
     }
 
     val galleryLauncher = rememberLauncherForActivityResult(
@@ -92,8 +122,20 @@ fun ProfileScreen(
         uri?.let { contentUri ->
             val localUri = copyUriToLocalFile(context, contentUri)
             if (localUri != null) {
-                pendingCropUri = localUri
+                viewModel.onProfileImageSelected(localUri)
             }
+        }
+    }
+
+    val contactsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            viewModel.syncContacts(context)
+            Toast.makeText(context, "Əlaqələr kitabçası sinxronlaşdırıldı", Toast.LENGTH_SHORT).show()
+        } else {
+            viewModel.onContactsToggled(false)
+            Toast.makeText(context, "Əlaqələr kitabçasına icazə lazımdır", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -105,7 +147,6 @@ fun ProfileScreen(
                 .statusBarsPadding()
                 .navigationBarsPadding()
         ) {
-            // Header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -126,7 +167,7 @@ fun ProfileScreen(
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.width(48.dp))
             }
@@ -138,7 +179,6 @@ fun ProfileScreen(
                     .padding(horizontal = 20.dp, vertical = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Profile Image
                 Box(
                     modifier = Modifier
                         .size(100.dp)
@@ -157,15 +197,29 @@ fun ProfileScreen(
                             .fillMaxSize()
                             .clip(CircleShape)
                     )
+
+                    if (uiState.isImageLoading) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(Color.Black.copy(alpha = 0.5f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = Color(0xFFB497E7),
+                                modifier = Modifier.size(36.dp),
+                                strokeWidth = 3.dp
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Edit Button
                 Surface(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .clickable { showPhotoSheet = true },
+                        .clickable(enabled = !uiState.isImageLoading) { viewModel.setEditingField("NAME") },
                     color = Color(0xFF2C243B)
                 ) {
                     Text(
@@ -181,26 +235,28 @@ fun ProfileScreen(
                 HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Info items
                 ProfileInfoItem(
                     icon = Icons.Default.Person,
                     iconBgColor = Color(0xFF6366F1),
                     label = stringResource(R.string.profile_label_name),
-                    value = uiState.userName
+                    value = uiState.userName,
+                    onClick = { viewModel.setEditingField("NAME") }
                 )
 
                 ProfileInfoItem(
                     icon = Icons.Default.Smartphone,
                     iconBgColor = Color(0xFFEC4899),
                     label = stringResource(R.string.profile_label_phone),
-                    value = uiState.userPhone
+                    value = uiState.userPhone,
+                    onClick = { viewModel.setEditingField("PHONE") }
                 )
 
                 ProfileInfoItem(
                     icon = Icons.Default.AlternateEmail,
                     iconBgColor = Color(0xFF64748B),
                     label = stringResource(R.string.profile_label_email),
-                    value = uiState.userEmail
+                    value = uiState.userEmail,
+                    onClick = { viewModel.setEditingField("EMAIL") }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -229,21 +285,43 @@ fun ProfileScreen(
                     iconBgColor = Color(0xFFD97706),
                     label = stringResource(R.string.profile_setting_contacts),
                     checked = uiState.showInContacts,
-                    onCheckedChange = { viewModel.onContactsToggled(it) }
+                    onCheckedChange = { checked ->
+                        if (checked) {
+                            val hasPerm = ContextCompat.checkSelfPermission(
+                                context, Manifest.permission.READ_CONTACTS
+                            ) == PackageManager.PERMISSION_GRANTED
+                            if (hasPerm) {
+                                viewModel.syncContacts(context)
+                                Toast.makeText(context, "Əlaqələr kitabçası sinxronlaşdırıldı", Toast.LENGTH_SHORT).show()
+                            } else {
+                                contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                            }
+                        } else {
+                            viewModel.onContactsToggled(false)
+                        }
+                    }
                 )
 
                 ProfileTextSettingItem(
                     icon = Icons.Default.Language,
                     iconBgColor = Color(0xFF10B981),
                     label = stringResource(R.string.profile_setting_language),
-                    value = "Azərbaycan dili"
+                    value = uiState.selectedLanguage,
+                    onClick = { viewModel.showLanguageSheet(true) }
                 )
+
+                val modeDisplay = when (uiState.selectedThemeMode) {
+                    "DARK" -> "Qaranlıq"
+                    "LIGHT" -> "İşıqlı"
+                    else -> stringResource(R.string.profile_mode_default)
+                }
 
                 ProfileTextSettingItem(
                     icon = Icons.Default.WbIncandescent,
                     iconBgColor = Color(0xFFA855F7),
                     label = stringResource(R.string.profile_setting_mode),
-                    value = stringResource(R.string.profile_mode_default)
+                    value = modeDisplay,
+                    onClick = { viewModel.showThemeSheet(true) }
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -308,13 +386,11 @@ fun ProfileScreen(
                             .fillMaxWidth()
                             .clickable {
                                 showPhotoSheet = false
-                                if (photoUri != null) {
-                                    try {
-                                        cameraLauncher.launch(photoUri)
-                                    } catch (e: Exception) {
-                                        e.printStackTrace()
-                                    }
-                                }
+                                val hasPermission = ContextCompat.checkSelfPermission(
+                                    context, Manifest.permission.CAMERA
+                                ) == PackageManager.PERMISSION_GRANTED
+                                if (hasPermission) launchCamera()
+                                else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                             }
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -370,31 +446,192 @@ fun ProfileScreen(
             }
         }
 
-        // Photo Circle Crop & Position Confirmation Overlay
-        pendingCropUri?.let { cropUri ->
-            PhotoCropConfirmOverlay(
-                imageUri = cropUri,
-                onConfirm = {
-                    viewModel.onProfileImageSelected(cropUri)
-                    pendingCropUri = null
-                },
-                onCancel = {
-                    pendingCropUri = null
+        // Dedicated Full-Screen Edit Views for Name, Phone, and Email (Matching Screenshots)
+        when (uiState.editingField) {
+            "NAME" -> {
+                LeoSingleFieldEditScreen(
+                    title = "Sizə necə müraciət edək?",
+                    subtitle = "Məsələn, \"Əlahəzrət\" :)",
+                    initialValue = uiState.userName,
+                    placeholder = "Ad",
+                    buttonText = "Yadda saxla",
+                    onSave = { newName ->
+                        viewModel.saveUserName(newName)
+                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                    },
+                    onBack = { viewModel.setEditingField(null) }
+                )
+            }
+            "PHONE" -> {
+                LeoSingleFieldEditScreen(
+                    title = "Telefon nömrəsini dəyişmək",
+                    subtitle = "Yeni telefon nömrəsini daxil edin",
+                    initialValue = "+994",
+                    placeholder = "+994 50 000 00 00",
+                    buttonText = "İrəli",
+                    keyboardType = KeyboardType.Phone,
+                    onSave = { newPhone ->
+                        viewModel.saveUserPhone(newPhone)
+                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                    },
+                    onBack = { viewModel.setEditingField(null) }
+                )
+            }
+            "EMAIL" -> {
+                LeoSingleFieldEditScreen(
+                    title = "Email redaktə etmək",
+                    subtitle = null,
+                    initialValue = uiState.userEmail,
+                    placeholder = "E-poçt",
+                    buttonText = "Yadda saxla",
+                    keyboardType = KeyboardType.Email,
+                    onSave = { newEmail ->
+                        viewModel.saveUserEmail(newEmail)
+                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                    },
+                    onBack = { viewModel.setEditingField(null) }
+                )
+            }
+        }
+
+        // Language Selection Sheet
+        if (uiState.showLanguageSheet) {
+            ModalBottomSheet(
+                onDismissRequest = { viewModel.showLanguageSheet(false) },
+                containerColor = Color(0xFF242426),
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 20.dp)
+                        .padding(bottom = 24.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.support_language_label),
+                        color = Color(0xFF8E8E93),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
+
+                    val languages = listOf("Azərbaycan dili", "English", "Русский")
+                    languages.forEach { lang ->
+                        val isSelected = lang == uiState.selectedLanguage
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { viewModel.onLanguageSelected(lang) }
+                                .padding(vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = lang,
+                                color = if (isSelected) Color.White else Color(0xFF8E8E93),
+                                fontSize = 16.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                modifier = Modifier.weight(1f)
+                            )
+
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = Color(0xFFB497E7),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
                 }
+            }
+        }
+
+        // Theme Mode Selection Sheet
+        if (uiState.showThemeSheet) {
+            ModalBottomSheet(
+                onDismissRequest = { viewModel.showThemeSheet(false) },
+                containerColor = Color(0xFF242426),
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 20.dp)
+                        .padding(bottom = 24.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.profile_setting_mode),
+                        color = Color(0xFF8E8E93),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
+
+                    val modes = listOf(
+                        "SYSTEM" to stringResource(R.string.profile_mode_default) + " (Sistemə uyğun)",
+                        "DARK" to "Qaranlıq (Dark)",
+                        "LIGHT" to "İşıqlı (Light)"
+                    )
+
+                    modes.forEach { (modeKey, modeTitle) ->
+                        val isSelected = modeKey == uiState.selectedThemeMode
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { viewModel.onThemeModeSelected(modeKey) }
+                                .padding(vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = modeTitle,
+                                color = if (isSelected) Color.White else Color(0xFF8E8E93),
+                                fontSize = 16.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                modifier = Modifier.weight(1f)
+                            )
+
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = Color(0xFFB497E7),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Full-screen PIN Verification Overlay (using reusable LeoPinScreen component)
+        if (uiState.showPinPrompt) {
+            LeoPinScreen(
+                title = stringResource(R.string.pin_unlock_title),
+                subtitle = stringResource(R.string.profile_setting_biometric),
+                pinCode = uiState.enteredPin,
+                userProfileImage = uiState.profileImageUri,
+                errorText = uiState.pinError,
+                isLoading = uiState.isBiometricLoading,
+                onKeyClick = { viewModel.onPinKeyClick(it, activity) },
+                onBackClick = { viewModel.dismissPinPrompt() }
             )
         }
     }
 }
 
+
+
 private fun copyUriToLocalFile(context: Context, uri: Uri): String? {
     return try {
-        val inputStream = context.contentResolver.openInputStream(uri) ?: return null
-        val file = File(context.filesDir, "profile_photo.jpg")
-        val outputStream = FileOutputStream(file)
-        inputStream.copyTo(outputStream)
-        inputStream.close()
-        outputStream.flush()
-        outputStream.close()
+        context.filesDir.listFiles { f -> f.name.startsWith("profile_photo_") }
+            ?.forEach { it.delete() }
+
+        val file = File(context.filesDir, "profile_photo_${System.currentTimeMillis()}.jpg")
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            FileOutputStream(file).use { output -> input.copyTo(output) }
+        } ?: return null
         Uri.fromFile(file).toString()
     } catch (e: Exception) {
         e.printStackTrace()
@@ -403,93 +640,17 @@ private fun copyUriToLocalFile(context: Context, uri: Uri): String? {
 }
 
 @Composable
-private fun PhotoCropConfirmOverlay(
-    imageUri: String,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .statusBarsPadding()
-            .navigationBarsPadding()
-    ) {
-        IconButton(
-            onClick = onCancel,
-            modifier = Modifier
-                .padding(top = 16.dp, start = 16.dp)
-                .align(Alignment.TopStart)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Close,
-                contentDescription = "Cancel",
-                tint = Color.White,
-                modifier = Modifier.size(28.dp)
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .size(280.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            AsyncImage(
-                model = imageUri,
-                placeholder = painterResource(id = R.drawable.ic_lion),
-                error = painterResource(id = R.drawable.ic_lion),
-                contentDescription = "Crop Image",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(CircleShape)
-                    .border(2.dp, Color.White.copy(alpha = 0.8f), CircleShape)
-            )
-
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val stepX = size.width / 3f
-                val stepY = size.height / 3f
-                val gridColor = Color.White.copy(alpha = 0.4f)
-
-                drawLine(gridColor, Offset(stepX, 0f), Offset(stepX, size.height), strokeWidth = 1.dp.toPx())
-                drawLine(gridColor, Offset(stepX * 2, 0f), Offset(stepX * 2, size.height), strokeWidth = 1.dp.toPx())
-
-                drawLine(gridColor, Offset(0f, stepY), Offset(size.width, stepY), strokeWidth = 1.dp.toPx())
-                drawLine(gridColor, Offset(0f, stepY * 2), Offset(size.width, stepY * 2), strokeWidth = 1.dp.toPx())
-            }
-        }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 48.dp)
-                .size(64.dp)
-                .clip(CircleShape)
-                .background(Color.White)
-                .clickable { onConfirm() },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.Check,
-                contentDescription = "Confirm",
-                tint = Color.Black,
-                modifier = Modifier.size(32.dp)
-            )
-        }
-    }
-}
-
-@Composable
 private fun ProfileInfoItem(
     icon: ImageVector,
     iconBgColor: Color,
     label: String,
-    value: String
+    value: String,
+    onClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -638,11 +799,13 @@ private fun ProfileTextSettingItem(
     icon: ImageVector,
     iconBgColor: Color,
     label: String,
-    value: String
+    value: String,
+    onClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

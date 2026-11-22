@@ -1,0 +1,32 @@
+package com.example.leobank.domain.repository
+
+import com.example.leobank.domain.model.UserSession
+
+interface SessionRepository {
+    fun saveUserSession(
+        userId: String,
+        phoneNumber: String,
+        userName: String,
+        profileImageUrl: String = "",
+        createdAt: String = ""
+    )
+    fun getUserSession(): UserSession
+    fun saveProfileImageUri(uri: String)
+    fun getProfileImageUri(): String
+    fun savePin(pin: String)
+    fun verifyPin(pin: String): Boolean
+    fun hasPin(): Boolean
+    fun setBiometricEnabled(enabled: Boolean)
+    fun isBiometricEnabled(): Boolean
+    fun saveAppLanguage(language: String)
+    fun getAppLanguage(): String
+    fun saveAppThemeMode(mode: String)
+    fun getAppThemeMode(): String
+    fun setShowInContacts(show: Boolean)
+    fun isShowInContacts(): Boolean
+    fun isLoggedIn(): Boolean
+    fun getUserId(): String
+    fun getUserPhone(): String
+    fun getUserName(): String
+    fun clearSession()
+}

@@ -8,11 +8,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.R
 import com.example.leobank.data.auth.GoogleAuthClient
-import com.example.leobank.domain.repository.AuthRepository
+import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
+import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.PhoneNumberFormatter
-import com.example.leobank.util.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,9 +25,9 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class PhoneLoginViewModel @Inject constructor(
-    private val authRepository: AuthRepository,
     private val googleSignInUseCase: GoogleSignInUseCase,
-    private val sessionManager: SessionManager
+    private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
+    private val saveUserSessionUseCase: SaveUserSessionUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
@@ -118,20 +118,21 @@ class PhoneLoginViewModel @Inject constructor(
                             _uiState.update { it.copy(otpCode = newCode, isSmsLoading = true) }
 
                             val formattedPhone = _uiState.value.phoneNumber
-                            val digitsOnly = formattedPhone.filter { it.isDigit() }
+                            val userResult = getUserByPhoneUseCase(formattedPhone)
+                            val user = userResult.getOrNull()
 
-                            if (digitsOnly.contains("507523023")) {
-                                sessionManager.saveUserSession(
-                                    userId = "user_1",
-                                    phoneNumber = "+994507523023",
-                                    userName = "Ays",
-                                    profileImageUrl = "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
+                            if (user != null) {
+                                saveUserSessionUseCase(
+                                    userId = user.uid,
+                                    phoneNumber = formattedPhone,
+                                    userName = user.displayName ?: "İstifadəçi",
+                                    profileImageUrl = user.photoUrl ?: ""
                                 )
                             } else {
-                                sessionManager.saveUserSession(
-                                    userId = "user_2",
+                                saveUserSessionUseCase(
+                                    userId = "user_${formattedPhone.filter { it.isDigit() }}",
                                     phoneNumber = formattedPhone,
-                                    userName = "User 2",
+                                    userName = "İstifadəçi",
                                     profileImageUrl = ""
                                 )
                             }
@@ -162,22 +163,12 @@ class PhoneLoginViewModel @Inject constructor(
                     val authResult = googleSignInUseCase(idToken)
                     authResult.fold(
                         onSuccess = { user ->
-                            val isUser1 = (user?.email?.contains("aysunagazad") == true) || (user?.uid?.contains("ays") == true)
-                            if (isUser1) {
-                                sessionManager.saveUserSession(
-                                    userId = "user_1",
-                                    phoneNumber = "+994507523023",
-                                    userName = user.displayName ?: "Ays",
-                                    profileImageUrl = "https://i.pinimg.com/736x/8b/01/5e/8b015e135b91b5c464ef24cb5294a53e.jpg"
-                                )
-                            } else {
-                                sessionManager.saveUserSession(
-                                    userId = "user_2",
-                                    phoneNumber = "+994500000000",
-                                    userName = user?.displayName ?: "User 2",
-                                    profileImageUrl = user?.photoUrl ?: ""
-                                )
-                            }
+                            saveUserSessionUseCase(
+                                userId = user?.uid ?: "google_user_${System.currentTimeMillis()}",
+                                phoneNumber = _uiState.value.phoneNumber,
+                                userName = user?.displayName ?: "Google User",
+                                profileImageUrl = user?.photoUrl ?: ""
+                            )
                             _uiState.update { it.copy(isGoogleLoading = false, showLinkGoogleScreen = true) }
                         },
                         onFailure = {
