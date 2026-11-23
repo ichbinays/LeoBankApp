@@ -42,4 +42,22 @@ sealed class Screens {
 
     @Serializable
     object ProfileScreen : Screens()
+
+    @Serializable
+    object TopUpOptionsScreen : Screens()
+
+    @Serializable
+    object TopUpFromOtherBankScreen : Screens()
+
+    @Serializable
+    object TopUpFromCardScreen : Screens()
+
+    @Serializable
+    data class TopUpAmountScreen(val sourceDescription: String = "Başqa kartdan") : Screens()
+
+    @Serializable
+    object TransferMoneyScreen : Screens()
+
+    @Serializable
+    object AccountRequisitesScreen : Screens()
 }

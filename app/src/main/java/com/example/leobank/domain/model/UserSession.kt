@@ -10,5 +10,6 @@ data class UserSession(
     val isBiometricEnabled: Boolean = true,
     val language: String = "Azərbaycan dili",
     val themeMode: String = "SYSTEM",
-    val showInContacts: Boolean = true
+    val showInContacts: Boolean = true,
+    val isGoogleLinked: Boolean = false
 )

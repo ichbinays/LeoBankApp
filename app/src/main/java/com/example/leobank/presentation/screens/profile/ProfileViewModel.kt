@@ -7,7 +7,12 @@ import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import android.widget.Toast
+import com.example.leobank.R
+import com.example.leobank.data.auth.GoogleAuthClient
+import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
+import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.domain.usecase.auth.LogoutUseCase
 import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
 import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
@@ -45,7 +50,9 @@ class ProfileViewModel @Inject constructor(
     private val setAppLanguageUseCase: SetAppLanguageUseCase,
     private val setAppThemeUseCase: SetAppThemeUseCase,
     private val setShowInContactsUseCase: SetShowInContactsUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val logoutUseCase: LogoutUseCase,
+    private val googleSignInUseCase: GoogleSignInUseCase,
+    private val sessionRepository: SessionRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -64,6 +71,7 @@ class ProfileViewModel @Inject constructor(
         val lang = session.language
         val themeMode = session.themeMode
         val contactsEnabled = session.showInContacts
+        val googleLinked = session.isGoogleLinked
 
         _uiState.update {
             it.copy(
@@ -71,6 +79,7 @@ class ProfileViewModel @Inject constructor(
                 userPhone = phone,
                 userEmail = "",
                 profileImageUri = photoUri,
+                isGoogleLinked = googleLinked,
                 isBiometricEnabled = bioEnabled,
                 selectedLanguage = lang,
                 selectedThemeMode = themeMode,
@@ -172,9 +181,9 @@ class ProfileViewModel @Inject constructor(
                 if (activity != null && BiometricHelper.isBiometricAvailable(activity)) {
                     BiometricHelper.showBiometricPrompt(
                         activity = activity,
-                        title = "Biometrik doğrulama",
-                        subtitle = "Girişi təsdiqləmək üçün barmaq izi və ya üzdən istifadə edin",
-                        negativeButtonText = "Ləğv et",
+                        title = activity.getString(R.string.biometric_prompt_title),
+                        subtitle = activity.getString(R.string.biometric_prompt_subtitle),
+                        negativeButtonText = activity.getString(R.string.profile_cancel),
                         onSuccess = {
                             setBiometricEnabledUseCase(true)
                             _uiState.update {
@@ -191,7 +200,7 @@ class ProfileViewModel @Inject constructor(
                                 it.copy(
                                     isBiometricLoading = false,
                                     enteredPin = "",
-                                    pinError = "Biometrik doğrulama xətası"
+                                    pinError = activity.getString(R.string.biometric_error)
                                 )
                             }
                         }
@@ -212,7 +221,7 @@ class ProfileViewModel @Inject constructor(
                     it.copy(
                         isBiometricLoading = false,
                         enteredPin = "",
-                        pinError = "PIN-kod yanlışdır"
+                        pinError = activity?.getString(R.string.pin_error_incorrect) ?: "PIN-kod yanlışdır"
                     )
                 }
             }
@@ -339,8 +348,56 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    fun onGoogleLinkedToggled(linked: Boolean) {
-        _uiState.update { it.copy(isGoogleLinked = linked) }
+    fun linkGoogleAccount(googleAuthClient: GoogleAuthClient, context: Context) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isGoogleLoading = true) }
+            val result = googleAuthClient.signIn()
+            result.fold(
+                onSuccess = { idToken ->
+                    val authResult = googleSignInUseCase(idToken)
+                    authResult.fold(
+                        onSuccess = { user ->
+                            val email = user?.email ?: ""
+                            val name = user?.displayName ?: ""
+                            sessionRepository.setGoogleLinked(true)
+                            _uiState.update { state ->
+                                state.copy(
+                                    isGoogleLinked = true,
+                                    isGoogleLoading = false,
+                                    userEmail = email.ifEmpty { state.userEmail },
+                                    userName = if (state.userName == "İstifadəçi" && name.isNotEmpty()) name else state.userName
+                                )
+                            }
+                            val msg = if (email.isNotEmpty()) {
+                                context.getString(R.string.profile_google_linked_success, email)
+                            } else {
+                                context.getString(R.string.profile_google_linked_success_generic)
+                            }
+                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                        },
+                        onFailure = {
+                            sessionRepository.setGoogleLinked(false)
+                            _uiState.update { it.copy(isGoogleLoading = false, isGoogleLinked = false) }
+                            Toast.makeText(context, R.string.profile_google_link_failed, Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                },
+                onFailure = {
+                    sessionRepository.setGoogleLinked(false)
+                    _uiState.update { it.copy(isGoogleLoading = false, isGoogleLinked = false) }
+                    Toast.makeText(context, R.string.profile_google_not_selected, Toast.LENGTH_SHORT).show()
+                }
+            )
+        }
+    }
+
+    fun unlinkGoogleAccount(googleAuthClient: GoogleAuthClient, context: Context) {
+        viewModelScope.launch {
+            googleAuthClient.signOut()
+            sessionRepository.setGoogleLinked(false)
+            _uiState.update { it.copy(isGoogleLinked = false) }
+            Toast.makeText(context, R.string.profile_google_unlinked, Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun logout(onSuccess: () -> Unit) {

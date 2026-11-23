@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,7 +47,13 @@ fun MainScreen(
 
     val isSubScreen = currentDestination?.hasRoute(Screens.SavingsAboutScreen::class) == true ||
             currentDestination?.hasRoute(Screens.SavingsDetailScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.ProfileScreen::class) == true
+            currentDestination?.hasRoute(Screens.ProfileScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.TopUpOptionsScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.TopUpFromOtherBankScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.TopUpFromCardScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.TopUpAmountScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.TransferMoneyScreen::class) == true ||
+            currentDestination?.hasRoute(Screens.AccountRequisitesScreen::class) == true
 
     Box(
         modifier = Modifier
@@ -59,7 +66,72 @@ fun MainScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             composable<Screens.HomeScreen> {
-                HomeScreen(homeViewModel = homeViewModel)
+                HomeScreen(
+                    homeViewModel = homeViewModel,
+                    onTopUpClick = { navController.navigate(Screens.TopUpOptionsScreen) },
+                    onTransferClick = { navController.navigate(Screens.TransferMoneyScreen) }
+                )
+            }
+            composable<Screens.TopUpOptionsScreen> {
+                com.example.leobank.presentation.screens.topup.TopUpOptionsScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onOtherBankClick = { navController.navigate(Screens.TopUpFromOtherBankScreen) },
+                    onOtherCardClick = { navController.navigate(Screens.TopUpFromCardScreen) },
+                    onGooglePayClick = { },
+                    onCashClick = { },
+                    onRequisitesClick = { navController.navigate(Screens.AccountRequisitesScreen) }
+                )
+            }
+            composable<Screens.AccountRequisitesScreen> {
+                com.example.leobank.presentation.screens.topup.AccountRequisitesScreen(
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
+            composable<Screens.TopUpFromOtherBankScreen> {
+                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                com.example.leobank.presentation.screens.topup.TopUpFromOtherBankScreen(
+                    viewModel = topUpViewModel,
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
+            composable<Screens.TopUpFromCardScreen> { backStackEntry ->
+                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
+                com.example.leobank.presentation.screens.topup.TopUpFromCardScreen(
+                    viewModel = topUpViewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onNextClick = { navController.navigate(Screens.TopUpAmountScreen("Başqa kartdan")) }
+                )
+            }
+            composable<Screens.TopUpAmountScreen> { backStackEntry ->
+                val amountRoute = backStackEntry.toRoute<Screens.TopUpAmountScreen>()
+                val parentEntry = remember(backStackEntry) {
+                    try {
+                        navController.getBackStackEntry(Screens.TopUpFromCardScreen)
+                    } catch (_: Exception) {
+                        backStackEntry
+                    }
+                }
+                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
+                com.example.leobank.presentation.screens.topup.TopUpAmountScreen(
+                    viewModel = topUpViewModel,
+                    sourceDescription = amountRoute.sourceDescription,
+                    onBackClick = { navController.popBackStack() },
+                    onSuccess = {
+                        homeViewModel.fetchHomeData()
+                        navController.popBackStack(Screens.HomeScreen, inclusive = false)
+                    }
+                )
+            }
+            composable<Screens.TransferMoneyScreen> {
+                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                com.example.leobank.presentation.screens.transfer.TransferMoneyScreen(
+                    viewModel = transferViewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onSuccess = {
+                        homeViewModel.fetchHomeData()
+                        navController.popBackStack(Screens.HomeScreen, inclusive = false)
+                    }
+                )
             }
             composable<Screens.SavingsScreen> {
                 com.example.leobank.presentation.screens.savings.SavingsScreen(

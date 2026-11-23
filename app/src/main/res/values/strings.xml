@@ -221,4 +221,89 @@
     <string name="profile_logout">Çıxış</string>
     <string name="profile_photo_camera">Şəkil çəkmək</string>
     <string name="profile_photo_gallery">Qalereyadan yükləmək</string>
+    <string name="profile_logout_confirm_msg">Hesabdan çıxmaq istədiyinizə əminsiniz?</string>
+    <string name="profile_cancel">Ləğv et</string>
+    <string name="profile_save">Yadda saxla</string>
+    <string name="profile_next">İrəli</string>
+    <string name="profile_google_linked_success">Google hesabı bağlandı: %1$s</string>
+    <string name="profile_google_linked_success_generic">Google hesabı uğurla bağlandı</string>
+    <string name="profile_google_link_failed">Google ilə bağlantı uğursuz oldu</string>
+    <string name="profile_google_not_selected">Google hesabı seçilmədi</string>
+    <string name="profile_google_unlinked">Google hesabı ayrıldı</string>
+    <string name="profile_contacts_synced">Əlaqələr kitabçası sinxronlaşdırıldı</string>
+    <string name="profile_contacts_perm_required">Əlaqələr kitabçasına icazə lazımdır</string>
+    <string name="profile_camera_file_error">Kamera üçün fayl yaradıla bilmədi</string>
+    <string name="profile_camera_app_not_found">Kamera tətbiqi tapılmadı</string>
+    <string name="profile_camera_perm_required">Kamera icazəsi lazımdır</string>
+    <string name="profile_data_updated">Məlumatlar yeniləndi</string>
+    <string name="profile_name_edit_title">Sizə necə müraciət edək?</string>
+    <string name="profile_name_edit_subtitle">Məsələn, \"Əlahəzrət\" :)</string>
+    <string name="profile_name_placeholder">Ad</string>
+    <string name="profile_phone_edit_title">Telefon nömrəsini dəyişmək</string>
+    <string name="profile_phone_edit_subtitle">Yeni telefon nömrəsini daxil edin</string>
+    <string name="profile_email_edit_title">Email redaktə etmək</string>
+    <string name="profile_mode_system">Sistemə uyğun</string>
+    <string name="profile_mode_dark">Qaranlıq</string>
+    <string name="profile_mode_light">İşıqlı</string>
+    <string name="pin_error_incorrect">PIN-kod yanlışdır</string>
+    <string name="biometric_error">Biometrik doğrulama xətası</string>
+    <string name="biometric_prompt_title">Biometrik doğrulama</string>
+    <string name="biometric_prompt_subtitle">Girişi təsdiqləmək üçün barmaq izi və ya üzdən istifadə edin</string>
+
+    <!-- Top Up Resources -->
+    <string name="topup_title_options">Kart balansının artırılması</string>
+    <string name="topup_option_google_pay">Başqa kartdan (Google Pay)</string>
+    <string name="topup_option_google_pay_sub">Ən sürətli seçim</string>
+    <string name="topup_option_other_bank">Digər bankdan köçürmə</string>
+    <string name="topup_option_other_card">Başqa kartdan</string>
+    <string name="topup_option_other_card_sub">Kart nömrəsini daxil etməlisiniz</string>
+    <string name="topup_option_cash">Nağd pul ilə</string>
+    <string name="topup_option_requisites">Hesab rekvizitləri ilə</string>
+    <string name="topup_option_requisites_sub">SWIFT və ölkədaxili</string>
+
+    <string name="topup_title_other_bank">Kart balansının başqa bankdan artırılması</string>
+    <string name="topup_other_bank_card_label">Kart nömrəsi ilə</string>
+    <string name="topup_other_bank_step1">Leobank kartınızın nömrəsini kopyalayın</string>
+    <string name="topup_other_bank_step2">Kartın nömrəsini digər bankın tətbiqində daxil edin</string>
+    <string name="topup_other_bank_step3">Köçürmə məbləğini göstərin və əməliyyatı təsdiləyin</string>
+    <string name="topup_copied_toast">Kart nömrəsi kopyalandı</string>
+
+    <string name="topup_title_from_card">Balansın digər kartdan artırılması</string>
+    <string name="topup_label_card_number">Kart nömrəsi</string>
+    <string name="topup_label_expiry">MM/YY</string>
+    <string name="topup_label_cvv">CVV</string>
+    <string name="topup_btn_next">İrəli</string>
+    <string name="topup_card_placeholder_number">0000 0000 0000 0000</string>
+    <string name="topup_card_placeholder_expiry">00/00</string>
+    <string name="topup_card_placeholder_cvv">000</string>
+    <string name="topup_source_other_card">Başqa kartdan</string>
+    <string name="topup_success_toast">Balans uğurla artırıldı!</string>
+    <string name="topup_invalid_amount_error">Düzgün məbləğ daxil edin</string>
+    <string name="error_card_number_incomplete">Kart nömrəsi tam daxil edilməyib</string>
+    <string name="error_card_number_invalid">Kart nömrəsi yanlış daxil edilib</string>
+    <string name="error_expiry_missing">Tarix qeyd edilməyib</string>
+    <string name="error_expiry_invalid">Kartın son istifadə tarixi yanlış daxil edilib</string>
+    <string name="error_cvv_missing">CVV qeyd edilməyib</string>
+    <string name="error_cvv_invalid">CVV kodu yanlış daxil edilib</string>
+    <string name="error_invalid_amount">Düzgün məbləğ daxil edin</string>
+
+    <string name="topup_title_amount">Məbləğin daxil edilməsi</string>
+    <string name="topup_amount_label">Məbləğ (%1$s)</string>
+    <string name="topup_btn_topup">Balansı artır</string>
+    <string name="topup_commission_note">Leobank bu köçürmə üçün komissiya tutmur, lakin bəzi banklar öz tərəfində komissiya tuta bilər</string>
+
+    <string name="topup_title_requisites">Hesab rekvizitləri</string>
+    <string name="topup_req_manat">Manatla</string>
+    <string name="topup_req_manat_sub">Ölkədaxili</string>
+    <string name="topup_req_dollar">Dollarla</string>
+    <string name="topup_req_dollar_sub">SWIFT</string>
+    <string name="topup_req_euro">Avro ilə</string>
+    <string name="topup_req_euro_sub">SWIFT</string>
+
+    <!-- Transfer Resources -->
+    <string name="transfer_title">Karta köçürmə</string>
+    <string name="transfer_available_balance">Mövcud balans:</string>
+    <string name="transfer_label_recipient">Alıcının kart nömrəsi</string>
+    <string name="transfer_label_amount">Köçürmə məbləği</string>
+    <string name="transfer_btn_submit">Köçürmə et</string>
 </resources>

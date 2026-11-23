@@ -32,6 +32,7 @@ class SessionRepositoryImpl @Inject constructor(
         private const val KEY_APP_LANGUAGE = "key_app_language"
         private const val KEY_APP_THEME_MODE = "key_app_theme_mode"
         private const val KEY_SHOW_IN_CONTACTS = "key_show_in_contacts"
+        private const val KEY_GOOGLE_LINKED = "key_google_linked"
     }
 
     override fun saveUserSession(
@@ -66,7 +67,8 @@ class SessionRepositoryImpl @Inject constructor(
             isBiometricEnabled = isBiometricEnabled(),
             language = getAppLanguage(),
             themeMode = getAppThemeMode(),
-            showInContacts = isShowInContacts()
+            showInContacts = isShowInContacts(),
+            isGoogleLinked = isGoogleLinked()
         )
     }
 
@@ -115,6 +117,12 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     override fun isShowInContacts(): Boolean = prefs.getBoolean(KEY_SHOW_IN_CONTACTS, true)
+
+    override fun setGoogleLinked(linked: Boolean) {
+        prefs.edit().putBoolean(KEY_GOOGLE_LINKED, linked).apply()
+    }
+
+    override fun isGoogleLinked(): Boolean = prefs.getBoolean(KEY_GOOGLE_LINKED, false)
 
     override fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
 

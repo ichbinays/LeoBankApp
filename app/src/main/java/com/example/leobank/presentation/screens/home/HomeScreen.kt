@@ -71,7 +71,9 @@ import kotlin.math.roundToInt
 
 @Composable
 fun HomeScreen(
-    homeViewModel: HomeViewModel = hiltViewModel()
+    homeViewModel: HomeViewModel = hiltViewModel(),
+    onTopUpClick: () -> Unit = {},
+    onTransferClick: () -> Unit = {}
 ) {
     val pagerState = rememberPagerState(initialPage = 1, pageCount = { 2 })
     val collapse = remember { mutableFloatStateOf(0f) }
@@ -100,7 +102,13 @@ fun HomeScreen(
             modifier = Modifier.fillMaxSize()
         ) { page ->
             if (page == 1) {
-                MainDashboardContent(uiState = uiState, collapse = collapse, homeViewModel = homeViewModel)
+                MainDashboardContent(
+                    uiState = uiState,
+                    collapse = collapse,
+                    homeViewModel = homeViewModel,
+                    onTopUpClick = onTopUpClick,
+                    onTransferClick = onTransferClick
+                )
             } else {
                 RewardsScreenPlaceholder()
             }
@@ -135,7 +143,9 @@ fun HomeScreen(
 fun MainDashboardContent(
     uiState: HomeUiState,
     collapse: MutableFloatState,
-    homeViewModel: HomeViewModel
+    homeViewModel: HomeViewModel,
+    onTopUpClick: () -> Unit = {},
+    onTransferClick: () -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
     val sheet = rememberCardSheetState(lazyListState)
@@ -197,7 +207,13 @@ fun MainDashboardContent(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        DashboardHeader(sheet, detailScroll, uiState)
+        DashboardHeader(
+            sheet = sheet,
+            detailScroll = detailScroll,
+            uiState = uiState,
+            onTopUpClick = onTopUpClick,
+            onTransferClick = onTransferClick
+        )
 
         FlippableCard(
             progress = { sheet.detailProgress },
@@ -285,7 +301,13 @@ fun MainDashboardContent(
 }
 
 @Composable
-fun DashboardHeader(sheet: CardSheetState, detailScroll: ScrollState, uiState: HomeUiState) {
+fun DashboardHeader(
+    sheet: CardSheetState,
+    detailScroll: ScrollState,
+    uiState: HomeUiState,
+    onTopUpClick: () -> Unit = {},
+    onTransferClick: () -> Unit = {}
+) {
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -311,23 +333,52 @@ fun DashboardHeader(sheet: CardSheetState, detailScroll: ScrollState, uiState: H
                     alpha = a * (1f - sheet.detailProgress * 2f).coerceIn(0f, 1f)
                     val s = 1f - sheet.collapseProgress * 0.15f
                     scaleX = s; scaleY = s
-                }
+                },
+            onTopUpClick = onTopUpClick,
+            onTransferClick = onTransferClick
         )
     }
 }
 
 @Composable
-fun QuickActionsRow(modifier: Modifier = Modifier) {
+fun QuickActionsRow(
+    modifier: Modifier = Modifier,
+    onTopUpClick: () -> Unit = {},
+    onTransferClick: () -> Unit = {}
+) {
     Row(modifier = modifier) {
-        QuickActionItem(Icons.Default.Add, stringResource(R.string.home_action_topup), Modifier.weight(1f))
-        QuickActionItem(Icons.AutoMirrored.Filled.ArrowForward, stringResource(R.string.home_action_transfer), Modifier.weight(1f))
-        QuickActionItem(Icons.Default.AccountBalanceWallet, stringResource(R.string.home_action_payments), Modifier.weight(1f))
+        QuickActionItem(
+            icon = Icons.Default.Add,
+            label = stringResource(R.string.home_action_topup),
+            modifier = Modifier.weight(1f),
+            onClick = onTopUpClick
+        )
+        QuickActionItem(
+            icon = Icons.AutoMirrored.Filled.ArrowForward,
+            label = stringResource(R.string.home_action_transfer),
+            modifier = Modifier.weight(1f),
+            onClick = onTransferClick
+        )
+        QuickActionItem(
+            icon = Icons.Default.AccountBalanceWallet,
+            label = stringResource(R.string.home_action_payments),
+            modifier = Modifier.weight(1f),
+            onClick = {}
+        )
     }
 }
 
 @Composable
-private fun QuickActionItem(icon: ImageVector, label: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+private fun QuickActionItem(
+    icon: ImageVector,
+    label: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {}
+) {
+    Column(
+        modifier = modifier.clickable { onClick() },
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Box(
             modifier = Modifier
                 .size(52.dp)

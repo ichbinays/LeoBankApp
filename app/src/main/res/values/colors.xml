@@ -21,4 +21,14 @@
     <color name="dot_unselected">#FF303030</color>
     <color name="sheet_bg">#FF242424</color>
     <color name="close_button_bg">#FF2C2C2E</color>
+
+    <!-- TopUp Screen Colors -->
+    <color name="topup_bg">#FF141218</color>
+    <color name="topup_card_bg">#FF1F1F21</color>
+    <color name="topup_card_border">#FF9D84EC</color>
+    <color name="topup_text_secondary">#FF8E8E93</color>
+    <color name="topup_text_placeholder">#FF6E6E73</color>
+    <color name="topup_btn_purple">#FF9D84EC</color>
+    <color name="topup_btn_disabled">#FF3A3648</color>
+    <color name="topup_btn_disabled_text">#FF6E6E73</color>
 </resources>

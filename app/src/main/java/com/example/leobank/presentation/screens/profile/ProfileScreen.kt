@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +33,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import com.example.leobank.data.auth.GoogleAuthClient
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,8 +75,10 @@ fun ProfileScreen(
     val scrollState = rememberScrollState()
     val context = LocalContext.current
     val activity = context as? FragmentActivity
+    val webClientId = stringResource(R.string.default_web_client_id)
 
     var showPhotoSheet by remember { mutableStateOf(false) }
+    var showLogoutConfirmation by remember { mutableStateOf(false) }
 
     val photoFile = remember { File(context.cacheDir, "temp_camera_photo.jpg") }
     val photoUri = remember {
@@ -98,14 +103,14 @@ fun ProfileScreen(
 
     fun launchCamera() {
         if (photoUri == null) {
-            Toast.makeText(context, "Kamera üçün fayl yaradıla bilmədi", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.profile_camera_file_error, Toast.LENGTH_SHORT).show()
             return
         }
         try {
             cameraLauncher.launch(photoUri)
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(context, "Kamera tətbiqi tapılmadı", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.profile_camera_app_not_found, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -113,7 +118,7 @@ fun ProfileScreen(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) launchCamera()
-        else Toast.makeText(context, "Kamera icazəsi lazımdır", Toast.LENGTH_SHORT).show()
+        else Toast.makeText(context, R.string.profile_camera_perm_required, Toast.LENGTH_SHORT).show()
     }
 
     val galleryLauncher = rememberLauncherForActivityResult(
@@ -132,10 +137,10 @@ fun ProfileScreen(
     ) { granted ->
         if (granted) {
             viewModel.syncContacts(context)
-            Toast.makeText(context, "Əlaqələr kitabçası sinxronlaşdırıldı", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.profile_contacts_synced, Toast.LENGTH_SHORT).show()
         } else {
             viewModel.onContactsToggled(false)
-            Toast.makeText(context, "Əlaqələr kitabçasına icazə lazımdır", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.profile_contacts_perm_required, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -183,7 +188,8 @@ fun ProfileScreen(
                     modifier = Modifier
                         .size(100.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF242426)),
+                        .background(Color(0xFF242426))
+                        .clickable(enabled = !uiState.isImageLoading) { showPhotoSheet = true },
                     contentAlignment = Alignment.Center
                 ) {
                     val photoModel: Any = if (uiState.profileImageUri.isNotEmpty()) uiState.profileImageUri else R.drawable.ic_lion
@@ -219,7 +225,7 @@ fun ProfileScreen(
                 Surface(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .clickable(enabled = !uiState.isImageLoading) { viewModel.setEditingField("NAME") },
+                        .clickable(enabled = !uiState.isImageLoading) { showPhotoSheet = true },
                     color = Color(0xFF2C243B)
                 ) {
                     Text(
@@ -269,7 +275,15 @@ fun ProfileScreen(
                     iconBgColor = Color(0xFF242426),
                     label = stringResource(R.string.profile_setting_google),
                     checked = uiState.isGoogleLinked,
-                    onCheckedChange = { viewModel.onGoogleLinkedToggled(it) }
+                    isLoading = uiState.isGoogleLoading,
+                    onCheckedChange = { checked ->
+                        val googleAuthClient = GoogleAuthClient(context, webClientId)
+                        if (checked) {
+                            viewModel.linkGoogleAccount(googleAuthClient, context)
+                        } else {
+                            viewModel.unlinkGoogleAccount(googleAuthClient, context)
+                        }
+                    }
                 )
 
                 ProfileSwitchItem(
@@ -292,7 +306,7 @@ fun ProfileScreen(
                             ) == PackageManager.PERMISSION_GRANTED
                             if (hasPerm) {
                                 viewModel.syncContacts(context)
-                                Toast.makeText(context, "Əlaqələr kitabçası sinxronlaşdırıldı", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, R.string.profile_contacts_synced, Toast.LENGTH_SHORT).show()
                             } else {
                                 contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
                             }
@@ -311,8 +325,8 @@ fun ProfileScreen(
                 )
 
                 val modeDisplay = when (uiState.selectedThemeMode) {
-                    "DARK" -> "Qaranlıq"
-                    "LIGHT" -> "İşıqlı"
+                    "DARK" -> stringResource(R.string.profile_mode_dark)
+                    "LIGHT" -> stringResource(R.string.profile_mode_light)
                     else -> stringResource(R.string.profile_mode_default)
                 }
 
@@ -333,7 +347,7 @@ fun ProfileScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            viewModel.logout { onLogoutClick() }
+                            showLogoutConfirmation = true
                         }
                         .padding(vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -450,44 +464,44 @@ fun ProfileScreen(
         when (uiState.editingField) {
             "NAME" -> {
                 LeoSingleFieldEditScreen(
-                    title = "Sizə necə müraciət edək?",
-                    subtitle = "Məsələn, \"Əlahəzrət\" :)",
+                    title = stringResource(R.string.profile_name_edit_title),
+                    subtitle = stringResource(R.string.profile_name_edit_subtitle),
                     initialValue = uiState.userName,
-                    placeholder = "Ad",
-                    buttonText = "Yadda saxla",
+                    placeholder = stringResource(R.string.profile_name_placeholder),
+                    buttonText = stringResource(R.string.profile_save),
                     onSave = { newName ->
                         viewModel.saveUserName(newName)
-                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.profile_data_updated, Toast.LENGTH_SHORT).show()
                     },
                     onBack = { viewModel.setEditingField(null) }
                 )
             }
             "PHONE" -> {
                 LeoSingleFieldEditScreen(
-                    title = "Telefon nömrəsini dəyişmək",
-                    subtitle = "Yeni telefon nömrəsini daxil edin",
+                    title = stringResource(R.string.profile_phone_edit_title),
+                    subtitle = stringResource(R.string.profile_phone_edit_subtitle),
                     initialValue = "+994",
                     placeholder = "+994 50 000 00 00",
-                    buttonText = "İrəli",
+                    buttonText = stringResource(R.string.profile_next),
                     keyboardType = KeyboardType.Phone,
                     onSave = { newPhone ->
                         viewModel.saveUserPhone(newPhone)
-                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.profile_data_updated, Toast.LENGTH_SHORT).show()
                     },
                     onBack = { viewModel.setEditingField(null) }
                 )
             }
             "EMAIL" -> {
                 LeoSingleFieldEditScreen(
-                    title = "Email redaktə etmək",
+                    title = stringResource(R.string.profile_email_edit_title),
                     subtitle = null,
                     initialValue = uiState.userEmail,
-                    placeholder = "E-poçt",
-                    buttonText = "Yadda saxla",
+                    placeholder = stringResource(R.string.profile_label_email),
+                    buttonText = stringResource(R.string.profile_save),
                     keyboardType = KeyboardType.Email,
                     onSave = { newEmail ->
                         viewModel.saveUserEmail(newEmail)
-                        Toast.makeText(context, "Məlumatlar yeniləndi", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.profile_data_updated, Toast.LENGTH_SHORT).show()
                     },
                     onBack = { viewModel.setEditingField(null) }
                 )
@@ -568,10 +582,15 @@ fun ProfileScreen(
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
 
+                    val modeSystemText = stringResource(R.string.profile_mode_system)
+                    val modeDarkText = stringResource(R.string.profile_mode_dark)
+                    val modeLightText = stringResource(R.string.profile_mode_light)
+                    val modeDefaultText = stringResource(R.string.profile_mode_default)
+
                     val modes = listOf(
-                        "SYSTEM" to stringResource(R.string.profile_mode_default) + " (Sistemə uyğun)",
-                        "DARK" to "Qaranlıq (Dark)",
-                        "LIGHT" to "İşıqlı (Light)"
+                        "SYSTEM" to "$modeDefaultText ($modeSystemText)",
+                        "DARK" to modeDarkText,
+                        "LIGHT" to modeLightText
                     )
 
                     modes.forEach { (modeKey, modeTitle) ->
@@ -616,6 +635,56 @@ fun ProfileScreen(
                 isLoading = uiState.isBiometricLoading,
                 onKeyClick = { viewModel.onPinKeyClick(it, activity) },
                 onBackClick = { viewModel.dismissPinPrompt() }
+            )
+        }
+
+        // Logout Confirmation Dialog
+        if (showLogoutConfirmation) {
+            AlertDialog(
+                onDismissRequest = { showLogoutConfirmation = false },
+                containerColor = Color(0xFF242426),
+                title = {
+                    Text(
+                        text = stringResource(R.string.profile_logout),
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.profile_logout_confirm_msg),
+                        color = Color(0xFF8E8E93),
+                        fontSize = 14.sp
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showLogoutConfirmation = false
+                            viewModel.logout { onLogoutClick() }
+                        }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.profile_logout),
+                            color = Color(0xFFEF4444),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = { showLogoutConfirmation = false }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.profile_cancel),
+                            color = Color(0xFFB497E7),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
             )
         }
     }
@@ -747,6 +816,7 @@ private fun ProfileCustomSwitchItem(
     iconBgColor: Color,
     label: String,
     checked: Boolean,
+    isLoading: Boolean = false,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
@@ -781,16 +851,24 @@ private fun ProfileCustomSwitchItem(
             lineHeight = 18.sp
         )
 
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = Color(0xFF9E69FD),
-                uncheckedThumbColor = Color(0xFF8E8E93),
-                uncheckedTrackColor = Color(0xFF2C2C2E)
+        if (isLoading) {
+            CircularProgressIndicator(
+                color = Color(0xFFB497E7),
+                modifier = Modifier.size(24.dp),
+                strokeWidth = 2.dp
             )
-        )
+        } else {
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color.White,
+                    checkedTrackColor = Color(0xFF9E69FD),
+                    uncheckedThumbColor = Color(0xFF8E8E93),
+                    uncheckedTrackColor = Color(0xFF2C2C2E)
+                )
+            )
+        }
     }
 }
 

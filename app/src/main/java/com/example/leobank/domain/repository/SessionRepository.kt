@@ -24,6 +24,8 @@ interface SessionRepository {
     fun getAppThemeMode(): String
     fun setShowInContacts(show: Boolean)
     fun isShowInContacts(): Boolean
+    fun setGoogleLinked(linked: Boolean)
+    fun isGoogleLinked(): Boolean
     fun isLoggedIn(): Boolean
     fun getUserId(): String
     fun getUserPhone(): String
