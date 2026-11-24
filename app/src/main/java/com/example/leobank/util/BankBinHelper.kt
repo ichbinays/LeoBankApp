@@ -13,6 +13,7 @@ data class BankCardInfo(
 object BankBinHelper {
 
     private val abbBins = setOf(
+        "552209", "552200", "552201", "552202", "552203", "552204", "552205", "552206", "552207", "552208", "552210", "552211", "552212",
         "401862", "402116", "410511", "410662", "412720", "412721", "412722", "427745", "427746", "450037", "452052", "461371", "464149", "476019",
         "510222", "516751", "516752", "516753", "521839", "524389", "524810", "524942", "525234", "525710", "527575", "528702", "530093", "530099", "531018", "531046", "531846", "533613", "534032", "535591", "535732", "537540", "538200", "541947", "542559", "545230", "546263", "547569", "547724", "547764", "549026", "549027"
     )
@@ -39,15 +40,14 @@ object BankBinHelper {
 
     fun isKnownBin(cardNumber: String): Boolean {
         val cleanNumber = cardNumber.filter { it.isDigit() }
-        if (cleanNumber.length < 6) return false
-        val bin = cleanNumber.take(6)
-        return kapitalBins.contains(bin) || abbBins.contains(bin) ||
-                unibankBins.contains(bin) || pashaBins.contains(bin) || bankOfBakuBins.contains(bin)
+        if (cleanNumber.length < 16) return false
+        return CardValidator.isCardNumberValid(cleanNumber)
     }
 
     fun getBankInfo(cardNumber: String): BankCardInfo {
         val cleanNumber = cardNumber.filter { it.isDigit() }
         val bin = if (cleanNumber.length >= 6) cleanNumber.take(6) else ""
+        val prefix4 = if (cleanNumber.length >= 4) cleanNumber.take(4) else ""
 
         val cardNetworkLogo = when {
             cleanNumber.startsWith("4") -> R.drawable.logo_visa
@@ -63,7 +63,7 @@ object BankBinHelper {
                 amountLogoResId = R.drawable.lg_kapital,
                 cardNetworkLogoResId = cardNetworkLogo
             )
-            abbBins.contains(bin) -> BankCardInfo(
+            abbBins.contains(bin) || prefix4 == "5522" -> BankCardInfo(
                 bankName = "ABB",
                 borderHexColor = "#00529C",
                 cardLogoResId = R.drawable.logo_abb,
@@ -92,10 +92,10 @@ object BankBinHelper {
                 cardNetworkLogoResId = cardNetworkLogo
             )
             else -> BankCardInfo(
-                bankName = "",
+                bankName = if (cardNetworkLogo != null) "Bank kartı" else "",
                 borderHexColor = "#9D84EC",
                 cardLogoResId = null,
-                amountLogoResId = R.drawable.lg_kapital,
+                amountLogoResId = R.drawable.lg_abb,
                 cardNetworkLogoResId = cardNetworkLogo
             )
         }

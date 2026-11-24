@@ -51,14 +51,13 @@ fun SavingsAboutScreen(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Back",
-                tint = Color(0xFFB497E7),
+                tint = Color(0xFF9D84EC),
                 modifier = Modifier.size(24.dp)
             )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Screen Title
         Text(
             text = stringResource(R.string.savings_about_title),
             color = Color.White,

@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,7 +57,7 @@ fun TopUpOptionsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = Color.White
+                    tint = colorResource(R.color.topup_btn_purple)
                 )
             }
         }
@@ -203,7 +204,6 @@ private fun GoogleGLogo(modifier: Modifier = Modifier) {
         val greenColor = Color(0xFF34A853)
         val blueColor = Color(0xFF4285F4)
 
-        // Red Arc (top)
         drawArc(
             color = redColor,
             startAngle = 195f,
@@ -211,7 +211,6 @@ private fun GoogleGLogo(modifier: Modifier = Modifier) {
             useCenter = false,
             style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
         )
-        // Yellow Arc (bottom-left)
         drawArc(
             color = yellowColor,
             startAngle = 120f,
@@ -219,7 +218,6 @@ private fun GoogleGLogo(modifier: Modifier = Modifier) {
             useCenter = false,
             style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
         )
-        // Green Arc (bottom-right)
         drawArc(
             color = greenColor,
             startAngle = 10f,
@@ -227,7 +225,6 @@ private fun GoogleGLogo(modifier: Modifier = Modifier) {
             useCenter = false,
             style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
         )
-        // Blue Arc (right)
         drawArc(
             color = blueColor,
             startAngle = 320f,
@@ -235,7 +232,6 @@ private fun GoogleGLogo(modifier: Modifier = Modifier) {
             useCenter = false,
             style = Stroke(width = strokeWidth, cap = StrokeCap.Butt)
         )
-        // Blue Bar (center right)
         drawLine(
             color = blueColor,
             start = Offset(center.x, center.y),

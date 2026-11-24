@@ -66,7 +66,7 @@ fun SavingsDetailScreen(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Back",
-                tint = Color(0xFFB497E7),
+                tint = Color(0xFF9D84EC),
                 modifier = Modifier.size(24.dp)
             )
         }

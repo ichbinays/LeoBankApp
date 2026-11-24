@@ -60,6 +60,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.example.leobank.R
+import com.example.leobank.ui.theme.DarkAccentPurple
 import com.example.leobank.presentation.components.LeoPinScreen
 import java.io.File
 import java.io.FileOutputStream
@@ -162,7 +163,7 @@ fun ProfileScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
-                        tint = Color(0xFFB497E7),
+                        tint = DarkAccentPurple,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -269,7 +270,6 @@ fun ProfileScreen(
                 HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Google Switch
                 ProfileCustomSwitchItem(
                     iconResId = R.drawable.ic_google,
                     iconBgColor = Color(0xFF242426),
@@ -342,7 +342,6 @@ fun ProfileScreen(
                 HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Logout Button
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -381,7 +380,6 @@ fun ProfileScreen(
             }
         }
 
-        // Photo Bottom Sheet
         if (showPhotoSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showPhotoSheet = false },
@@ -460,7 +458,6 @@ fun ProfileScreen(
             }
         }
 
-        // Dedicated Full-Screen Edit Views for Name, Phone, and Email (Matching Screenshots)
         when (uiState.editingField) {
             "NAME" -> {
                 LeoSingleFieldEditScreen(
@@ -508,7 +505,6 @@ fun ProfileScreen(
             }
         }
 
-        // Language Selection Sheet
         if (uiState.showLanguageSheet) {
             ModalBottomSheet(
                 onDismissRequest = { viewModel.showLanguageSheet(false) },
@@ -561,7 +557,6 @@ fun ProfileScreen(
             }
         }
 
-        // Theme Mode Selection Sheet
         if (uiState.showThemeSheet) {
             ModalBottomSheet(
                 onDismissRequest = { viewModel.showThemeSheet(false) },
@@ -624,7 +619,6 @@ fun ProfileScreen(
             }
         }
 
-        // Full-screen PIN Verification Overlay (using reusable LeoPinScreen component)
         if (uiState.showPinPrompt) {
             LeoPinScreen(
                 title = stringResource(R.string.pin_unlock_title),
@@ -638,7 +632,6 @@ fun ProfileScreen(
             )
         }
 
-        // Logout Confirmation Dialog
         if (showLogoutConfirmation) {
             AlertDialog(
                 onDismissRequest = { showLogoutConfirmation = false },

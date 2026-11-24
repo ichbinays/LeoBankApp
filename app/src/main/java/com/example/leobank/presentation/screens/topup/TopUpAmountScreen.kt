@@ -1,6 +1,5 @@
 package com.example.leobank.presentation.screens.topup
 
-import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -20,7 +19,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.colorResource
@@ -38,7 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
+import com.example.leobank.presentation.components.AzeriCardVerificationScreen
 import com.example.leobank.presentation.components.TopErrorBanner
+import com.example.leobank.presentation.components.TopUpSuccessScreenOverlay
 
 private class CurrencySuffixVisualTransformation(
     private val suffix: String = " ₼"
@@ -81,19 +81,15 @@ fun TopUpAmountScreen(
     onSuccess: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val amountFocusRequester = remember { FocusRequester() }
-    val successToastText = stringResource(R.string.topup_success_toast)
 
-    // Open keyboard immediately on screen entry
     LaunchedEffect(Unit) {
         amountFocusRequester.requestFocus()
         keyboardController?.show()
     }
 
-    // Dynamic colors from MaterialTheme colorScheme
     val bgColor = MaterialTheme.colorScheme.background
     val textPrimaryColor = MaterialTheme.colorScheme.onBackground
     val textSecondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -101,7 +97,6 @@ fun TopUpAmountScreen(
     val btnPurpleColor = colorResource(R.color.topup_btn_purple)
     val blackColor = Color.Black
 
-    // Formatted Card Number
     val formattedCardNumber = remember(uiState.otherCardNumber, uiState.userCardNumber) {
         val raw = uiState.otherCardNumber.ifEmpty { uiState.userCardNumber.replace(" ", "") }
         if (raw.length == 16) {
@@ -128,7 +123,6 @@ fun TopUpAmountScreen(
                 .navigationBarsPadding()
                 .imePadding()
         ) {
-            // Top Navigation Bar (Back Arrow in Purple)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,7 +138,6 @@ fun TopUpAmountScreen(
                 }
             }
 
-            // Selected Card Header Info Row (Logo + Card Number + Bank Name)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -182,7 +175,6 @@ fun TopUpAmountScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Center Amount Display (Formatted with spaces: 00 000 000 ₼)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
@@ -232,7 +224,6 @@ fun TopUpAmountScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Commission Note
             Text(
                 text = stringResource(R.string.topup_commission_note),
                 color = textSecondaryColor,
@@ -246,15 +237,11 @@ fun TopUpAmountScreen(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Bottom Button (Always purple; closes keyboard and shows loading when clicked)
             Button(
                 onClick = {
                     keyboardController?.hide()
                     focusManager.clearFocus()
-                    viewModel.topUpBalance(sourceDescription) {
-                        Toast.makeText(context, successToastText, Toast.LENGTH_SHORT).show()
-                        onSuccess()
-                    }
+                    viewModel.start3DSecureVerification()
                 },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
@@ -290,5 +277,29 @@ fun TopUpAmountScreen(
             onDismiss = { viewModel.clearError() },
             modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding()
         )
+
+        if (uiState.processStep == 1) {
+            AzeriCardVerificationScreen(
+                amountText = uiState.amountText,
+                cardNumber = uiState.otherCardNumber.ifEmpty { uiState.userCardNumber },
+                onConfirm = {
+                    viewModel.confirmTransaction(sourceDescription)
+                },
+                onBack = {
+                    viewModel.cancel3DSecure()
+                }
+            )
+        }
+
+        if (uiState.processStep == 2) {
+            TopUpSuccessScreenOverlay(
+                cardNumber = uiState.otherCardNumber.ifEmpty { uiState.userCardNumber },
+                onFinish = {
+                    viewModel.finishFlow {
+                        onSuccess()
+                    }
+                }
+            )
+        }
     }
 }

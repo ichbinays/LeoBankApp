@@ -59,7 +59,7 @@ fun AccountRequisitesScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = Color(0xFFAE86E1)
+                    tint = Color(0xFF9D84EC)
                 )
             }
         }

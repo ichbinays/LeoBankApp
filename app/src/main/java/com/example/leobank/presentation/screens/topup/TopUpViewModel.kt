@@ -24,7 +24,8 @@ data class TopUpUiState(
     val isLoading: Boolean = false,
     val isSuccess: Boolean = false,
     val errorMessage: String? = null,
-    val bankInfo: BankCardInfo = BankBinHelper.getBankInfo("")
+    val bankInfo: BankCardInfo = BankBinHelper.getBankInfo(""),
+    val processStep: Int = 0
 ) {
     val isExpiryValid: Boolean get() = CardValidator.isExpiryValid(expireDate)
     val isCvvValid: Boolean get() = CardValidator.isCvvValid(cvv)
@@ -92,24 +93,51 @@ class TopUpViewModel @Inject constructor(
         _uiState.update { it.copy(amountText = digitsOnly) }
     }
 
-    fun topUpBalance(sourceDescription: String = "Başqa kartdan", onComplete: () -> Unit) {
+    fun start3DSecureVerification() {
         val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
         if (amount <= 0) {
             _uiState.update { it.copy(errorMessage = "Düzgün məbləğ daxil edin") }
             return
         }
+        _uiState.update { it.copy(processStep = 1, errorMessage = null) }
+    }
+
+    fun cancel3DSecure() {
+        _uiState.update { it.copy(processStep = 0) }
+    }
+
+    fun confirmTransaction(sourceDescription: String = "Başqa kartdan") {
+        val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
+        if (amount <= 0) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isLoading = true) }
             topUpBalanceUseCase(amount, sourceDescription)
                 .onSuccess {
-                    _uiState.update { it.copy(isLoading = false, isSuccess = true, cvv = "") }
-                    onComplete()
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            processStep = 2,
+                            isSuccess = true,
+                            cvv = ""
+                        )
+                    }
                 }
                 .onFailure { error ->
-                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: "Əməliyyat uğursuz oldu") }
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            processStep = 0,
+                            errorMessage = error.message ?: "Əməliyyat uğursuz oldu"
+                        )
+                    }
                 }
         }
+    }
+
+    fun finishFlow(onComplete: () -> Unit) {
+        _uiState.update { it.copy(processStep = 0) }
+        onComplete()
     }
 
     fun clearError() {

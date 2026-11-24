@@ -21,7 +21,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Apply saved theme mode
         val themeMode = sessionRepository.getAppThemeMode()
         val nightMode = when (themeMode) {
             "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
@@ -30,7 +29,6 @@ class MainActivity : AppCompatActivity() {
         }
         AppCompatDelegate.setDefaultNightMode(nightMode)
 
-        // Apply saved language
         val savedLang = sessionRepository.getAppLanguage()
         val langTag = when (savedLang) {
             "English" -> "en"

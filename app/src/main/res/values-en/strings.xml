@@ -279,6 +279,11 @@
     <string name="topup_source_other_card">From another card</string>
     <string name="topup_success_toast">Balance topped up successfully!</string>
     <string name="topup_invalid_amount_error">Enter a valid amount</string>
+    <string name="topup_step_connecting">Connecting to bank...</string>
+    <string name="topup_step_connecting_sub">Requesting transaction from bank</string>
+    <string name="topup_step_confirming">Confirming transaction...</string>
+    <string name="topup_step_confirming_sub">Processing payment with bank</string>
+    <string name="topup_step_success">Balance topped up successfully!</string>
     <string name="error_card_number_incomplete">Card number is incomplete</string>
     <string name="error_card_number_invalid">Card number was entered incorrectly</string>
     <string name="error_expiry_missing">Expiry date is missing</string>
@@ -286,6 +291,26 @@
     <string name="error_cvv_missing">CVV is missing</string>
     <string name="error_cvv_invalid">CVV code was entered incorrectly</string>
     <string name="error_invalid_amount">Enter a valid amount</string>
+
+    <string name="azericard_title">Confirm balance top-up</string>
+    <string name="azericard_note">Log in to your mobile Bank app on your device to confirm payment.</string>
+    <string name="azericard_label_store">Merchant:</string>
+    <string name="azericard_store_value">Leobank Mobile Application</string>
+    <string name="azericard_label_desc">Description:</string>
+    <string name="azericard_desc_value">Application</string>
+    <string name="azericard_label_amount">Amount:</string>
+    <string name="azericard_label_date">Date:</string>
+    <string name="azericard_label_card_number">Card number:</string>
+    <string name="azericard_btn_sms">SMS Code</string>
+    <string name="azericard_link_exit">Exit</string>
+    <string name="azericard_link_help">❓ Help</string>
+    <string name="azericard_copyright">Copyright 2008-2026 3D-Secure payment services provided by AzeriCard.</string>
+
+    <string name="success_screen_title">Transfer sent</string>
+    <string name="success_screen_save_card_note">You can save card *%1$s for future transfers</string>
+    <string name="success_screen_save_card_btn">Save card</string>
+    <string name="success_screen_card_saved">Card saved</string>
+    <string name="success_screen_btn_done">Done</string>
 
     <string name="topup_title_amount">Enter amount</string>
     <string name="topup_amount_label">Amount (%1$s)</string>

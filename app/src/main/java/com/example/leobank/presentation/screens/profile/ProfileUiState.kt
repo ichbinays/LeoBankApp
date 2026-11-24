@@ -17,8 +17,8 @@ data class ProfileUiState(
     val isBiometricLoading: Boolean = false,
     val selectedLanguage: String = "Azərbaycan dili",
     val showLanguageSheet: Boolean = false,
-    val selectedThemeMode: String = "SYSTEM", // "SYSTEM", "DARK", "LIGHT"
+    val selectedThemeMode: String = "SYSTEM",
     val showThemeSheet: Boolean = false,
     val syncedContactsCount: Int = 0,
-    val editingField: String? = null // "NAME", "PHONE", "EMAIL", or null
+    val editingField: String? = null
 )

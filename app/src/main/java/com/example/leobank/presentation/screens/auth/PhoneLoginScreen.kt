@@ -137,7 +137,7 @@ fun PhoneLoginScreen(
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                         contentDescription = "Geri",
-                                        tint = if (uiState.isLoading) Color.White.copy(alpha = 0.5f) else Color.White
+                                        tint = if (uiState.isLoading) DarkAccentPurple.copy(alpha = 0.5f) else DarkAccentPurple
                                     )
                                 }
                                 SupportButton(onClick = onSupportClick)

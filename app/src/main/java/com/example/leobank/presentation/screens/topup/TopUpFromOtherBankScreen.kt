@@ -39,6 +39,7 @@ fun TopUpFromOtherBankScreen(
     val bgColor = colorResource(R.color.topup_bg)
     val cardBgColor = colorResource(R.color.topup_card_bg)
     val textSecondaryColor = colorResource(R.color.topup_text_secondary)
+    val btnPurpleColor = colorResource(R.color.topup_btn_purple)
     val whiteColor = colorResource(R.color.white)
 
     Column(
@@ -57,7 +58,7 @@ fun TopUpFromOtherBankScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = whiteColor
+                    tint = btnPurpleColor
                 )
             }
         }

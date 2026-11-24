@@ -279,6 +279,11 @@
     <string name="topup_source_other_card">Başqa kartdan</string>
     <string name="topup_success_toast">Balans uğurla artırıldı!</string>
     <string name="topup_invalid_amount_error">Düzgün məbləğ daxil edin</string>
+    <string name="topup_step_connecting">Bankla əlaqə qurulur...</string>
+    <string name="topup_step_connecting_sub">Qarşı banka müraciət edilir</string>
+    <string name="topup_step_confirming">Əməliyyat təsdiqlənir...</string>
+    <string name="topup_step_confirming_sub">Qarşı bank tərəfindən sorğu emal olunur</string>
+    <string name="topup_step_success">Balans uğurla artırıldı!</string>
     <string name="error_card_number_incomplete">Kart nömrəsi tam daxil edilməyib</string>
     <string name="error_card_number_invalid">Kart nömrəsi yanlış daxil edilib</string>
     <string name="error_expiry_missing">Tarix qeyd edilməyib</string>
@@ -286,6 +291,26 @@
     <string name="error_cvv_missing">CVV qeyd edilməyib</string>
     <string name="error_cvv_invalid">CVV kodu yanlış daxil edilib</string>
     <string name="error_invalid_amount">Düzgün məbləğ daxil edin</string>
+
+    <string name="azericard_title">Balans artımını təsdiqləyin</string>
+    <string name="azericard_note">Ödənişi təsdiq etmək üçün cihazınızda mobil Bank tətbiqinə daxil olun.</string>
+    <string name="azericard_label_store">Mağaza:</string>
+    <string name="azericard_store_value">Leobank Mobile Application</string>
+    <string name="azericard_label_desc">Təsvir:</string>
+    <string name="azericard_desc_value">Application</string>
+    <string name="azericard_label_amount">Məbləğ:</string>
+    <string name="azericard_label_date">Tarix:</string>
+    <string name="azericard_label_card_number">Kartın nömrəsi:</string>
+    <string name="azericard_btn_sms">SMS Şifrə</string>
+    <string name="azericard_link_exit">Çıxış</string>
+    <string name="azericard_link_help">❓ Kömək</string>
+    <string name="azericard_copyright">Copyright 2008-2026 3D-Secure payment services provided by AzeriCard.</string>
+
+    <string name="success_screen_title">Köçürmə göndərildi</string>
+    <string name="success_screen_save_card_note">Bu kartı *%1$s növbəti köçürmələri üçün yadda saxlaya bilərsiniz</string>
+    <string name="success_screen_save_card_btn">Kartı yadda saxla</string>
+    <string name="success_screen_card_saved">Kart yaddada saxlanıldı</string>
+    <string name="success_screen_btn_done">Hazırdır</string>
 
     <string name="topup_title_amount">Məbləğin daxil edilməsi</string>
     <string name="topup_amount_label">Məbləğ (%1$s)</string>

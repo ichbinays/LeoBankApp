@@ -9,10 +9,6 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
 
-/**
- * Maska görə yazılan rəqəmləri formatlayır, qalan hissəni boz placeholder kimi göstərir.
- * Nümunə: mask = "0000 0000 0000 0000", daxil = "5522" -> "5522" + boz " 0000 0000 0000"
- */
 class MaskVisualTransformation(
     private val mask: String,
     private val placeholderColor: Color,

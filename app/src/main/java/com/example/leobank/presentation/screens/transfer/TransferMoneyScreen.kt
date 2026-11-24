@@ -77,7 +77,7 @@ fun TransferMoneyScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = Color.White
+                    tint = DarkAccentPurple
                 )
             }
 
