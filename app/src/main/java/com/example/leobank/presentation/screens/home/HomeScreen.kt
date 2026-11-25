@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import com.example.leobank.data.mapper.getLocalizedTransaction
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.colorResource
@@ -514,7 +515,8 @@ fun TransactionHistory(
                 }
             }
             items(group.transactions.size) { index ->
-                val tx = group.transactions[index]
+                val rawTx = group.transactions[index]
+                val tx = rawTx.getLocalizedTransaction(LocalContext.current)
                 TransactionItemPlaceholder(
                     title = tx.title.ifEmpty { "Transaction" },
                     subtitle = tx.category.ifEmpty { "Payment" },

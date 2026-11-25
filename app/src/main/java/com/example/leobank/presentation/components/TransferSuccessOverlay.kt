@@ -1,0 +1,268 @@
+package com.example.leobank.presentation.components
+
+import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.airbnb.lottie.compose.*
+import com.example.leobank.R
+import com.example.leobank.util.BankBinHelper
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun TransferSuccessOverlay(
+    amountText: String,
+    recipientCardNumber: String,
+    userName: String = "Aysun Ağazadə",
+    onFinish: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.catinarocket))
+    val lottieProgress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = LottieConstants.IterateForever
+    )
+
+    val formattedAmount = remember(amountText) {
+        val digits = amountText.filter { it.isDigit() }
+        if (digits.isEmpty()) "0" else digits.reversed().chunked(3).joinToString(" ").reversed()
+    }
+
+    val last4 = remember(recipientCardNumber) {
+        val digits = recipientCardNumber.filter { it.isDigit() }
+        if (digits.length >= 4) digits.takeLast(4) else "3349"
+    }
+
+    val bankName = remember(recipientCardNumber) {
+        val info = BankBinHelper.getBankInfo(recipientCardNumber)
+        info.bankName.ifEmpty { "Az. Beynəlxalq Bankı" }
+    }
+
+    val currentDateFormatted = remember {
+        SimpleDateFormat("HH:mm, dd.MM.yyyy", Locale.US).format(Date())
+    }
+
+    var isContactSaved by remember { mutableStateOf(false) }
+    var isCancelVisible by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        delay(4000L)
+        isCancelVisible = false
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.Black)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(190.dp)
+                    .clip(CircleShape)
+                    .background(Color.Transparent),
+                contentAlignment = Alignment.Center
+            ) {
+                LottieAnimation(
+                    composition = composition,
+                    progress = { lottieProgress },
+                    modifier = Modifier.size(180.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "$formattedAmount ₼",
+                color = Color.White,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "✅ ${stringResource(R.string.transfer_success_status)}",
+                color = Color(0xFF45FCA5),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color(0xFF242426))
+                    .padding(20.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.transfer_label_recipient_account),
+                                color = Color(0xFF8E8E93),
+                                fontSize = 13.sp
+                            )
+                            Text(
+                                text = "*$last4 | $bankName",
+                                color = Color.White,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(Color(0xFF38383A))
+                                .clickable { isContactSaved = !isContactSaved }
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
+                            Text(
+                                text = if (isContactSaved) "✓ Əlaqə saxlanıldı" else stringResource(R.string.transfer_btn_save_contact),
+                                color = Color(0xFF9D84EC),
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+
+                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.transfer_label_sender),
+                            color = Color(0xFF8E8E93),
+                            fontSize = 13.sp
+                        )
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(
+                                text = userName.ifEmpty { "Aysun Ağazadə" },
+                                color = Color.White,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "*1465 | Leobank",
+                                color = Color(0xFF8E8E93),
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+
+                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.transfer_label_date),
+                            color = Color(0xFF8E8E93),
+                            fontSize = 13.sp
+                        )
+                        Text(
+                            text = currentDateFormatted,
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.transfer_label_forecast),
+                            color = Color(0xFF8E8E93),
+                            fontSize = 13.sp
+                        )
+                        Text(
+                            text = "🥠",
+                            fontSize = 18.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            AnimatedVisibility(
+                visible = isCancelVisible,
+                enter = fadeIn() + slideInHorizontally(),
+                exit = fadeOut() + slideOutHorizontally(targetOffsetX = { it })
+            ) {
+                Text(
+                    text = stringResource(R.string.transfer_btn_cancel_payment),
+                    color = Color(0xFF9D84EC),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .clickable { onFinish() }
+                        .padding(vertical = 8.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Button(
+                onClick = onFinish,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF9D84EC),
+                    contentColor = Color.Black
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.transfer_success_btn),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}

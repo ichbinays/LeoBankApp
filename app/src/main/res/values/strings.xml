@@ -292,6 +292,46 @@
     <string name="error_cvv_invalid">CVV kodu yanlış daxil edilib</string>
     <string name="error_invalid_amount">Düzgün məbləğ daxil edin</string>
 
+    <string name="transfer_perm_title">Kontaktlara girişə icazə verin</string>
+    <string name="transfer_perm_sub">Siz pul göndərə və mobil balansınızı asanlıqla kontaktlarınıza yükləyə biləcəksiniz</string>
+    <string name="transfer_perm_btn_allow">İcazə ver</string>
+    <string name="transfer_perm_btn_later">Sonra</string>
+    <string name="transfer_contacts_title">Telefon kitabçası</string>
+    <string name="transfer_contacts_count_format">%1$d əlaqə</string>
+    <string name="transfer_success_title">Köçürmə göndərildi</string>
+    <string name="transfer_success_btn">Hazırdır</string>
+    <string name="transfer_success_status">Uğurla ödəniş edildi</string>
+    <string name="transfer_label_recipient_account">Hesab</string>
+    <string name="transfer_btn_save_contact">🦊 Əlaqəni yadda saxla</string>
+    <string name="transfer_label_sender">Göndərən</string>
+    <string name="transfer_label_date">Tarix</string>
+    <string name="transfer_label_forecast">Proqnoz</string>
+    <string name="transfer_btn_cancel_payment">Ödənişi ləğv et</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Uğurla ödənildi</string>
+    <string name="success_label_account">Hesab</string>
+    <string name="success_label_sender">Göndərən</string>
+    <string name="success_label_date">Tarix</string>
+    <string name="success_label_forecast">Proqnoz</string>
+    <string name="success_contact_save">Əlaqəni yadda saxla</string>
+    <string name="success_contact_saved">Əlaqə yadda saxlandı</string>
+    <string name="success_cancel_payment">Ödənişi ləğv et</string>
+
+    <string name="new_card_transfer_title">Yeni karta köçürmə</string>
+    <string name="transfer_enter_card_number">Kart nömrəsini daxil edin</string>
+    <string name="transfer_search_placeholder">Ada və ya karta görə axtarış</string>
+    <string name="transfer_comment_placeholder">Şərh</string>
+    <string name="transfer_balance_format">Balans %1$s ₼</string>
+    <string name="transfer_default_contact_name">Kontakt</string>
+    <string name="error_insufficient_balance">Balansınızda kifayət qədər vəsait yoxdur</string>
+
+    <string name="tx_title_topup_format">Balansın artırılması (%1$s)</string>
+    <string name="tx_title_transfer_format">Karta köçürmə (%1$s)</string>
+    <string name="tx_title_transfer_default">Karta köçürmə</string>
+    <string name="tx_category_topup">Köçürmə</string>
+    <string name="tx_category_transfers">Köçürmələr</string>
+
     <string name="azericard_title">Balans artımını təsdiqləyin</string>
     <string name="azericard_note">Ödənişi təsdiq etmək üçün cihazınızda mobil Bank tətbiqinə daxil olun.</string>
     <string name="azericard_label_store">Mağaza:</string>

@@ -33,6 +33,7 @@ class SessionRepositoryImpl @Inject constructor(
         private const val KEY_APP_THEME_MODE = "key_app_theme_mode"
         private const val KEY_SHOW_IN_CONTACTS = "key_show_in_contacts"
         private const val KEY_GOOGLE_LINKED = "key_google_linked"
+        private const val KEY_USER_EMAIL = "key_user_email"
     }
 
     override fun saveUserSession(
@@ -62,6 +63,7 @@ class SessionRepositoryImpl @Inject constructor(
             userId = getUserId(),
             userPhone = getUserPhone(),
             userName = getUserName(),
+            userEmail = getUserEmail(),
             profileImageUrl = getProfileImageUri(),
             createdAt = prefs.getString(KEY_CREATED_AT, "") ?: "",
             isBiometricEnabled = isBiometricEnabled(),
@@ -123,6 +125,12 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     override fun isGoogleLinked(): Boolean = prefs.getBoolean(KEY_GOOGLE_LINKED, false)
+
+    override fun saveUserEmail(email: String) {
+        prefs.edit().putString(KEY_USER_EMAIL, email).apply()
+    }
+
+    override fun getUserEmail(): String = prefs.getString(KEY_USER_EMAIL, "") ?: ""
 
     override fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
 

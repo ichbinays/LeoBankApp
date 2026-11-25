@@ -26,6 +26,8 @@ interface SessionRepository {
     fun isShowInContacts(): Boolean
     fun setGoogleLinked(linked: Boolean)
     fun isGoogleLinked(): Boolean
+    fun saveUserEmail(email: String)
+    fun getUserEmail(): String
     fun isLoggedIn(): Boolean
     fun getUserId(): String
     fun getUserPhone(): String

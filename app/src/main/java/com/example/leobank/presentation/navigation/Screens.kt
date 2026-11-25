@@ -59,5 +59,17 @@ sealed class Screens {
     object TransferMoneyScreen : Screens()
 
     @Serializable
+    object NewCardTransferScreen : Screens()
+
+    @Serializable
+    data class TransferAmountScreen(val recipientCard: String = "") : Screens()
+
+    @Serializable
+    data class ContactTransferAmountScreen(
+        val contactName: String = "",
+        val contactPhone: String = ""
+    ) : Screens()
+
+    @Serializable
     object AccountRequisitesScreen : Screens()
 }

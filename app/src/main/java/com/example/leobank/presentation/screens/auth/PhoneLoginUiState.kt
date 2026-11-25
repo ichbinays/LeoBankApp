@@ -11,7 +11,11 @@ data class PhoneLoginUiState(
     val isLinkingMode: Boolean = false,
     val otpCode: String = "",
     val otpTimer: Int = 60,
-    val isSuccess: Boolean = false
+    val isSuccess: Boolean = false,
+    val pendingGoogleName: String = "",
+    val pendingGoogleEmail: String = "",
+    val pendingGooglePhotoUrl: String = "",
+    val pendingGoogleUid: String = ""
 ) {
     val isLoading: Boolean get() = isGoogleLoading || isSmsLoading
 }

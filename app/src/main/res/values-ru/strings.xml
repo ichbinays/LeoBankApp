@@ -292,6 +292,46 @@
     <string name="error_cvv_invalid">Код CVV введен неверно</string>
     <string name="error_invalid_amount">Введите корректную сумму</string>
 
+    <string name="transfer_perm_title">Разрешите доступ к контактам</string>
+    <string name="transfer_perm_sub">Вы сможете легко отправлять деньги и пополнять мобильный баланс вашим контактам</string>
+    <string name="transfer_perm_btn_allow">Разрешить</string>
+    <string name="transfer_perm_btn_later">Позже</string>
+    <string name="transfer_contacts_title">Контакты</string>
+    <string name="transfer_contacts_count_format">%1$d контактов</string>
+    <string name="transfer_success_title">Перевод отправлен</string>
+    <string name="transfer_success_btn">Готово</string>
+    <string name="transfer_success_status">Оплата прошла успешно</string>
+    <string name="transfer_label_recipient_account">Счет</string>
+    <string name="transfer_btn_save_contact">🦊 Сохранить контакт</string>
+    <string name="transfer_label_sender">Отправитель</string>
+    <string name="transfer_label_date">Дата</string>
+    <string name="transfer_label_forecast">Прогноз</string>
+    <string name="transfer_btn_cancel_payment">Отменить платеж</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Успешно оплачено</string>
+    <string name="success_label_account">Счет</string>
+    <string name="success_label_sender">Отправитель</string>
+    <string name="success_label_date">Дата</string>
+    <string name="success_label_forecast">Прогноз</string>
+    <string name="success_contact_save">Сохранить контакт</string>
+    <string name="success_contact_saved">Контакт сохранен</string>
+    <string name="success_cancel_payment">Отменить платеж</string>
+
+    <string name="new_card_transfer_title">Перевод на новую карту</string>
+    <string name="transfer_enter_card_number">Введите номер карты</string>
+    <string name="transfer_search_placeholder">Поиск по имени или карте</string>
+    <string name="transfer_comment_placeholder">Комментарий</string>
+    <string name="transfer_balance_format">Баланс %1$s ₼</string>
+    <string name="transfer_default_contact_name">Контакт</string>
+    <string name="error_insufficient_balance">Недостаточно средств на балансе</string>
+
+    <string name="tx_title_topup_format">Пополнение баланса (%1$s)</string>
+    <string name="tx_title_transfer_format">Перевод на карту (%1$s)</string>
+    <string name="tx_title_transfer_default">Перевод на карту</string>
+    <string name="tx_category_topup">Пополнение</string>
+    <string name="tx_category_transfers">Переводы</string>
+
     <string name="azericard_title">Подтвердите пополнение баланса</string>
     <string name="azericard_note">Войдите в мобильное приложение банка на своем устройстве, чтобы подтвердить платеж.</string>
     <string name="azericard_label_store">Магазин:</string>

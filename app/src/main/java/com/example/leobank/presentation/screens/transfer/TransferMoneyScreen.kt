@@ -1,15 +1,23 @@
 package com.example.leobank.presentation.screens.transfer
 
-import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.CropFree
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,240 +29,358 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import com.example.leobank.R
+import com.example.leobank.presentation.components.ContactsPermissionDialog
+import com.example.leobank.presentation.components.TopErrorBanner
+import com.example.leobank.presentation.components.TransferSuccessOverlay
+import com.example.leobank.presentation.components.shimmerEffect
 import com.example.leobank.ui.theme.DarkAccentPurple
 import com.example.leobank.ui.theme.DarkBackground
-import java.util.Locale
+import com.example.leobank.ui.theme.DarkCyanIconBg
+import com.example.leobank.ui.theme.DarkInputBoxBg
+import com.example.leobank.ui.theme.DarkLabelColor
+import com.example.leobank.ui.theme.DarkPanelColor
+import com.example.leobank.ui.theme.DarkSheetContainer
 
 @Composable
 fun TransferMoneyScreen(
     viewModel: TransferViewModel,
     onBackClick: () -> Unit,
-    onSuccess: () -> Unit
+    onNewCardClick: () -> Unit,
+    onContactClick: (String, String) -> Unit,
+    onSuccess: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
 
-    LaunchedEffect(uiState.errorMessage) {
-        uiState.errorMessage?.let { error ->
-            Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
-            viewModel.clearError()
-        }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        viewModel.onPermissionResult(granted, context)
     }
 
-    val formattedRecipientCard = remember(uiState.recipientCardNumber) {
-        val raw = uiState.recipientCardNumber
-        val sb = StringBuilder()
-        for (i in raw.indices) {
-            if (i > 0 && i % 4 == 0) sb.append(" ")
-            sb.append(raw[i])
-        }
-        sb.toString()
+    LaunchedEffect(Unit) {
+        val hasOSPerm = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
+        viewModel.checkAndLoadContacts(context, hasOSPerm)
     }
 
-    val amountValue = uiState.amountText.toDoubleOrNull() ?: 0.0
-    val isFormValid = uiState.recipientCardNumber.length == 16 &&
-            amountValue > 0.0 &&
-            amountValue <= uiState.availableBalance
-
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(DarkBackground)
-            .statusBarsPadding()
-            .navigationBarsPadding()
     ) {
-        Row(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
         ) {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = null,
-                    tint = DarkAccentPurple
-                )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBackClick) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = null,
+                        tint = DarkAccentPurple
+                    )
+                }
+
+                IconButton(onClick = { }) {
+                    Icon(
+                        imageVector = Icons.Default.CropFree,
+                        contentDescription = null,
+                        tint = DarkAccentPurple,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             Text(
                 text = stringResource(R.string.transfer_title),
                 color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 16.dp)
             )
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFF1C1C1E))
-                .padding(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.transfer_available_balance),
-                    color = Color(0xFF8E8E93),
-                    fontSize = 14.sp
-                )
-
-                Text(
-                    text = String.format(Locale.US, "%.2f ₼", uiState.availableBalance),
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .border(BorderStroke(1.dp, Color(0xFF3A3648)), RoundedCornerShape(20.dp))
-                .background(Color(0xFF141218))
-                .padding(20.dp)
-        ) {
-            Column {
-                Text(
-                    text = stringResource(R.string.transfer_label_recipient),
-                    color = Color(0xFF8E8E93),
-                    fontSize = 12.sp
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                BasicTextField(
-                    value = formattedRecipientCard,
-                    onValueChange = { input ->
-                        val digits = input.filter { it.isDigit() }
-                        viewModel.onRecipientCardChanged(digits)
-                    },
-                    textStyle = TextStyle(
-                        color = Color.White,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Medium,
-                        letterSpacing = 1.sp
-                    ),
-                    cursorBrush = SolidColor(DarkAccentPurple),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    decorationBox = { innerTextField ->
-                        Box(modifier = Modifier.fillMaxWidth()) {
-                            if (uiState.recipientCardNumber.isEmpty()) {
-                                Text(
-                                    text = "0000 0000 0000 0000",
-                                    color = Color(0xFF6E6E73),
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    letterSpacing = 1.sp
-                                )
-                            }
-                            innerTextField()
-                        }
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Text(
-                    text = stringResource(R.string.transfer_label_amount),
-                    color = Color(0xFF8E8E93),
-                    fontSize = 12.sp
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                BasicTextField(
-                    value = uiState.amountText,
-                    onValueChange = { input ->
-                        val filtered = input.filter { it.isDigit() || it == '.' }
-                        if (filtered.count { it == '.' } <= 1) {
-                            viewModel.onAmountTextChanged(filtered)
-                        }
-                    },
-                    textStyle = TextStyle(
-                        color = Color.White,
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
-                    ),
-                    cursorBrush = SolidColor(DarkAccentPurple),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    decorationBox = { innerTextField ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (uiState.amountText.isEmpty()) {
-                                Text(
-                                    text = "0.00",
-                                    color = Color(0xFF6E6E73),
-                                    fontSize = 24.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                            innerTextField()
-                            Text(
-                                text = " ₼",
-                                color = Color.White,
-                                fontSize = 24.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        if (uiState.isLoading) {
-            CircularProgressIndicator(
-                color = DarkAccentPurple,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(24.dp)
-            )
-        } else {
-            Button(
-                onClick = {
-                    viewModel.executeTransfer {
-                        Toast.makeText(context, "Köçürmə uğurla yerinə yetirildi!", Toast.LENGTH_SHORT).show()
-                        onSuccess()
-                    }
-                },
-                enabled = isFormValid,
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 24.dp)
-                    .height(56.dp),
-                shape = RoundedCornerShape(28.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF9D84EC),
-                    disabledContainerColor = Color(0xFF3A3648),
-                    contentColor = Color.Black,
-                    disabledContentColor = Color(0xFF6E6E73)
-                )
+                    .padding(horizontal = 16.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DarkInputBoxBg)
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.transfer_btn_submit),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = null,
+                        tint = DarkLabelColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    BasicTextField(
+                        value = uiState.searchQuery,
+                        onValueChange = { viewModel.onSearchQueryChanged(it) },
+                        singleLine = true,
+                        textStyle = TextStyle(
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Normal
+                        ),
+                        cursorBrush = SolidColor(DarkAccentPurple),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        decorationBox = { innerTextField ->
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                if (uiState.searchQuery.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.transfer_search_placeholder),
+                                        color = DarkLabelColor,
+                                        fontSize = 14.sp
+                                    )
+                                }
+                                innerTextField()
+                            }
+                        }
+                    )
+                }
             }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .background(DarkSheetContainer)
+                    .padding(top = 20.dp, start = 20.dp, end = 20.dp)
+            ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onNewCardClick() }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(DarkAccentPurple),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                tint = Color.Black,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(16.dp))
+
+                        Text(
+                            text = stringResource(R.string.transfer_enter_card_number),
+                            color = Color.White,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    HorizontalDivider(color = DarkPanelColor, thickness = 0.8.dp)
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    if (uiState.isContactsLoading) {
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            items(6) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(44.dp)
+                                            .clip(CircleShape)
+                                            .shimmerEffect()
+                                    )
+                                    Spacer(modifier = Modifier.width(16.dp))
+                                    Column {
+                                        Box(
+                                            modifier = Modifier
+                                                .width(140.dp)
+                                                .height(14.dp)
+                                                .clip(RoundedCornerShape(4.dp))
+                                                .shimmerEffect()
+                                        )
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .width(90.dp)
+                                                .height(10.dp)
+                                                .clip(RoundedCornerShape(4.dp))
+                                                .shimmerEffect()
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        val filteredContacts = remember(uiState.contactsList, uiState.searchQuery) {
+                            val baseList = if (uiState.searchQuery.isEmpty()) {
+                                uiState.contactsList
+                            } else {
+                                uiState.contactsList.filter { (name, number) ->
+                                    name.contains(uiState.searchQuery, ignoreCase = true) ||
+                                            number.contains(uiState.searchQuery)
+                                }
+                            }
+                            baseList.sortedBy { it.first.lowercase() }
+                        }
+
+                        val groupedContacts = remember(filteredContacts) {
+                            filteredContacts.groupBy { (name, _) ->
+                                val firstChar = name.trim().take(1)
+                                if (firstChar.isNotEmpty() && firstChar[0].isLetter()) {
+                                    firstChar.uppercase()
+                                } else {
+                                    "#"
+                                }
+                            }
+                        }
+
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            groupedContacts.forEach { (letter, contacts) ->
+                                item(key = "header_$letter") {
+                                    Text(
+                                        text = letter.uppercase(),
+                                        color = DarkLabelColor,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
+                                    )
+                                }
+
+                                items(contacts, key = { it.second + it.first }) { (name, number) ->
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clickable {
+                                                viewModel.onRecipientCardChanged(number)
+                                                onContactClick(name, number)
+                                            }
+                                            .padding(vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(44.dp)
+                                                .clip(CircleShape)
+                                                .background(DarkCyanIconBg.copy(alpha = 0.25f)),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = name.take(1).uppercase(),
+                                                color = DarkCyanIconBg,
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+
+                                        Spacer(modifier = Modifier.width(16.dp))
+
+                                        Column {
+                                            Text(
+                                                text = name,
+                                                color = Color.White,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Text(
+                                                text = number,
+                                                color = DarkLabelColor,
+                                                fontSize = 13.sp
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            item(key = "contacts_footer") {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 16.dp, bottom = 24.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    HorizontalDivider(color = DarkPanelColor, thickness = 0.8.dp)
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    Text(
+                                        text = stringResource(R.string.transfer_contacts_count_format, filteredContacts.size),
+                                        color = DarkLabelColor,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        TopErrorBanner(
+            errorMessage = uiState.errorMessage,
+            onDismiss = { viewModel.clearError() },
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding()
+        )
+
+        if (uiState.showContactsDialog) {
+            ContactsPermissionDialog(
+                onAllow = {
+                    permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                },
+                onDismiss = {
+                    viewModel.showContactsDialog(false)
+                }
+            )
+        }
+
+        if (uiState.processStep == 1) {
+            TransferSuccessOverlay(
+                amountText = uiState.amountText,
+                recipientCardNumber = uiState.recipientCardNumber,
+                onFinish = {
+                    viewModel.finishTransferFlow {
+                        onSuccess()
+                    }
+                }
+            )
         }
     }
 }

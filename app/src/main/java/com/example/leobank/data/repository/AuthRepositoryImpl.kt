@@ -48,6 +48,53 @@ class AuthRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getUserByEmail(email: String): Result<User?> {
+        return try {
+            val snapshot = firestore.collection("users")
+                .whereEqualTo("email", email)
+                .get()
+                .await()
+
+            val doc = snapshot.documents.firstOrNull()
+            if (doc != null) {
+                val user = User(
+                    uid = doc.id,
+                    email = doc.getString("email"),
+                    displayName = doc.getString("name"),
+                    photoUrl = doc.getString("profileImageUrl"),
+                    phone = doc.getString("phone")
+                )
+                Result.success(user)
+            } else {
+                Result.success(null)
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun saveUserToFirestore(
+        uid: String,
+        email: String,
+        name: String,
+        phone: String,
+        photoUrl: String
+    ): Result<Unit> {
+        return try {
+            val userData = hashMapOf(
+                "uid" to uid,
+                "email" to email,
+                "name" to name,
+                "phone" to phone,
+                "profileImageUrl" to photoUrl
+            )
+            firestore.collection("users").document(uid).set(userData).await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     override fun getCurrentUser(): User? = firebaseAuth.currentUser?.toDomain()
 
     override fun signOut() {

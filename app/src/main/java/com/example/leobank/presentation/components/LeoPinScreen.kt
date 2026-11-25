@@ -39,6 +39,7 @@ fun LeoPinScreen(
     userProfileImage: String = "",
     errorText: String? = null,
     isLoading: Boolean = false,
+    showBiometric: Boolean = true,
     onKeyClick: (String) -> Unit,
     onBackClick: (() -> Unit)? = null,
     onSupportClick: (() -> Unit)? = null,
@@ -184,8 +185,25 @@ fun LeoPinScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 LeoKeypad(
-                    onKeyClick = onKeyClick,
+                    onKeyClick = { key ->
+                        if (key == "biometric" || key == "fingerprint") {
+                            val activity = context as? androidx.fragment.app.FragmentActivity
+                            if (activity != null && com.example.leobank.util.BiometricHelper.isBiometricAvailable(context)) {
+                                com.example.leobank.util.BiometricHelper.showBiometricPrompt(
+                                    activity = activity,
+                                    onSuccess = {
+                                        onKeyClick("biometric_success")
+                                    }
+                                )
+                            } else {
+                                onKeyClick(key)
+                            }
+                        } else {
+                            onKeyClick(key)
+                        }
+                    },
                     showPlus = false,
+                    showBiometric = showBiometric,
                     enabled = !isLoading
                 )
 

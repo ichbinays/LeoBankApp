@@ -1,5 +1,6 @@
 package com.example.leobank.data.repository
 
+import android.content.Context
 import com.example.leobank.data.mapper.toDomain
 import com.example.leobank.data.model.CardEntity
 import com.example.leobank.data.model.TransactionEntity
@@ -10,13 +11,15 @@ import com.example.leobank.domain.repository.SessionRepository
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
 import java.util.UUID
 import javax.inject.Inject
 
 class BankRepositoryImpl @Inject constructor(
     private val firestore: FirebaseFirestore,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    @ApplicationContext private val context: Context
 ) : BankRepository {
 
     override suspend fun getCard(): Result<CardInfo> {
@@ -29,12 +32,12 @@ class BankRepositoryImpl @Inject constructor(
             val snapshot = try {
                 firestore.collection("cards")
                     .whereEqualTo("userId", currentUserId)
-                    .get(Source.SERVER)
+                    .get()
                     .await()
             } catch (e: Exception) {
                 firestore.collection("cards")
                     .whereEqualTo("userId", currentUserId)
-                    .get()
+                    .get(Source.SERVER)
                     .await()
             }
 
@@ -71,12 +74,12 @@ class BankRepositoryImpl @Inject constructor(
             val snapshot = try {
                 firestore.collection("transactions")
                     .whereEqualTo("userId", currentUserId)
-                    .get(Source.SERVER)
+                    .get()
                     .await()
             } catch (e: Exception) {
                 firestore.collection("transactions")
                     .whereEqualTo("userId", currentUserId)
-                    .get()
+                    .get(Source.SERVER)
                     .await()
             }
 
@@ -84,7 +87,7 @@ class BankRepositoryImpl @Inject constructor(
                 .mapNotNull { it.toObject(TransactionEntity::class.java) }
                 .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
 
-            Result.success(userTx.map { it.toDomain() })
+            Result.success(userTx.map { it.toDomain(context) })
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -177,9 +180,12 @@ class BankRepositoryImpl @Inject constructor(
 
             docRef.set(updatedEntity).await()
 
-            val formattedRecipient = if (recipientCardNumber.length >= 4) {
-                "•••• " + recipientCardNumber.takeLast(4)
-            } else recipientCardNumber
+            val cleanDigits = recipientCardNumber.filter { it.isDigit() }
+            val formattedRecipient = if (cleanDigits.length == 16 && recipientCardNumber.length <= 19) {
+                "•••• " + cleanDigits.takeLast(4)
+            } else {
+                recipientCardNumber
+            }
 
             val txId = UUID.randomUUID().toString()
             val txEntity = TransactionEntity(

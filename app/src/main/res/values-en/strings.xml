@@ -292,6 +292,46 @@
     <string name="error_cvv_invalid">CVV code was entered incorrectly</string>
     <string name="error_invalid_amount">Enter a valid amount</string>
 
+    <string name="transfer_perm_title">Allow access to contacts</string>
+    <string name="transfer_perm_sub">You will be able to easily send money and top up mobile balance to your contacts</string>
+    <string name="transfer_perm_btn_allow">Allow</string>
+    <string name="transfer_perm_btn_later">Later</string>
+    <string name="transfer_contacts_title">Contacts</string>
+    <string name="transfer_contacts_count_format">%1$d contacts</string>
+    <string name="transfer_success_title">Transfer sent</string>
+    <string name="transfer_success_btn">Done</string>
+    <string name="transfer_success_status">Payment successful</string>
+    <string name="transfer_label_recipient_account">Account</string>
+    <string name="transfer_btn_save_contact">🦊 Save contact</string>
+    <string name="transfer_label_sender">Sender</string>
+    <string name="transfer_label_date">Date</string>
+    <string name="transfer_label_forecast">Forecast</string>
+    <string name="transfer_btn_cancel_payment">Cancel payment</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Paid successfully</string>
+    <string name="success_label_account">Account</string>
+    <string name="success_label_sender">Sender</string>
+    <string name="success_label_date">Date</string>
+    <string name="success_label_forecast">Forecast</string>
+    <string name="success_contact_save">Save contact</string>
+    <string name="success_contact_saved">Contact saved</string>
+    <string name="success_cancel_payment">Cancel payment</string>
+
+    <string name="new_card_transfer_title">Transfer to new card</string>
+    <string name="transfer_enter_card_number">Enter card number</string>
+    <string name="transfer_search_placeholder">Search by name or card</string>
+    <string name="transfer_comment_placeholder">Comment</string>
+    <string name="transfer_balance_format">Balance %1$s ₼</string>
+    <string name="transfer_default_contact_name">Contact</string>
+    <string name="error_insufficient_balance">Insufficient balance</string>
+
+    <string name="tx_title_topup_format">Top-up (%1$s)</string>
+    <string name="tx_title_transfer_format">Card transfer (%1$s)</string>
+    <string name="tx_title_transfer_default">Card transfer</string>
+    <string name="tx_category_topup">Top-up</string>
+    <string name="tx_category_transfers">Transfers</string>
+
     <string name="azericard_title">Confirm balance top-up</string>
     <string name="azericard_note">Log in to your mobile Bank app on your device to confirm payment.</string>
     <string name="azericard_label_store">Merchant:</string>

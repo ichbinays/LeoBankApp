@@ -77,7 +77,7 @@ class ProfileViewModel @Inject constructor(
             it.copy(
                 userName = cachedName.ifEmpty { "İstifadəçi" },
                 userPhone = phone,
-                userEmail = "",
+                userEmail = session.userEmail,
                 profileImageUri = photoUri,
                 isGoogleLinked = googleLinked,
                 isBiometricEnabled = bioEnabled,
@@ -103,10 +103,14 @@ class ProfileViewModel @Inject constructor(
                                 userName = firestoreName,
                                 profileImageUrl = firestorePhoto.ifEmpty { photoUri }
                             )
+                            val finalEmail = firestoreEmail.ifEmpty { session.userEmail }
+                            if (finalEmail.isNotEmpty()) {
+                                sessionRepository.saveUserEmail(finalEmail)
+                            }
                             _uiState.update { state ->
                                 state.copy(
                                     userName = firestoreName,
-                                    userEmail = firestoreEmail.ifEmpty { state.userEmail },
+                                    userEmail = finalEmail,
                                     profileImageUri = if (state.profileImageUri.isEmpty()) firestorePhoto else state.profileImageUri
                                 )
                             }
@@ -359,13 +363,29 @@ class ProfileViewModel @Inject constructor(
                         onSuccess = { user ->
                             val email = user?.email ?: ""
                             val name = user?.displayName ?: ""
+                            val firstName = if (name.isNotEmpty()) {
+                                name.trim().split("\\s+".toRegex()).firstOrNull() ?: name
+                            } else ""
+
                             sessionRepository.setGoogleLinked(true)
+                            sessionRepository.saveUserEmail(email)
+
+                            val newUserName = if (firstName.isNotEmpty()) firstName else _uiState.value.userName
+                            if (firstName.isNotEmpty()) {
+                                saveUserSessionUseCase(
+                                    userId = _uiState.value.userPhone,
+                                    phoneNumber = _uiState.value.userPhone,
+                                    userName = firstName,
+                                    profileImageUrl = _uiState.value.profileImageUri
+                                )
+                            }
+
                             _uiState.update { state ->
                                 state.copy(
                                     isGoogleLinked = true,
                                     isGoogleLoading = false,
                                     userEmail = email.ifEmpty { state.userEmail },
-                                    userName = if (state.userName == "İstifadəçi" && name.isNotEmpty()) name else state.userName
+                                    userName = newUserName
                                 )
                             }
                             val msg = if (email.isNotEmpty()) {
@@ -395,7 +415,8 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             googleAuthClient.signOut()
             sessionRepository.setGoogleLinked(false)
-            _uiState.update { it.copy(isGoogleLinked = false) }
+            sessionRepository.saveUserEmail("")
+            _uiState.update { it.copy(isGoogleLinked = false, userEmail = "") }
             Toast.makeText(context, R.string.profile_google_unlinked, Toast.LENGTH_SHORT).show()
         }
     }

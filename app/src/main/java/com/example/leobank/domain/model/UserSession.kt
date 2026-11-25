@@ -5,6 +5,7 @@ data class UserSession(
     val userId: String = "",
     val userPhone: String = "",
     val userName: String = "",
+    val userEmail: String = "",
     val profileImageUrl: String = "",
     val createdAt: String = "",
     val isBiometricEnabled: Boolean = true,

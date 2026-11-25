@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -45,15 +46,20 @@ fun MainScreen(
         currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
     }?.route
 
-    val isSubScreen = currentDestination?.hasRoute(Screens.SavingsAboutScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.SavingsDetailScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.ProfileScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.TopUpOptionsScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.TopUpFromOtherBankScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.TopUpFromCardScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.TopUpAmountScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.TransferMoneyScreen::class) == true ||
-            currentDestination?.hasRoute(Screens.AccountRequisitesScreen::class) == true
+    val routeString = currentDestination?.route ?: ""
+    val isSubScreen = routeString.contains("SavingsAboutScreen") ||
+            routeString.contains("SavingsDetailScreen") ||
+            routeString.contains("ProfileScreen") ||
+            routeString.contains("TopUpOptionsScreen") ||
+            routeString.contains("TopUpFromOtherBankScreen") ||
+            routeString.contains("TopUpFromCardScreen") ||
+            routeString.contains("TopUpAmountScreen") ||
+            routeString.contains("TransferMoneyScreen") ||
+            routeString.contains("NewCardTransferScreen") ||
+            routeString.contains("TransferAmountScreen") ||
+            routeString.contains("ContactTransferAmountScreen") ||
+            routeString.contains("AccountRequisitesScreen") ||
+            currentRoute == null
 
     Box(
         modifier = Modifier
@@ -125,6 +131,66 @@ fun MainScreen(
             composable<Screens.TransferMoneyScreen> {
                 val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
                 com.example.leobank.presentation.screens.transfer.TransferMoneyScreen(
+                    viewModel = transferViewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onNewCardClick = { navController.navigate(Screens.NewCardTransferScreen) },
+                    onContactClick = { name, phone ->
+                        navController.navigate(Screens.ContactTransferAmountScreen(name, phone))
+                    },
+                    onSuccess = {
+                        homeViewModel.fetchHomeData()
+                        navController.popBackStack(Screens.HomeScreen, inclusive = false)
+                    }
+                )
+            }
+            composable<Screens.NewCardTransferScreen> { backStackEntry ->
+                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
+                com.example.leobank.presentation.screens.transfer.NewCardTransferScreen(
+                    viewModel = topUpViewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onNextClick = { navController.navigate(Screens.TransferAmountScreen("Karta köçürmə")) }
+                )
+            }
+            composable<Screens.TransferAmountScreen> { backStackEntry ->
+                val parentEntry = remember(backStackEntry) {
+                    try {
+                        navController.getBackStackEntry(Screens.NewCardTransferScreen)
+                    } catch (_: Exception) {
+                        backStackEntry
+                    }
+                }
+                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
+                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+
+                val recipientNumber = topUpViewModel.uiState.collectAsState().value.otherCardNumber
+                LaunchedEffect(recipientNumber) {
+                    if (recipientNumber.isNotEmpty()) {
+                        transferViewModel.onRecipientCardChanged(recipientNumber)
+                    }
+                }
+
+                com.example.leobank.presentation.screens.transfer.TransferAmountScreen(
+                    viewModel = transferViewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onSuccess = {
+                        homeViewModel.fetchHomeData()
+                        navController.popBackStack(Screens.HomeScreen, inclusive = false)
+                    }
+                )
+            }
+            composable<Screens.ContactTransferAmountScreen> { backStackEntry ->
+                val contactRoute = backStackEntry.toRoute<Screens.ContactTransferAmountScreen>()
+                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+
+                LaunchedEffect(contactRoute.contactPhone) {
+                    if (contactRoute.contactPhone.isNotEmpty()) {
+                        transferViewModel.onRecipientCardChanged(contactRoute.contactPhone)
+                    }
+                }
+
+                com.example.leobank.presentation.screens.transfer.ContactTransferAmountScreen(
+                    contactName = contactRoute.contactName,
+                    contactPhone = contactRoute.contactPhone,
                     viewModel = transferViewModel,
                     onBackClick = { navController.popBackStack() },
                     onSuccess = {

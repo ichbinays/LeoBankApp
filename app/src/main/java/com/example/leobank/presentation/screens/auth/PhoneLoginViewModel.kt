@@ -8,6 +8,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.R
 import com.example.leobank.data.auth.GoogleAuthClient
+import com.example.leobank.domain.repository.AuthRepository
+import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
@@ -27,7 +29,9 @@ import kotlin.time.Duration.Companion.milliseconds
 class PhoneLoginViewModel @Inject constructor(
     private val googleSignInUseCase: GoogleSignInUseCase,
     private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
-    private val saveUserSessionUseCase: SaveUserSessionUseCase
+    private val saveUserSessionUseCase: SaveUserSessionUseCase,
+    private val sessionRepository: SessionRepository,
+    private val authRepository: AuthRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
@@ -37,14 +41,9 @@ class PhoneLoginViewModel @Inject constructor(
         if (_uiState.value.isLoading) return
         _uiState.update { state ->
             val current = state.phoneNumber
-            if (key == "back") {
-                if (current.isNotEmpty()) {
-                    state.copy(phoneNumber = current.dropLast(1), error = null)
-                } else state
-            } else {
-                if (current.length < 13) {
-                    state.copy(phoneNumber = current + key, error = null)
-                } else state
+            when (key) {
+                "back" -> if (current.isNotEmpty()) state.copy(phoneNumber = current.dropLast(1), error = null) else state
+                else -> if (current.length < 13) state.copy(phoneNumber = current + key, error = null) else state
             }
         }
     }
@@ -53,7 +52,7 @@ class PhoneLoginViewModel @Inject constructor(
         if (_uiState.value.isLoading) return
         val currentNumber = _uiState.value.phoneNumber
         val digitOnly = currentNumber.removePrefix("+").filter { it.isDigit() }
-        
+
         if (currentNumber.startsWith("+994") && digitOnly.length == 12) {
             _uiState.update { it.copy(showConfirmationSheet = true, error = null) }
         } else {
@@ -97,11 +96,13 @@ class PhoneLoginViewModel @Inject constructor(
 
     fun onProceedToLinking() {
         if (_uiState.value.isLoading) return
-        _uiState.update { it.copy(
-            showLinkGoogleScreen = false,
-            isLinkingMode = true,
-            phoneNumber = "+994"
-        ) }
+        _uiState.update {
+            it.copy(
+                showLinkGoogleScreen = false,
+                isLinkingMode = true,
+                phoneNumber = "+994"
+            )
+        }
     }
 
     fun onOtpKeyClick(key: String) {
@@ -110,41 +111,58 @@ class PhoneLoginViewModel @Inject constructor(
             val current = state.otpCode
             if (key == "back") {
                 if (current.isNotEmpty()) state.copy(otpCode = current.dropLast(1)) else state
-            } else {
-                if (current.length < 4) {
-                    val newCode = current + key
-                    if (newCode.length == 4) {
-                        viewModelScope.launch {
-                            _uiState.update { it.copy(otpCode = newCode, isSmsLoading = true) }
+            } else if (current.length < 4) {
+                val newCode = current + key
+                if (newCode.length == 4) {
+                    processOtpConfirmation(newCode)
+                }
+                state.copy(otpCode = newCode)
+            } else state
+        }
+    }
 
-                            val formattedPhone = _uiState.value.phoneNumber
-                            val userResult = getUserByPhoneUseCase(formattedPhone)
-                            val user = userResult.getOrNull()
+    private fun processOtpConfirmation(code: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(otpCode = code, isSmsLoading = true) }
 
-                            if (user != null) {
-                                saveUserSessionUseCase(
-                                    userId = user.uid,
-                                    phoneNumber = formattedPhone,
-                                    userName = user.displayName ?: "İstifadəçi",
-                                    profileImageUrl = user.photoUrl ?: ""
-                                )
-                            } else {
-                                saveUserSessionUseCase(
-                                    userId = "user_${formattedPhone.filter { it.isDigit() }}",
-                                    phoneNumber = formattedPhone,
-                                    userName = "İstifadəçi",
-                                    profileImageUrl = ""
-                                )
-                            }
+            val formattedPhone = _uiState.value.phoneNumber
+            val user = getUserByPhoneUseCase(formattedPhone).getOrNull()
 
-                            _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
-                        }
-                        state.copy(otpCode = newCode)
-                    } else {
-                        state.copy(otpCode = newCode)
-                    }
-                } else state
+            val currentState = _uiState.value
+            val wasGoogleLinked = sessionRepository.isGoogleLinked() || currentState.isLinkingMode
+            val googleName = currentState.pendingGoogleName
+            val googleEmail = currentState.pendingGoogleEmail
+            val googlePhoto = currentState.pendingGooglePhotoUrl
+            val googleUid = currentState.pendingGoogleUid
+
+            val finalName = googleName.ifEmpty { user?.displayName.orEmpty().ifEmpty { "İstifadəçi" } }
+            val finalUserId = googleUid.ifEmpty { user?.uid ?: "user_${formattedPhone.filter { it.isDigit() }}" }
+            val finalPhoto = googlePhoto.ifEmpty { user?.photoUrl.orEmpty() }
+
+            saveUserSessionUseCase(
+                userId = finalUserId,
+                phoneNumber = formattedPhone,
+                userName = finalName,
+                profileImageUrl = finalPhoto
+            )
+
+            if (googleEmail.isNotEmpty()) {
+                sessionRepository.saveUserEmail(googleEmail)
             }
+
+            sessionRepository.setGoogleLinked(wasGoogleLinked)
+
+            if (wasGoogleLinked && googleEmail.isNotEmpty()) {
+                authRepository.saveUserToFirestore(
+                    uid = finalUserId,
+                    email = googleEmail,
+                    name = finalName,
+                    phone = formattedPhone,
+                    photoUrl = finalPhoto
+                )
+            }
+
+            _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
         }
     }
 
@@ -157,19 +175,49 @@ class PhoneLoginViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isGoogleLoading = true) }
             val result = googleAuthClient.signIn()
-            
+
             result.fold(
                 onSuccess = { idToken ->
                     val authResult = googleSignInUseCase(idToken)
                     authResult.fold(
                         onSuccess = { user ->
-                            saveUserSessionUseCase(
-                                userId = user?.uid ?: "google_user_${System.currentTimeMillis()}",
-                                phoneNumber = _uiState.value.phoneNumber,
-                                userName = user?.displayName ?: "Google User",
-                                profileImageUrl = user?.photoUrl ?: ""
-                            )
-                            _uiState.update { it.copy(isGoogleLoading = false, showLinkGoogleScreen = true) }
+                            val firstName = extractFirstName(user?.displayName)
+                            val email = user?.email.orEmpty()
+                            val uid = user?.uid ?: "google_user_${System.currentTimeMillis()}"
+                            val photoUrl = user?.photoUrl.orEmpty()
+
+                            sessionRepository.saveUserEmail(email)
+                            sessionRepository.setGoogleLinked(true)
+
+                            val existingUser = authRepository.getUserByEmail(email).getOrNull()
+                            val existingPhone = existingUser?.phone.orEmpty()
+
+                            if (existingPhone.isNotEmpty()) {
+                                saveUserSessionUseCase(
+                                    userId = existingUser?.uid ?: uid,
+                                    phoneNumber = existingPhone,
+                                    userName = firstName,
+                                    profileImageUrl = photoUrl
+                                )
+                                _uiState.update { it.copy(isGoogleLoading = false, isSuccess = true) }
+                            } else {
+                                saveUserSessionUseCase(
+                                    userId = uid,
+                                    phoneNumber = _uiState.value.phoneNumber,
+                                    userName = firstName,
+                                    profileImageUrl = photoUrl
+                                )
+                                _uiState.update {
+                                    it.copy(
+                                        isGoogleLoading = false,
+                                        showLinkGoogleScreen = true,
+                                        pendingGoogleName = firstName,
+                                        pendingGoogleEmail = email,
+                                        pendingGooglePhotoUrl = photoUrl,
+                                        pendingGoogleUid = uid
+                                    )
+                                }
+                            }
                         },
                         onFailure = {
                             _uiState.update { it.copy(isGoogleLoading = false, error = R.string.unknown_error) }
@@ -182,12 +230,17 @@ class PhoneLoginViewModel @Inject constructor(
             )
         }
     }
+
+    private fun extractFirstName(fullName: String?): String {
+        if (fullName.isNullOrBlank()) return "İstifadəçi"
+        return fullName.trim().split("\\s+".toRegex()).firstOrNull() ?: fullName
+    }
 }
 
 fun getFormattedDisplay(input: String): AnnotatedString {
     val formatted = PhoneNumberFormatter.getFormattedString(input)
     val mask = PhoneNumberFormatter.getMask()
-    
+
     if (input.isEmpty()) {
         return buildAnnotatedString {
             withStyle(style = SpanStyle(color = DarkTextSecondary)) {
