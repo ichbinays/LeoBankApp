@@ -173,7 +173,7 @@ class TransferViewModel @Inject constructor(
         }
     }
 
-    fun executeContactTransfer(recipientPhone: String, onSuccess: () -> Unit = {}) {
+    fun executeContactTransfer(recipientPhone: String, comment: String = "", onSuccess: () -> Unit = {}) {
         val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
 
         if (amount <= 0) {
@@ -188,7 +188,7 @@ class TransferViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-            transferMoneyUseCase(recipientPhone, amount)
+            transferMoneyUseCase(recipientPhone, amount, comment)
                 .onSuccess {
                     _uiState.update { it.copy(isLoading = false, processStep = 1, isSuccess = true) }
                     onSuccess()

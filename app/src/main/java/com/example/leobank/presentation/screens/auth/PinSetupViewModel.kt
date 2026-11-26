@@ -80,7 +80,7 @@ class PinSetupViewModel @Inject constructor(
     private fun handlePinUnlock(enteredPin: String, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorResId = null) }
-            delay(400.milliseconds)
+            delay(300.milliseconds)
 
             if (verifyPinUseCase(enteredPin)) {
                 onNavigateHome()
@@ -98,7 +98,6 @@ class PinSetupViewModel @Inject constructor(
 
     private fun handlePinEntered(activity: FragmentActivity?, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
-            delay(50.milliseconds)
             _uiState.update { it.copy(isLoading = true) }
             delay(300.milliseconds)
 

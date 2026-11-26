@@ -25,6 +25,7 @@ import com.example.leobank.domain.usecase.session.SetShowInContactsUseCase
 import com.example.leobank.domain.usecase.session.UpdateProfileImageUseCase
 import com.example.leobank.domain.usecase.session.UpdateUserProfileUseCase
 import com.example.leobank.domain.usecase.session.VerifyPinUseCase
+import com.example.leobank.util.AppLockManager
 import com.example.leobank.util.BiometricHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -52,7 +53,8 @@ class ProfileViewModel @Inject constructor(
     private val setShowInContactsUseCase: SetShowInContactsUseCase,
     private val logoutUseCase: LogoutUseCase,
     private val googleSignInUseCase: GoogleSignInUseCase,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    private val appLockManager: AppLockManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -60,6 +62,10 @@ class ProfileViewModel @Inject constructor(
 
     init {
         loadProfile()
+    }
+
+    fun markExternalFlow() {
+        appLockManager.markExternalFlow()
     }
 
     fun loadProfile() {
@@ -173,7 +179,7 @@ class ProfileViewModel @Inject constructor(
     private fun verifyPinAndEnableBiometrics(enteredPin: String, activity: FragmentActivity? = null) {
         viewModelScope.launch {
             _uiState.update { it.copy(isBiometricLoading = true, pinError = null) }
-            delay(400.milliseconds)
+            delay(300.milliseconds)
 
             val hasPin = checkHasPinUseCase()
             val isValid = verifyPinUseCase(enteredPin) || !hasPin
@@ -183,6 +189,7 @@ class ProfileViewModel @Inject constructor(
                 }
 
                 if (activity != null && BiometricHelper.isBiometricAvailable(activity)) {
+                    appLockManager.markExternalFlow()
                     BiometricHelper.showBiometricPrompt(
                         activity = activity,
                         title = activity.getString(R.string.biometric_prompt_title),
@@ -423,6 +430,7 @@ class ProfileViewModel @Inject constructor(
 
     fun logout(onSuccess: () -> Unit) {
         logoutUseCase()
+        appLockManager.resetLockState()
         onSuccess()
     }
 }

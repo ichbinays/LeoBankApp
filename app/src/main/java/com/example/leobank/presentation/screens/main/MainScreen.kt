@@ -7,10 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -33,11 +36,12 @@ fun MainScreen(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+    var showSupportSheet by remember { mutableStateOf(false) }
 
     val homeViewModel: HomeViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
         checkNotNull(LocalViewModelStoreOwner.current) {
-                "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-            },
+            "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+        },
         null
     )
     val isCardDetailVisible by homeViewModel.isCardDetailVisible.collectAsState()
@@ -51,6 +55,7 @@ fun MainScreen(
             routeString.contains("SavingsDetailScreen") ||
             routeString.contains("ProfileScreen") ||
             routeString.contains("TopUpOptionsScreen") ||
+            routeString.contains("OtherPaymentsScreen") ||
             routeString.contains("TopUpFromOtherBankScreen") ||
             routeString.contains("TopUpFromCardScreen") ||
             routeString.contains("TopUpAmountScreen") ||
@@ -75,7 +80,8 @@ fun MainScreen(
                 HomeScreen(
                     homeViewModel = homeViewModel,
                     onTopUpClick = { navController.navigate(Screens.TopUpOptionsScreen) },
-                    onTransferClick = { navController.navigate(Screens.TransferMoneyScreen) }
+                    onTransferClick = { navController.navigate(Screens.TransferMoneyScreen) },
+                    onOtherPaymentsClick = { navController.navigate(Screens.OtherPaymentsScreen) }
                 )
             }
             composable<Screens.TopUpOptionsScreen> {
@@ -86,6 +92,12 @@ fun MainScreen(
                     onGooglePayClick = { },
                     onCashClick = { },
                     onRequisitesClick = { navController.navigate(Screens.AccountRequisitesScreen) }
+                )
+            }
+            composable<Screens.OtherPaymentsScreen> {
+                com.example.leobank.presentation.screens.payments.OtherPaymentsScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onCardTransferClick = { navController.navigate(Screens.TransferMoneyScreen) }
                 )
             }
             composable<Screens.AccountRequisitesScreen> {
@@ -237,6 +249,7 @@ fun MainScreen(
             composable<Screens.MenuScreen> {
                 com.example.leobank.presentation.screens.menu.MenuScreen(
                     onSupportClick = {
+                        showSupportSheet = true
                     },
                     onItemClick = { itemId ->
                         when (itemId) {
@@ -272,6 +285,13 @@ fun MainScreen(
                     }
                 )
             }
+        }
+
+        if (showSupportSheet) {
+            com.example.leobank.presentation.components.SupportOverlayScreen(
+                onDismiss = { showSupportSheet = false },
+                modifier = Modifier.zIndex(10f)
+            )
         }
 
         if (!isCardDetailVisible && !isSubScreen) {

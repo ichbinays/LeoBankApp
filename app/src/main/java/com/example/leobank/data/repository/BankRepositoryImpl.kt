@@ -150,7 +150,7 @@ class BankRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun transferMoney(recipientCardNumber: String, amount: Double): Result<CardInfo> {
+    override suspend fun transferMoney(recipientCardNumber: String, amount: Double, comment: String): Result<CardInfo> {
         return try {
             val currentUserId = sessionRepository.getUserId()
             if (currentUserId.isEmpty()) {
@@ -198,7 +198,8 @@ class BankRepositoryImpl @Inject constructor(
                 isDeclined = false,
                 timestamp = Timestamp.now(),
                 title = "Karta köçürmə ($formattedRecipient)",
-                userId = currentUserId
+                userId = currentUserId,
+                comment = comment
             )
             firestore.collection("transactions").document(txId).set(txEntity).await()
 

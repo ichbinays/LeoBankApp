@@ -7,5 +7,5 @@ interface BankRepository {
     suspend fun getCard(): Result<CardInfo>
     suspend fun getTransactions(): Result<List<Transaction>>
     suspend fun topUpBalance(amount: Double, sourceDescription: String = "Başqa kartdan"): Result<CardInfo>
-    suspend fun transferMoney(recipientCardNumber: String, amount: Double): Result<CardInfo>
+    suspend fun transferMoney(recipientCardNumber: String, amount: Double, comment: String = ""): Result<CardInfo>
 }

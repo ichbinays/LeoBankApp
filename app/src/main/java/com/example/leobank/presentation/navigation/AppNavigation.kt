@@ -14,18 +14,22 @@ import com.example.leobank.presentation.screens.auth.PhoneLoginScreen
 import com.example.leobank.presentation.screens.auth.PinSetupScreen
 import com.example.leobank.presentation.screens.main.MainScreen
 import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
-import com.example.leobank.util.LocaleHelper
 
 @Composable
-fun LeoBankApp(isLoggedIn: Boolean = false) {
+fun LeoBankApp(
+    isLoggedIn: Boolean = false,
+    hasPin: Boolean = false
+) {
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
 
-    val startDestination: Screens = remember(isLoggedIn) {
-        if (isLoggedIn) {
+    val startDestination: Screens = remember(isLoggedIn, hasPin) {
+        if (!isLoggedIn) {
+            Screens.OnboardingScreen
+        } else if (!hasPin) {
             Screens.PinSetupScreen
         } else {
-            Screens.OnboardingScreen
+            Screens.MainScreen
         }
     }
 
@@ -96,14 +100,7 @@ fun LeoBankApp(isLoggedIn: Boolean = false) {
 
     if (showSupportSheet) {
         SupportBottomSheet(
-            onDismissRequest = { showSupportSheet = false },
-            onSupportItemClick = { channel ->
-                showSupportSheet = false
-            },
-            onLanguageSelected = { selectedLang ->
-                LocaleHelper.changeLanguage(selectedLang)
-                showSupportSheet = false
-            }
+            onDismissRequest = { showSupportSheet = false }
         )
     }
 }

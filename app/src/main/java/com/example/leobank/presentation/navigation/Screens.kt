@@ -47,6 +47,9 @@ sealed class Screens {
     object TopUpOptionsScreen : Screens()
 
     @Serializable
+    object OtherPaymentsScreen : Screens()
+
+    @Serializable
     object TopUpFromOtherBankScreen : Screens()
 
     @Serializable

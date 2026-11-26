@@ -30,7 +30,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
+import com.example.leobank.ui.theme.DarkAccentPurple
 import com.example.leobank.ui.theme.DarkBackground
+import com.example.leobank.ui.theme.DarkLabelColor
+import com.example.leobank.ui.theme.DarkSheetContainer
 
 @Composable
 fun TopUpOptionsScreen(
@@ -46,6 +49,7 @@ fun TopUpOptionsScreen(
             .fillMaxSize()
             .background(DarkBackground)
             .statusBarsPadding()
+            .navigationBarsPadding()
     ) {
         Row(
             modifier = Modifier
@@ -57,7 +61,7 @@ fun TopUpOptionsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = colorResource(R.color.topup_btn_purple)
+                    tint = DarkAccentPurple
                 )
             }
         }
@@ -77,7 +81,7 @@ fun TopUpOptionsScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(Color(0xFF222224))
+                .background(DarkSheetContainer)
                 .padding(top = 16.dp, bottom = 24.dp)
         ) {
             TopUpOptionItem(
@@ -170,7 +174,7 @@ private fun TopUpOptionItem(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = Color(0xFF8E8E93),
+                    color = DarkLabelColor,
                     fontSize = 13.sp
                 )
             }

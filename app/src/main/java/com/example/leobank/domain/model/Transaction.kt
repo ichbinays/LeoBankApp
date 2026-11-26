@@ -11,5 +11,6 @@ data class Transaction(
     val isIncome: Boolean = false,
     val isDeclined: Boolean = false,
     val timestampMillis: Long? = null,
-    val userId: String = ""
+    val userId: String = "",
+    val comment: String = ""
 )

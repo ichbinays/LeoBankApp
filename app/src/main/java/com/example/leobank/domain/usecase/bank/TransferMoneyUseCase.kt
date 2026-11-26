@@ -7,7 +7,7 @@ import javax.inject.Inject
 class TransferMoneyUseCase @Inject constructor(
     private val bankRepository: BankRepository
 ) {
-    suspend operator fun invoke(recipientCardNumber: String, amount: Double): Result<CardInfo> {
-        return bankRepository.transferMoney(recipientCardNumber, amount)
+    suspend operator fun invoke(recipientCardNumber: String, amount: Double, comment: String = ""): Result<CardInfo> {
+        return bankRepository.transferMoney(recipientCardNumber, amount, comment)
     }
 }

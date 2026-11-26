@@ -21,6 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -121,6 +124,7 @@ fun MenuScreen(
 ) {
     val scrollState = rememberScrollState()
     val uiState by menuViewModel.uiState.collectAsState()
+    var showCurrencySheet by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -191,7 +195,7 @@ fun MenuScreen(
                 MenuFeatureItem(
                     icon = Icons.Default.CardGiftcard,
                     iconBgColor = Color(0xFFE86F88),
-                    hasNotificationDot = true,
+                    hasNotificationDot = false,
                     title = stringResource(R.string.menu_cashback),
                     subtitle = uiState.cashbackBalanceFormatted,
                     onClick = { onItemClick("cashback") },
@@ -338,14 +342,21 @@ fun MenuScreen(
                         subtitle = item.subtitleRes?.let { stringResource(it) },
                         profileImageUrl = uiState.profileImageUrl,
                         onClick = {
-                            if (item.id == "support") {
-                                onSupportClick()
+                            when (item.id) {
+                                "support" -> onSupportClick()
+                                "rates" -> showCurrencySheet = true
+                                else -> onItemClick(item.id)
                             }
-                            onItemClick(item.id)
                         }
                     )
                 }
             }
+        }
+
+        if (showCurrencySheet) {
+            com.example.leobank.presentation.components.CurrencyRatesBottomSheet(
+                onDismiss = { showCurrencySheet = false }
+            )
         }
     }
 }

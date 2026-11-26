@@ -370,7 +370,7 @@ fun ContactTransferAmountScreen(
                             onClick = {
                                 keyboardController?.hide()
                                 focusManager.clearFocus()
-                                viewModel.executeContactTransfer(contactName.ifEmpty { contactPhone })
+                                viewModel.executeContactTransfer(contactName.ifEmpty { contactPhone }, commentText)
                             },
                             enabled = !uiState.isLoading && uiState.processStep == 0,
                             modifier = Modifier

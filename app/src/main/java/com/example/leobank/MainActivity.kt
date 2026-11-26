@@ -1,14 +1,22 @@
 package com.example.leobank
 
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.core.os.LocaleListCompat
 import com.example.leobank.domain.repository.SessionRepository
+import com.example.leobank.presentation.components.AppPinLockOverlay
 import com.example.leobank.presentation.navigation.LeoBankApp
 import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.util.AppLockManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -18,8 +26,14 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var sessionRepository: SessionRepository
 
+    @Inject
+    lateinit var appLockManager: AppLockManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Son tətbiqlər (recents) siyahısında və skrinşotda məzmun görünməsin
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
 
         val themeMode = sessionRepository.getAppThemeMode()
         val nightMode = when (themeMode) {
@@ -41,12 +55,33 @@ class MainActivity : AppCompatActivity() {
         }
 
         val isLoggedIn = sessionRepository.isLoggedIn()
+        val hasPin = sessionRepository.hasPin()
 
         enableEdgeToEdge()
         setContent {
+            val isLocked by appLockManager.isLocked.collectAsState()
+
             LeoBankTheme {
-                LeoBankApp(isLoggedIn = isLoggedIn)
+                Box(modifier = Modifier.fillMaxSize()) {
+                    LeoBankApp(isLoggedIn = isLoggedIn, hasPin = hasPin)
+
+                    if (isLocked) {
+                        AppPinLockOverlay(
+                            appLockManager = appLockManager,
+                            sessionRepository = sessionRepository,
+                            onLogoutRequired = {
+                                sessionRepository.clearSession()
+                                appLockManager.resetLockState()
+                            }
+                        )
+                    }
+                }
             }
         }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        appLockManager.onUserInteraction()
     }
 }

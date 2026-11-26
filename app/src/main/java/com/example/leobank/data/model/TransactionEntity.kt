@@ -13,5 +13,6 @@ data class TransactionEntity(
     @get:PropertyName("isDeclined") @set:PropertyName("isDeclined") var isDeclined: Boolean = false,
     val timestamp: Timestamp? = null,
     val title: String = "",
-    val userId: String = ""
+    val userId: String = "",
+    val comment: String = ""
 )

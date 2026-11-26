@@ -398,6 +398,7 @@ fun ProfileScreen(
                             .fillMaxWidth()
                             .clickable {
                                 showPhotoSheet = false
+                                viewModel.markExternalFlow()
                                 val hasPermission = ContextCompat.checkSelfPermission(
                                     context, Manifest.permission.CAMERA
                                 ) == PackageManager.PERMISSION_GRANTED
@@ -427,6 +428,7 @@ fun ProfileScreen(
                             .fillMaxWidth()
                             .clickable {
                                 showPhotoSheet = false
+                                viewModel.markExternalFlow()
                                 try {
                                     galleryLauncher.launch(
                                         PickVisualMediaRequest(

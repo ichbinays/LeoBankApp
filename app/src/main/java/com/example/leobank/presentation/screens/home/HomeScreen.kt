@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -74,11 +75,13 @@ import kotlin.math.roundToInt
 fun HomeScreen(
     homeViewModel: HomeViewModel = hiltViewModel(),
     onTopUpClick: () -> Unit = {},
-    onTransferClick: () -> Unit = {}
+    onTransferClick: () -> Unit = {},
+    onOtherPaymentsClick: () -> Unit = {}
 ) {
     val pagerState = rememberPagerState(initialPage = 1, pageCount = { 2 })
     val collapse = remember { mutableFloatStateOf(0f) }
     val uiState by homeViewModel.uiState.collectAsState()
+    var selectedTxForDetail by remember { mutableStateOf<com.example.leobank.domain.model.Transaction?>(null) }
 
     val dotsAlpha = remember(collapse.floatValue, pagerState) {
         derivedStateOf {
@@ -99,7 +102,7 @@ fun HomeScreen(
     ) {
         HorizontalPager(
             state = pagerState,
-            userScrollEnabled = !uiState.isCardDetailVisible,
+            userScrollEnabled = !uiState.isCardDetailVisible && selectedTxForDetail == null,
             modifier = Modifier.fillMaxSize()
         ) { page ->
             if (page == 1) {
@@ -107,15 +110,18 @@ fun HomeScreen(
                     uiState = uiState,
                     collapse = collapse,
                     homeViewModel = homeViewModel,
+                    selectedTxForDetail = selectedTxForDetail,
+                    onTxDetailChange = { selectedTxForDetail = it },
                     onTopUpClick = onTopUpClick,
-                    onTransferClick = onTransferClick
+                    onTransferClick = onTransferClick,
+                    onOtherPaymentsClick = onOtherPaymentsClick
                 )
             } else {
                 RewardsScreenPlaceholder()
             }
         }
 
-        if (!uiState.isCardDetailVisible) {
+        if (!uiState.isCardDetailVisible && selectedTxForDetail == null) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -145,8 +151,11 @@ fun MainDashboardContent(
     uiState: HomeUiState,
     collapse: MutableFloatState,
     homeViewModel: HomeViewModel,
+    selectedTxForDetail: com.example.leobank.domain.model.Transaction? = null,
+    onTxDetailChange: (com.example.leobank.domain.model.Transaction?) -> Unit = {},
     onTopUpClick: () -> Unit = {},
-    onTransferClick: () -> Unit = {}
+    onTransferClick: () -> Unit = {},
+    onOtherPaymentsClick: () -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
     val sheet = rememberCardSheetState(lazyListState)
@@ -213,7 +222,8 @@ fun MainDashboardContent(
             detailScroll = detailScroll,
             uiState = uiState,
             onTopUpClick = onTopUpClick,
-            onTransferClick = onTransferClick
+            onTransferClick = onTransferClick,
+            onOtherPaymentsClick = onOtherPaymentsClick
         )
 
         FlippableCard(
@@ -257,6 +267,7 @@ fun MainDashboardContent(
             transactionsByDate = uiState.groupedTransactions,
             currentDateText = currentDateText,
             isLoading = uiState.isLoading,
+            onTxClick = { onTxDetailChange(it) },
             modifier = Modifier
                 .zIndex(2f)
                 .graphicsLayer {
@@ -264,6 +275,15 @@ fun MainDashboardContent(
                 }
                 .then(if (isSheetHidden) Modifier.size(0.dp) else Modifier)
         )
+
+        selectedTxForDetail?.let { tx ->
+            com.example.leobank.presentation.components.TransactionDetailOverlay(
+                transaction = tx,
+                availableBalance = uiState.card.balance,
+                onDismiss = { onTxDetailChange(null) },
+                modifier = Modifier.zIndex(10f)
+            )
+        }
 
         Box(
             modifier = Modifier
@@ -307,7 +327,8 @@ fun DashboardHeader(
     detailScroll: ScrollState,
     uiState: HomeUiState,
     onTopUpClick: () -> Unit = {},
-    onTransferClick: () -> Unit = {}
+    onTransferClick: () -> Unit = {},
+    onOtherPaymentsClick: () -> Unit = {}
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -336,7 +357,8 @@ fun DashboardHeader(
                     scaleX = s; scaleY = s
                 },
             onTopUpClick = onTopUpClick,
-            onTransferClick = onTransferClick
+            onTransferClick = onTransferClick,
+            onOtherPaymentsClick = onOtherPaymentsClick
         )
     }
 }
@@ -345,7 +367,8 @@ fun DashboardHeader(
 fun QuickActionsRow(
     modifier: Modifier = Modifier,
     onTopUpClick: () -> Unit = {},
-    onTransferClick: () -> Unit = {}
+    onTransferClick: () -> Unit = {},
+    onOtherPaymentsClick: () -> Unit = {}
 ) {
     Row(modifier = modifier) {
         QuickActionItem(
@@ -364,7 +387,7 @@ fun QuickActionsRow(
             icon = Icons.Default.AccountBalanceWallet,
             label = stringResource(R.string.home_action_payments),
             modifier = Modifier.weight(1f),
-            onClick = {}
+            onClick = onOtherPaymentsClick
         )
     }
 }
@@ -423,6 +446,7 @@ fun DashboardBottomSheet(
     transactionsByDate: List<DateGroupData>,
     currentDateText: String,
     isLoading: Boolean,
+    onTxClick: (com.example.leobank.domain.model.Transaction) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val dragState = rememberDraggableState { delta -> sheet.dragBy(delta) }
@@ -454,7 +478,11 @@ fun DashboardBottomSheet(
             } else if (transactionsByDate.isEmpty()) {
                 EmptyTransactionView()
             } else {
-                TransactionHistory(lazyListState = lazyListState, transactionsByDate = transactionsByDate)
+                TransactionHistory(
+                    lazyListState = lazyListState,
+                    transactionsByDate = transactionsByDate,
+                    onTxClick = onTxClick
+                )
             }
 
             Row(
@@ -496,7 +524,8 @@ fun DashboardBottomSheet(
 @Composable
 fun TransactionHistory(
     lazyListState: LazyListState,
-    transactionsByDate: List<DateGroupData>
+    transactionsByDate: List<DateGroupData>,
+    onTxClick: (com.example.leobank.domain.model.Transaction) -> Unit = {}
 ) {
     LazyColumn(
         state = lazyListState,
@@ -524,7 +553,8 @@ fun TransactionHistory(
                     iconName = tx.iconName,
                     isPromo = tx.title == "Leo",
                     isIncome = tx.isIncome,
-                    isDeclined = tx.isDeclined
+                    isDeclined = tx.isDeclined,
+                    onClick = { onTxClick(tx) }
                 )
             }
         }
@@ -624,7 +654,8 @@ fun TransactionItemPlaceholder(
     iconName: String = "",
     isPromo: Boolean = false,
     isIncome: Boolean = false,
-    isDeclined: Boolean = false
+    isDeclined: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val drawableResId = remember(iconName) {
@@ -635,9 +666,24 @@ fun TransactionItemPlaceholder(
         }
     }
 
+    val (vectorIcon, iconBgColor) = remember(iconName, subtitle, isIncome, title) {
+        when {
+            isIncome || iconName == "ic_topup" -> Icons.Default.Add to Color(0xFF00BFA5)
+            subtitle.contains("Ərzaq") || subtitle.contains("Groceries") -> Icons.Default.ShoppingCart to Color(0xFF10B981)
+            subtitle.contains("Nəqliyyat") || subtitle.contains("Transport") -> Icons.Default.DirectionsCar to Color(0xFF3B82F6)
+            subtitle.contains("Mobil") || subtitle.contains("Mobile") -> Icons.Default.Smartphone to Color(0xFF10B981)
+            subtitle.contains("Restoran") || subtitle.contains("Restaurants") -> Icons.Default.Restaurant to Color(0xFFFF9500)
+            subtitle.contains("Geyim") || subtitle.contains("Clothing") -> Icons.Default.Checkroom to Color(0xFFEC4899)
+            subtitle.contains("Kitab") || subtitle.contains("Books") -> Icons.AutoMirrored.Filled.MenuBook to Color(0xFFA855F7)
+            subtitle.contains("Kommunal") || subtitle.contains("Utilities") -> Icons.Default.Home to Color(0xFF0EA5E9)
+            else -> Icons.AutoMirrored.Filled.ArrowForward to Color(0xFF9D84EC)
+        }
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable { onClick() }
             .padding(vertical = 11.5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -645,7 +691,7 @@ fun TransactionItemPlaceholder(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(colorResource(R.color.card_circle_bg)),
+                .background(if (drawableResId != 0) Color.Transparent else iconBgColor),
             contentAlignment = Alignment.Center
         ) {
             if (drawableResId != 0) {
@@ -654,6 +700,13 @@ fun TransactionItemPlaceholder(
                     contentDescription = title,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
+                )
+            } else {
+                Icon(
+                    imageVector = vectorIcon,
+                    contentDescription = null,
+                    tint = Color.Black,
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }
@@ -664,11 +717,12 @@ fun TransactionItemPlaceholder(
         }
         Text(
             text = buildAnnotatedString {
-                val dot = amount.indexOf('.')
+                val cleanAmount = amount.removePrefix("-")
+                val dot = cleanAmount.indexOf('.')
                 if (dot >= 0) {
-                    append(amount.substring(0, dot))
-                    withStyle(SpanStyle(fontSize = 13.sp)) { append(amount.substring(dot)) }
-                } else append(amount)
+                    append(cleanAmount.substring(0, dot))
+                    withStyle(SpanStyle(fontSize = 13.sp)) { append(cleanAmount.substring(dot)) }
+                } else append(cleanAmount)
             },
             color = when {
                 isDeclined -> colorResource(R.color.declined_red)
