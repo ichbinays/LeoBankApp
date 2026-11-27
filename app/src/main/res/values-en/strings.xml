@@ -177,6 +177,9 @@
     <string name="savings_about_topic_deposit">Deposit</string>
     <string name="savings_about_topic_treasure">Treasure</string>
     <string name="savings_about_topic_interest">Interest on card balance</string>
+    <string name="savings_about_deposit_desc">Deposit money in the bank for a fixed period and earn high interest up to 10.5% annually.</string>
+    <string name="savings_about_treasure_desc">Create a special Vault for your goal and save money with automatic rules.</string>
+    <string name="savings_about_interest_desc">Interest is calculated daily on your card balance and paid out at the end of the month.</string>
 
     <string name="savings_detail_deposit_title">Deposits</string>
     <string name="savings_detail_deposit_item1">Keep and grow your money securely with a Leobank deposit account. Opening a deposit account is more profitable and safer than keeping your money at home</string>
@@ -424,4 +427,120 @@
     <string name="transfer_label_recipient">Recipient card number</string>
     <string name="transfer_label_amount">Transfer amount</string>
     <string name="transfer_btn_submit">Transfer</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">What are you saving money for?</string>
+    <string name="treasure_name_subtitle">For example, «For iPhone 20» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">Next</string>
+    <string name="treasure_btn_save">Save</string>
+    <string name="treasure_btn_topup">Top up balance</string>
+    <string name="treasure_btn_skip">Skip</string>
+
+    <string name="treasure_target_title">Target amount you want to save</string>
+    <string name="treasure_target_subtitle">Target amount for vault "%1$s"</string>
+    <string name="treasure_topup_first_title">Make your first deposit</string>
+    <string name="treasure_topup_first_subtitle">🤑 You will earn 6% annually</string>
+
+    <string name="treasure_rules_title">Savings rules</string>
+    <string name="treasure_rule_balance_rounding">Balance rounding</string>
+    <string name="treasure_rule_balance_rounding_desc">Example: at the end of the day balance is 998.23 ₼, you chose rounding up to 10 ₼. 8.23 ₼ will be transferred to Vault.</string>
+
+    <string name="treasure_rule_expense_rounding">Expense rounding</string>
+    <string name="treasure_rule_expense_rounding_desc">Example: you spend 45.70 ₼. You selected rounding up to 10 ₼. 50 ₼ will be charged and 4.30 ₼ transferred to Vault.</string>
+
+    <string name="treasure_rule_expense_percentage">Percentage from expenses</string>
+    <string name="treasure_rule_expense_percentage_desc">Example: you purchase 100 ₼. You set 10%. 110 ₼ will be deducted and 10 ₼ transferred to Vault.</string>
+
+    <string name="treasure_rule_regular_payment">Regular payments</string>
+    <string name="treasure_rule_regular_payment_desc">Example: you can set automatic daily top-up of 5 ₼ to your Vault</string>
+
+    <string name="treasure_detail_action_topup">Top up</string>
+    <string name="treasure_detail_action_share">Share</string>
+    <string name="treasure_detail_action_settings">Settings</string>
+    <string name="treasure_detail_action_withdraw">Withdraw</string>
+
+    <string name="treasure_detail_saved">Saved</string>
+    <string name="treasure_detail_target">Target</string>
+    <string name="treasure_detail_created_date">Creation date</string>
+    <string name="treasure_detail_earned_interest">Earned %</string>
+    <string name="treasure_detail_empty_state">You haven\'t saved any money yet</string>
+    <string name="treasure_detail_active_state">Your vault is active 💰</string>
+
+    <string name="treasure_success_payment_title">Successful payment!</string>
+    <string name="treasure_success_added_msg">Added %1$s to Vault 💰</string>
+
+    <string name="treasure_dialog_topup_title">Top up balance</string>
+    <string name="treasure_dialog_withdraw_title">Withdraw from Vault</string>
+    <string name="treasure_dialog_amount_label">Enter amount:</string>
+    <string name="treasure_dialog_confirm_add">Top up</string>
+    <string name="treasure_dialog_confirm_withdraw">Withdraw</string>
+    <string name="treasure_dialog_cancel">Cancel</string>
+    <string name="treasure_list_header">VAULTS</string>
+
+    <string name="treasure_topup_title">Top up vault balance</string>
+    <string name="treasure_topup_method_header">HOW DO YOU WANT TO TOP UP THE VAULT BALANCE?</string>
+    <string name="treasure_topup_method_card">From Leo card</string>
+    <string name="treasure_topup_method_card_sub">Available %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Please enter an amount</string>
+    <string name="treasure_error_empty_name">Please enter a vault name</string>
+    <string name="treasure_error_empty_target">Please enter a target amount</string>
+    <string name="treasure_error_insufficient_balance">Entered amount exceeds your available card balance (%1$s)</string>
+    <string name="treasure_tx_topup">Balance top-up</string>
+    <string name="treasure_tx_interest">Interest payout</string>
+    <string name="treasure_tx_withdrawal">Withdrawal</string>
+
+    <string name="treasure_withdraw_header">Withdraw</string>
+    <string name="treasure_withdraw_partial_title">Withdraw partial funds</string>
+    <string name="treasure_withdraw_partial_subtitle">Vault «%1$s»</string>
+    <string name="treasure_withdraw_partial_available">Currently in Vault: %1$s</string>
+    <string name="treasure_withdraw_break_title">Break vault</string>
+    <string name="treasure_error_withdraw_exceeds">Not enough funds in Vault</string>
+
+    <string name="treasure_break_confirm_title">Do you want to open the vault?</string>
+    <string name="treasure_break_confirm_btn">Break vault</string>
+    <string name="treasure_break_success_title">Vault broken</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Select term and interest rate</string>
+    <string name="deposit_open_guarantee_subtitle">We are a bank. Therefore your deposits are protected by the Deposit Insurance Fund</string>
+    <string name="deposit_open_sheet_title">Deposit money in the bank for a fixed period and earn profit!</string>
+    <string name="deposit_open_sheet_item1">Earn from 7.5% up to 10.5% annually (depending on deposit term)</string>
+    <string name="deposit_open_sheet_item2">You choose the term and payout method yourself (monthly or at the end of the term)</string>
+    <string name="deposit_open_sheet_item3">All deposits are insured by the Deposit Insurance Fund of AR</string>
+    <string name="deposit_open_sheet_ok">OK</string>
+    <string name="deposit_open_tab_end_of_term">Interest at end of term</string>
+    <string name="deposit_open_tab_monthly">Monthly to card</string>
+    <string name="deposit_open_badge_tax_free">Tax free</string>
+    <string name="deposit_open_support">Support</string>
+    <string name="deposit_open_btn_next">Next</string>
+    <string name="deposit_open_next">Next</string>
+
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Automatic Savings</string>
+    <string name="treasure_rule_1_desc">Round-up change from your spending is automatically collected into your Vault.</string>
+    <string name="treasure_rule_2_title">High Interest Yield</string>
+    <string name="treasure_rule_2_desc">Interest is calculated monthly on your collected amount, increasing your profit.</string>
+    <string name="treasure_rule_3_title">Flexible Withdrawal</string>
+    <string name="treasure_rule_3_desc">You can transfer part or all of the amount to your card free of commission at any time.</string>
+    <string name="treasure_rules_start">Create Vault</string>
+    <string name="treasure_rules_next">Next</string>
+    <string name="treasure_create_title">Create Vault</string>
+    <string name="treasure_field_name">Vault Name</string>
+    <string name="treasure_field_target">Target Amount</string>
+    <string name="treasure_field_initial">Initial Top-up (optional)</string>
+    <string name="treasure_initial_hint">💡 If you do not specify an amount, your Vault will be created with 0 ₼ balance.</string>
+    <string name="treasure_create_btn">Create Vault</string>
+    <string name="treasure_added_message">%1$s ₼ successfully added to your Vault! 💰</string>
+    <string name="treasure_added_done">Done</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Car</item>
+        <item>Travel</item>
+        <item>Education</item>
+        <item>Renovation</item>
+    </string-array>
 </resources>

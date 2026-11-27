@@ -12,6 +12,9 @@ import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import java.util.UUID
 import javax.inject.Inject
@@ -91,6 +94,54 @@ class BankRepositoryImpl @Inject constructor(
         } catch (e: Exception) {
             Result.failure(e)
         }
+    }
+
+    override fun getCardFlow(): Flow<CardInfo> = callbackFlow {
+        val currentUserId = sessionRepository.getUserId()
+        if (currentUserId.isEmpty()) {
+            trySend(CardInfo())
+            close()
+            return@callbackFlow
+        }
+
+        val listener = firestore.collection("cards")
+            .whereEqualTo("userId", currentUserId)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null || snapshot == null) {
+                    return@addSnapshotListener
+                }
+                val cardEntity = snapshot.documents.firstNotNullOfOrNull { it.toObject(CardEntity::class.java) }
+                if (cardEntity != null) {
+                    trySend(cardEntity.toDomain())
+                }
+            }
+
+        awaitClose { listener.remove() }
+    }
+
+    override fun getTransactionsFlow(): Flow<List<Transaction>> = callbackFlow {
+        val currentUserId = sessionRepository.getUserId()
+        if (currentUserId.isEmpty()) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
+
+        val listener = firestore.collection("transactions")
+            .whereEqualTo("userId", currentUserId)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null || snapshot == null) {
+                    return@addSnapshotListener
+                }
+                val txList = snapshot.documents
+                    .mapNotNull { it.toObject(TransactionEntity::class.java) }
+                    .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
+                    .map { it.toDomain(context) }
+
+                trySend(txList)
+            }
+
+        awaitClose { listener.remove() }
     }
 
     override suspend fun topUpBalance(amount: Double, sourceDescription: String): Result<CardInfo> {

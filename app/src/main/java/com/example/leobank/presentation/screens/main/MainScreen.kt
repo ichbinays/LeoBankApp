@@ -28,6 +28,19 @@ import com.example.leobank.presentation.navigation.Screens
 import com.example.leobank.presentation.navigation.bottomNavItems
 import com.example.leobank.presentation.screens.home.HomeScreen
 import com.example.leobank.presentation.screens.home.HomeViewModel
+import com.example.leobank.presentation.screens.home.payments.OtherPaymentsScreen
+import com.example.leobank.presentation.screens.home.topup.AccountRequisitesScreen
+import com.example.leobank.presentation.screens.home.topup.TopUpAmountScreen
+import com.example.leobank.presentation.screens.home.topup.TopUpFromCardScreen
+import com.example.leobank.presentation.screens.home.topup.TopUpFromOtherBankScreen
+import com.example.leobank.presentation.screens.home.topup.TopUpOptionsScreen
+import com.example.leobank.presentation.screens.home.topup.TopUpViewModel
+import com.example.leobank.presentation.screens.menu.profile.ProfileScreen
+import com.example.leobank.presentation.screens.home.transfer.ContactTransferAmountScreen
+import com.example.leobank.presentation.screens.home.transfer.NewCardTransferScreen
+import com.example.leobank.presentation.screens.home.transfer.TransferAmountScreen
+import com.example.leobank.presentation.screens.home.transfer.TransferMoneyScreen
+import com.example.leobank.presentation.screens.home.transfer.TransferViewModel
 
 @Composable
 fun MainScreen(
@@ -53,6 +66,12 @@ fun MainScreen(
     val routeString = currentDestination?.route ?: ""
     val isSubScreen = routeString.contains("SavingsAboutScreen") ||
             routeString.contains("SavingsDetailScreen") ||
+            routeString.contains("CreateTreasureNameScreen") ||
+            routeString.contains("CreateTreasureTargetScreen") ||
+            routeString.contains("CreateTreasureRulesScreen") ||
+            routeString.contains("CreateTreasureFirstTopUpScreen") ||
+            routeString.contains("TreasureDetailScreen") ||
+            routeString.contains("OpenDepositScreen") ||
             routeString.contains("ProfileScreen") ||
             routeString.contains("TopUpOptionsScreen") ||
             routeString.contains("OtherPaymentsScreen") ||
@@ -81,11 +100,20 @@ fun MainScreen(
                     homeViewModel = homeViewModel,
                     onTopUpClick = { navController.navigate(Screens.TopUpOptionsScreen) },
                     onTransferClick = { navController.navigate(Screens.TransferMoneyScreen) },
-                    onOtherPaymentsClick = { navController.navigate(Screens.OtherPaymentsScreen) }
+                    onOtherPaymentsClick = { navController.navigate(Screens.OtherPaymentsScreen) },
+                    onSavingsClick = {
+                        navController.navigate(Screens.SavingsScreen) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
             composable<Screens.TopUpOptionsScreen> {
-                com.example.leobank.presentation.screens.topup.TopUpOptionsScreen(
+                TopUpOptionsScreen(
                     onBackClick = { navController.popBackStack() },
                     onOtherBankClick = { navController.navigate(Screens.TopUpFromOtherBankScreen) },
                     onOtherCardClick = { navController.navigate(Screens.TopUpFromCardScreen) },
@@ -95,26 +123,26 @@ fun MainScreen(
                 )
             }
             composable<Screens.OtherPaymentsScreen> {
-                com.example.leobank.presentation.screens.payments.OtherPaymentsScreen(
+                OtherPaymentsScreen(
                     onBackClick = { navController.popBackStack() },
                     onCardTransferClick = { navController.navigate(Screens.TransferMoneyScreen) }
                 )
             }
             composable<Screens.AccountRequisitesScreen> {
-                com.example.leobank.presentation.screens.topup.AccountRequisitesScreen(
+                AccountRequisitesScreen(
                     onBackClick = { navController.popBackStack() }
                 )
             }
             composable<Screens.TopUpFromOtherBankScreen> {
-                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
-                com.example.leobank.presentation.screens.topup.TopUpFromOtherBankScreen(
+                val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                TopUpFromOtherBankScreen(
                     viewModel = topUpViewModel,
                     onBackClick = { navController.popBackStack() }
                 )
             }
             composable<Screens.TopUpFromCardScreen> { backStackEntry ->
-                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
-                com.example.leobank.presentation.screens.topup.TopUpFromCardScreen(
+                val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
+                TopUpFromCardScreen(
                     viewModel = topUpViewModel,
                     onBackClick = { navController.popBackStack() },
                     onNextClick = { navController.navigate(Screens.TopUpAmountScreen("Başqa kartdan")) }
@@ -129,8 +157,8 @@ fun MainScreen(
                         backStackEntry
                     }
                 }
-                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
-                com.example.leobank.presentation.screens.topup.TopUpAmountScreen(
+                val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
+                TopUpAmountScreen(
                     viewModel = topUpViewModel,
                     sourceDescription = amountRoute.sourceDescription,
                     onBackClick = { navController.popBackStack() },
@@ -141,8 +169,8 @@ fun MainScreen(
                 )
             }
             composable<Screens.TransferMoneyScreen> {
-                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
-                com.example.leobank.presentation.screens.transfer.TransferMoneyScreen(
+                val transferViewModel: TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                TransferMoneyScreen(
                     viewModel = transferViewModel,
                     onBackClick = { navController.popBackStack() },
                     onNewCardClick = { navController.navigate(Screens.NewCardTransferScreen) },
@@ -156,8 +184,8 @@ fun MainScreen(
                 )
             }
             composable<Screens.NewCardTransferScreen> { backStackEntry ->
-                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
-                com.example.leobank.presentation.screens.transfer.NewCardTransferScreen(
+                val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)
+                NewCardTransferScreen(
                     viewModel = topUpViewModel,
                     onBackClick = { navController.popBackStack() },
                     onNextClick = { navController.navigate(Screens.TransferAmountScreen("Karta köçürmə")) }
@@ -171,8 +199,8 @@ fun MainScreen(
                         backStackEntry
                     }
                 }
-                val topUpViewModel: com.example.leobank.presentation.screens.topup.TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
-                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)
+                val transferViewModel: TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
 
                 val recipientNumber = topUpViewModel.uiState.collectAsState().value.otherCardNumber
                 LaunchedEffect(recipientNumber) {
@@ -181,7 +209,7 @@ fun MainScreen(
                     }
                 }
 
-                com.example.leobank.presentation.screens.transfer.TransferAmountScreen(
+                TransferAmountScreen(
                     viewModel = transferViewModel,
                     onBackClick = { navController.popBackStack() },
                     onSuccess = {
@@ -192,7 +220,7 @@ fun MainScreen(
             }
             composable<Screens.ContactTransferAmountScreen> { backStackEntry ->
                 val contactRoute = backStackEntry.toRoute<Screens.ContactTransferAmountScreen>()
-                val transferViewModel: com.example.leobank.presentation.screens.transfer.TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+                val transferViewModel: TransferViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
 
                 LaunchedEffect(contactRoute.contactPhone) {
                     if (contactRoute.contactPhone.isNotEmpty()) {
@@ -200,7 +228,7 @@ fun MainScreen(
                     }
                 }
 
-                com.example.leobank.presentation.screens.transfer.ContactTransferAmountScreen(
+                ContactTransferAmountScreen(
                     contactName = contactRoute.contactName,
                     contactPhone = contactRoute.contactPhone,
                     viewModel = transferViewModel,
@@ -215,7 +243,89 @@ fun MainScreen(
                 com.example.leobank.presentation.screens.savings.SavingsScreen(
                     onInfoClick = {
                         navController.navigate(Screens.SavingsAboutScreen)
+                    },
+                    onOpenDepositClick = {
+                        navController.navigate(Screens.OpenDepositScreen)
+                    },
+                    onCreateTreasureClick = {
+                        navController.navigate(Screens.CreateTreasureNameScreen)
+                    },
+                    onTreasureClick = { treasureId ->
+                        navController.navigate(Screens.TreasureDetailScreen(treasureId = treasureId))
                     }
+                )
+            }
+            composable<Screens.OpenDepositScreen> {
+                com.example.leobank.presentation.screens.savings.OpenDepositScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onSupportClick = { showSupportSheet = true }
+                )
+            }
+            composable<Screens.CreateTreasureNameScreen> {
+                com.example.leobank.presentation.screens.savings.CreateTreasureNameScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onNextClick = { name ->
+                        navController.navigate(Screens.CreateTreasureTargetScreen(name = name))
+                    }
+                )
+            }
+            composable<Screens.CreateTreasureTargetScreen> { backStackEntry ->
+                val route = backStackEntry.toRoute<Screens.CreateTreasureTargetScreen>()
+                com.example.leobank.presentation.screens.savings.CreateTreasureTargetScreen(
+                    treasureName = route.name,
+                    onBackClick = { navController.popBackStack() },
+                    onNextClick = { targetAmount ->
+                        navController.navigate(
+                            Screens.CreateTreasureRulesScreen(
+                                name = route.name,
+                                targetAmount = targetAmount
+                            )
+                        )
+                    }
+                )
+            }
+            composable<Screens.CreateTreasureRulesScreen> { backStackEntry ->
+                val route = backStackEntry.toRoute<Screens.CreateTreasureRulesScreen>()
+                com.example.leobank.presentation.screens.savings.CreateTreasureRulesScreen(
+                    treasureName = route.name,
+                    targetAmount = route.targetAmount,
+                    onBackClick = { navController.popBackStack() },
+                    onNextClick = { balanceRounding, expenseRounding, expensePercentage, regularPayment ->
+                        navController.navigate(
+                            Screens.CreateTreasureFirstTopUpScreen(
+                                name = route.name,
+                                targetAmount = route.targetAmount,
+                                balanceRounding = balanceRounding,
+                                expenseRounding = expenseRounding,
+                                expensePercentage = expensePercentage,
+                                regularPayment = regularPayment
+                            )
+                        )
+                    }
+                )
+            }
+            composable<Screens.CreateTreasureFirstTopUpScreen> { backStackEntry ->
+                val route = backStackEntry.toRoute<Screens.CreateTreasureFirstTopUpScreen>()
+                com.example.leobank.presentation.screens.savings.CreateTreasureFirstTopUpScreen(
+                    name = route.name,
+                    targetAmount = route.targetAmount,
+                    balanceRounding = route.balanceRounding,
+                    expenseRounding = route.expenseRounding,
+                    expensePercentage = route.expensePercentage,
+                    regularPayment = route.regularPayment,
+                    onBackClick = { navController.popBackStack() },
+                    onSuccess = { treasure ->
+                        navController.navigate(Screens.TreasureDetailScreen(treasureId = treasure.id)) {
+                            popUpTo(Screens.SavingsScreen) { inclusive = false }
+                        }
+                    }
+                )
+            }
+            composable<Screens.TreasureDetailScreen> { backStackEntry ->
+                val route = backStackEntry.toRoute<Screens.TreasureDetailScreen>()
+                com.example.leobank.presentation.screens.savings.TreasureDetailScreen(
+                    treasureId = route.treasureId,
+                    onBackClick = { navController.popBackStack() }
                 )
             }
             composable<Screens.SavingsAboutScreen> {
@@ -234,7 +344,7 @@ fun MainScreen(
                 )
             }
             composable<Screens.ProfileScreen> {
-                com.example.leobank.presentation.screens.profile.ProfileScreen(
+                ProfileScreen(
                     onBackClick = { navController.popBackStack() },
                     onLogoutClick = { onLogout() }
                 )

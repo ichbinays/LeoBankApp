@@ -177,6 +177,9 @@
     <string name="savings_about_topic_deposit">Depozit</string>
     <string name="savings_about_topic_treasure">Xəzinə</string>
     <string name="savings_about_topic_interest">Kart qalığı üzrə faiz</string>
+    <string name="savings_about_deposit_desc">Müəyyən müddətə banka pul qoyun və illik 10.5%-dək yüksək faiz gəliri əldə edin.</string>
+    <string name="savings_about_treasure_desc">Məqsədiniz üçün xüsusi Xəzinə yaradın və avtomatik qaydalarla pul toplayın.</string>
+    <string name="savings_about_interest_desc">Kartınızdakı mövcud qalıq balansa hər gün faiz hesablanır və ayın sonunda kartınıza köçürülür.</string>
 
     <string name="savings_detail_deposit_title">Depozitlər</string>
     <string name="savings_detail_deposit_item1">Leobank depozit hesabı ilə pulunuzu etibarlı şəkildə saxlayın və artırın. Depozit hesabı açmaq pulunuzu evdə saxlamaqdan daha sərfəli və təhlükəsizdir</string>
@@ -424,4 +427,117 @@
     <string name="transfer_label_recipient">Alıcının kart nömrəsi</string>
     <string name="transfer_label_amount">Köçürmə məbləği</string>
     <string name="transfer_btn_submit">Köçürmə et</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">Nəyə pul yığırsınız?</string>
+    <string name="treasure_name_subtitle">Məsələn, «iPhone 20 üçün» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">İrəli</string>
+    <string name="treasure_btn_save">Yadda saxla</string>
+    <string name="treasure_btn_topup">Balansı artır</string>
+    <string name="treasure_btn_skip">Ötür</string>
+
+    <string name="treasure_target_title">Yığmaq istədiyiniz məbləğ</string>
+    <string name="treasure_target_subtitle">«%1$s» adlı Xəzinə üçün hədəf məbləğ</string>
+    <string name="treasure_topup_first_title">İlk balansartırmanızı həyata keçirin</string>
+    <string name="treasure_topup_first_subtitle">🤑 İllik 6% qazanacaqsınız</string>
+
+    <string name="treasure_rules_title">Yığım qaydaları</string>
+    <string name="treasure_rule_balance_rounding">Balansın yuvarlaqlaşdırılması</string>
+    <string name="treasure_rule_balance_rounding_desc">Misal: günün sonunda balans 998.23 ₼ təşkil edir, siz balansın 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Günün sonunda Xəzinəyə 8.23 ₼ köçürüləcək.</string>
+
+    <string name="treasure_rule_expense_rounding">Xərclərin yuvarlaqlaşdırılması</string>
+    <string name="treasure_rule_expense_rounding_desc">Misal: siz 45.70 ₼ məbləğində alış-veriş edirsiniz. Xərclərin 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Alış-verişdən sonra kartdan 50 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 4.30 ₼ köçürüləcək</string>
+
+    <string name="treasure_rule_expense_percentage">Xərclərdən faiz</string>
+    <string name="treasure_rule_expense_percentage_desc">Misal: siz 100 ₼ dəyərində alış-veriş edirsiniz. Hər xərcdən 10% hesablanma şərtini seçmisiniz. Alış-verişdən sonra 110 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 10 ₼ köçürüləcək</string>
+
+    <string name="treasure_rule_regular_payment">Müntəzəm ödənişlər</string>
+    <string name="treasure_rule_regular_payment_desc">Misal: siz Xəzinənin balansının hər gün avtomatik 5 ₼ artırılmasını təyin edə bilərsiniz</string>
+
+    <string name="treasure_detail_action_topup">Balansı artır</string>
+    <string name="treasure_detail_action_share">Paylaş</string>
+    <string name="treasure_detail_action_settings">Ayarlar</string>
+    <string name="treasure_detail_action_withdraw">Çək</string>
+
+    <string name="treasure_detail_saved">Yığılıb</string>
+    <string name="treasure_detail_target">Hədəf</string>
+    <string name="treasure_detail_created_date">Yaradılma tarixi</string>
+    <string name="treasure_detail_earned_interest">Qazanılan %</string>
+    <string name="treasure_detail_empty_state">Hələ pul yığmamısınız</string>
+    <string name="treasure_detail_active_state">Xəzinəniz aktivdir 💰</string>
+
+    <string name="treasure_success_payment_title">Uğurlu ödəniş!</string>
+    <string name="treasure_success_added_msg">Xəzinəyə %1$s əlavə edildi 💰</string>
+
+    <string name="treasure_dialog_topup_title">Balansı artır</string>
+    <string name="treasure_dialog_withdraw_title">Xəzinədən pul çək</string>
+    <string name="treasure_dialog_amount_label">Məbləğ daxil edin:</string>
+    <string name="treasure_dialog_confirm_add">Artır</string>
+    <string name="treasure_dialog_confirm_withdraw">Çək</string>
+    <string name="treasure_dialog_cancel">Ləğv et</string>
+    <string name="treasure_list_header">XƏZİNƏLƏR</string>
+
+    <string name="treasure_topup_title">Xəzinə balansının artırılması</string>
+    <string name="treasure_topup_method_header">XƏZİNƏNİN BALANSINI NECƏ ARTIRMAQ İSTƏYİRSİNİZ?</string>
+    <string name="treasure_topup_method_card">Leo kartımdan</string>
+    <string name="treasure_topup_method_card_sub">Mövcuddur %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Məbləğ daxil edilməlidir</string>
+    <string name="treasure_error_empty_name">Xəzinənin adını daxil edin</string>
+    <string name="treasure_error_empty_target">Hədəf məbləğini daxil edin</string>
+    <string name="treasure_error_insufficient_balance">Daxil edilən məbləğ kartınızdakı balansı (%1$s) aşır</string>
+    <string name="treasure_tx_topup">Balans artımı</string>
+    <string name="treasure_tx_interest">Faiz ödənişi</string>
+    <string name="treasure_tx_withdrawal">Vəsait çıxarışı</string>
+
+    <string name="treasure_withdraw_header">Çək</string>
+    <string name="treasure_withdraw_partial_title">Vəsaitlərin bir hissəsini çəkin</string>
+    <string name="treasure_withdraw_partial_subtitle">«%1$s» adlı Xəzinə</string>
+    <string name="treasure_withdraw_partial_available">İndi Xəzinədə %1$s var</string>
+    <string name="treasure_withdraw_break_title">Xəzinəni sındır</string>
+    <string name="treasure_error_withdraw_exceeds">Xəzinədə kifayət qədər vəsait yoxdur</string>
+
+    <string name="treasure_break_confirm_title">Xəzinəni açmaq istəyirsiniz?</string>
+    <string name="treasure_break_confirm_btn">Xəzinəni sındır</string>
+    <string name="treasure_break_success_title">Xəzinə sındırıldı</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Müddət və faiz dərəcəsini seçin</string>
+    <string name="deposit_open_guarantee_subtitle">Biz bankıq. Ona görə də əmanətləriniz Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+    <string name="deposit_open_sheet_title">Müəyyən müddətə banka pul qoyun və bunun üçün qazanc əldə edin!</string>
+    <string name="deposit_open_sheet_item1">İllik 7.5%-dən 10.5%-ə qədər qazanın (depozit müddətindən asılı olaraq)</string>
+    <string name="deposit_open_sheet_item2">Depozit müddətini və faizlərin alınması üsulunu özünüz seçirsiniz (aylıq və ya depozit hesabı bağladıqdan sonra)</string>
+    <string name="deposit_open_sheet_item3">Bütün depozitlər AR Əmanətlərin Sığortalanması Fondu tərəfindən sığortalanır</string>
+    <string name="deposit_open_sheet_ok">OK</string>
+    <string name="deposit_open_tab_end_of_term">Müddətin sonunda faiz</string>
+    <string name="deposit_open_tab_monthly">Aylıq olaraq karta</string>
+    <string name="deposit_open_badge_tax_free">Vergisiz</string>
+    <string name="deposit_open_support">Dəstək</string>
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Avtomatik Yığım</string>
+    <string name="treasure_rule_1_desc">Xərclərinizdən yuvarlaqlaşdırılan qalıqlar avtomatik olaraq Xəzinənizə toplanır.</string>
+    <string name="treasure_rule_2_title">Yüksək Faiz Gəliri</string>
+    <string name="treasure_rule_2_desc">Xəzinədəki toplanmış məbləğə hər ay faiz hesablanır və gəliriniz artır.</string>
+    <string name="treasure_rule_3_title">Sərbəst Çıxarış</string>
+    <string name="treasure_rule_3_desc">İstədiyiniz vaxt məbləğin bir hissəsini və ya hamısını komissiyasız kartınıza köçürə bilərsiniz.</string>
+    <string name="treasure_rules_start">Xəzinə yarat</string>
+    <string name="treasure_rules_next">Növbəti</string>
+    <string name="treasure_create_title">Xəzinə yaradılması</string>
+    <string name="treasure_field_name">Xəzinənin adı</string>
+    <string name="treasure_field_target">Hədəf məbləğ</string>
+    <string name="treasure_field_initial">İlkin balans artımı (seçimə bağlı)</string>
+    <string name="treasure_initial_hint">💡 İlkin məbləğ yazmasanız, Xəzinəniz 0 ₼ balans ilə yaradılacaq.</string>
+    <string name="treasure_create_btn">Xəzinəni yarat</string>
+    <string name="treasure_added_message">Xəzinənizə %1$s ₼ uğurla əlavə edildi! 💰</string>
+    <string name="treasure_added_done">Hazırdır</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Avtomobil</item>
+        <item>Səyahət</item>
+        <item>Təhsil</item>
+        <item>Təmir</item>
+    </string-array>
 </resources>

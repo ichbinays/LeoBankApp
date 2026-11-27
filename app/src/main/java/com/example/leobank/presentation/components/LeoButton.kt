@@ -48,8 +48,8 @@ fun LeoButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = contentColor,
-            disabledContainerColor = if (isLoading) containerColor else containerColor.copy(alpha = 0.5f),
-            disabledContentColor = if (isLoading) contentColor else contentColor.copy(alpha = 0.5f)
+            disabledContainerColor = containerColor,
+            disabledContentColor = contentColor
         )
     ) {
         if (isLoading) {

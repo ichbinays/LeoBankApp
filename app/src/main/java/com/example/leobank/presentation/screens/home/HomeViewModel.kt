@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.domain.model.CardInfo
 import com.example.leobank.domain.model.Transaction
+import com.example.leobank.domain.usecase.bank.GetCardFlowUseCase
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
+import com.example.leobank.domain.usecase.bank.GetTransactionsFlowUseCase
 import com.example.leobank.domain.usecase.bank.GetTransactionsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -22,7 +24,9 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val getCardUseCase: GetCardUseCase,
-    private val getTransactionsUseCase: GetTransactionsUseCase
+    private val getTransactionsUseCase: GetTransactionsUseCase,
+    private val getCardFlowUseCase: GetCardFlowUseCase,
+    private val getTransactionsFlowUseCase: GetTransactionsFlowUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -33,6 +37,7 @@ class HomeViewModel @Inject constructor(
 
     init {
         fetchHomeData()
+        observeRealtimeData()
     }
 
     fun setCardDetailVisible(visible: Boolean) {
@@ -40,7 +45,62 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(isCardDetailVisible = visible) }
     }
 
-    fun fetchHomeData() {
+    private fun observeRealtimeData() {
+        viewModelScope.launch {
+            getCardFlowUseCase().collect { currentCard ->
+                updateCardUi(currentCard)
+            }
+        }
+        viewModelScope.launch {
+            getTransactionsFlowUseCase().collect { rawTransactions ->
+                updateTransactionsUi(rawTransactions)
+            }
+        }
+    }
+
+    private fun updateCardUi(currentCard: CardInfo) {
+        val fullBalance = currentCard.balance
+        val balanceStr = String.format(Locale.US, "%.2f", fullBalance)
+        val parts = balanceStr.split(".")
+        val intPart = parts.getOrNull(0) ?: "0"
+        val fracPart = "." + (parts.getOrNull(1) ?: "00")
+
+        _uiState.update {
+            it.copy(
+                card = currentCard,
+                integerPart = intPart,
+                fractionalPart = fracPart
+            )
+        }
+    }
+
+    private fun updateTransactionsUi(rawTransactions: List<Transaction>) {
+        val groupedList = rawTransactions
+            .groupBy { formatGroupKey(it.timestampMillis) }
+            .map { (_, list) ->
+                val firstTx = list.firstOrNull()
+                val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.sumOf { it.amount }
+                val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
+                DateGroupData(
+                    date = formatTimestamp(firstTx?.timestampMillis),
+                    latestTimestamp = firstTx?.timestampMillis,
+                    transactions = list,
+                    totalAmount = totalStr
+                )
+            }
+            .sortedByDescending { it.latestTimestamp ?: 0L }
+
+        _uiState.update {
+            it.copy(
+                groupedTransactions = groupedList
+            )
+        }
+    }
+
+    fun fetchHomeData(forceRefresh: Boolean = false) {
+        if (!forceRefresh && _uiState.value.card.cardNumber.isNotEmpty()) {
+            return
+        }
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorResId = null) }
 
@@ -54,37 +114,9 @@ class HomeViewModel @Inject constructor(
                 val currentCard = cardResult.getOrDefault(CardInfo())
                 val rawTransactions = txResult.getOrDefault(emptyList())
 
-                val groupedList = rawTransactions
-                    .groupBy { formatGroupKey(it.timestampMillis) }
-                    .map { (_, list) ->
-                        val firstTx = list.firstOrNull()
-                        val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.sumOf { it.amount }
-                        val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
-                        DateGroupData(
-                            date = formatTimestamp(firstTx?.timestampMillis),
-                            latestTimestamp = firstTx?.timestampMillis,
-                            transactions = list,
-                            totalAmount = totalStr
-                        )
-                    }
-                    .sortedByDescending { it.latestTimestamp ?: 0L }
-
-                val fullBalance = currentCard.balance
-                val balanceStr = String.format(Locale.US, "%.2f", fullBalance)
-                val parts = balanceStr.split(".")
-                val intPart = parts.getOrNull(0) ?: "0"
-                val fracPart = "." + (parts.getOrNull(1) ?: "00")
-
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        card = currentCard,
-                        integerPart = intPart,
-                        fractionalPart = fracPart,
-                        groupedTransactions = groupedList,
-                        errorResId = null
-                    )
-                }
+                updateCardUi(currentCard)
+                updateTransactionsUi(rawTransactions)
+                _uiState.update { it.copy(isLoading = false) }
             } else {
                 _uiState.update {
                     it.copy(

@@ -18,6 +18,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -53,10 +55,14 @@ fun LeoSingleFieldEditScreen(
     }
     var isSubmitting by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+        delay(100.milliseconds)
         focusRequester.requestFocus()
+        keyboardController?.show()
     }
 
     val showLoading = isLoading || isSubmitting
@@ -76,10 +82,15 @@ fun LeoSingleFieldEditScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
             IconButton(
-                onClick = onBack,
+                onClick = {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    onBack()
+                },
                 enabled = !showLoading
             ) {
                 Icon(
@@ -155,7 +166,6 @@ fun LeoSingleFieldEditScreen(
                     cursorBrush = SolidColor(Color(0xFFB497E7)),
                     keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
                     singleLine = true,
-                    readOnly = showLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
@@ -167,8 +177,9 @@ fun LeoSingleFieldEditScreen(
                 onClick = {
                     if (!showLoading) {
                         isSubmitting = true
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
                         coroutineScope.launch {
-                            delay(600.milliseconds)
                             onSave(textFieldValue.text)
                             isSubmitting = false
                         }

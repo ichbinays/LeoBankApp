@@ -3,7 +3,8 @@ package com.example.leobank.presentation.screens.savings
 import com.example.leobank.domain.model.SavingsInfo
 
 data class SavingsUiState(
-    val isScreenLoading: Boolean = true,
+    val isLoading: Boolean = false,
+    val isCreateTreasureLoading: Boolean = false,
     val savingsInfo: SavingsInfo = SavingsInfo(),
-    val errorResId: Int? = null
+    val error: String? = null
 )

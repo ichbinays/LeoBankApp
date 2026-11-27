@@ -19,14 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.leobank.R
-import com.example.leobank.ui.theme.LeoBankTheme
 
 @Composable
 fun SavingsAboutScreen(
@@ -40,6 +38,7 @@ fun SavingsAboutScreen(
             .fillMaxSize()
             .background(Color.Black)
             .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 20.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))
@@ -156,13 +155,5 @@ private fun SavingsTopicCard(
                 )
             }
         }
-    }
-}
-
-@Preview
-@Composable
-fun SavingsAboutScreenPreview() {
-    LeoBankTheme {
-        SavingsAboutScreen()
     }
 }

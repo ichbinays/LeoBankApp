@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -76,7 +77,8 @@ fun HomeScreen(
     homeViewModel: HomeViewModel = hiltViewModel(),
     onTopUpClick: () -> Unit = {},
     onTransferClick: () -> Unit = {},
-    onOtherPaymentsClick: () -> Unit = {}
+    onOtherPaymentsClick: () -> Unit = {},
+    onSavingsClick: () -> Unit = {}
 ) {
     val pagerState = rememberPagerState(initialPage = 1, pageCount = { 2 })
     val collapse = remember { mutableFloatStateOf(0f) }
@@ -114,7 +116,8 @@ fun HomeScreen(
                     onTxDetailChange = { selectedTxForDetail = it },
                     onTopUpClick = onTopUpClick,
                     onTransferClick = onTransferClick,
-                    onOtherPaymentsClick = onOtherPaymentsClick
+                    onOtherPaymentsClick = onOtherPaymentsClick,
+                    onSavingsClick = onSavingsClick
                 )
             } else {
                 RewardsScreenPlaceholder()
@@ -155,7 +158,8 @@ fun MainDashboardContent(
     onTxDetailChange: (com.example.leobank.domain.model.Transaction?) -> Unit = {},
     onTopUpClick: () -> Unit = {},
     onTransferClick: () -> Unit = {},
-    onOtherPaymentsClick: () -> Unit = {}
+    onOtherPaymentsClick: () -> Unit = {},
+    onSavingsClick: () -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
     val sheet = rememberCardSheetState(lazyListState)
@@ -281,6 +285,7 @@ fun MainDashboardContent(
                 transaction = tx,
                 availableBalance = uiState.card.balance,
                 onDismiss = { onTxDetailChange(null) },
+                onGoToSavings = onSavingsClick,
                 modifier = Modifier.zIndex(10f)
             )
         }
@@ -318,6 +323,8 @@ fun MainDashboardContent(
                 modifier = Modifier.size(28.dp)
             )
         }
+
+        LeoLoadingOverlay(isLoading = uiState.isLoading)
     }
 }
 
@@ -344,7 +351,7 @@ fun DashboardHeader(
                     alpha = (1f - sheet.detailProgress * 2f).coerceIn(0f, 1f)
                 },
             contentAlignment = Alignment.Center
-        ) { BalanceView(uiState.integerPart, uiState.fractionalPart, uiState.currency) }
+        ) { BalanceView(uiState.card.balance, uiState.currency) }
 
         QuickActionsRow(
             modifier = Modifier
@@ -424,18 +431,12 @@ private fun QuickActionItem(
 }
 
 @Composable
-fun BalanceView(integerPart: String, fractionalPart: String, currency: String) {
-    Text(
-        text = buildAnnotatedString {
-            append(integerPart)
-            withStyle(SpanStyle(fontSize = 20.sp)) {
-                append(fractionalPart)
-                append(" $currency")
-            }
-        },
-        color = Color.White,
-        fontSize = 40.sp,
-        fontWeight = FontWeight.SemiBold
+fun BalanceView(balance: Double, currency: String = "₼") {
+    com.example.leobank.presentation.components.AnimatedSplitBalanceText(
+        targetBalance = balance,
+        mainFontSize = 40.sp,
+        decimalFontSize = 20.sp,
+        suffix = " $currency"
     )
 }
 
@@ -668,6 +669,7 @@ fun TransactionItemPlaceholder(
 
     val (vectorIcon, iconBgColor) = remember(iconName, subtitle, isIncome, title) {
         when {
+            subtitle.contains("Xəzinə") || iconName == "ic_treasure" || title.contains("Artım") -> Icons.Outlined.ShoppingBag to Color(0xFFD4A359)
             isIncome || iconName == "ic_topup" -> Icons.Default.Add to Color(0xFF00BFA5)
             subtitle.contains("Ərzaq") || subtitle.contains("Groceries") -> Icons.Default.ShoppingCart to Color(0xFF10B981)
             subtitle.contains("Nəqliyyat") || subtitle.contains("Transport") -> Icons.Default.DirectionsCar to Color(0xFF3B82F6)

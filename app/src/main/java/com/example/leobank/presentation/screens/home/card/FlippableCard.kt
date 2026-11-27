@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.example.leobank.presentation.screens.home.animation.CvvRevealAnimation
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,15 +22,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.LocalDensity
-import com.example.leobank.presentation.components.LeoCard
-import com.example.leobank.presentation.screens.home.animation.card3DFlipAnimation
+import com.example.leobank.presentation.screens.home.animation.CvvRevealAnimation
 import com.example.leobank.presentation.screens.home.animation.calculateCardMargin
+import com.example.leobank.presentation.screens.home.animation.card3DFlipAnimation
+import com.example.leobank.presentation.components.LeoCard
 import com.example.leobank.ui.theme.DarkTextSecondary
 
 const val CARD_ASPECT = 1.586f

@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
-import com.example.leobank.presentation.screens.topup.MaskVisualTransformation
-import com.example.leobank.presentation.screens.topup.TopUpUiState
+import com.example.leobank.presentation.screens.home.topup.MaskVisualTransformation
+import com.example.leobank.presentation.screens.home.topup.TopUpUiState
 import com.example.leobank.util.toColorOrDefault
 
 @Composable

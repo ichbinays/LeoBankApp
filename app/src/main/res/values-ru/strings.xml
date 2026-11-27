@@ -177,6 +177,9 @@
     <string name="savings_about_topic_deposit">Депозит</string>
     <string name="savings_about_topic_treasure">Копилка</string>
     <string name="savings_about_topic_interest">Процент на остаток карты</string>
+    <string name="savings_about_deposit_desc">Положите деньги в банк на определенный срок и получайте доход до 10.5% годовых.</string>
+    <string name="savings_about_treasure_desc">Создайте Копилку для своей цели и копите деньги с помощью автоматических правил.</string>
+    <string name="savings_about_interest_desc">Проценты начисляются ежедневно на остаток на карте и выплачиваются в конце месяца.</string>
 
     <string name="savings_detail_deposit_title">Депозиты</string>
     <string name="savings_detail_deposit_item1">Надежно храните и приумножайте свои деньги с депозитом Leobank. Открыть депозит выгоднее и безопаснее, чем хранить деньги дома</string>
@@ -424,4 +427,120 @@
     <string name="transfer_label_recipient">Номер карты получателя</string>
     <string name="transfer_label_amount">Сумма перевода</string>
     <string name="transfer_btn_submit">Перевести</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">На что копите деньги?</string>
+    <string name="treasure_name_subtitle">Например, «На iPhone 20» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">Далее</string>
+    <string name="treasure_btn_save">Сохранить</string>
+    <string name="treasure_btn_topup">Пополнить баланс</string>
+    <string name="treasure_btn_skip">Пропустить</string>
+
+    <string name="treasure_target_title">Сумма, которую хотите накопить</string>
+    <string name="treasure_target_subtitle">Целевая сумма для копилки «%1$s»</string>
+    <string name="treasure_topup_first_title">Совершите первое пополнение</string>
+    <string name="treasure_topup_first_subtitle">🤑 Будете получать 6% годовых</string>
+
+    <string name="treasure_rules_title">Правила накопления</string>
+    <string name="treasure_rule_balance_rounding">Округление баланса</string>
+    <string name="treasure_rule_balance_rounding_desc">Пример: в конце дня баланс составляет 998.23 ₼, вы выбрали округление до 10 ₼. В конце дня в Копилку переведется 8.23 ₼.</string>
+
+    <string name="treasure_rule_expense_rounding">Округление трат</string>
+    <string name="treasure_rule_expense_rounding_desc">Пример: вы совершаете покупку на 45.70 ₼. Вы выбрали округление трат до 10 ₼. С карты спишется 50 ₼, и 4.30 ₼ переведется в Копилку.</string>
+
+    <string name="treasure_rule_expense_percentage">Процент от трат</string>
+    <string name="treasure_rule_expense_percentage_desc">Пример: вы покупаете на 100 ₼. Вы выбрали 10% от трат. С карты спишется 110 ₼, и 10 ₼ переведется в Копилку.</string>
+
+    <string name="treasure_rule_regular_payment">Регулярные платежи</string>
+    <string name="treasure_rule_regular_payment_desc">Пример: вы можете настроить автоматическое пополнение баланса Копилки на 5 ₼ каждый день</string>
+
+    <string name="treasure_detail_action_topup">Пополнить</string>
+    <string name="treasure_detail_action_share">Поделиться</string>
+    <string name="treasure_detail_action_settings">Настройки</string>
+    <string name="treasure_detail_action_withdraw">Снять</string>
+
+    <string name="treasure_detail_saved">Накоплено</string>
+    <string name="treasure_detail_target">Цель</string>
+    <string name="treasure_detail_created_date">Дата создания</string>
+    <string name="treasure_detail_earned_interest">Заработано %</string>
+    <string name="treasure_detail_empty_state">Вы еще не копили деньги</string>
+    <string name="treasure_detail_active_state">Ваша копилка активна 💰</string>
+
+    <string name="treasure_success_payment_title">Успешный платеж!</string>
+    <string name="treasure_success_added_msg">В Копилку добавлено %1$s 💰</string>
+
+    <string name="treasure_dialog_topup_title">Пополнить баланс</string>
+    <string name="treasure_dialog_withdraw_title">Снять деньги из копилки</string>
+    <string name="treasure_dialog_amount_label">Введите сумму:</string>
+    <string name="treasure_dialog_confirm_add">Пополнить</string>
+    <string name="treasure_dialog_confirm_withdraw">Снять</string>
+    <string name="treasure_dialog_cancel">Отмена</string>
+    <string name="treasure_list_header">КОПИЛКИ</string>
+
+    <string name="treasure_topup_title">Пополнение баланса копилки</string>
+    <string name="treasure_topup_method_header">КАК ВЫ ХОТИТЕ ПОПОЛНИТЬ БАЛАНС КОПИЛКИ?</string>
+    <string name="treasure_topup_method_card">С карты Leo</string>
+    <string name="treasure_topup_method_card_sub">Доступно %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Необходимо ввести сумму</string>
+    <string name="treasure_error_empty_name">Введите название копилки</string>
+    <string name="treasure_error_empty_target">Введите целевую сумму</string>
+    <string name="treasure_error_insufficient_balance">Введенная сумма превышает баланс на вашей карте (%1$s)</string>
+    <string name="treasure_tx_topup">Пополнение баланса</string>
+    <string name="treasure_tx_interest">Выплата процентов</string>
+    <string name="treasure_tx_withdrawal">Снятие средств</string>
+
+    <string name="treasure_withdraw_header">Снять</string>
+    <string name="treasure_withdraw_partial_title">Снять часть средств</string>
+    <string name="treasure_withdraw_partial_subtitle">Копилка «%1$s»</string>
+    <string name="treasure_withdraw_partial_available">Сейчас в Копилке %1$s</string>
+    <string name="treasure_withdraw_break_title">Разбить копилку</string>
+    <string name="treasure_error_withdraw_exceeds">В Копилке недостаточно средств</string>
+
+    <string name="treasure_break_confirm_title">Хотите открыть копилку?</string>
+    <string name="treasure_break_confirm_btn">Разбить копилку</string>
+    <string name="treasure_break_success_title">Копилка разбита</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Выберите срок и процентную ставку</string>
+    <string name="deposit_open_guarantee_subtitle">Мы банк. Поэтому ваши вклады защищены Фондом Страхования Вкладов</string>
+    <string name="deposit_open_sheet_title">Положите деньги в банк на определенный срок и получайте доход!</string>
+    <string name="deposit_open_sheet_item1">Зарабатывайте от 7.5% до 10.5% годовых (в зависимости от срока вклада)</string>
+    <string name="deposit_open_sheet_item2">Вы сами выбираете срок вклада и способ получения процентов (ежемесячно или в конце срока)</string>
+    <string name="deposit_open_sheet_item3">Все вклады застрахованы Фондом Страхования Вкладов АР</string>
+    <string name="deposit_open_sheet_ok">ОК</string>
+    <string name="deposit_open_tab_end_of_term">Проценты в конце срока</string>
+    <string name="deposit_open_tab_monthly">Ежемесячно на карту</string>
+    <string name="deposit_open_badge_tax_free">Без налога</string>
+    <string name="deposit_open_support">Поддержка</string>
+    <string name="deposit_open_btn_next">Далее</string>
+    <string name="deposit_open_next">Далее</string>
+
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Автоматическое накопление</string>
+    <string name="treasure_rule_1_desc">Остатки от округления ваших трат автоматически копируются в Копилку.</string>
+    <string name="treasure_rule_2_title">Высокий процентный доход</string>
+    <string name="treasure_rule_2_desc">На накопленную сумму ежемесячно начисляются проценты, увеличивая ваш доход.</string>
+    <string name="treasure_rule_3_title">Свободный вывод</string>
+    <string name="treasure_rule_3_desc">Вы можете перевести часть или всю сумму на карту без комиссии в любое время.</string>
+    <string name="treasure_rules_start">Создать Копилку</string>
+    <string name="treasure_rules_next">Далее</string>
+    <string name="treasure_create_title">Создание Копилки</string>
+    <string name="treasure_field_name">Название Копилки</string>
+    <string name="treasure_field_target">Целевая сумма</string>
+    <string name="treasure_field_initial">Первоначальный взнос (необязательно)</string>
+    <string name="treasure_initial_hint">💡 Если вы не укажете сумму, Копилка создастся с балансом 0 ₼.</string>
+    <string name="treasure_create_btn">Создать Копилку</string>
+    <string name="treasure_added_message">В вашу Копилку успешно добавлено %1$s ₼! 💰</string>
+    <string name="treasure_added_done">Готово</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Автомобиль</item>
+        <item>Путешествие</item>
+        <item>Обучение</item>
+        <item>Ремонт</item>
+    </string-array>
 </resources>

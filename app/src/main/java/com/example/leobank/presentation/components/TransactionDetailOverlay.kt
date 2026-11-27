@@ -12,6 +12,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -49,7 +51,8 @@ fun TransactionDetailOverlay(
     transaction: Transaction,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    availableBalance: Double = 155.0
+    availableBalance: Double = 155.0,
+    onGoToSavings: (() -> Unit)? = null
 ) {
     BackHandler(onBack = onDismiss)
     val context = LocalContext.current
@@ -92,6 +95,7 @@ fun TransactionDetailOverlay(
 
     val (vectorIcon, iconBgColor) = remember(transaction.iconName, transaction.category, transaction.isIncome) {
         when {
+            transaction.category.contains("Xəzinə") || transaction.iconName == "ic_treasure" || transaction.title.contains("Artım") -> Icons.Outlined.ShoppingBag to Color(0xFFD4A359)
             transaction.isIncome || transaction.iconName == "ic_topup" -> Icons.Default.Add to PastelTeal
             transaction.category.contains("Ərzaq") || transaction.category.contains("Groceries") -> Icons.Default.ShoppingCart to PastelGreen
             transaction.category.contains("Nəqliyyat") || transaction.category.contains("Transport") -> Icons.Default.DirectionsCar to PastelBlue
@@ -292,6 +296,37 @@ fun TransactionDetailOverlay(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium
                 )
+            }
+
+            if (transaction.category.contains("Xəzinə") || transaction.iconName == "ic_treasure" || transaction.title.contains("Artım") || transaction.title.contains("xəzinə")) {
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            onDismiss()
+                            onGoToSavings?.invoke()
+                        }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Savings,
+                        contentDescription = null,
+                        tint = DarkAccentPurple,
+                        modifier = Modifier.size(24.dp)
+                    )
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Text(
+                        text = "Yığım hesabına keçid",
+                        color = Color.White,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
         }
     }

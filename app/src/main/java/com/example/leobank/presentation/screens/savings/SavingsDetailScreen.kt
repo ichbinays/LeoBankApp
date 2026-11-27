@@ -55,6 +55,7 @@ fun SavingsDetailScreen(
             .fillMaxSize()
             .background(Color.Black)
             .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 20.dp)
     ) {
         Spacer(modifier = Modifier.height(8.dp))

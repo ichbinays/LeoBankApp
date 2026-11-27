@@ -41,6 +41,37 @@ sealed class Screens {
     data class SavingsDetailScreen(val topicId: String) : Screens()
 
     @Serializable
+    object CreateTreasureNameScreen : Screens()
+
+    @Serializable
+    data class CreateTreasureTargetScreen(val name: String) : Screens()
+
+    @Serializable
+    data class CreateTreasureRulesScreen(val name: String, val targetAmount: Double) : Screens()
+
+    @Serializable
+    data class CreateTreasureFirstTopUpScreen(
+        val name: String,
+        val targetAmount: Double,
+        val balanceRounding: Double,
+        val expenseRounding: Double,
+        val expensePercentage: Double,
+        val regularPayment: Double
+    ) : Screens()
+
+    @Serializable
+    object TreasureRulesScreen : Screens()
+
+    @Serializable
+    object CreateTreasureScreen : Screens()
+
+    @Serializable
+    data class TreasureDetailScreen(val treasureId: String) : Screens()
+
+    @Serializable
+    object OpenDepositScreen : Screens()
+
+    @Serializable
     object ProfileScreen : Screens()
 
     @Serializable

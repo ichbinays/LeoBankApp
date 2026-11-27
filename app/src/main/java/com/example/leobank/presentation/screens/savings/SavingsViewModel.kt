@@ -1,40 +1,71 @@
 package com.example.leobank.presentation.screens.savings
 
-import com.example.leobank.R
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.leobank.domain.repository.TreasureRepository
 import com.example.leobank.domain.usecase.savings.GetSavingsUseCase
-import com.example.leobank.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+sealed interface SavingsEvent {
+    data object OpenTreasureRules : SavingsEvent
+}
 
 @HiltViewModel
 class SavingsViewModel @Inject constructor(
-    private val getSavingsUseCase: GetSavingsUseCase
-) : BaseViewModel<SavingsUiState, Unit>(SavingsUiState()) {
+    private val getSavingsUseCase: GetSavingsUseCase,
+    private val treasureRepository: TreasureRepository
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(SavingsUiState())
+    val uiState: StateFlow<SavingsUiState> = _uiState.asStateFlow()
+
+    private val _events = Channel<SavingsEvent>(Channel.BUFFERED)
+    val events = _events.receiveAsFlow()
 
     init {
-        loadScreenData()
+        loadSavings()
     }
 
-    fun loadScreenData() {
-        executeSafe(
-            call = {
+    fun loadSavings(forceRefresh: Boolean = false) {
+        if (!forceRefresh && _uiState.value.savingsInfo.totalSavings > 0.0) {
+            viewModelScope.launch {
                 val result = getSavingsUseCase()
-                result.getOrThrow()
-            },
-            onLoading = {
-                updateState { it.copy(isScreenLoading = true, errorResId = null) }
-            },
-            onSuccess = { savingsInfo ->
-                updateState { it.copy(isScreenLoading = false, savingsInfo = savingsInfo) }
-            },
-            onError = { _, resId ->
-                updateState {
-                    it.copy(
-                        isScreenLoading = false,
-                        errorResId = resId ?: R.string.unknown_error
-                    )
+                result.onSuccess { savingsInfo ->
+                    _uiState.update { it.copy(savingsInfo = savingsInfo) }
                 }
             }
-        )
+            return
+        }
+        _uiState.update { it.copy(isLoading = true, error = null) }
+        viewModelScope.launch {
+            val result = getSavingsUseCase()
+            result.fold(
+                onSuccess = { savingsInfo ->
+                    _uiState.update { it.copy(isLoading = false, savingsInfo = savingsInfo) }
+                },
+                onFailure = { error ->
+                    _uiState.update { it.copy(isLoading = false, error = error.message) }
+                }
+            )
+        }
+    }
+
+    fun onCreateTreasureClick() {
+        if (_uiState.value.isCreateTreasureLoading) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isCreateTreasureLoading = true) }
+            treasureRepository.canCreateTreasure()
+                .onSuccess { _events.send(SavingsEvent.OpenTreasureRules) }
+                .onFailure { e -> _uiState.update { it.copy(error = e.message) } }
+            _uiState.update { it.copy(isCreateTreasureLoading = false) }
+        }
     }
 }

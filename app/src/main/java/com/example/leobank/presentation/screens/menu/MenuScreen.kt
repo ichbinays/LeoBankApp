@@ -126,14 +126,15 @@ fun MenuScreen(
     val uiState by menuViewModel.uiState.collectAsState()
     var showCurrencySheet by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .statusBarsPadding()
-            .verticalScroll(scrollState),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                .statusBarsPadding()
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
@@ -358,7 +359,10 @@ fun MenuScreen(
                 onDismiss = { showCurrencySheet = false }
             )
         }
+
+        com.example.leobank.presentation.components.LeoLoadingOverlay(isLoading = uiState.isLoading)
     }
+}
 }
 
 @Composable

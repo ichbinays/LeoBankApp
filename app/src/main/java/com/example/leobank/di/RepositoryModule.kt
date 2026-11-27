@@ -40,6 +40,12 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindTreasureRepository(
+        savingsRepositoryImpl: SavingsRepositoryImpl
+    ): com.example.leobank.domain.repository.TreasureRepository
+
+    @Binds
+    @Singleton
     abstract fun bindEdvRepository(
         edvRepositoryImpl: EdvRepositoryImpl
     ): EdvRepository

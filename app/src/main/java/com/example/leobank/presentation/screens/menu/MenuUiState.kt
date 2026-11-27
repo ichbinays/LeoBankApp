@@ -6,6 +6,7 @@ import java.util.Locale
 data class MenuUiState(
     val isLoading: Boolean = false,
     val card: CardInfo = CardInfo(),
+    val totalSavings: Double = 0.0,
     val profileImageUrl: String = "",
     val errorResId: Int? = null
 ) {
@@ -16,5 +17,5 @@ data class MenuUiState(
         get() = String.format(Locale.US, "%.2f ₼", card.cashbackBalance)
 
     val savingsBalanceFormatted: String
-        get() = String.format(Locale.US, "%.2f ₼", card.savingsBalance)
+        get() = String.format(Locale.US, "%.2f ₼", totalSavings)
 }
