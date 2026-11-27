@@ -1,4 +1,4 @@
-package com.example.leobank
+﻿package com.example.leobank
 
 import android.os.Bundle
 import android.view.WindowManager
@@ -32,7 +32,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Son tətbiqlər (recents) siyahısında və skrinşotda məzmun görünməsin
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
 
         val themeMode = sessionRepository.getAppThemeMode()

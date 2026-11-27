@@ -1,5 +1,6 @@
 package com.example.leobank.data.repository
 
+import android.content.Context
 import com.example.leobank.R
 import com.example.leobank.data.model.CardEntity
 import com.example.leobank.data.model.TransactionEntity
@@ -12,6 +13,7 @@ import com.example.leobank.domain.repository.SavingsRepository
 import com.example.leobank.domain.repository.SessionRepository
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -23,7 +25,8 @@ import javax.inject.Singleton
 @Singleton
 class SavingsRepositoryImpl @Inject constructor(
     private val firestore: FirebaseFirestore,
-    private val sessionRepository: SessionRepository
+    private val sessionRepository: SessionRepository,
+    @ApplicationContext private val context: Context
 ) : SavingsRepository, com.example.leobank.domain.repository.TreasureRepository {
 
     override suspend fun canCreateTreasure(): Result<Unit> {
@@ -62,7 +65,6 @@ class SavingsRepositoryImpl @Inject constructor(
         if (treasure.currentAmount > 0.0) {
             val list = mutableListOf<TreasureTransaction>()
             val now = System.currentTimeMillis()
-            val day = 86400000L * 30L
 
             if (treasure.earnedInterest > 0.0) {
                 list.add(
@@ -256,7 +258,7 @@ class SavingsRepositoryImpl @Inject constructor(
                         recordTransactionAndDeductBalance(
                             currentUserId = currentUserId,
                             amount = initialDeposit,
-                            title = "Artım «$name»",
+                            title = context.getString(R.string.tx_title_treasure_topup_format, name),
                             isIncome = false
                         )
                     }
@@ -300,7 +302,7 @@ class SavingsRepositoryImpl @Inject constructor(
                         recordTransactionAndDeductBalance(
                             currentUserId = currentUserId,
                             amount = amount,
-                            title = "Artım «${old.name}»",
+                            title = context.getString(R.string.tx_title_treasure_topup_format, old.name),
                             isIncome = false
                         )
                     } catch (_: Exception) {}
@@ -343,7 +345,7 @@ class SavingsRepositoryImpl @Inject constructor(
                         recordTransactionAndAddBalance(
                             currentUserId = currentUserId,
                             amount = amount,
-                            title = "«${old.name}» xəzinəsindən köçürmə"
+                            title = context.getString(R.string.tx_title_treasure_withdraw_format, old.name)
                         )
                     } catch (_: Exception) {}
                 }
@@ -369,7 +371,7 @@ class SavingsRepositoryImpl @Inject constructor(
                             recordTransactionAndAddBalance(
                                 currentUserId = currentUserId,
                                 amount = treasure.currentAmount,
-                                title = "«${treasure.name}» xəzinəsi sındırıldı"
+                                title = context.getString(R.string.tx_title_treasure_break_format, treasure.name)
                             )
                         }
                     } catch (_: Exception) {}
@@ -408,7 +410,7 @@ class SavingsRepositoryImpl @Inject constructor(
             id = txId,
             amount = amount,
             cardId = cardId,
-            category = "Xəzinə",
+            category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
             isIncome = isIncome,
             isDeclined = false,
@@ -445,7 +447,7 @@ class SavingsRepositoryImpl @Inject constructor(
             id = txId,
             amount = amount,
             cardId = cardId,
-            category = "Xəzinə",
+            category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
             isIncome = true,
             isDeclined = false,
@@ -473,7 +475,7 @@ class SavingsRepositoryImpl @Inject constructor(
     }
 
     private fun getCurrentDateFormatted(): String {
-        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale("az"))
+        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
         return dateFormat.format(Date())
     }
 }

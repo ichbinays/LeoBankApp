@@ -540,4 +540,35 @@
         <item>Təhsil</item>
         <item>Təmir</item>
     </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Portfel</string>
+    <string name="invest_tab_stocks">Səhmlər</string>
+    <string name="invest_tab_crypto">Kripto</string>
+    <string name="invest_tab_funds">Fondlar</string>
+    <string name="invest_invested">Yatırım edilib</string>
+    <string name="invest_earned">Qazanılıb</string>
+    <string name="invest_search_placeholder">Simvol və ya ad</string>
+    <string name="invest_starting_stocks_title">5₼-DAN BAŞLAYAN SƏHMLƏR</string>
+    <string name="invest_top_picks_title">ƏSAS SEÇİMLƏR</string>
+    <string name="invest_course_category">İnvestisiyanın əsasları</string>
+    <string name="invest_course_title">Yeni başlayan investorlar üçün kurs</string>
+    <string name="invest_buy_amount_format">50₼ dəyərində %1$s almaq</string>
+    <string name="invest_no_results">Nəticə tapılmadı</string>
+    <string name="invest_data_load_error">Məlumat yüklənə bilmədi</string>
+    <string name="invest_retry">Yenidən</string>
+    <string name="invest_info_desc">Məlumat</string>
+    <string name="invest_notifications_desc">Bildirişlər</string>
+    <string name="invest_search_desc">Axtar</string>
+    <string name="invest_close_desc">Bağla</string>
+    <string name="invest_error_network">İnternet bağlantısını yoxlayın</string>
+    <string name="invest_error_auth">Məlumatların yüklənməsində xəta baş verdi. Yenidən cəhd edin.</string>
+    <string name="invest_error_server">Xidmətdə müvəqqəti xəta baş verdi. Lütfən az sonra cəhd edin.</string>
+    <string name="invest_error_general">Xəta baş verdi. Yenidən cəhd edin.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Artım «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">«%1$s» xəzinəsindən köçürmə</string>
+    <string name="tx_title_treasure_break_format">«%1$s» xəzinəsi sındırıldı</string>
+    <string name="category_treasure">Xəzinə</string>
 </resources>

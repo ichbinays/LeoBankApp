@@ -55,4 +55,10 @@ abstract class RepositoryModule {
     abstract fun bindSessionRepository(
         sessionRepositoryImpl: SessionRepositoryImpl
     ): SessionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindInvestRepository(
+        investRepositoryImpl: com.example.leobank.data.repository.InvestRepositoryImpl
+    ): com.example.leobank.domain.repository.InvestRepository
 }

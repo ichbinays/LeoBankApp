@@ -543,4 +543,35 @@
         <item>Education</item>
         <item>Renovation</item>
     </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Portfolio</string>
+    <string name="invest_tab_stocks">Stocks</string>
+    <string name="invest_tab_crypto">Crypto</string>
+    <string name="invest_tab_funds">Funds</string>
+    <string name="invest_invested">Invested</string>
+    <string name="invest_earned">Earned</string>
+    <string name="invest_search_placeholder">Symbol or name</string>
+    <string name="invest_starting_stocks_title">STOCKS FROM $5</string>
+    <string name="invest_top_picks_title">TOP PICKS</string>
+    <string name="invest_course_category">Basics of investing</string>
+    <string name="invest_course_title">Course for beginner investors</string>
+    <string name="invest_buy_amount_format">Buy $50 worth of %1$s</string>
+    <string name="invest_no_results">No results found</string>
+    <string name="invest_data_load_error">Failed to load data</string>
+    <string name="invest_retry">Retry</string>
+    <string name="invest_info_desc">Information</string>
+    <string name="invest_notifications_desc">Notifications</string>
+    <string name="invest_search_desc">Search</string>
+    <string name="invest_close_desc">Close</string>
+    <string name="invest_error_network">Please check your internet connection</string>
+    <string name="invest_error_auth">Error loading data. Please try again.</string>
+    <string name="invest_error_server">Temporary service error. Please try again later.</string>
+    <string name="invest_error_general">An error occurred. Please try again.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Top-up «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">Transfer from «%1$s» vault</string>
+    <string name="tx_title_treasure_break_format">«%1$s» vault broken</string>
+    <string name="category_treasure">Vault</string>
 </resources>

@@ -13,11 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +25,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -36,25 +33,24 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.example.leobank.util.*
 import com.example.leobank.R
 import com.example.leobank.domain.model.Treasure
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.TopErrorBanner
+import com.example.leobank.util.toAmountInput
 import kotlinx.coroutines.delay
 import java.util.Locale
 
-private val FieldColor = Color(0xFF242426)
-private val ChipBgColor = Color(0xFF2A2036)
-private val MutedColor = Color(0xFF8E8E93)
 private val AccentColor = Color(0xFFB497E7)
+private val MutedColor = Color(0xFF8E8E93)
+private val ChipBgColor = Color(0xFF1C1C1E)
+private val FieldColor = Color(0xFF1C1C1E)
 
 private class TreasureCurrencySuffixVisualTransformation(
     private val suffix: String = " ₼"
@@ -70,9 +66,9 @@ private class TreasureCurrencySuffixVisualTransformation(
         }
         val offsetMapping = object : OffsetMapping {
             override fun originalToTransformed(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(rawDigits.length)
-                val subDigits = rawDigits.take(clamped)
+                val clamped = offset.coerceIn(0, text.text.length)
+                val subText = text.text.take(clamped)
+                val subDigits = subText.filter { it.isDigit() }.take(8)
                 val subFormatted = if (subDigits.isEmpty()) "" else {
                     subDigits.reversed().chunked(3).joinToString(" ").reversed()
                 }
@@ -80,8 +76,7 @@ private class TreasureCurrencySuffixVisualTransformation(
             }
 
             override fun transformedToOriginal(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(resultText.length)
+                val clamped = offset.coerceIn(0, resultText.length)
                 val subText = resultText.take(clamped)
                 return subText.count { it.isDigit() }.coerceIn(0, rawDigits.length)
             }
@@ -90,7 +85,6 @@ private class TreasureCurrencySuffixVisualTransformation(
     }
 }
 
-// --- Screen 1: Nəyə pul yığırsınız? ---
 @Composable
 fun CreateTreasureNameScreen(
     onBackClick: () -> Unit,
@@ -100,6 +94,8 @@ fun CreateTreasureNameScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
+
+    val emptyNameError = stringResource(R.string.treasure_error_empty_name)
 
     LaunchedEffect(Unit) {
         delay(200)
@@ -123,7 +119,7 @@ fun CreateTreasureNameScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Nəyə pul yığırsınız?",
+                text = stringResource(R.string.treasure_name_title),
                 color = Color.White,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
@@ -132,7 +128,7 @@ fun CreateTreasureNameScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Məsələn, «iPhone 20 üçün» 😎",
+                text = stringResource(R.string.treasure_name_subtitle),
                 color = MutedColor,
                 fontSize = 14.sp
             )
@@ -164,7 +160,7 @@ fun CreateTreasureNameScreen(
                     decorationBox = { innerTextField ->
                         Box(contentAlignment = Alignment.Center) {
                             if (name.isEmpty()) {
-                                Text("...", color = MutedColor, fontSize = 22.sp)
+                                Text(stringResource(R.string.treasure_name_hint), color = MutedColor, fontSize = 22.sp)
                             }
                             innerTextField()
                         }
@@ -178,7 +174,7 @@ fun CreateTreasureNameScreen(
                 text = stringResource(R.string.treasure_btn_next),
                 onClick = {
                     if (name.isBlank()) {
-                        errorMessage = "Xəzinənin adını daxil edin"
+                        errorMessage = emptyNameError
                     } else {
                         onNextClick(name.trim())
                     }
@@ -200,7 +196,6 @@ fun CreateTreasureNameScreen(
     }
 }
 
-// --- Screen 2: Yığmaq istədiyiniz məbləğ ---
 @Composable
 fun CreateTreasureTargetScreen(
     treasureName: String,
@@ -211,6 +206,8 @@ fun CreateTreasureTargetScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
+
+    val emptyTargetError = stringResource(R.string.treasure_error_empty_target)
 
     LaunchedEffect(Unit) {
         delay(200)
@@ -234,7 +231,7 @@ fun CreateTreasureTargetScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Yığmaq istədiyiniz məbləğ",
+                text = stringResource(R.string.treasure_target_title),
                 color = Color.White,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
@@ -285,11 +282,11 @@ fun CreateTreasureTargetScreen(
             Spacer(modifier = Modifier.weight(1f))
 
             LeoButton(
-                text = "Yadda saxla",
+                text = stringResource(R.string.treasure_btn_save),
                 onClick = {
                     val amount = textFieldValue.text.toDoubleOrNull() ?: 0.0
                     if (amount <= 0.0) {
-                        errorMessage = "Hədəf məbləğini daxil edin"
+                        errorMessage = emptyTargetError
                     } else {
                         onNextClick(amount)
                     }
@@ -340,7 +337,6 @@ fun CreateTreasureTargetScreen(
     }
 }
 
-// --- Screen 3: Yığım qaydaları ---
 @Composable
 fun CreateTreasureRulesScreen(
     treasureName: String,
@@ -368,7 +364,7 @@ fun CreateTreasureRulesScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "Yığım qaydaları",
+            text = stringResource(R.string.treasure_rules_title),
             color = Color.White,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
@@ -384,33 +380,33 @@ fun CreateTreasureRulesScreen(
         ) {
             RuleSection(
                 emoji = "💰",
-                title = "Balansın yuvarlaqlaşdırılması",
+                title = stringResource(R.string.treasure_rule_balance_rounding),
                 options = listOf(0.0 to "0 ₼", 1.0 to "1 ₼", 5.0 to "5 ₼", 10.0 to "10 ₼"),
                 selected = selectedBalanceRounding,
                 onSelect = { selectedBalanceRounding = it },
-                description = "Misal: günün sonunda balans 998.23 ₼ təşkil edir, siz balansın 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Günün sonunda Xəzinəyə 8.23 ₼ köçürüləcək."
+                description = stringResource(R.string.treasure_rule_balance_rounding_desc)
             )
 
             HorizontalDivider(color = Color(0xFF1C1C1E), thickness = 1.dp)
 
             RuleSection(
                 emoji = "🛍️",
-                title = "Xərclərin yuvarlaqlaşdırılması",
+                title = stringResource(R.string.treasure_rule_expense_rounding),
                 options = listOf(0.0 to "0 ₼", 1.0 to "1 ₼", 5.0 to "5 ₼", 10.0 to "10 ₼"),
                 selected = selectedExpenseRounding,
                 onSelect = { selectedExpenseRounding = it },
-                description = "Misal: siz 45.70 ₼ məbləğində alış-veriş edirsiniz. Xərclərin 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Alış-verişdən sonra kartdan 50 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 4.30 ₼ köçürüləcək"
+                description = stringResource(R.string.treasure_rule_expense_rounding_desc)
             )
 
             HorizontalDivider(color = Color(0xFF1C1C1E), thickness = 1.dp)
 
             RuleSection(
                 emoji = "🍕",
-                title = "Xərclərdən faiz",
+                title = stringResource(R.string.treasure_rule_expense_percentage),
                 options = listOf(0.0 to "0%", 1.0 to "1%", 3.0 to "3%", 5.0 to "5%", 7.0 to "7%", 10.0 to "10%"),
                 selected = selectedExpensePercentage,
                 onSelect = { selectedExpensePercentage = it },
-                description = "Misal: siz 100 ₼ dəyərində alış-veriş edirsiniz. Hər xərcdən 10% hesablanma şərtini seçmisiniz. Alış-verişdən sonra 110 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 10 ₼ köçürüləcək"
+                description = stringResource(R.string.treasure_rule_expense_percentage_desc)
             )
 
             HorizontalDivider(color = Color(0xFF1C1C1E), thickness = 1.dp)
@@ -419,7 +415,7 @@ fun CreateTreasureRulesScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("🗓️", fontSize = 18.sp)
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text("Müntəzəm ödənişlər", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.treasure_rule_regular_payment), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Row(
@@ -460,7 +456,7 @@ fun CreateTreasureRulesScreen(
                 }
 
                 Text(
-                    text = "Misal: siz Xəzinənin balansının hər gün avtomatik 5 ₼ artırılmasını təyin edə bilərsiniz",
+                    text = stringResource(R.string.treasure_rule_regular_payment_desc),
                     color = MutedColor,
                     fontSize = 12.sp,
                     lineHeight = 16.sp
@@ -471,7 +467,7 @@ fun CreateTreasureRulesScreen(
         }
 
         LeoButton(
-            text = "Yadda saxla",
+            text = stringResource(R.string.treasure_btn_save),
             onClick = {
                 onNextClick(
                     selectedBalanceRounding,
@@ -545,7 +541,6 @@ private fun RuleSection(
     }
 }
 
-// --- Screen 4: İlk balansartırmanızı həyata keçirin (Real-time dynamic balance check) ---
 @Composable
 fun CreateTreasureFirstTopUpScreen(
     name: String,
@@ -562,6 +557,11 @@ fun CreateTreasureFirstTopUpScreen(
     val state by viewModel.uiState.collectAsState()
     var localError by remember { mutableStateOf<String?>(null) }
     val focusRequester = remember { FocusRequester() }
+
+    val insufficientError = stringResource(
+        R.string.treasure_error_insufficient_balance,
+        String.format(Locale.US, "%.2f", state.availableBalance)
+    )
 
     val enteredAmount = remember(textFieldValue.text) {
         textFieldValue.text.toDoubleOrNull() ?: 0.0
@@ -609,14 +609,14 @@ fun CreateTreasureFirstTopUpScreen(
                         )
                     }
                 ) {
-                    Text("Ötür", color = AccentColor, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.treasure_btn_skip), color = AccentColor, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "İlk balansartırmanızı həyata keçirin",
+                text = stringResource(R.string.treasure_topup_first_title),
                 color = Color.White,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
@@ -627,7 +627,7 @@ fun CreateTreasureFirstTopUpScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "🤑 İllik 6% qazanacaqsınız",
+                text = stringResource(R.string.treasure_topup_first_subtitle),
                 color = MutedColor,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
@@ -679,7 +679,7 @@ fun CreateTreasureFirstTopUpScreen(
             if (isInsufficientBalance) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Kartınızda kifayət qədər vəsait yoxdur (Balans: ${String.format(Locale.US, "%.2f", state.availableBalance)} ₼)",
+                    text = insufficientError,
                     color = Color(0xFFE0606E),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
@@ -691,10 +691,10 @@ fun CreateTreasureFirstTopUpScreen(
             Spacer(modifier = Modifier.weight(1f))
 
             LeoButton(
-                text = "Balansı artır",
+                text = stringResource(R.string.treasure_btn_topup),
                 onClick = {
                     if (isInsufficientBalance) {
-                        localError = "Kartınızda kifayət qədər vəsait yoxdur (Balans: ${String.format(Locale.US, "%.2f", state.availableBalance)} ₼)"
+                        localError = insufficientError
                     } else {
                         viewModel.createTreasure(
                             name = name,

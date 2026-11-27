@@ -1,6 +1,5 @@
 package com.example.leobank.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -9,7 +8,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,7 +36,6 @@ fun CurrencyRatesBottomSheet(
                 .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // Section 1: VALYUTA MƏZƏNNƏSİ
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = stringResource(R.string.currency_rates_section_general),
@@ -53,7 +50,6 @@ fun CurrencyRatesBottomSheet(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Section 2: XÜSUSİ KATEQORİYALI ƏMƏLİYYATLAR ÜZRƏ
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = stringResource(R.string.currency_rates_section_special),

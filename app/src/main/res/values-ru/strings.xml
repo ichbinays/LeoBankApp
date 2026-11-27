@@ -543,4 +543,35 @@
         <item>Обучение</item>
         <item>Ремонт</item>
     </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Портфель</string>
+    <string name="invest_tab_stocks">Акции</string>
+    <string name="invest_tab_crypto">Крипто</string>
+    <string name="invest_tab_funds">Фонды</string>
+    <string name="invest_invested">Инвестировано</string>
+    <string name="invest_earned">Заработано</string>
+    <string name="invest_search_placeholder">Символ или название</string>
+    <string name="invest_starting_stocks_title">АКЦИИ ОТ 5 ₼</string>
+    <string name="invest_top_picks_title">ГЛАВНЫЕ ВЫБОРЫ</string>
+    <string name="invest_course_category">Основы инвестиций</string>
+    <string name="invest_course_title">Курс для начинающих инвесторов</string>
+    <string name="invest_buy_amount_format">Купить %1$s на 50 ₼</string>
+    <string name="invest_no_results">Результаты не найдены</string>
+    <string name="invest_data_load_error">Не удалось загрузить данные</string>
+    <string name="invest_retry">Повторить</string>
+    <string name="invest_info_desc">Информация</string>
+    <string name="invest_notifications_desc">Уведомления</string>
+    <string name="invest_search_desc">Поиск</string>
+    <string name="invest_close_desc">Закрыть</string>
+    <string name="invest_error_network">Проверьте подключение к интернету</string>
+    <string name="invest_error_auth">Ошибка при загрузке данных. Попробуйте еще раз.</string>
+    <string name="invest_error_server">Временная ошибка службы. Попробуйте позже.</string>
+    <string name="invest_error_general">Произошла ошибка. Попробуйте еще раз.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Пополнение «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">Перевод из копилки «%1$s»</string>
+    <string name="tx_title_treasure_break_format">Копилка «%1$s» разбита</string>
+    <string name="category_treasure">Копилка</string>
 </resources>

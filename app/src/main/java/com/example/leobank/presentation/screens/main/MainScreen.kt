@@ -350,6 +350,7 @@ fun MainScreen(
                 )
             }
             composable<Screens.InvestScreen> {
+                com.example.leobank.presentation.screens.invest.InvestScreen()
             }
             composable<Screens.CashbackScreen> {
                 com.example.leobank.presentation.screens.edv.EdvScreen(

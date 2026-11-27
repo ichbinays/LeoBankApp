@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -99,7 +100,6 @@ fun TreasureDetailScreen(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            // Top Bar Header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +133,6 @@ fun TreasureDetailScreen(
                 )
             }
 
-            // Expanding Top Area (Fades on Scroll)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -184,7 +183,6 @@ fun TreasureDetailScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Scrollable Details Panel
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -198,7 +196,6 @@ fun TreasureDetailScreen(
                         .padding(horizontal = 20.dp, vertical = 20.dp)
                         .verticalScroll(scrollState)
                 ) {
-                    // Summary Vault Card (Transparent tint of main color)
                     Surface(
                         shape = RoundedCornerShape(20.dp),
                         color = vaultColor.copy(alpha = 0.20f),
@@ -335,7 +332,6 @@ fun TreasureDetailScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // Grouped Transactions or Empty State
                     if (uiState.groupedTransactions.isNotEmpty()) {
                         uiState.groupedTransactions.forEach { (dateHeader, txList) ->
                             Text(
@@ -472,7 +468,6 @@ fun TreasureDetailScreen(
             )
         }
 
-        // Picture 2: Çək BottomSheet Design
         if (showWithdrawOptionsBottomSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showWithdrawOptionsBottomSheet = false },
@@ -563,59 +558,89 @@ fun TreasureDetailScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp)
-                        .padding(bottom = 36.dp, top = 8.dp)
+                        .padding(bottom = 36.dp, top = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = stringResource(R.string.treasure_topup_method_header),
                         color = Color(0xFF8E8E93),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.5.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(24.dp))
 
                     val formattedCardBalance = String.format(Locale.US, "%.2f ₼", uiState.cardBalance)
 
-                    Row(
+                    Surface(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(64.dp)
+                            .clip(RoundedCornerShape(50))
                             .clickable {
                                 showTopUpBottomSheet = false
                                 showTopUpAmountScreen = false
                                 viewModel.topUp(selectedTopUpAmount)
-                            }
-                            .padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            },
+                        color = Color(0xFFB497E7),
+                        shape = RoundedCornerShape(50)
                     ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = Color(0xFF333336),
-                            modifier = Modifier.size(44.dp)
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.AccountBalance,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.width(16.dp))
-
-                        Column {
                             Text(
                                 text = stringResource(R.string.treasure_topup_method_card),
-                                color = Color.White,
+                                color = Color.Black,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.Bold
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = stringResource(R.string.treasure_topup_method_card_sub, formattedCardBalance),
-                                color = Color(0xFF8E8E93),
-                                fontSize = 13.sp
+                                color = Color.Black.copy(alpha = 0.65f),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Normal
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(64.dp)
+                            .clip(RoundedCornerShape(50))
+                            .clickable {
+                                showTopUpBottomSheet = false
+                                showTopUpAmountScreen = false
+                                viewModel.topUp(selectedTopUpAmount)
+                            },
+                        color = Color.White,
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_google),
+                                contentDescription = "Google Pay",
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Pay",
+                                color = Color.Black,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -623,7 +648,6 @@ fun TreasureDetailScreen(
             }
         }
 
-        // Picture 3: Break Confirmation BottomSheet Design
         if (showBreakConfirmBottomSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showBreakConfirmBottomSheet = false },
@@ -683,7 +707,6 @@ fun TreasureDetailScreen(
             }
         }
 
-        // Picture 4: Break Success Fullscreen Overlay
         if (showBreakSuccessOverlay) {
             BackHandler(onBack = {
                 showBreakSuccessOverlay = false
