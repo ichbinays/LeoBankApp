@@ -83,10 +83,17 @@ fun SavingsScreen(
         uiState.savingsInfo.treasures.sumOf { it.currentAmount }
     }
 
+    val savingsColors = com.example.leobank.ui.theme.LeoTheme.colors
+    val topBgModifier = if (savingsColors.isDark) {
+        Modifier.background(savingsColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(savingsColors.savingsTopGradient))
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .then(topBgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -107,7 +114,7 @@ fun SavingsScreen(
                     .fillMaxWidth()
                     .weight(1f),
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-                color = Color(0xFF242426)
+                color = com.example.leobank.ui.theme.LeoTheme.colors.surface
             ) {
                 LazyColumn(
                     state = listState,
@@ -127,13 +134,13 @@ fun SavingsScreen(
                             ) {
                                 Text(
                                     text = stringResource(R.string.treasure_list_header),
-                                    color = Color(0xFF8E8E93),
+                                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
                                     text = String.format(Locale.US, "%.2f ₼", totalTreasuresSum),
-                                    color = Color(0xFF8E8E93),
+                                    color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -263,13 +270,13 @@ private fun TreasureItemRow(
             ) {
                 Text(
                     text = treasure.name,
-                    color = Color.White,
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 AnimatedBalanceText(
                     targetBalance = treasure.currentAmount,
-                    color = Color.White,
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -295,12 +302,12 @@ private fun TreasureItemRow(
             ) {
                 Text(
                     text = stringResource(R.string.treasure_detail_target),
-                    color = Color(0xFF8E8E93),
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 13.sp
                 )
                 Text(
                     text = String.format("%.0f ₼", treasure.targetAmount),
-                    color = Color(0xFF8E8E93),
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 13.sp
                 )
             }
@@ -341,7 +348,7 @@ private fun SavingsSection(
 
         Text(
             text = title,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -377,7 +384,7 @@ private fun SavingsInfoItem(
         )
         Text(
             text = text,
-            color = Color(0xFFD1D1D6),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 13.sp,
             lineHeight = 19.sp,
             modifier = Modifier.weight(1f)
@@ -441,7 +448,7 @@ private fun SavingsHeader(
 
         Text(
             text = stringResource(R.string.savings_amount_subtitle),
-            color = Color(0xFF8E8E93),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
             fontSize = 13.sp,
             textAlign = TextAlign.Center
         )
@@ -491,21 +498,21 @@ private fun SavingsActionButton(
     ) {
         Surface(
             shape = CircleShape,
-            color = Color(0xFFB497E7),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.actionButton,
             modifier = Modifier.size(60.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 if (isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(26.dp),
-                        color = Color.Black,
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon,
                         strokeWidth = 2.5.dp
                     )
                 } else {
                     Icon(
                         imageVector = icon,
                         contentDescription = label,
-                        tint = Color.Black,
+                        tint = com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon,
                         modifier = Modifier.size(26.dp)
                     )
                 }
@@ -514,7 +521,7 @@ private fun SavingsActionButton(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = label,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 13.sp,
             textAlign = TextAlign.Center,
             lineHeight = 16.sp

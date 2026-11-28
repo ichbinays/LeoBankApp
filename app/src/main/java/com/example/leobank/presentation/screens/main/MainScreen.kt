@@ -88,7 +88,7 @@ fun MainScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(com.example.leobank.ui.theme.LeoTheme.colors.background)
     ) {
         NavHost(
             navController = navController,

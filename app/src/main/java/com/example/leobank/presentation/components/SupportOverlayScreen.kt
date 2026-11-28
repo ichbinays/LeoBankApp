@@ -1,7 +1,6 @@
 package com.example.leobank.presentation.components
 
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,7 +16,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -27,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
-import com.example.leobank.ui.theme.*
+import com.example.leobank.ui.theme.LeoTheme
 import androidx.core.net.toUri
 
 @Composable
@@ -37,11 +35,12 @@ fun SupportOverlayScreen(
 ) {
     BackHandler(onBack = onDismiss)
     val context = LocalContext.current
+    val colors = LeoTheme.colors
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .background(colors.background)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -60,14 +59,14 @@ fun SupportOverlayScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = null,
-                        tint = DarkAccentPurple
+                        tint = colors.accent
                     )
                 }
             }
 
             Text(
                 text = stringResource(R.string.support_bottom_sheet_title),
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 24.dp)
@@ -80,7 +79,7 @@ fun SupportOverlayScreen(
                 item {
                     Text(
                         text = stringResource(R.string.support_section_messengers),
-                        color = DarkLabelColor,
+                        color = colors.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -150,7 +149,7 @@ fun SupportOverlayScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         text = stringResource(R.string.support_section_phone),
-                        color = DarkLabelColor,
+                        color = colors.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -220,14 +219,14 @@ private fun SupportMessengerItem(
                 Icon(
                     painter = painterResource(id = iconResId),
                     contentDescription = title,
-                    tint = Color.Black,
+                    tint = Color.White,
                     modifier = Modifier.size(24.dp)
                 )
             } else if (imageVector != null) {
                 Icon(
                     imageVector = imageVector,
                     contentDescription = title,
-                    tint = Color.Black,
+                    tint = Color.White,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -235,7 +234,7 @@ private fun SupportMessengerItem(
         Spacer(modifier = Modifier.width(16.dp))
         Text(
             text = title,
-            color = Color.White,
+            color = LeoTheme.colors.textPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
         )
@@ -266,7 +265,7 @@ private fun SupportPhoneItem(
             Icon(
                 imageVector = icon,
                 contentDescription = label,
-                tint = Color.Black,
+                tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -276,14 +275,14 @@ private fun SupportPhoneItem(
         Column {
             Text(
                 text = label,
-                color = DarkLabelColor,
+                color = LeoTheme.colors.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = phoneValue,
-                color = Color.White,
+                color = LeoTheme.colors.textPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )

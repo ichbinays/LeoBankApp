@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -22,7 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 import com.example.leobank.presentation.screens.home.animation.BlockedInfoBanner
-import com.example.leobank.ui.theme.DarkTextSecondary
+import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun CardDetailsContent(
@@ -80,7 +80,7 @@ private fun CardActionRow(
     subtitle: String?,
     onClick: () -> Unit
 ) {
-    val purpleColor = Color(0xFFB085E1)
+    val accentColor = LeoTheme.colors.accent
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -88,12 +88,12 @@ private fun CardActionRow(
             .padding(vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(icon, null, tint = purpleColor, modifier = Modifier.size(24.dp))
+        Icon(icon, null, tint = accentColor, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(21.dp))
         Column {
-            Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(title, color = LeoTheme.colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             subtitle?.let {
-                Text(it, color = DarkTextSecondary, fontSize = 11.sp)
+                Text(it, color = LeoTheme.colors.textSecondary, fontSize = 11.sp)
             }
         }
     }
@@ -102,8 +102,10 @@ private fun CardActionRow(
 @Preview
 @Composable
 fun CardDetailsContentPreview() {
-    CardDetailsContent(
-        scrollState = rememberScrollState(),
-        cardAreaHeight = 200.dp
-    )
+    LeoBankTheme {
+        CardDetailsContent(
+            scrollState = rememberScrollState(),
+            cardAreaHeight = 200.dp
+        )
+    }
 }

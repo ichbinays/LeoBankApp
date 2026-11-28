@@ -213,7 +213,7 @@ private fun DepositHeader(modifier: Modifier = Modifier) {
 
         Text(
             text = stringResource(R.string.deposit_open_title),
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
@@ -223,7 +223,7 @@ private fun DepositHeader(modifier: Modifier = Modifier) {
 
         Text(
             text = stringResource(R.string.deposit_open_guarantee_subtitle),
-            color = DarkLabelColor,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
             fontSize = 13.sp,
             lineHeight = 18.sp,
             textAlign = TextAlign.Center,
@@ -280,14 +280,14 @@ private fun RateCircle(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = rate,
-                    color = if (isSelected) Color.Black else Color.White,
+                    color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon else com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Medium
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = option.durationText,
-                    color = if (isSelected) Color.Black.copy(alpha = 0.7f) else DarkLabelColor,
+                    color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon.copy(alpha = 0.7f) else com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 13.sp
                 )
             }
@@ -395,10 +395,11 @@ private fun NextButton(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DepositInfoSheet(onDismiss: () -> Unit) {
+    val colors = com.example.leobank.ui.theme.LeoTheme.colors
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = DarkInputBoxBg,
+        containerColor = colors.surface,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
         Column(
@@ -427,7 +428,7 @@ private fun DepositInfoSheet(onDismiss: () -> Unit) {
 
             Text(
                 text = stringResource(R.string.deposit_open_sheet_title),
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
@@ -450,8 +451,8 @@ private fun DepositInfoSheet(onDismiss: () -> Unit) {
             LeoButton(
                 text = stringResource(R.string.deposit_open_sheet_ok),
                 onClick = onDismiss,
-                containerColor = DarkAccentPurpleLight,
-                contentColor = Color.Black,
+                containerColor = colors.actionButton,
+                contentColor = colors.actionButtonIcon,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
@@ -473,7 +474,7 @@ private fun SheetInfoItem(emoji: String, text: String) {
         )
         Text(
             text = text,
-            color = Color(0xFFD1D1D6),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 14.sp,
             lineHeight = 20.sp,
             modifier = Modifier.weight(1f)

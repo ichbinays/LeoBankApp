@@ -98,10 +98,17 @@ fun HomeScreen(
         }
     }
 
+    val homeColors = com.example.leobank.ui.theme.LeoTheme.colors
+    val homeBgModifier = if (homeColors.isDark) {
+        Modifier.background(homeColors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(homeColors.homeTopGradient))
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .then(homeBgModifier)
     ) {
         HorizontalPager(
             state = pagerState,
@@ -417,15 +424,15 @@ private fun QuickActionItem(
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .background(colorResource(R.color.quick_action_circle), CircleShape),
+                .background(com.example.leobank.ui.theme.LeoTheme.colors.actionButton, CircleShape),
             contentAlignment = Alignment.Center
-        ) { Icon(icon, null, tint = Color.Black, modifier = Modifier.size(28.dp)) }
+        ) { Icon(icon, null, tint = com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon, modifier = Modifier.size(28.dp)) }
 
         Spacer(Modifier.height(8.dp))
 
         Text(
             text = label,
-            color = colorResource(R.color.text_primary_light),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 13.sp,
             lineHeight = 15.sp,
             textAlign = TextAlign.Center,
@@ -466,7 +473,7 @@ fun DashboardBottomSheet(
                 state = dragState,
                 onDragStopped = { velocity -> sheet.settle(velocity) }
             ),
-        color = colorResource(R.color.sheet_bg),
+        color = com.example.leobank.ui.theme.LeoTheme.colors.surface,
         shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
     ) {
         Box(
@@ -494,14 +501,14 @@ fun DashboardBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
-                    .background(colorResource(R.color.sheet_bg))
+                    .background(com.example.leobank.ui.theme.LeoTheme.colors.surface)
                     .padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = currentDateText,
-                    color = DarkTextSecondary,
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -510,13 +517,13 @@ fun DashboardBottomSheet(
                     Icon(
                         imageVector = Icons.Default.BarChart,
                         contentDescription = null,
-                        tint = DarkTextSecondary,
+                        tint = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                         modifier = Modifier.size(24.dp)
                     )
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = DarkTextSecondary,
+                        tint = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -637,14 +644,14 @@ fun DateHeader(text: String, rightText: String? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colorResource(R.color.sheet_bg))
+            .background(com.example.leobank.ui.theme.LeoTheme.colors.surface)
             .padding(horizontal = 0.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = displayText,
-            color = DarkTextSecondary,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -718,8 +725,8 @@ fun TransactionItemPlaceholder(
         }
         Spacer(Modifier.width(20.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, color = colorResource(R.color.text_primary_light), fontSize = 14.sp, fontWeight = FontWeight.Medium)
-            Text(text = subtitle, color = DarkTextSecondary, fontSize = 12.sp)
+            Text(text = title, color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(text = subtitle, color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary, fontSize = 12.sp)
         }
         Text(
             text = buildAnnotatedString {
@@ -733,7 +740,7 @@ fun TransactionItemPlaceholder(
             color = when {
                 isDeclined -> colorResource(R.color.declined_red)
                 isIncome -> colorResource(R.color.income_green)
-                else -> colorResource(R.color.text_primary_light)
+                else -> com.example.leobank.ui.theme.LeoTheme.colors.textPrimary
             },
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium

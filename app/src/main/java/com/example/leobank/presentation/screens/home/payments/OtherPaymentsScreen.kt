@@ -31,10 +31,17 @@ fun OtherPaymentsScreen(
     onBackClick: () -> Unit,
     onCardTransferClick: () -> Unit
 ) {
+    val payColors = LeoTheme.colors
+    val payTopBgModifier = if (payColors.isDark) {
+        Modifier.background(payColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(payColors.paymentsTopGradient))
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .then(payTopBgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -48,14 +55,14 @@ fun OtherPaymentsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = DarkAccentPurple
+                    tint = payColors.accent
                 )
             }
         }
 
         Text(
             text = stringResource(R.string.payments_title),
-            color = Color.White,
+            color = payColors.textPrimary,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
@@ -68,7 +75,7 @@ fun OtherPaymentsScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(DarkSheetContainer)
+                .background(payColors.surface)
                 .padding(top = 20.dp, start = 20.dp, end = 20.dp)
         ) {
             LazyColumn(
@@ -266,7 +273,7 @@ private fun PaymentMenuItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -274,7 +281,7 @@ private fun PaymentMenuItem(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = DarkLabelColor,
+                    color = LeoTheme.colors.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Normal
                 )

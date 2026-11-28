@@ -26,11 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.airbnb.lottie.compose.*
 import com.example.leobank.R
-import com.example.leobank.ui.theme.DarkAccentPurple
-import com.example.leobank.ui.theme.DarkBorderColor
-import com.example.leobank.ui.theme.DarkLabelColor
-import com.example.leobank.ui.theme.DarkPanelColor
 import com.example.leobank.ui.theme.DarkSuccessGreen
+import com.example.leobank.ui.theme.LeoTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -54,10 +51,12 @@ fun TopUpSuccessScreenOverlay(
         reveal.animateTo(1f, tween(durationMillis = 1800, easing = FastOutSlowInEasing))
     }
 
+    val colors = LeoTheme.colors
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(colors.background)
             .pointerInput(Unit) {}
     ) {
         SuccessHeader(
@@ -85,6 +84,7 @@ private fun SuccessHeader(amount: String, modifier: Modifier = Modifier) {
         composition = composition,
         iterations = LottieConstants.IterateForever
     )
+    val colors = LeoTheme.colors
 
     Column(
         modifier = modifier,
@@ -109,7 +109,7 @@ private fun SuccessHeader(amount: String, modifier: Modifier = Modifier) {
 
         Text(
             text = stringResource(R.string.success_amount_format, amount),
-            color = Color.White,
+            color = colors.textPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
@@ -126,7 +126,7 @@ private fun SuccessHeader(amount: String, modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = stringResource(R.string.success_status_paid),
-                color = DarkLabelColor,
+                color = colors.textSecondary,
                 fontSize = 13.sp
             )
         }
@@ -147,6 +147,8 @@ private fun ReceiptPanel(
         isCancelVisible = false
     }
 
+    val colors = LeoTheme.colors
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -158,7 +160,7 @@ private fun ReceiptPanel(
                 )
                 clip = true
             }
-            .background(DarkPanelColor)
+            .background(colors.surface)
             .padding(horizontal = 24.dp)
             .padding(top = 8.dp + 24.dp)
             .navigationBarsPadding()
@@ -218,7 +220,7 @@ private fun ReceiptPanel(
                 ) {
                     Text(
                         text = stringResource(R.string.success_cancel_payment),
-                        color = DarkAccentPurple,
+                        color = colors.accent,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -235,8 +237,8 @@ private fun ReceiptPanel(
                 .height(56.dp),
             shape = RoundedCornerShape(28.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = DarkAccentPurple,
-                contentColor = Color.Black
+                containerColor = colors.actionButton,
+                contentColor = colors.actionButtonIcon
             )
         ) {
             Text(
@@ -256,7 +258,7 @@ private fun ReceiptRow(
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         Text(
             text = label,
-            color = DarkLabelColor,
+            color = LeoTheme.colors.textSecondary,
             fontSize = 14.sp,
             modifier = Modifier.width(90.dp)
         )
@@ -268,7 +270,7 @@ private fun ReceiptRow(
 private fun ReceiptValue(text: String) {
     Text(
         text = text,
-        color = Color.White,
+        color = LeoTheme.colors.textPrimary,
         fontSize = 14.sp,
         fontWeight = FontWeight.Medium
     )
@@ -278,11 +280,12 @@ private fun ReceiptValue(text: String) {
 private fun SaveContactChip(isSaved: Boolean, onClick: () -> Unit) {
     val textRes =
         if (isSaved) R.string.success_contact_saved else R.string.success_contact_save
+    val colors = LeoTheme.colors
 
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(DarkBorderColor)
+            .background(colors.iconTileBg)
             .clickable(enabled = !isSaved, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -291,7 +294,7 @@ private fun SaveContactChip(isSaved: Boolean, onClick: () -> Unit) {
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = stringResource(textRes),
-            color = if (isSaved) DarkSuccessGreen else DarkAccentPurple,
+            color = if (isSaved) DarkSuccessGreen else colors.accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )

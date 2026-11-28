@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -26,6 +25,7 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.leobank.R
 import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun EdvContent(
@@ -42,7 +42,7 @@ fun EdvContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xFF242426))
+            .background(LeoTheme.colors.surface)
             .padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -56,7 +56,7 @@ fun EdvContent(
 
         Text(
             text = stringResource(R.string.edv_title),
-            color = Color.White,
+            color = LeoTheme.colors.textPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -68,7 +68,7 @@ fun EdvContent(
 
         Text(
             text = stringResource(R.string.edv_description),
-            color = Color(0xFF8E8E93),
+            color = LeoTheme.colors.textSecondary,
             fontSize = 13.sp,
             fontWeight = FontWeight.Normal,
             textAlign = TextAlign.Center,
@@ -85,8 +85,8 @@ fun EdvContent(
             onClick = onStartClick,
             isLoading = isLoading,
             enabled = !isLoading,
-            containerColor = Color(0xFF9E82DF),
-            contentColor = Color.Black,
+            containerColor = LeoTheme.colors.actionButton,
+            contentColor = LeoTheme.colors.actionButtonIcon,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp)
@@ -94,7 +94,7 @@ fun EdvContent(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF242426)
+@Preview(showBackground = true)
 @Composable
 fun EdvContentPreview() {
     LeoBankTheme {

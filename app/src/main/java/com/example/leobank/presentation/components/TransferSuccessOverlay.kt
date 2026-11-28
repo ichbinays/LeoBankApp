@@ -2,7 +2,6 @@ package com.example.leobank.presentation.components
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -20,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.airbnb.lottie.compose.*
 import com.example.leobank.R
+import com.example.leobank.ui.theme.LeoTheme
 import com.example.leobank.util.BankBinHelper
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -67,10 +67,12 @@ fun TransferSuccessOverlay(
         isCancelVisible = false
     }
 
+    val colors = LeoTheme.colors
+
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(colors.background)
             .statusBarsPadding()
             .navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -97,7 +99,7 @@ fun TransferSuccessOverlay(
 
             Text(
                 text = "$formattedAmount ₼",
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -118,7 +120,7 @@ fun TransferSuccessOverlay(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF242426))
+                    .background(colors.surface)
                     .padding(20.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -130,12 +132,12 @@ fun TransferSuccessOverlay(
                         ) {
                             Text(
                                 text = stringResource(R.string.transfer_label_recipient_account),
-                                color = Color(0xFF8E8E93),
+                                color = colors.textSecondary,
                                 fontSize = 13.sp
                             )
                             Text(
                                 text = "*$last4 | $bankName",
-                                color = Color.White,
+                                color = colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -146,20 +148,20 @@ fun TransferSuccessOverlay(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF38383A))
+                                .background(colors.iconTileBg)
                                 .clickable { isContactSaved = !isContactSaved }
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
                             Text(
                                 text = if (isContactSaved) "✓ Əlaqə saxlanıldı" else stringResource(R.string.transfer_btn_save_contact),
-                                color = Color(0xFF9D84EC),
+                                color = colors.accent,
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
 
-                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+                    HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -168,25 +170,25 @@ fun TransferSuccessOverlay(
                     ) {
                         Text(
                             text = stringResource(R.string.transfer_label_sender),
-                            color = Color(0xFF8E8E93),
+                            color = colors.textSecondary,
                             fontSize = 13.sp
                         )
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
                                 text = userName.ifEmpty { "Aysun Ağazadə" },
-                                color = Color.White,
+                                color = colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = "*1465 | Leobank",
-                                color = Color(0xFF8E8E93),
+                                color = colors.textSecondary,
                                 fontSize = 12.sp
                             )
                         }
                     }
 
-                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+                    HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -195,18 +197,18 @@ fun TransferSuccessOverlay(
                     ) {
                         Text(
                             text = stringResource(R.string.transfer_label_date),
-                            color = Color(0xFF8E8E93),
+                            color = colors.textSecondary,
                             fontSize = 13.sp
                         )
                         Text(
                             text = currentDateFormatted,
-                            color = Color.White,
+                            color = colors.textPrimary,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
                     }
 
-                    HorizontalDivider(color = Color(0xFF38383A), thickness = 0.8.dp)
+                    HorizontalDivider(color = colors.divider, thickness = 0.8.dp)
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -215,7 +217,7 @@ fun TransferSuccessOverlay(
                     ) {
                         Text(
                             text = stringResource(R.string.transfer_label_forecast),
-                            color = Color(0xFF8E8E93),
+                            color = colors.textSecondary,
                             fontSize = 13.sp
                         )
                         Text(
@@ -235,7 +237,7 @@ fun TransferSuccessOverlay(
             ) {
                 Text(
                     text = stringResource(R.string.transfer_btn_cancel_payment),
-                    color = Color(0xFF9D84EC),
+                    color = colors.accent,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
@@ -253,8 +255,8 @@ fun TransferSuccessOverlay(
                     .height(56.dp),
                 shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF9D84EC),
-                    contentColor = Color.Black
+                    containerColor = colors.actionButton,
+                    contentColor = colors.actionButtonIcon
                 )
             ) {
                 Text(

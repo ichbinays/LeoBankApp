@@ -25,13 +25,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun LeoBottomNavigationBar(
@@ -39,6 +40,9 @@ fun LeoBottomNavigationBar(
     onItemClick: (BottomNavItem) -> Unit
 ) {
     val barShape = RoundedCornerShape(64.dp)
+    val navBarColor = LeoTheme.colors.navBar
+    val activeColor = LeoTheme.colors.navBarActiveIcon
+    val inactiveColor = LeoTheme.colors.navBarInactiveIcon
 
     Box(
         modifier = Modifier
@@ -48,35 +52,18 @@ fun LeoBottomNavigationBar(
             .padding(bottom = 16.dp)
             .height(64.dp)
             .shadow(
-                elevation = 20.dp,
+                elevation = 16.dp,
                 shape = barShape,
-                ambientColor = Color.Black.copy(alpha = 0.5f),
-                spotColor = Color.Black.copy(alpha = 0.5f)
+                ambientColor = Color.Black.copy(alpha = 0.2f),
+                spotColor = Color.Black.copy(alpha = 0.2f)
             )
-
             .clip(barShape)
-
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF242428).copy(alpha = 0.5f),
-                        Color(0xFF121214).copy(alpha = 0.5f)
-                    )
-                ),
-                shape = barShape
-            )
-
+            .background(navBarColor, shape = barShape)
             .border(
-                width = 1.2.dp,
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.16f),
-                        Color.White.copy(alpha = 0.16f)
-                    )
-                ),
+                width = 1.dp,
+                color = if (LeoTheme.colors.isDark) Color.White.copy(alpha = 0.12f) else Color(0xFFE5E5EA),
                 shape = barShape
             )
-
             .padding(horizontal = 4.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -87,7 +74,6 @@ fun LeoBottomNavigationBar(
         ) {
             bottomNavItems.forEach { item ->
                 val isSelected = currentRoute == item.route
-
                 val itemShape = RoundedCornerShape(50.dp)
 
                 Box(
@@ -95,10 +81,10 @@ fun LeoBottomNavigationBar(
                         .weight(1f)
                         .fillMaxHeight()
                         .clip(itemShape)
-
                         .background(
-                            if (isSelected) Color.White.copy(alpha = 0.1f)
-                            else Color.Transparent
+                            if (isSelected) {
+                                if (LeoTheme.colors.isDark) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.06f)
+                            } else Color.Transparent
                         )
                         .clickable(
                             indication = null,
@@ -116,7 +102,7 @@ fun LeoBottomNavigationBar(
                             is ImageVector -> Icon(
                                 imageVector = icon,
                                 contentDescription = stringResource(item.titleRes),
-                                tint = if (isSelected) Color(0xFFC09FF8) else Color.White,
+                                tint = if (isSelected) activeColor else inactiveColor,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -125,7 +111,7 @@ fun LeoBottomNavigationBar(
 
                         Text(
                             text = stringResource(item.titleRes),
-                            color = if (isSelected) Color(0xFFC09FF8) else Color(0xFFA0A0A5),
+                            color = if (isSelected) activeColor else inactiveColor,
                             fontSize = 10.sp,
                             maxLines = 1
                         )
@@ -139,8 +125,10 @@ fun LeoBottomNavigationBar(
 @Preview
 @Composable
 fun LeoBottomNavigationBarPreview() {
-    LeoBottomNavigationBar(
-        currentRoute = Screens.HomeScreen,
-        onItemClick = {}
-    )
+    LeoBankTheme {
+        LeoBottomNavigationBar(
+            currentRoute = Screens.HomeScreen,
+            onItemClick = {}
+        )
+    }
 }

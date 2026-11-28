@@ -18,13 +18,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.leobank.presentation.components.EdvContent
 import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun EdvScreen(
@@ -32,6 +33,13 @@ fun EdvScreen(
     viewModel: EdvViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val edvColors = LeoTheme.colors
+
+    val edvTopBgModifier = if (edvColors.isDark) {
+        Modifier.background(edvColors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(edvColors.edvTopGradient))
+    }
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -39,7 +47,7 @@ fun EdvScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .then(edvTopBgModifier)
                 .statusBarsPadding()
         ) {
             Spacer(modifier = Modifier.height(28.dp))
@@ -49,7 +57,7 @@ fun EdvScreen(
                     .fillMaxWidth()
                     .weight(1f),
                 shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp),
-                color = Color(0xFF242426)
+                color = edvColors.surface
             ) {
                 Box(
                     modifier = Modifier

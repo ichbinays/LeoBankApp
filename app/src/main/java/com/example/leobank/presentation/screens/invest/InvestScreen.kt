@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -32,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -45,6 +47,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import com.example.leobank.R
 import com.example.leobank.domain.model.HomeSuggestions
 import com.example.leobank.domain.model.Instrument
+import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.LeoLoadingIndicator
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.presentation.util.InvestUiStateWrapper
@@ -59,6 +62,7 @@ import com.example.leobank.ui.theme.InvestMuted
 import com.example.leobank.ui.theme.InvestNegative
 import com.example.leobank.ui.theme.InvestPositive
 import com.example.leobank.ui.theme.InvestSheetBg
+import com.example.leobank.ui.theme.LeoTheme
 
 private val ExpandedDetailsHeight = 160.dp
 
@@ -70,6 +74,7 @@ fun InvestScreen(
     viewModel: InvestViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var selectedInstrument by remember { mutableStateOf<Instrument?>(null) }
 
     val density = LocalDensity.current
     val maxCollapsePx = with(density) { ExpandedDetailsHeight.toPx() }
@@ -103,10 +108,17 @@ fun InvestScreen(
     }
 
     Box(modifier.fillMaxSize()) {
+        val investColors = LeoTheme.colors
+        val investBgModifier = if (investColors.isDark) {
+            Modifier.background(investColors.background)
+        } else {
+            Modifier.background(Brush.verticalGradient(investColors.investTopGradient))
+        }
+
         Column(
             modifier
                 .fillMaxSize()
-                .background(DarkBackground)
+                .then(investBgModifier)
                 .statusBarsPadding()
                 .nestedScroll(collapseConnection)
         ) {
@@ -129,7 +141,7 @@ fun InvestScreen(
 
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                color = InvestSheetBg,
+                color = LeoTheme.colors.surface,
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
             ) {
                 Column {
@@ -139,11 +151,13 @@ fun InvestScreen(
                             home = state.home,
                             logos = state.logos,
                             onItemShown = viewModel::onItemShown,
+                            onItemClick = { selectedInstrument = it },
                             onRetry = viewModel::retry
                         )
                         else -> InstrumentList(
                             state = state,
                             onItemShown = viewModel::onItemShown,
+                            onItemClick = { selectedInstrument = it },
                             onLoadMore = viewModel::loadNextPage,
                             onRetry = viewModel::retry
                         )
@@ -152,10 +166,115 @@ fun InvestScreen(
             }
         }
 
+        selectedInstrument?.let { inst ->
+            InstrumentDetailSheet(
+                instrument = inst,
+                logoUrl = state.logos[inst.apiSymbol],
+                onDismiss = { selectedInstrument = null }
+            )
+        }
+
         TopErrorBanner(
             errorMessage = state.errorMessageResId?.let { stringResource(it) },
             onDismiss = viewModel::dismissError
         )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun InstrumentDetailSheet(
+    instrument: Instrument,
+    logoUrl: String?,
+    onDismiss: () -> Unit
+) {
+    val colors = LeoTheme.colors
+    val bgGradient = if (colors.isDark) {
+        listOf(Color(0xFF2C2C2E), Color(0xFF191919))
+    } else {
+        colors.investTopGradient
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = Color.Transparent,
+        dragHandle = {
+            BottomSheetDefaults.DragHandle(
+                color = if (colors.isDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.3f)
+            )
+        },
+        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+                .background(Brush.verticalGradient(bgGradient))
+                .padding(horizontal = 24.dp, vertical = 20.dp)
+                .padding(bottom = 32.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                InstrumentLogo(instrument = instrument, logoUrl = logoUrl, size = 72.dp)
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = instrument.name,
+                    color = colors.textPrimary,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                Text(
+                    text = instrument.symbol,
+                    color = colors.textSecondary,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    text = formatUsd(instrument.price),
+                    color = colors.textPrimary,
+                    fontSize = 36.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                ChangeText(percent = instrument.changePercent)
+
+                Spacer(modifier = Modifier.height(28.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    LeoButton(
+                        text = stringResource(R.string.invest_buy_amount_format, "").replace("50₼ dəyərində", "Almaq").replace("Buy 50$ worth of", "Buy").trim(),
+                        onClick = onDismiss,
+                        containerColor = colors.actionButton,
+                        contentColor = colors.actionButtonIcon,
+                        modifier = Modifier.weight(1f).height(52.dp)
+                    )
+
+                    LeoButton(
+                        text = stringResource(R.string.invest_retry).replace("Yenidən", "Satmaq").replace("Retry", "Sell"),
+                        onClick = onDismiss,
+                        containerColor = colors.iconTileBg,
+                        contentColor = colors.textPrimary,
+                        modifier = Modifier.weight(1f).height(52.dp)
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -169,7 +288,7 @@ private fun BalanceText(amount: Double, dollarsSize: TextUnit, centsSize: TextUn
             withStyle(SpanStyle(fontSize = dollarsSize, fontWeight = FontWeight.Bold)) { append(dollars) }
             withStyle(SpanStyle(fontSize = centsSize, fontWeight = FontWeight.Medium)) { append(cents) }
         },
-        color = Color.White
+        color = LeoTheme.colors.textPrimary
     )
 }
 
@@ -223,28 +342,31 @@ private fun ExpandedBalance(
 private fun SummaryRow(label: String, value: String) {
     Row {
         Text(label, color = InvestMuted, fontSize = 14.sp, modifier = Modifier.width(104.dp))
-        Text(value, color = InvestMuted, fontSize = 14.sp)
+        Text(value, color = LeoTheme.colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 @Composable
 private fun SearchField(query: String, onQueryChange: (String) -> Unit, onClose: () -> Unit) {
+    val colors = LeoTheme.colors
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        placeholder = { Text(stringResource(R.string.invest_search_placeholder), color = InvestMuted) },
-        leadingIcon = { Icon(Icons.Default.Search, null, tint = InvestAccent) },
+        placeholder = { Text(stringResource(R.string.invest_search_placeholder), color = colors.textSecondary) },
+        leadingIcon = { Icon(Icons.Default.Search, null, tint = colors.accent) },
         trailingIcon = {
-            IconButton(onClose) { Icon(Icons.Default.Close, stringResource(R.string.invest_close_desc), tint = InvestAccent) }
+            IconButton(onClose) { Icon(Icons.Default.Close, stringResource(R.string.invest_close_desc), tint = colors.accent) }
         },
         shape = RoundedCornerShape(16.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = Color.White,
-            unfocusedTextColor = Color.White,
-            focusedBorderColor = InvestAccent,
-            unfocusedBorderColor = InvestCardBg,
-            cursorColor = InvestAccent
+            focusedTextColor = colors.textPrimary,
+            unfocusedTextColor = colors.textPrimary,
+            focusedBorderColor = colors.accent,
+            unfocusedBorderColor = if (colors.isDark) InvestCardBg else colors.divider,
+            focusedContainerColor = if (colors.isDark) InvestCardBg else colors.iconTileBg,
+            unfocusedContainerColor = if (colors.isDark) InvestCardBg else colors.iconTileBg,
+            cursorColor = colors.accent
         ),
         modifier = Modifier.fillMaxWidth().padding(16.dp)
     )
@@ -269,14 +391,14 @@ private fun InvestTabs(selected: InvestTab, onSelect: (InvestTab) -> Unit) {
                     .weight(1f)
                     .padding(horizontal = 2.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (isSelected) InvestAccent else Color.Transparent)
+                    .background(if (isSelected) LeoTheme.colors.actionButton else Color.Transparent)
                     .clickable { onSelect(tab) }
                     .padding(vertical = 11.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     title,
-                    color = if (isSelected) Color.Black else InvestMuted,
+                    color = if (isSelected) LeoTheme.colors.actionButtonIcon else InvestMuted,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -289,6 +411,7 @@ private fun PortfolioContent(
     home: InvestUiStateWrapper<HomeSuggestions>,
     logos: Map<String, String>,
     onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit,
     onRetry: () -> Unit,
     onCourseClick: () -> Unit = {}
 ) {
@@ -306,7 +429,7 @@ private fun PortfolioContent(
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         home.data.startingStocks.forEach { stock ->
-                            StartingStockCard(stock, logos[stock.apiSymbol], onItemShown, Modifier.weight(1f))
+                            StartingStockCard(stock, logos[stock.apiSymbol], onItemShown, onItemClick, Modifier.weight(1f))
                         }
                     }
                 }
@@ -317,7 +440,7 @@ private fun PortfolioContent(
                 items(home.data.topPicks.chunked(2)) { pair ->
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         pair.forEach { pick ->
-                            TopPickCard(pick, logos[pick.apiSymbol], onItemShown, Modifier.weight(1f))
+                            TopPickCard(pick, logos[pick.apiSymbol], onItemShown, onItemClick, Modifier.weight(1f))
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
@@ -332,6 +455,7 @@ private fun PortfolioContent(
 private fun InstrumentList(
     state: InvestUiState,
     onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit
 ) {
@@ -340,7 +464,7 @@ private fun InstrumentList(
         is ListStatus.Error -> EmptyView(stringResource(R.string.invest_no_results))
         ListStatus.Content ->
             if (state.items.isEmpty()) EmptyView(stringResource(R.string.invest_no_results))
-            else InstrumentItems(state, onItemShown, onLoadMore)
+            else InstrumentItems(state, onItemShown, onItemClick, onLoadMore)
     }
 }
 
@@ -348,6 +472,7 @@ private fun InstrumentList(
 private fun InstrumentItems(
     state: InvestUiState,
     onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit,
     onLoadMore: () -> Unit
 ) {
     val listState = rememberLazyListState()
@@ -369,7 +494,7 @@ private fun InstrumentItems(
             if (state.query.isBlank() && previous?.isFeatured == true && !item.isFeatured) {
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), color = InvestCardBg)
             }
-            InstrumentRow(item, state.logos[item.apiSymbol], onItemShown)
+            InstrumentRow(item, state.logos[item.apiSymbol], onItemShown, onItemClick)
         }
         if (state.isLoadingMore) {
             item {
@@ -398,25 +523,29 @@ private fun InstrumentItems(
 private fun InstrumentRow(
     item: Instrument,
     logoUrl: String?,
-    onItemShown: (Instrument) -> Unit
+    onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit
 ) {
     LaunchedEffect(item.apiSymbol) { onItemShown(item) }
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        Modifier
+            .fillMaxWidth()
+            .clickable { onItemClick(item) }
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         InstrumentLogo(item, logoUrl, size = 60.dp)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                item.name, color = Color.White, fontSize = 17.sp,
+                item.name, color = LeoTheme.colors.textPrimary, fontSize = 17.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Text(item.symbol, color = InvestMuted, fontSize = 14.sp)
         }
         Spacer(Modifier.width(8.dp))
         Column(horizontalAlignment = Alignment.End) {
-            Text(formatUsd(item.price), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+            Text(formatUsd(item.price), color = LeoTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Medium)
             ChangeText(item.changePercent)
         }
     }
@@ -487,7 +616,7 @@ private fun CourseBanner(onClick: () -> Unit) {
         ) { Text("🎓", fontSize = 26.sp) }
         Spacer(Modifier.width(16.dp))
         Column {
-            Text(stringResource(R.string.invest_course_category), color = InvestMuted, fontSize = 13.sp)
+            Text(stringResource(R.string.invest_course_category), color = Color(0xFFD1D1D6), fontSize = 13.sp)
             Text(
                 stringResource(R.string.invest_course_title),
                 color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 16.sp
@@ -501,18 +630,20 @@ private fun StartingStockCard(
     item: Instrument,
     logoUrl: String?,
     onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit,
     modifier: Modifier
 ) {
     LaunchedEffect(item.apiSymbol) { onItemShown(item) }
     Column(
         modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(InvestCardBg)
+            .background(if (LeoTheme.colors.isDark) InvestCardBg else LeoTheme.colors.iconTileBg)
+            .clickable { onItemClick(item) }
             .padding(16.dp)
     ) {
         InstrumentLogo(item, logoUrl, size = 48.dp)
         Spacer(Modifier.height(16.dp))
-        Text(item.name, color = Color.White, fontWeight = FontWeight.Medium, maxLines = 1)
+        Text(item.name, color = LeoTheme.colors.textPrimary, fontWeight = FontWeight.Medium, maxLines = 1)
         ChangeText(item.changePercent)
     }
 }
@@ -522,20 +653,22 @@ private fun TopPickCard(
     item: Instrument,
     logoUrl: String?,
     onItemShown: (Instrument) -> Unit,
+    onItemClick: (Instrument) -> Unit,
     modifier: Modifier
 ) {
     LaunchedEffect(item.apiSymbol) { onItemShown(item) }
     Column(
         modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(InvestCardBg)
+            .background(if (LeoTheme.colors.isDark) InvestCardBg else LeoTheme.colors.iconTileBg)
+            .clickable { onItemClick(item) }
             .padding(16.dp)
     ) {
         InstrumentLogo(item, logoUrl, size = 48.dp)
         Spacer(Modifier.height(16.dp))
         Text(
             stringResource(R.string.invest_buy_amount_format, item.name),
-            color = Color.White, fontWeight = FontWeight.Medium, minLines = 2, maxLines = 2
+            color = LeoTheme.colors.textPrimary, fontWeight = FontWeight.Medium, minLines = 2, maxLines = 2
         )
         Spacer(Modifier.height(8.dp))
         ChangeText(item.changePercent)

@@ -35,7 +35,6 @@ class MainActivity : AppCompatActivity() {
     lateinit var appLockManager: AppLockManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
         super.onCreate(savedInstanceState)
 
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
@@ -64,10 +63,17 @@ class MainActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContent {
+            val themeModeStr by sessionRepository.themeModeFlow.collectAsState()
+            val appThemeMode = when (themeModeStr) {
+                "DARK" -> com.example.leobank.ui.theme.AppThemeMode.DARK
+                "LIGHT" -> com.example.leobank.ui.theme.AppThemeMode.LIGHT
+                else -> com.example.leobank.ui.theme.AppThemeMode.SYSTEM
+            }
+
             val isLocked by appLockManager.isLocked.collectAsState()
             var showSplash by remember { mutableStateOf(true) }
 
-            LeoBankTheme {
+            LeoBankTheme(themeMode = appThemeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     LeoBankApp(isLoggedIn = isLoggedIn, hasPin = hasPin)
 

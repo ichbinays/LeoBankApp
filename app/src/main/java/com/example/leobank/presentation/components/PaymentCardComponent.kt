@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 import com.example.leobank.presentation.screens.home.topup.MaskVisualTransformation
 import com.example.leobank.presentation.screens.home.topup.TopUpUiState
+import com.example.leobank.ui.theme.LeoTheme
 import com.example.leobank.util.toColorOrDefault
 
 @Composable
@@ -47,7 +48,13 @@ fun PaymentCardComponent(
     onCvvChange: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val borderColor = uiState.bankInfo.borderHexColor.toColorOrDefault(MaterialTheme.colorScheme.primary)
+    val cardColors = LeoTheme.colors
+    val customHex = uiState.bankInfo.borderHexColor
+    val borderColor = if (customHex.isNotEmpty() && customHex != "#2C2C2E") {
+        customHex.toColorOrDefault(cardColors.cardInputBorder)
+    } else {
+        cardColors.cardInputBorder
+    }
 
     Box(
         modifier = modifier
@@ -55,7 +62,7 @@ fun PaymentCardComponent(
             .padding(horizontal = 16.dp)
             .aspectRatio(1.586f)
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFF1F1F21))
+            .background(cardColors.cardInputBg)
             .border(BorderStroke(2.dp, borderColor), RoundedCornerShape(24.dp))
             .padding(22.dp)
     ) {

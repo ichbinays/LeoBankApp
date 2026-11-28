@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntSize
+import com.example.leobank.ui.theme.LeoTheme
 
 fun Modifier.shimmerEffect(): Modifier = composed {
     var size by remember { mutableStateOf(IntSize.Zero) }
@@ -23,13 +24,24 @@ fun Modifier.shimmerEffect(): Modifier = composed {
         label = "shimmerOffset"
     )
 
+    val isDark = LeoTheme.colors.isDark
+    val shimmerColors = if (isDark) {
+        listOf(
+            Color(0xFF242424),
+            Color(0xFF3A3A3A),
+            Color(0xFF242424),
+        )
+    } else {
+        listOf(
+            Color(0xFFE5E5EA),
+            Color(0xFFF2F2F7),
+            Color(0xFFE5E5EA),
+        )
+    }
+
     background(
         brush = Brush.linearGradient(
-            colors = listOf(
-                Color(0xFF242424),
-                Color(0xFF3A3A3A),
-                Color(0xFF242424),
-            ),
+            colors = shimmerColors,
             start = Offset(startOffsetX, 0f),
             end = Offset(startOffsetX + size.width.toFloat(), size.height.toFloat())
         )

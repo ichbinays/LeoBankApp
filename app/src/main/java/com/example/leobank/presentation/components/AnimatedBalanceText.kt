@@ -15,13 +15,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import com.example.leobank.ui.theme.LeoTheme
 import java.util.Locale
 
 @Composable
 fun AnimatedBalanceText(
     targetBalance: Double,
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = LeoTheme.colors.textPrimary,
     fontSize: TextUnit = 28.sp,
     fontWeight: FontWeight = FontWeight.Bold,
     prefix: String = "",
@@ -80,7 +81,7 @@ fun AnimatedBalanceText(
 fun AnimatedSplitBalanceText(
     targetBalance: Double,
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = LeoTheme.colors.textPrimary,
     mainFontSize: TextUnit = 44.sp,
     decimalFontSize: TextUnit = 26.sp,
     fontWeight: FontWeight = FontWeight.Bold,

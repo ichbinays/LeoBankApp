@@ -9,7 +9,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -17,16 +16,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -41,45 +40,11 @@ import com.example.leobank.R
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.presentation.components.TopUpSuccessScreenOverlay
 import com.example.leobank.presentation.components.TopUpSuccessUiModel
-import com.example.leobank.util.*
+import com.example.leobank.ui.theme.LeoTheme
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
-import kotlinx.coroutines.delay
 import java.util.Locale
-
-private class ContactCurrencySuffixVisualTransformation(
-    private val suffix: String = " ₼"
-) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val rawDigits = text.text.filter { it.isDigit() }.take(8)
-        val formatted = if (rawDigits.isEmpty()) "" else {
-            rawDigits.reversed().chunked(3).joinToString(" ").reversed()
-        }
-        val resultText = formatted + suffix
-        val result = buildAnnotatedString {
-            append(resultText)
-        }
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(rawDigits.length)
-                val subDigits = rawDigits.take(clamped)
-                val subFormatted = if (subDigits.isEmpty()) "" else {
-                    subDigits.reversed().chunked(3).joinToString(" ").reversed()
-                }
-                return subFormatted.length
-            }
-
-            override fun transformedToOriginal(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(resultText.length)
-                val subText = resultText.take(clamped)
-                return subText.count { it.isDigit() }.coerceIn(0, rawDigits.length)
-            }
-        }
-        return TransformedText(result, offsetMapping)
-    }
-}
 
 @Composable
 fun ContactTransferAmountScreen(
@@ -87,14 +52,12 @@ fun ContactTransferAmountScreen(
     contactPhone: String,
     viewModel: TransferViewModel,
     onBackClick: () -> Unit,
-    onSuccess: () -> Unit,
+    onSuccess: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val amountFocusRequester = remember { FocusRequester() }
-
-    var commentText by remember { mutableStateOf("") }
 
     var textFieldValue by remember {
         mutableStateOf(
@@ -125,17 +88,23 @@ fun ContactTransferAmountScreen(
         }
     }
 
-    val bgColor = MaterialTheme.colorScheme.background
-    val textPrimaryColor = MaterialTheme.colorScheme.onBackground
-    val textSecondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val placeholderColor = textSecondaryColor.copy(alpha = 0.5f)
-    val btnPurpleColor = colorResource(R.color.topup_btn_purple)
-    val blackColor = Color.Black
+    val trColors = LeoTheme.colors
+    val trTopBgModifier = if (trColors.isDark) {
+        Modifier.background(trColors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(trColors.transferTopGradient))
+    }
+
+    val textPrimaryColor = trColors.textPrimary
+    val textSecondaryColor = trColors.textSecondary
+    val placeholderColor = textSecondaryColor.copy(alpha = 0.6f)
+    val btnColor = trColors.actionButton
+    val btnIconColor = trColors.actionButtonIcon
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(bgColor)
+            .then(trTopBgModifier)
     ) {
         if (uiState.processStep == 1) {
             val formattedAmount = remember(uiState.amountText) {
@@ -180,7 +149,7 @@ fun ContactTransferAmountScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
-                            tint = btnPurpleColor
+                            tint = trColors.accent
                         )
                     }
 
@@ -190,12 +159,12 @@ fun ContactTransferAmountScreen(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF38383A)),
+                            .background(if (trColors.isDark) Color(0xFF38383A) else trColors.iconTileBg),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = contactName.take(1).uppercase(),
-                            color = Color.White,
+                            color = textPrimaryColor,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -227,7 +196,7 @@ fun ContactTransferAmountScreen(
                         .fillMaxWidth()
                         .weight(1f)
                         .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                        .background(Color(0xFF1F1F21))
+                        .background(trColors.surface)
                         .padding(horizontal = 20.dp, vertical = 24.dp)
                 ) {
                     Column(
@@ -261,7 +230,7 @@ fun ContactTransferAmountScreen(
                                     fontWeight = FontWeight.Bold,
                                     textAlign = TextAlign.Center
                                 ),
-                                cursorBrush = SolidColor(btnPurpleColor),
+                                cursorBrush = SolidColor(trColors.accent),
                                 keyboardOptions = KeyboardOptions(
                                     keyboardType = KeyboardType.Decimal,
                                     autoCorrectEnabled = false,
@@ -302,98 +271,35 @@ fun ContactTransferAmountScreen(
                             text = stringResource(R.string.transfer_balance_format, formattedBalance),
                             color = textSecondaryColor,
                             fontSize = 13.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
+                            fontWeight = FontWeight.Medium
                         )
 
                         Spacer(modifier = Modifier.weight(1f))
-
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(18.dp))
-                                .background(Color(0xFF2C2C2E))
-                                .padding(horizontal = 14.dp, vertical = 10.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.ChatBubbleOutline,
-                                    contentDescription = null,
-                                    tint = Color(0xFF8E8E93),
-                                    modifier = Modifier.size(20.dp)
-                                )
-
-                                Spacer(modifier = Modifier.width(10.dp))
-
-                                BasicTextField(
-                                    value = commentText,
-                                    onValueChange = { commentText = it },
-                                    singleLine = true,
-                                    enabled = uiState.processStep == 0,
-                                    textStyle = TextStyle(
-                                        color = Color.White,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Normal
-                                    ),
-                                    cursorBrush = SolidColor(btnPurpleColor),
-                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                    modifier = Modifier.weight(1f),
-                                    decorationBox = { innerTextField ->
-                                        Box(modifier = Modifier.fillMaxWidth()) {
-                                            if (commentText.isEmpty()) {
-                                                Text(
-                                                    text = stringResource(R.string.transfer_comment_placeholder),
-                                                    color = Color(0xFF8E8E93),
-                                                    fontSize = 14.sp
-                                                )
-                                            }
-                                            innerTextField()
-                                        }
-                                    }
-                                )
-
-                                Spacer(modifier = Modifier.width(8.dp))
-
-                                Box(
-                                    modifier = Modifier
-                                        .size(34.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(Color(0xFF38383A)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = "💌",
-                                        fontSize = 16.sp
-                                    )
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
 
                         Button(
                             onClick = {
                                 keyboardController?.hide()
                                 focusManager.clearFocus()
-                                viewModel.executeContactTransfer(contactName.ifEmpty { contactPhone }, commentText)
+                                viewModel.executeContactTransfer(
+                                    recipientPhone = contactPhone,
+                                    onSuccess = {}
+                                )
                             },
-                            enabled = !uiState.isLoading && uiState.processStep == 0,
+                            enabled = !uiState.isLoading,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(56.dp),
                             shape = RoundedCornerShape(28.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = btnPurpleColor,
-                                disabledContainerColor = btnPurpleColor.copy(alpha = 0.6f),
-                                contentColor = blackColor,
-                                disabledContentColor = blackColor
+                                containerColor = btnColor,
+                                disabledContainerColor = btnColor.copy(alpha = 0.6f),
+                                contentColor = btnIconColor,
+                                disabledContentColor = btnIconColor
                             )
                         ) {
                             if (uiState.isLoading) {
                                 CircularProgressIndicator(
-                                    color = blackColor,
+                                    color = btnIconColor,
                                     modifier = Modifier.size(24.dp),
                                     strokeWidth = 2.5.dp
                                 )
@@ -405,36 +311,6 @@ fun ContactTransferAmountScreen(
                                 )
                             }
                         }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp)
-                                .padding(top = 8.dp, bottom = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly
-                        ) {
-                            listOf("10", "20", "50", "100").forEach { quickAmount ->
-                                Box(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .background(Color(0xFF2C2C2E))
-                                        .clickable(enabled = uiState.processStep == 0) {
-                                            viewModel.addQuickAmount(quickAmount.toLong())
-                                        }
-                                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = "$quickAmount ₼",
-                                        color = textPrimaryColor,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
             }
@@ -444,6 +320,46 @@ fun ContactTransferAmountScreen(
             errorMessage = uiState.errorMessage,
             onDismiss = { viewModel.clearError() },
             modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding()
+        )
+    }
+}
+
+private fun String.toAmountInput(maxIntegerDigits: Int = 8, maxFractionDigits: Int = 2): String {
+    val clean = this.replace(',', '.').filter { it.isDigit() || it == '.' }
+    val parts = clean.split('.')
+    if (parts.size > 2) return this.dropLast(1)
+
+    val integerPart = parts[0].take(maxIntegerDigits)
+    if (parts.size == 1) return integerPart
+
+    val fractionPart = parts[1].take(maxFractionDigits)
+    return "$integerPart.$fractionPart"
+}
+
+private class ContactCurrencySuffixVisualTransformation(private val suffix: String) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val resultText = text.text + suffix
+        val offsetMapping = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                return offset.coerceIn(0, text.length)
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                return if (offset <= text.length) offset else text.length
+            }
+        }
+        return TransformedText(
+            text = AnnotatedString(
+                text = resultText,
+                spanStyles = listOf(
+                    AnnotatedString.Range(
+                        SpanStyle(fontWeight = FontWeight.Bold),
+                        0,
+                        resultText.length
+                    )
+                )
+            ),
+            offsetMapping = offsetMapping
         )
     }
 }

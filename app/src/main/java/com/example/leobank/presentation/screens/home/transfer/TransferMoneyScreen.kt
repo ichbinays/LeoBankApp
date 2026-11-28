@@ -71,10 +71,17 @@ fun TransferMoneyScreen(
         viewModel.checkAndLoadContacts(context, hasOSPerm)
     }
 
+    val trColors = com.example.leobank.ui.theme.LeoTheme.colors
+    val trTopBgModifier = if (trColors.isDark) {
+        Modifier.background(trColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(trColors.transferTopGradient))
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .then(trTopBgModifier)
     ) {
         Column(
             modifier = Modifier
@@ -93,7 +100,7 @@ fun TransferMoneyScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = null,
-                        tint = DarkAccentPurple
+                        tint = trColors.accent
                     )
                 }
 
@@ -101,7 +108,7 @@ fun TransferMoneyScreen(
                     Icon(
                         imageVector = Icons.Default.CropFree,
                         contentDescription = null,
-                        tint = DarkAccentPurple,
+                        tint = trColors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -111,7 +118,7 @@ fun TransferMoneyScreen(
 
             Text(
                 text = stringResource(R.string.transfer_title),
-                color = Color.White,
+                color = trColors.textPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 16.dp)
@@ -124,14 +131,14 @@ fun TransferMoneyScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(DarkInputBoxBg)
+                    .background(if (trColors.isDark) Color(0xFF1C1C1E) else trColors.iconTileBg)
                     .padding(horizontal = 14.dp, vertical = 12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = DarkLabelColor,
+                        tint = trColors.textSecondary,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
@@ -140,18 +147,18 @@ fun TransferMoneyScreen(
                         onValueChange = { viewModel.onSearchQueryChanged(it) },
                         singleLine = true,
                         textStyle = TextStyle(
-                            color = Color.White,
+                            color = trColors.textPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Normal
                         ),
-                        cursorBrush = SolidColor(DarkAccentPurple),
+                        cursorBrush = SolidColor(trColors.accent),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         decorationBox = { innerTextField ->
                             Box(modifier = Modifier.fillMaxWidth()) {
                                 if (uiState.searchQuery.isEmpty()) {
                                     Text(
                                         text = stringResource(R.string.transfer_search_placeholder),
-                                        color = DarkLabelColor,
+                                        color = trColors.textSecondary,
                                         fontSize = 14.sp
                                     )
                                 }
@@ -169,7 +176,7 @@ fun TransferMoneyScreen(
                     .fillMaxWidth()
                     .weight(1f)
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                    .background(DarkSheetContainer)
+                    .background(trColors.surface)
                     .padding(top = 20.dp, start = 20.dp, end = 20.dp)
             ) {
                 Column(modifier = Modifier.fillMaxSize()) {
@@ -184,13 +191,13 @@ fun TransferMoneyScreen(
                             modifier = Modifier
                                 .size(44.dp)
                                 .clip(CircleShape)
-                                .background(DarkAccentPurple),
+                                .background(trColors.actionButton),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
-                                tint = Color.Black,
+                                tint = trColors.actionButtonIcon,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -199,7 +206,7 @@ fun TransferMoneyScreen(
 
                         Text(
                             text = stringResource(R.string.transfer_enter_card_number),
-                            color = Color.White,
+                            color = trColors.textPrimary,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold
                         )

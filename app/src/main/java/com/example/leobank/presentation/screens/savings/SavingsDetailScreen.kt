@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -24,6 +24,7 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.leobank.R
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun SavingsDetailScreen(
@@ -31,6 +32,7 @@ fun SavingsDetailScreen(
     onBackClick: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
+    val colors = LeoTheme.colors
 
     val lottieResId = when (topicId) {
         "treasure" -> R.raw.treasure
@@ -50,10 +52,16 @@ fun SavingsDetailScreen(
         else -> stringResource(R.string.savings_detail_deposit_title)
     }
 
+    val bgModifier = if (colors.isDark) {
+        Modifier.background(colors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(colors.savingsTopGradient))
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .then(bgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
             .padding(horizontal = 20.dp)
@@ -67,7 +75,7 @@ fun SavingsDetailScreen(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Back",
-                tint = Color(0xFF9D84EC),
+                tint = colors.accent,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -96,7 +104,7 @@ fun SavingsDetailScreen(
 
             Text(
                 text = title,
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.fillMaxWidth()
@@ -227,7 +235,7 @@ private fun DetailSectionItem(
         )
         Text(
             text = text,
-            color = Color.White,
+            color = LeoTheme.colors.textPrimary,
             fontSize = 15.sp,
             lineHeight = 22.sp
         )
@@ -240,6 +248,7 @@ private fun DetailSectionCustom(
     header: String,
     bullets: List<String>
 ) {
+    val colors = LeoTheme.colors
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -250,7 +259,7 @@ private fun DetailSectionCustom(
         )
         Text(
             text = header,
-            color = Color.White,
+            color = colors.textPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             lineHeight = 24.sp
@@ -264,13 +273,13 @@ private fun DetailSectionCustom(
             ) {
                 Text(
                     text = "• ",
-                    color = Color.White,
+                    color = colors.textPrimary,
                     fontSize = 15.sp,
                     lineHeight = 22.sp
                 )
                 Text(
                     text = bullet,
-                    color = Color(0xFFE5E5EA),
+                    color = colors.textSecondary,
                     fontSize = 15.sp,
                     lineHeight = 22.sp
                 )

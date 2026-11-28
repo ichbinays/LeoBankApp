@@ -102,11 +102,23 @@ fun LockedRewardBadge(
 fun RewardsScreen(
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 70.dp, bottom = 120.dp, start = 16.dp, end = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        com.example.leobank.ui.theme.RewardsGradientTop,
+                        com.example.leobank.ui.theme.RewardsGradientBottom
+                    )
+                )
+            )
     ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(top = 70.dp, bottom = 120.dp, start = 16.dp, end = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
         item {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -166,6 +178,7 @@ fun RewardsScreen(
             }
         }
     }
+}
 }
 
 private val rewardSections = listOf(

@@ -5,26 +5,30 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.*
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,68 +39,37 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
-import com.example.leobank.R
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.TopErrorBanner
-import com.example.leobank.util.*
+import com.example.leobank.ui.theme.LeoTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
-
-private class CurrencySuffixVisualTransformation(
-    private val suffix: String = " ₼"
-) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val rawDigits = text.text.filter { it.isDigit() }.take(8)
-        val formatted = if (rawDigits.isEmpty()) "" else {
-            rawDigits.reversed().chunked(3).joinToString(" ").reversed()
-        }
-        val resultText = formatted + suffix
-        val result = buildAnnotatedString {
-            append(resultText)
-        }
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(rawDigits.length)
-                val subDigits = rawDigits.take(clamped)
-                val subFormatted = if (subDigits.isEmpty()) "" else {
-                    subDigits.reversed().chunked(3).joinToString(" ").reversed()
-                }
-                return subFormatted.length
-            }
-
-            override fun transformedToOriginal(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(resultText.length)
-                val subText = resultText.take(clamped)
-                return subText.count { it.isDigit() }.coerceIn(0, rawDigits.length)
-            }
-        }
-        return TransformedText(result, offsetMapping)
-    }
-}
 
 @Composable
 fun LeoAmountInputScreen(
     title: String,
     subtitle: String? = null,
     availableNote: String? = null,
-    topRightText: String? = null,
-    onTopRightClick: (() -> Unit)? = null,
-    buttonText: String = "",
-    presetAmounts: List<Pair<Double, String>> = emptyList(),
     initialAmount: String = "",
+    minAmount: Double = 0.01,
+    maxAmount: Double = 100_000.0,
     maxAllowedAmount: Double? = null,
+    presetAmounts: List<Pair<Double, String>>? = null,
+    buttonText: String = "Davam et",
     isLoading: Boolean = false,
-    onSave: (Double) -> Unit,
-    onBack: () -> Unit,
+    errorMessageRes: String? = null,
+    onAmountSubmitted: ((Double) -> Unit)? = null,
+    onBackClick: (() -> Unit)? = null,
+    onSave: ((Double) -> Unit)? = null,
+    onBack: (() -> Unit)? = null,
+    onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val resolvedButtonText = buttonText.ifEmpty { stringResource(R.string.treasure_btn_save) }
-    val emptyAmountError = stringResource(R.string.error_invalid_amount)
-    val exceedError = stringResource(R.string.error_insufficient_balance)
+    val handleSave = onSave ?: onAmountSubmitted ?: {}
+    val handleBack = onBack ?: onBackClick ?: {}
+    val effectiveMaxAmount = maxAllowedAmount ?: maxAmount
+
     var textFieldValue by remember(initialAmount) {
         mutableStateOf(
             TextFieldValue(
@@ -121,11 +94,12 @@ fun LeoAmountInputScreen(
 
     val showLoading = isLoading || isSubmitting
     val numericAmount = textFieldValue.text.toDoubleOrNull() ?: 0.0
+    val colors = LeoTheme.colors
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(colors.background)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -149,33 +123,28 @@ fun LeoAmountInputScreen(
                     onClick = {
                         focusManager.clearFocus()
                         keyboardController?.hide()
-                        onBack()
+                        handleBack()
                     },
-                    enabled = !showLoading,
-                    modifier = Modifier.size(36.dp)
+                    enabled = !showLoading
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = null,
-                        tint = Color(0xFFB497E7),
+                        contentDescription = "Back",
+                        tint = colors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
 
-                if (!topRightText.isNullOrEmpty() && onTopRightClick != null) {
-                    TextButton(
-                        onClick = {
-                            focusManager.clearFocus()
-                            keyboardController?.hide()
-                            onTopRightClick()
-                        },
+                if (onInfoClick != null) {
+                    IconButton(
+                        onClick = onInfoClick,
                         enabled = !showLoading
                     ) {
-                        Text(
-                            text = topRightText,
-                            color = Color(0xFFB497E7),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Medium
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = "Info",
+                            tint = colors.accent,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 }
@@ -185,7 +154,7 @@ fun LeoAmountInputScreen(
 
             Text(
                 text = title,
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -194,8 +163,17 @@ fun LeoAmountInputScreen(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = subtitle,
-                    color = Color(0xFF8E8E93),
+                    color = colors.textSecondary,
                     fontSize = 14.sp
+                )
+            }
+
+            if (!availableNote.isNullOrEmpty()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = availableNote,
+                    color = colors.textSecondary,
+                    fontSize = 13.sp
                 )
             }
 
@@ -222,12 +200,12 @@ fun LeoAmountInputScreen(
                             }
                         },
                         textStyle = TextStyle(
-                            color = Color.White,
+                            color = colors.textPrimary,
                             fontSize = 44.sp,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         ),
-                        cursorBrush = SolidColor(Color(0xFFB497E7)),
+                        cursorBrush = SolidColor(colors.accent),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Decimal,
                             autoCorrectEnabled = false,
@@ -246,13 +224,13 @@ fun LeoAmountInputScreen(
                                 ) {
                                     Text(
                                         text = "0",
-                                        color = Color(0xFF6E6E73),
+                                        color = colors.textSecondary,
                                         fontSize = 44.sp,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
                                         text = " ₼",
-                                        color = Color.White,
+                                        color = colors.textPrimary,
                                         fontSize = 44.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -262,88 +240,131 @@ fun LeoAmountInputScreen(
                             }
                         }
                     )
+                }
+            }
 
-                    if (!availableNote.isNullOrEmpty()) {
-                        Spacer(modifier = Modifier.height(12.dp))
+            if (!presetAmounts.isNullOrEmpty()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                ) {
+                    presetAmounts.forEach { (valAmt, label) ->
+                        Surface(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .clickable {
+                                    val str = if (valAmt % 1.0 == 0.0) valAmt.toInt().toString() else valAmt.toString()
+                                    textFieldValue = TextFieldValue(text = str, selection = TextRange(str.length))
+                                },
+                            shape = CircleShape,
+                            color = colors.iconTileBg
+                        ) {
+                            Text(
+                                text = label,
+                                color = colors.textPrimary,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                }
+            } else if (minAmount > 0.0) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .border(1.dp, colors.divider, RoundedCornerShape(20.dp))
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
                         Text(
-                            text = availableNote,
-                            color = Color(0xFF8E8E93),
-                            fontSize = 14.sp,
-                            textAlign = TextAlign.Center
+                            text = "Min. %.2f ₼".format(minAmount),
+                            color = colors.textSecondary,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 }
             }
 
             LeoButton(
-                text = resolvedButtonText,
+                text = buttonText,
                 onClick = {
-                    if (!showLoading) {
-                        if (numericAmount <= 0.0) {
-                            errorMessage = emptyAmountError
-                        } else if (maxAllowedAmount != null && numericAmount > maxAllowedAmount) {
-                            errorMessage = exceedError
-                        } else {
-                            isSubmitting = true
-                            focusManager.clearFocus()
-                            keyboardController?.hide()
-                            coroutineScope.launch {
-                                onSave(numericAmount)
-                                isSubmitting = false
-                            }
+                    if (numericAmount < minAmount) {
+                        errorMessage = "Məbləğ minimum %.2f ₼ olmalıdır".format(minAmount)
+                    } else if (numericAmount > effectiveMaxAmount) {
+                        errorMessage = "Məbləğ maksimum %.2f ₼ ola bilər".format(effectiveMaxAmount)
+                    } else {
+                        isSubmitting = true
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        coroutineScope.launch {
+                            handleSave(numericAmount)
+                            isSubmitting = false
                         }
                     }
                 },
-                enabled = true,
                 isLoading = showLoading,
-                containerColor = Color(0xFFB497E7),
-                contentColor = Color.Black,
-                loadingColor = Color.Black,
+                containerColor = colors.actionButton,
+                contentColor = colors.actionButtonIcon,
+                loadingColor = colors.actionButtonIcon,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
             )
 
-            if (presetAmounts.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
-                ) {
-                    presetAmounts.forEach { (amountValue, amountLabel) ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(Color(0xFF1E1C24))
-                                .border(1.dp, Color(0xFF333336), RoundedCornerShape(20.dp))
-                                .clickable(enabled = !showLoading) {
-                                    val current = textFieldValue.text.toDoubleOrNull() ?: 0.0
-                                    val updated = (current + amountValue).toLong().toString()
-                                    textFieldValue = TextFieldValue(
-                                        text = updated,
-                                        selection = TextRange(updated.length)
-                                    )
-                                }
-                                .padding(horizontal = 18.dp, vertical = 10.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = amountLabel,
-                                color = Color.White,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium
-                            )
-                        }
-                    }
-                }
-            }
-
             Spacer(modifier = Modifier.height(12.dp))
         }
 
         TopErrorBanner(
-            errorMessage = errorMessage,
+            errorMessage = errorMessage ?: errorMessageRes,
             onDismiss = { errorMessage = null }
+        )
+    }
+}
+
+private fun String.toAmountInput(maxIntegerDigits: Int = 8, maxFractionDigits: Int = 2): String {
+    val clean = this.replace(',', '.').filter { it.isDigit() || it == '.' }
+    val parts = clean.split('.')
+    if (parts.size > 2) return this.dropLast(1)
+
+    val integerPart = parts[0].take(maxIntegerDigits)
+    if (parts.size == 1) return integerPart
+
+    val fractionPart = parts[1].take(maxFractionDigits)
+    return "$integerPart.$fractionPart"
+}
+
+private class CurrencySuffixVisualTransformation(private val suffix: String) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val resultText = text.text + suffix
+        val offsetMapping = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                return offset.coerceIn(0, text.length)
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                return if (offset <= text.length) offset else text.length
+            }
+        }
+        return TransformedText(
+            text = AnnotatedString(
+                text = resultText,
+                spanStyles = listOf(
+                    AnnotatedString.Range(
+                        SpanStyle(fontWeight = FontWeight.Bold),
+                        0,
+                        resultText.length
+                    )
+                )
+            ),
+            offsetMapping = offsetMapping
         )
     }
 }

@@ -5,6 +5,8 @@ import android.content.SharedPreferences
 import com.example.leobank.domain.model.UserSession
 import com.example.leobank.domain.repository.SessionRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -108,8 +110,12 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun getAppLanguage(): String = prefs.getString(KEY_APP_LANGUAGE, "Azərbaycan dili") ?: "Azərbaycan dili"
 
+    private val _themeModeFlow = kotlinx.coroutines.flow.MutableStateFlow(getAppThemeMode())
+    override val themeModeFlow: kotlinx.coroutines.flow.StateFlow<String> = _themeModeFlow.asStateFlow()
+
     override fun saveAppThemeMode(mode: String) {
         prefs.edit().putString(KEY_APP_THEME_MODE, mode).apply()
+        _themeModeFlow.value = mode
     }
 
     override fun getAppThemeMode(): String = prefs.getString(KEY_APP_THEME_MODE, "SYSTEM") ?: "SYSTEM"

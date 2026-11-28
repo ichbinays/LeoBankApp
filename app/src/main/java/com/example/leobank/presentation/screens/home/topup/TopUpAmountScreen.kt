@@ -16,18 +16,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -43,52 +42,18 @@ import com.example.leobank.presentation.components.AzeriCardVerificationScreen
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.presentation.components.TopUpSuccessScreenOverlay
 import com.example.leobank.presentation.components.TopUpSuccessUiModel
-import com.example.leobank.util.*
+import com.example.leobank.ui.theme.LeoTheme
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private class CurrencySuffixVisualTransformation(
-    private val suffix: String = " ₼"
-) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val rawDigits = text.text.filter { it.isDigit() }.take(8)
-        val formatted = if (rawDigits.isEmpty()) "" else {
-            rawDigits.reversed().chunked(3).joinToString(" ").reversed()
-        }
-        val resultText = formatted + suffix
-        val result = buildAnnotatedString {
-            append(resultText)
-        }
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(rawDigits.length)
-                val subDigits = rawDigits.take(clamped)
-                val subFormatted = if (subDigits.isEmpty()) "" else {
-                    subDigits.reversed().chunked(3).joinToString(" ").reversed()
-                }
-                return subFormatted.length
-            }
-
-            override fun transformedToOriginal(offset: Int): Int {
-                if (offset <= 0) return 0
-                val clamped = offset.coerceAtMost(resultText.length)
-                val subText = resultText.take(clamped)
-                return subText.count { it.isDigit() }.coerceIn(0, rawDigits.length)
-            }
-        }
-        return TransformedText(result, offsetMapping)
-    }
-}
-
 @Composable
 fun TopUpAmountScreen(
     viewModel: TopUpViewModel,
-    sourceDescription: String = stringResource(R.string.topup_source_other_card),
+    sourceDescription: String = "",
     onBackClick: () -> Unit,
-    onSuccess: () -> Unit,
+    onSuccess: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val focusManager = LocalFocusManager.current
@@ -124,12 +89,18 @@ fun TopUpAmountScreen(
         }
     }
 
-    val bgColor = MaterialTheme.colorScheme.background
-    val textPrimaryColor = MaterialTheme.colorScheme.onBackground
-    val textSecondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val placeholderColor = textSecondaryColor.copy(alpha = 0.5f)
-    val btnPurpleColor = colorResource(R.color.topup_btn_purple)
-    val blackColor = Color.Black
+    val topUpColors = LeoTheme.colors
+    val topUpBgModifier = if (topUpColors.isDark) {
+        Modifier.background(topUpColors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(topUpColors.topUpTopGradient))
+    }
+
+    val textPrimaryColor = topUpColors.textPrimary
+    val textSecondaryColor = topUpColors.textSecondary
+    val placeholderColor = textSecondaryColor.copy(alpha = 0.6f)
+    val btnColor = topUpColors.actionButton
+    val btnIconColor = topUpColors.actionButtonIcon
 
     val formattedCardNumber = remember(uiState.otherCardNumber, uiState.userCardNumber) {
         val raw = uiState.otherCardNumber.ifEmpty { uiState.userCardNumber.replace(" ", "") }
@@ -148,7 +119,7 @@ fun TopUpAmountScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(bgColor)
+            .then(topUpBgModifier)
     ) {
         if (uiState.processStep == 2) {
             val formattedAmount = remember(uiState.amountText) {
@@ -195,7 +166,7 @@ fun TopUpAmountScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
-                            tint = btnPurpleColor
+                            tint = topUpColors.accent
                         )
                     }
                 }
@@ -262,7 +233,7 @@ fun TopUpAmountScreen(
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         ),
-                        cursorBrush = SolidColor(btnPurpleColor),
+                        cursorBrush = SolidColor(topUpColors.accent),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Decimal,
                             autoCorrectEnabled = false,
@@ -324,15 +295,15 @@ fun TopUpAmountScreen(
                         .height(56.dp),
                     shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = btnPurpleColor,
-                        disabledContainerColor = btnPurpleColor.copy(alpha = 0.6f),
-                        contentColor = blackColor,
-                        disabledContentColor = blackColor
+                        containerColor = btnColor,
+                        disabledContainerColor = btnColor.copy(alpha = 0.6f),
+                        contentColor = btnIconColor,
+                        disabledContentColor = btnIconColor
                     )
                 ) {
                     if (uiState.isLoading) {
                         CircularProgressIndicator(
-                            color = blackColor,
+                            color = btnIconColor,
                             modifier = Modifier.size(24.dp),
                             strokeWidth = 2.5.dp
                         )
@@ -364,6 +335,46 @@ fun TopUpAmountScreen(
             errorMessage = uiState.errorMessage,
             onDismiss = { viewModel.clearError() },
             modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding()
+        )
+    }
+}
+
+private fun String.toAmountInput(maxIntegerDigits: Int = 8, maxFractionDigits: Int = 2): String {
+    val clean = this.replace(',', '.').filter { it.isDigit() || it == '.' }
+    val parts = clean.split('.')
+    if (parts.size > 2) return this.dropLast(1)
+
+    val integerPart = parts[0].take(maxIntegerDigits)
+    if (parts.size == 1) return integerPart
+
+    val fractionPart = parts[1].take(maxFractionDigits)
+    return "$integerPart.$fractionPart"
+}
+
+private class CurrencySuffixVisualTransformation(private val suffix: String) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val resultText = text.text + suffix
+        val offsetMapping = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                return offset.coerceIn(0, text.length)
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                return if (offset <= text.length) offset else text.length
+            }
+        }
+        return TransformedText(
+            text = AnnotatedString(
+                text = resultText,
+                spanStyles = listOf(
+                    AnnotatedString.Range(
+                        SpanStyle(fontWeight = FontWeight.Bold),
+                        0,
+                        resultText.length
+                    )
+                )
+            ),
+            offsetMapping = offsetMapping
         )
     }
 }

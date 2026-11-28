@@ -8,14 +8,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
-import com.example.leobank.ui.theme.DarkLabelColor
-import com.example.leobank.ui.theme.DarkPanelColor
+import com.example.leobank.ui.theme.LeoTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,9 +21,10 @@ fun CurrencyRatesBottomSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val colors = LeoTheme.colors
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = DarkPanelColor,
+        containerColor = colors.surface,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         modifier = modifier
     ) {
@@ -39,7 +38,7 @@ fun CurrencyRatesBottomSheet(
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = stringResource(R.string.currency_rates_section_general),
-                    color = DarkLabelColor,
+                    color = colors.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -53,7 +52,7 @@ fun CurrencyRatesBottomSheet(
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = stringResource(R.string.currency_rates_section_special),
-                    color = DarkLabelColor,
+                    color = colors.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -80,7 +79,7 @@ private fun CurrencyRateRow(flag: String, rateText: String) {
         Spacer(modifier = Modifier.width(20.dp))
         Text(
             text = rateText,
-            color = Color.White,
+            color = LeoTheme.colors.textPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
         )

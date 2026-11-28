@@ -149,7 +149,7 @@ fun ProfileScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(com.example.leobank.ui.theme.LeoTheme.colors.background)
                 .statusBarsPadding()
                 .navigationBarsPadding()
         ) {
@@ -163,13 +163,13 @@ fun ProfileScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
-                        tint = DarkAccentPurple,
+                        tint = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
                 Text(
                     text = stringResource(R.string.profile_title),
-                    color = Color.White,
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
@@ -239,7 +239,7 @@ fun ProfileScreen(
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
+                HorizontalDivider(color = com.example.leobank.ui.theme.LeoTheme.colors.divider, thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 ProfileInfoItem(
@@ -267,12 +267,12 @@ fun ProfileScreen(
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
+                HorizontalDivider(color = com.example.leobank.ui.theme.LeoTheme.colors.divider, thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 ProfileCustomSwitchItem(
                     iconResId = R.drawable.ic_google,
-                    iconBgColor = Color(0xFF242426),
+                    iconBgColor = if (com.example.leobank.ui.theme.LeoTheme.colors.isDark) Color(0xFF242426) else Color(0xFFF2F2F7),
                     label = stringResource(R.string.profile_setting_google),
                     checked = uiState.isGoogleLinked,
                     isLoading = uiState.isGoogleLoading,
@@ -339,7 +339,7 @@ fun ProfileScreen(
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider(color = Color(0xFF2C2C2E), thickness = 0.8.dp)
+                HorizontalDivider(color = com.example.leobank.ui.theme.LeoTheme.colors.divider, thickness = 0.8.dp)
                 Spacer(modifier = Modifier.height(20.dp))
 
                 Row(
@@ -383,7 +383,7 @@ fun ProfileScreen(
         if (showPhotoSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showPhotoSheet = false },
-                containerColor = Color(0xFF242426),
+                containerColor = com.example.leobank.ui.theme.LeoTheme.colors.surface,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
             ) {
                 Column(
@@ -411,13 +411,13 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.PhotoCamera,
                             contentDescription = null,
-                            tint = Color(0xFFB497E7),
+                            tint = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(
                             text = stringResource(R.string.profile_photo_camera),
-                            color = Color.White,
+                            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -445,13 +445,13 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.Collections,
                             contentDescription = null,
-                            tint = Color(0xFFB497E7),
+                            tint = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(
                             text = stringResource(R.string.profile_photo_gallery),
-                            color = Color.White,
+                            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -510,7 +510,7 @@ fun ProfileScreen(
         if (uiState.showLanguageSheet) {
             ModalBottomSheet(
                 onDismissRequest = { viewModel.showLanguageSheet(false) },
-                containerColor = Color(0xFF242426),
+                containerColor = com.example.leobank.ui.theme.LeoTheme.colors.surface,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
             ) {
                 Column(
@@ -521,7 +521,7 @@ fun ProfileScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.support_language_label),
-                        color = Color(0xFF8E8E93),
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 16.dp)
@@ -539,7 +539,7 @@ fun ProfileScreen(
                         ) {
                             Text(
                                 text = lang,
-                                color = if (isSelected) Color.White else Color(0xFF8E8E93),
+                                color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.textPrimary else com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                 fontSize = 16.sp,
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                 modifier = Modifier.weight(1f)
@@ -549,7 +549,7 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.Check,
                                     contentDescription = null,
-                                    tint = Color(0xFFB497E7),
+                                    tint = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -562,7 +562,7 @@ fun ProfileScreen(
         if (uiState.showThemeSheet) {
             ModalBottomSheet(
                 onDismissRequest = { viewModel.showThemeSheet(false) },
-                containerColor = Color(0xFF242426),
+                containerColor = com.example.leobank.ui.theme.LeoTheme.colors.surface,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
             ) {
                 Column(
@@ -573,7 +573,7 @@ fun ProfileScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.profile_setting_mode),
-                        color = Color(0xFF8E8E93),
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 16.dp)
@@ -601,7 +601,7 @@ fun ProfileScreen(
                         ) {
                             Text(
                                 text = modeTitle,
-                                color = if (isSelected) Color.White else Color(0xFF8E8E93),
+                                color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.textPrimary else com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                 fontSize = 16.sp,
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                 modifier = Modifier.weight(1f)
@@ -611,7 +611,7 @@ fun ProfileScreen(
                                 Icon(
                                     imageVector = Icons.Default.Check,
                                     contentDescription = null,
-                                    tint = Color(0xFFB497E7),
+                                    tint = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -637,11 +637,11 @@ fun ProfileScreen(
         if (showLogoutConfirmation) {
             AlertDialog(
                 onDismissRequest = { showLogoutConfirmation = false },
-                containerColor = Color(0xFF242426),
+                containerColor = com.example.leobank.ui.theme.LeoTheme.colors.surface,
                 title = {
                     Text(
                         text = stringResource(R.string.profile_logout),
-                        color = Color.White,
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -649,7 +649,7 @@ fun ProfileScreen(
                 text = {
                     Text(
                         text = stringResource(R.string.profile_logout_confirm_msg),
-                        color = Color(0xFF8E8E93),
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                         fontSize = 14.sp
                     )
                 },
@@ -674,7 +674,7 @@ fun ProfileScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.profile_cancel),
-                            color = Color(0xFFB497E7),
+                            color = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -738,13 +738,13 @@ private fun ProfileInfoItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 12.sp
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = value,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -785,7 +785,7 @@ private fun ProfileSwitchItem(
 
         Text(
             text = label,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
@@ -797,9 +797,9 @@ private fun ProfileSwitchItem(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = Color(0xFF9E69FD),
-                uncheckedThumbColor = Color(0xFF8E8E93),
-                uncheckedTrackColor = Color(0xFF2C2C2E)
+                checkedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.toggleActive,
+                uncheckedThumbColor = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
+                uncheckedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.divider
             )
         )
     }
@@ -839,7 +839,7 @@ private fun ProfileCustomSwitchItem(
 
         Text(
             text = label,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
@@ -848,7 +848,7 @@ private fun ProfileCustomSwitchItem(
 
         if (isLoading) {
             CircularProgressIndicator(
-                color = Color(0xFFB497E7),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.accent,
                 modifier = Modifier.size(24.dp),
                 strokeWidth = 2.dp
             )
@@ -858,9 +858,9 @@ private fun ProfileCustomSwitchItem(
                 onCheckedChange = onCheckedChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = Color(0xFF9E69FD),
-                    uncheckedThumbColor = Color(0xFF8E8E93),
-                    uncheckedTrackColor = Color(0xFF2C2C2E)
+                    checkedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.toggleActive,
+                    uncheckedThumbColor = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
+                    uncheckedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.divider
                 )
             )
         }
@@ -902,13 +902,13 @@ private fun ProfileTextSettingItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 12.sp
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = value,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium
             )

@@ -120,7 +120,7 @@ fun CreateTreasureNameScreen(
 
             Text(
                 text = stringResource(R.string.treasure_name_title),
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -150,7 +150,7 @@ fun CreateTreasureNameScreen(
                     },
                     singleLine = true,
                     textStyle = TextStyle(
-                        color = Color.White,
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center
@@ -232,7 +232,7 @@ fun CreateTreasureTargetScreen(
 
             Text(
                 text = stringResource(R.string.treasure_target_title),
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -256,7 +256,7 @@ fun CreateTreasureTargetScreen(
                     },
                     singleLine = true,
                     textStyle = TextStyle(
-                        color = Color.White,
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                         fontSize = 36.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
@@ -365,7 +365,7 @@ fun CreateTreasureRulesScreen(
 
         Text(
             text = stringResource(R.string.treasure_rules_title),
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
@@ -415,7 +415,7 @@ fun CreateTreasureRulesScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("🗓️", fontSize = 18.sp)
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text(stringResource(R.string.treasure_rule_regular_payment), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.treasure_rule_regular_payment), color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Row(
@@ -425,7 +425,7 @@ fun CreateTreasureRulesScreen(
                 ) {
                     Text(
                         text = "${regularPayment.toInt()} ₼",
-                        color = Color.White,
+                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -499,7 +499,7 @@ private fun RuleSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(emoji, fontSize = 18.sp)
             Spacer(modifier = Modifier.width(10.dp))
-            Text(title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(title, color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
 
         Row(

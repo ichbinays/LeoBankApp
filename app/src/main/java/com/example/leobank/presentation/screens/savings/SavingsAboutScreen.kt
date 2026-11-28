@@ -16,7 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -25,6 +25,7 @@ import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.leobank.R
+import com.example.leobank.ui.theme.LeoTheme
 
 @Composable
 fun SavingsAboutScreen(
@@ -32,11 +33,18 @@ fun SavingsAboutScreen(
     onTopicClick: (String) -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
+    val colors = LeoTheme.colors
+
+    val bgModifier = if (colors.isDark) {
+        Modifier.background(colors.background)
+    } else {
+        Modifier.background(Brush.verticalGradient(colors.savingsTopGradient))
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .then(bgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
             .padding(horizontal = 20.dp)
@@ -50,7 +58,7 @@ fun SavingsAboutScreen(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Back",
-                tint = Color(0xFF9D84EC),
+                tint = colors.accent,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -59,7 +67,7 @@ fun SavingsAboutScreen(
 
         Text(
             text = stringResource(R.string.savings_about_title),
-            color = Color.White,
+            color = colors.textPrimary,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold
         )
@@ -120,13 +128,14 @@ private fun SavingsTopicCard(
     modifier: Modifier = Modifier
 ) {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(lottieResId))
+    val colors = LeoTheme.colors
 
     Surface(
         modifier = modifier
             .height(170.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(24.dp),
-        color = Color(0xFF242426)
+        color = colors.surface
     ) {
         Column(
             modifier = Modifier
@@ -136,7 +145,7 @@ private fun SavingsTopicCard(
         ) {
             Text(
                 text = title,
-                color = Color.White,
+                color = colors.textPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 lineHeight = 20.sp

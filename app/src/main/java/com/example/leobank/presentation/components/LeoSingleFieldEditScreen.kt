@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -28,6 +27,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.leobank.ui.theme.LeoTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -66,11 +66,12 @@ fun LeoSingleFieldEditScreen(
     }
 
     val showLoading = isLoading || isSubmitting
+    val themeColors = LeoTheme.colors
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(themeColors.background)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -96,7 +97,7 @@ fun LeoSingleFieldEditScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Back",
-                    tint = Color(0xFFB497E7),
+                    tint = themeColors.accent,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -105,7 +106,7 @@ fun LeoSingleFieldEditScreen(
 
             Text(
                 text = title,
-                color = Color.White,
+                color = themeColors.textPrimary,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -114,7 +115,7 @@ fun LeoSingleFieldEditScreen(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = subtitle,
-                    color = Color(0xFF8E8E93),
+                    color = themeColors.textSecondary,
                     fontSize = 14.sp
                 )
             }
@@ -128,7 +129,7 @@ fun LeoSingleFieldEditScreen(
                 if (textFieldValue.text.isEmpty() && !placeholder.isNullOrEmpty()) {
                     Text(
                         text = placeholder,
-                        color = Color(0xFF6E6E73),
+                        color = themeColors.textSecondary,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center
@@ -158,12 +159,12 @@ fun LeoSingleFieldEditScreen(
                         }
                     },
                     textStyle = TextStyle(
-                        color = Color.White,
+                        color = themeColors.textPrimary,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center
                     ),
-                    cursorBrush = SolidColor(Color(0xFFB497E7)),
+                    cursorBrush = SolidColor(themeColors.accent),
                     keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
                     singleLine = true,
                     modifier = Modifier
@@ -186,9 +187,9 @@ fun LeoSingleFieldEditScreen(
                     }
                 },
                 isLoading = showLoading,
-                containerColor = Color(0xFFB497E7),
-                contentColor = Color.Black,
-                loadingColor = Color.Black,
+                containerColor = themeColors.actionButton,
+                contentColor = themeColors.actionButtonIcon,
+                loadingColor = themeColors.actionButtonIcon,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)

@@ -41,11 +41,18 @@ fun AccountRequisitesScreen(
     var selectedRequisite by remember { mutableStateOf<RequisiteInfo?>(null) }
     val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
+    val reqColors = com.example.leobank.ui.theme.LeoTheme.colors
+
+    val reqBgModifier = if (reqColors.isDark) {
+        Modifier.background(reqColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(reqColors.topUpTopGradient))
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .then(reqBgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -59,14 +66,14 @@ fun AccountRequisitesScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = Color(0xFF9D84EC)
+                    tint = reqColors.accent
                 )
             }
         }
 
         Text(
             text = stringResource(R.string.topup_title_requisites),
-            color = Color.White,
+            color = reqColors.textPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
@@ -220,7 +227,7 @@ private fun RequisiteItem(
         Column {
             Text(
                 text = title,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -229,7 +236,7 @@ private fun RequisiteItem(
 
             Text(
                 text = subtitle,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 13.sp
             )
         }
@@ -250,13 +257,13 @@ private fun RequisiteDetailRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 12.sp
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = value,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold
             )

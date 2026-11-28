@@ -90,10 +90,17 @@ fun TreasureDetailScreen(
         }
     }
 
+    val trColors = com.example.leobank.ui.theme.LeoTheme.colors
+    val topBgModifier = if (trColors.isDark) {
+        Modifier.background(trColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(trColors.savingsTopGradient))
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .then(topBgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -113,7 +120,7 @@ fun TreasureDetailScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
-                        tint = AccentColor,
+                        tint = trColors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -122,7 +129,7 @@ fun TreasureDetailScreen(
 
                 Text(
                     text = treasure?.name ?: "",
-                    color = Color.White,
+                    color = trColors.textPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -144,7 +151,7 @@ fun TreasureDetailScreen(
                 if (collapseProgress < 0.9f) {
                     Text(
                         text = treasure?.name ?: "",
-                        color = Color.White,
+                        color = trColors.textPrimary,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -188,7 +195,7 @@ fun TreasureDetailScreen(
                     .fillMaxWidth()
                     .weight(1f),
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-                color = Color(0xFF242426)
+                color = com.example.leobank.ui.theme.LeoTheme.colors.surface
             ) {
                 Column(
                     modifier = Modifier
@@ -233,12 +240,12 @@ fun TreasureDetailScreen(
                                 ) {
                                     Text(
                                         text = stringResource(R.string.treasure_detail_saved),
-                                        color = Color(0xFF8E8E93),
+                                        color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                         fontSize = 14.sp
                                     )
                                     AnimatedBalanceText(
                                         targetBalance = treasure?.currentAmount ?: 0.0,
-                                        color = Color.White,
+                                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -296,13 +303,13 @@ fun TreasureDetailScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.treasure_detail_created_date),
-                                color = Color(0xFF8E8E93),
+                                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                 fontSize = 13.sp
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = treasure?.createdAt ?: "",
-                                color = Color.White,
+                                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -311,13 +318,13 @@ fun TreasureDetailScreen(
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
                                 text = stringResource(R.string.treasure_detail_earned_interest),
-                                color = Color(0xFF8E8E93),
+                                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                                 fontSize = 13.sp
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = String.format(Locale.US, "%.2f ₼", treasure?.earnedInterest ?: 0.0),
-                                color = Color.White,
+                                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
@@ -358,7 +365,7 @@ fun TreasureDetailScreen(
 
                                     Text(
                                         text = titleStr,
-                                        color = Color.White,
+                                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Normal
                                     )
@@ -366,7 +373,7 @@ fun TreasureDetailScreen(
                                     val prefix = if (tx.type == TreasureTransactionType.WITHDRAWAL) "-" else ""
                                     Text(
                                         text = "$prefix${String.format(Locale.US, "%.2f", tx.amount)}",
-                                        color = Color.White,
+                                        color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Medium
                                     )
@@ -510,7 +517,7 @@ fun TreasureDetailScreen(
 
                         Text(
                             text = stringResource(R.string.treasure_withdraw_partial_title),
-                            color = Color.White,
+                            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -539,7 +546,7 @@ fun TreasureDetailScreen(
 
                         Text(
                             text = stringResource(R.string.treasure_withdraw_break_title),
-                            color = Color.White,
+                            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -780,20 +787,21 @@ private fun DetailActionButton(
     label: String,
     onClick: () -> Unit
 ) {
+    val trColors = com.example.leobank.ui.theme.LeoTheme.colors
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.clickable { onClick() }
     ) {
         Surface(
             shape = CircleShape,
-            color = Color(0xFF242426),
+            color = trColors.actionButton,
             modifier = Modifier.size(56.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = label,
-                    tint = Color.White,
+                    tint = trColors.actionButtonIcon,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -801,9 +809,10 @@ private fun DetailActionButton(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = label,
-            color = Color.White,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium
+            color = trColors.textPrimary,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center
         )
     }
 }

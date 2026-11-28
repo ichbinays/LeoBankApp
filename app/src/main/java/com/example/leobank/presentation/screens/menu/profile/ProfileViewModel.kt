@@ -309,12 +309,6 @@ class ProfileViewModel @Inject constructor(
 
     fun onThemeModeSelected(mode: String) {
         setAppThemeUseCase(mode)
-        val nightMode = when (mode) {
-            "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
-            "LIGHT" -> AppCompatDelegate.MODE_NIGHT_NO
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        AppCompatDelegate.setDefaultNightMode(nightMode)
         _uiState.update {
             it.copy(
                 selectedThemeMode = mode,

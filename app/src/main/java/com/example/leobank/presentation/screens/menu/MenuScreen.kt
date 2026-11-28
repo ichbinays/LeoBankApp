@@ -130,7 +130,7 @@ fun MenuScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(com.example.leobank.ui.theme.LeoTheme.colors.background)
                 .statusBarsPadding()
                 .verticalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(20.dp)
@@ -178,7 +178,7 @@ fun MenuScreen(
         }
 
         HorizontalDivider(
-            color = Color(0xFF242426),
+            color = com.example.leobank.ui.theme.LeoTheme.colors.divider,
             thickness = 0.8.dp,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
@@ -325,7 +325,7 @@ fun MenuScreen(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = Color(0xFF242426)
+            color = com.example.leobank.ui.theme.LeoTheme.colors.surface
         ) {
             Column(
                 modifier = Modifier
@@ -409,7 +409,7 @@ private fun MenuTopCard(
                     .width(56.dp)
                     .height(44.dp),
                 shape = RoundedCornerShape(16.dp),
-                color = Color(0xFF242426)
+                color = if (com.example.leobank.ui.theme.LeoTheme.colors.isDark) Color(0xFF242426) else com.example.leobank.ui.theme.LeoTheme.colors.iconTileBg
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -431,7 +431,7 @@ private fun MenuTopCard(
 
         Text(
             text = title,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
@@ -444,7 +444,7 @@ private fun MenuTopCard(
             Spacer(modifier = Modifier.height(3.dp))
             Text(
                 text = subtitle,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 10.sp,
                 textAlign = TextAlign.Center
             )
@@ -501,7 +501,7 @@ private fun MenuFeatureItem(
 
         Text(
             text = title,
-            color = Color.White,
+            color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
@@ -514,7 +514,7 @@ private fun MenuFeatureItem(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = subtitle,
-                color = Color(0xFF8E8E93),
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                 fontSize = 10.sp,
                 textAlign = TextAlign.Center
             )
@@ -570,7 +570,7 @@ private fun MenuSettingsItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -578,7 +578,7 @@ private fun MenuSettingsItem(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = Color(0xFF8E8E93),
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 12.sp
                 )
             }

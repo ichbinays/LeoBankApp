@@ -22,6 +22,7 @@ interface SessionRepository {
     fun getAppLanguage(): String
     fun saveAppThemeMode(mode: String)
     fun getAppThemeMode(): String
+    val themeModeFlow: kotlinx.coroutines.flow.StateFlow<String>
     fun setShowInContacts(show: Boolean)
     fun isShowInContacts(): Boolean
     fun setGoogleLinked(linked: Boolean)

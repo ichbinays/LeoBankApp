@@ -44,10 +44,17 @@ fun TopUpOptionsScreen(
     onCashClick: () -> Unit,
     onRequisitesClick: () -> Unit
 ) {
+    val topUpColors = com.example.leobank.ui.theme.LeoTheme.colors
+    val topUpTopBgModifier = if (topUpColors.isDark) {
+        Modifier.background(topUpColors.background)
+    } else {
+        Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(topUpColors.topUpTopGradient))
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(DarkBackground)
+            .then(topUpTopBgModifier)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -61,14 +68,14 @@ fun TopUpOptionsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = DarkAccentPurple
+                    tint = topUpColors.accent
                 )
             }
         }
 
         Text(
             text = stringResource(R.string.topup_title_options),
-            color = Color.White,
+            color = topUpColors.textPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
@@ -81,7 +88,7 @@ fun TopUpOptionsScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(DarkSheetContainer)
+                .background(topUpColors.surface)
                 .padding(top = 16.dp, bottom = 24.dp)
         ) {
             TopUpOptionItem(
@@ -166,7 +173,7 @@ private fun TopUpOptionItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -174,7 +181,7 @@ private fun TopUpOptionItem(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = DarkLabelColor,
+                    color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 13.sp
                 )
             }
