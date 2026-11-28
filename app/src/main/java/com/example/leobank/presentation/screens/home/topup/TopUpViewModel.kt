@@ -101,7 +101,7 @@ class TopUpViewModel @Inject constructor(
         _uiState.update { it.copy(processStep = 0) }
     }
 
-    fun confirmTransaction(sourceDescription: String = "Başqa kartdan") {
+    fun confirmTransaction(sourceDescription: String = "") {
         val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
         if (amount <= 0) return
 

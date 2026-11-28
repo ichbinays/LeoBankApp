@@ -8,6 +8,7 @@ import com.example.leobank.domain.usecase.bank.GetCardFlowUseCase
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 import com.example.leobank.domain.usecase.bank.GetTransactionsFlowUseCase
 import com.example.leobank.domain.usecase.bank.GetTransactionsUseCase
+import com.example.leobank.domain.usecase.bank.SetCardBlockedUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +27,8 @@ class HomeViewModel @Inject constructor(
     private val getCardUseCase: GetCardUseCase,
     private val getTransactionsUseCase: GetTransactionsUseCase,
     private val getCardFlowUseCase: GetCardFlowUseCase,
-    private val getTransactionsFlowUseCase: GetTransactionsFlowUseCase
+    private val getTransactionsFlowUseCase: GetTransactionsFlowUseCase,
+    private val setCardBlockedUseCase: SetCardBlockedUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -43,6 +45,16 @@ class HomeViewModel @Inject constructor(
     fun setCardDetailVisible(visible: Boolean) {
         _isCardDetailVisible.value = visible
         _uiState.update { it.copy(isCardDetailVisible = visible) }
+    }
+
+    fun toggleCardBlock() {
+        val currentCard = _uiState.value.card
+        val targetState = !currentCard.isBlocked
+        viewModelScope.launch {
+            setCardBlockedUseCase(targetState).onSuccess { updatedCard ->
+                updateCardUi(updatedCard)
+            }
+        }
     }
 
     private fun observeRealtimeData() {

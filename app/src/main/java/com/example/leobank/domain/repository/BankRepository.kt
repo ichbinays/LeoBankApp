@@ -9,6 +9,7 @@ interface BankRepository {
     suspend fun getTransactions(): Result<List<Transaction>>
     fun getCardFlow(): Flow<CardInfo>
     fun getTransactionsFlow(): Flow<List<Transaction>>
-    suspend fun topUpBalance(amount: Double, sourceDescription: String = "Başqa kartdan"): Result<CardInfo>
+    suspend fun topUpBalance(amount: Double, sourceDescription: String = ""): Result<CardInfo>
     suspend fun transferMoney(recipientCardNumber: String, amount: Double, comment: String = ""): Result<CardInfo>
+    suspend fun setCardBlocked(isBlocked: Boolean): Result<CardInfo>
 }

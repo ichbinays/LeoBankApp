@@ -574,4 +574,110 @@
     <string name="tx_title_treasure_withdraw_format">Transfer from «%1$s» vault</string>
     <string name="tx_title_treasure_break_format">«%1$s» vault broken</string>
     <string name="category_treasure">Vault</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">BEGINNER</string>
+    <string name="reward_sec_experienced">EXPERIENCED</string>
+    <string name="reward_sec_fun_challenge">FUN CHALLENGE</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">APP MASTER</string>
+    <string name="reward_sec_savings">SAVINGS</string>
+    <string name="reward_sec_credit_expert">CREDIT EXPERT</string>
+    <string name="reward_sec_investor">INVESTOR</string>
+    <string name="reward_sec_payment_expert">PAYMENT EXPERT</string>
+    <string name="reward_sec_traveler">TRAVELER</string>
+    <string name="reward_sec_business">BUSINESS</string>
+
+    <string name="reward_item_hello">Hello!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Always in touch</string>
+    <string name="reward_item_counter">Counter</string>
+    <string name="reward_item_car_arrived">Car arrived</string>
+    <string name="reward_item_shaker">Shaker</string>
+    <string name="reward_item_tag">Tag</string>
+    <string name="reward_item_income_source">Income source</string>
+
+    <string name="reward_item_commander">Commandant</string>
+    <string name="reward_item_our_club">Our community club</string>
+    <string name="reward_item_boss">Chief</string>
+    <string name="reward_item_emperor">Emperor</string>
+    <string name="reward_item_online">Online</string>
+    <string name="reward_item_contactless_link">Contactless link</string>
+    <string name="reward_item_contactless">Contactless</string>
+    <string name="reward_item_subscription">Subscription</string>
+    <string name="reward_item_vacation">Vacation</string>
+    <string name="reward_item_travel_world">Travel the world</string>
+
+    <string name="reward_item_my_treat">My treat</string>
+    <string name="reward_item_bonvivant">Bon vivant</string>
+    <string name="reward_item_gastronaut">Gastronaut</string>
+    <string name="reward_item_black_knight">Dark Knight</string>
+    <string name="reward_item_feaster">Feaster</string>
+    <string name="reward_item_hippocrates">Hippocrates</string>
+    <string name="reward_item_pi">Pi number</string>
+    <string name="reward_item_hustle">Hustle</string>
+
+    <string name="reward_item_leoman">Leoman</string>
+    <string name="reward_item_leocracy">Leocracy</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Regularity</string>
+    <string name="reward_item_habit">Habit</string>
+    <string name="reward_item_addiction">Addiction</string>
+    <string name="reward_item_shopaholic">Shopaholic</string>
+
+    <string name="reward_item_small_nice">Small, but nice</string>
+    <string name="reward_item_picasso">Picasso</string>
+    <string name="reward_item_like">Like</string>
+    <string name="reward_item_postman">Postman</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Send it</string>
+    <string name="reward_item_boundless">Boundless</string>
+    <string name="reward_item_growth">Growth</string>
+
+    <string name="reward_item_wealthy">Wealthy</string>
+    <string name="reward_item_capitalist">Capitalist</string>
+    <string name="reward_item_vault">Vault</string>
+    <string name="reward_item_squirrel">Squirrel</string>
+
+    <string name="reward_item_atm">ATM</string>
+    <string name="reward_item_for_later">Save for later</string>
+    <string name="reward_item_lannister">Lannister</string>
+    <string name="reward_item_grace_period">Grace period</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Buffett</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Wolf of Wall Street</string>
+
+    <string name="reward_item_rendezvous">Rendezvous</string>
+    <string name="reward_item_bread_reminder">Don\'t forget the bread</string>
+    <string name="reward_item_chef_compliment">Chef\'s compliment</string>
+    <string name="reward_item_banquet">Banquet</string>
+    <string name="reward_item_michelin_star">Michelin star</string>
+    <string name="reward_item_not_tesla">Not Tesla</string>
+    <string name="reward_item_speed_racer">Speed racer</string>
+    <string name="reward_item_fashion_week">Fashion week</string>
+    <string name="reward_item_technician">Technician</string>
+    <string name="reward_item_interstellar">Interstellar</string>
+    <string name="reward_item_ocean_mind">Ocean of wisdom</string>
+    <string name="reward_item_starting_tomorrow">Starting tomorrow</string>
+
+    <string name="reward_item_columbus">Christopher Columbus</string>
+    <string name="reward_item_james_cook">James Cook</string>
+    <string name="reward_item_vasco_da_gama">Vasco da Gama</string>
+    <string name="reward_item_amerigo_vespucci">Amerigo Vespucci</string>
+    <string name="reward_item_willem_barentsz">Willem Barentsz</string>
+    <string name="reward_item_ferdinand_magellan">Ferdinand Magellan</string>
+
+    <string name="reward_item_good_start">Good start</string>
+    <string name="reward_item_support">Support</string>
+    <string name="reward_item_law_abiding">Law-abiding citizen</string>
+    <string name="reward_item_edison">Edison</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Unblock card</string>
+    <string name="card_action_unblock">Unblock plastic card</string>
+    <string name="card_blocked_info_banner">Card blocked. You can continue paying within the app and using your card in Google Pay. If you also want to block Google Pay payments, write to our support team.</string>
+    <string name="card_blocked_error">Your card is blocked. You cannot perform transactions with a blocked card.</string>
 </resources>

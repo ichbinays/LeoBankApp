@@ -64,6 +64,7 @@ import java.util.Date
 import com.example.leobank.R
 import com.example.leobank.presentation.components.HomeShimmerLoading
 import com.example.leobank.presentation.components.LeoLoadingOverlay
+import com.example.leobank.presentation.screens.home.animation.BlockedInfoBanner
 import com.example.leobank.presentation.screens.home.card.CardDetailsContent
 import com.example.leobank.presentation.screens.home.card.CardUiModel
 import com.example.leobank.presentation.screens.home.card.FlippableCard
@@ -120,7 +121,7 @@ fun HomeScreen(
                     onSavingsClick = onSavingsClick
                 )
             } else {
-                RewardsScreenPlaceholder()
+                RewardsScreen()
             }
         }
 
@@ -216,7 +217,8 @@ fun MainDashboardContent(
             number = uiState.card.cardNumber,
             expiry = uiState.card.expireDate,
             cvvHint = "😎👽",
-            cvvCode = uiState.card.cvv
+            cvvCode = uiState.card.cvv,
+            isBlocked = uiState.card.isBlocked
         )
     }
 
@@ -236,6 +238,7 @@ fun MainDashboardContent(
             scrollOffset = { detailScroll.value },
             cardData = cardModel,
             onCvvClick = {},
+            onUnblockClick = { homeViewModel.toggleCardBlock() },
             restMargin = HomeLayout.CardMargin,
             modifier = Modifier
                 .zIndex(if (detailVisible) 1.5f else 0f)
@@ -246,7 +249,8 @@ fun MainDashboardContent(
             CardDetailsContent(
                 scrollState = detailScroll,
                 cardAreaHeight = 310.dp,
-                onBlockCardClick = {},
+                isBlocked = uiState.card.isBlocked,
+                onBlockCardClick = { homeViewModel.toggleCardBlock() },
                 onReissueClick = {},
                 onCreditLimitClick = {},
                 onLimitsClick = {},
@@ -737,37 +741,7 @@ fun TransactionItemPlaceholder(
     }
 }
 
-@Composable
-fun RewardsScreenPlaceholder() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(top = 60.dp, start = 24.dp, end = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(R.string.rewards_title),
-            color = Color.White,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.rewards_count, 19, 76),
-            color = DarkTextSecondary,
-            fontSize = 16.sp
-        )
 
-        Spacer(modifier = Modifier.height(40.dp))
-
-        Text(
-            text = stringResource(R.string.rewards_soon),
-            color = DarkTextSecondary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 100.dp)
-        )
-    }
-}
 
 @Preview(showBackground = true, backgroundColor = 0xFF000000, device = "spec:width=411dp,height=891dp")
 @Composable

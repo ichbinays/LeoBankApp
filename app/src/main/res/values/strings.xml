@@ -571,4 +571,110 @@
     <string name="tx_title_treasure_withdraw_format">«%1$s» xəzinəsindən köçürmə</string>
     <string name="tx_title_treasure_break_format">«%1$s» xəzinəsi sındırıldı</string>
     <string name="category_treasure">Xəzinə</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">YENİ BAŞLAYAN</string>
+    <string name="reward_sec_experienced">TƏCRÜBƏLİ</string>
+    <string name="reward_sec_fun_challenge">ƏYLƏNCƏLİ ÇELLENC</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">TƏTBİQ USTASI</string>
+    <string name="reward_sec_savings">YIĞIM</string>
+    <string name="reward_sec_credit_expert">KREDİT MÜTƏXƏSSİSİ</string>
+    <string name="reward_sec_investor">İNVESTOR</string>
+    <string name="reward_sec_payment_expert">ÖDƏNİŞ ÜZRƏ MÜTƏXƏSSİS</string>
+    <string name="reward_sec_traveler">SƏYYAH</string>
+    <string name="reward_sec_business">BUSINESS</string>
+
+    <string name="reward_item_hello">Salam!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Daim təmasda</string>
+    <string name="reward_item_counter">Sayğac</string>
+    <string name="reward_item_car_arrived">Maşın gəldi</string>
+    <string name="reward_item_shaker">Şeyker</string>
+    <string name="reward_item_tag">Teq</string>
+    <string name="reward_item_income_source">Gəlir yeri</string>
+
+    <string name="reward_item_commander">Kommendant</string>
+    <string name="reward_item_our_club">Bizimkilər klubu</string>
+    <string name="reward_item_boss">Rəis</string>
+    <string name="reward_item_emperor">İmperator</string>
+    <string name="reward_item_online">Onlayn</string>
+    <string name="reward_item_contactless_link">Təmassız əlaqə</string>
+    <string name="reward_item_contactless">Təmassız</string>
+    <string name="reward_item_subscription">Abunə</string>
+    <string name="reward_item_vacation">Tətil</string>
+    <string name="reward_item_travel_world">Dünyanı gəz</string>
+
+    <string name="reward_item_my_treat">Mən qonaq edirəm</string>
+    <string name="reward_item_bonvivant">Bonvivant</string>
+    <string name="reward_item_gastronaut">Qastronavt</string>
+    <string name="reward_item_black_knight">Qara Cəngavər</string>
+    <string name="reward_item_feaster">Yeyib-içən</string>
+    <string name="reward_item_hippocrates">Hippokrat</string>
+    <string name="reward_item_pi">Pi rəqəmi</string>
+    <string name="reward_item_hustle">Qaçaqaç</string>
+
+    <string name="reward_item_leoman">Leoman</string>
+    <string name="reward_item_leocracy">Leokratiya</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Müntəzəmlik</string>
+    <string name="reward_item_habit">Vərdiş</string>
+    <string name="reward_item_addiction">Asılılıq</string>
+    <string name="reward_item_shopaholic">Şopoqolik</string>
+
+    <string name="reward_item_small_nice">Kiçik, amma xoş</string>
+    <string name="reward_item_picasso">Pikasso</string>
+    <string name="reward_item_like">Like</string>
+    <string name="reward_item_postman">Poçtalyon</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Göndər gəlsin</string>
+    <string name="reward_item_boundless">Sərhədsiz</string>
+    <string name="reward_item_growth">Artım</string>
+
+    <string name="reward_item_wealthy">Zəngin</string>
+    <string name="reward_item_capitalist">Kapitalist</string>
+    <string name="reward_item_vault">Xəzinə</string>
+    <string name="reward_item_squirrel">Dələ</string>
+
+    <string name="reward_item_atm">Bankomat</string>
+    <string name="reward_item_for_later">Sonraya qalsın</string>
+    <string name="reward_item_lannister">Lannister</string>
+    <string name="reward_item_grace_period">Güzəşt müddəti</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Buffet</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Uoll-strit canavarı</string>
+
+    <string name="reward_item_rendezvous">Randevu</string>
+    <string name="reward_item_bread_reminder">Çörək yaddan çıxmasın</string>
+    <string name="reward_item_chef_compliment">Aşpazdan kompliment</string>
+    <string name="reward_item_banquet">Qonaqlıq</string>
+    <string name="reward_item_michelin_star">Mişlen ulduzu</string>
+    <string name="reward_item_not_tesla">Tesla deyil</string>
+    <string name="reward_item_speed_racer">Avtoş</string>
+    <string name="reward_item_fashion_week">Moda həftəsi</string>
+    <string name="reward_item_technician">Texnik</string>
+    <string name="reward_item_interstellar">İnterstellar</string>
+    <string name="reward_item_ocean_mind">Ağıl dəryası</string>
+    <string name="reward_item_starting_tomorrow">Sabahdan başlayıram</string>
+
+    <string name="reward_item_columbus">Kristofer Kolumb</string>
+    <string name="reward_item_james_cook">Ceyms Kuk</string>
+    <string name="reward_item_vasco_da_gama">Vasko da Qama</string>
+    <string name="reward_item_amerigo_vespucci">Ameriqo Vespuççi</string>
+    <string name="reward_item_willem_barentsz">Villem Barents</string>
+    <string name="reward_item_ferdinand_magellan">Fernan Magellan</string>
+
+    <string name="reward_item_good_start">Yaxşı başlangıc</string>
+    <string name="reward_item_support">Dəstək</string>
+    <string name="reward_item_law_abiding">Qanuna tabe vətəndaş</string>
+    <string name="reward_item_edison">Edison</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Blokdan çıxar</string>
+    <string name="card_action_unblock">Plastik kartı blokdan çıxar</string>
+    <string name="card_blocked_info_banner">Kart bloklanıb. Siz tətbiq daxilində ödəniş etməyə və kartınızı Google Pay-də istifadə etməyə davam edə bilərsiniz. Google Pay ödənişlərini də bloklamaq istəyirsinizsə, dəstək xidmətimizə yazın</string>
+    <string name="card_blocked_error">Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz.</string>
 </resources>

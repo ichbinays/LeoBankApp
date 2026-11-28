@@ -7,7 +7,7 @@ import javax.inject.Inject
 class TopUpBalanceUseCase @Inject constructor(
     private val bankRepository: BankRepository
 ) {
-    suspend operator fun invoke(amount: Double, sourceDescription: String = "Başqa kartdan"): Result<CardInfo> {
+    suspend operator fun invoke(amount: Double, sourceDescription: String = ""): Result<CardInfo> {
         return bankRepository.topUpBalance(amount, sourceDescription)
     }
 }

@@ -87,7 +87,7 @@ sealed class Screens {
     object TopUpFromCardScreen : Screens()
 
     @Serializable
-    data class TopUpAmountScreen(val sourceDescription: String = "Başqa kartdan") : Screens()
+    data class TopUpAmountScreen(val sourceDescription: String = "") : Screens()
 
     @Serializable
     object TransferMoneyScreen : Screens()

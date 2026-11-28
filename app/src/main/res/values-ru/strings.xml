@@ -574,4 +574,110 @@
     <string name="tx_title_treasure_withdraw_format">Перевод из копилки «%1$s»</string>
     <string name="tx_title_treasure_break_format">Копилка «%1$s» разбита</string>
     <string name="category_treasure">Копилка</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">НОВИЧОК</string>
+    <string name="reward_sec_experienced">ОПЫТНЫЙ</string>
+    <string name="reward_sec_fun_challenge">ВЕСЕЛЫЙ ЧЕЛЛЕНДЖ</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">МАСТЕР ПРИЛОЖЕНИЯ</string>
+    <string name="reward_sec_savings">НАКОПЛЕНИЯ</string>
+    <string name="reward_sec_credit_expert">КРЕДИТНЫЙ ЭКСПЕРТ</string>
+    <string name="reward_sec_investor">ИНВЕСТОР</string>
+    <string name="reward_sec_payment_expert">ЭКСПЕРТ ПО ПЛАТЕЖАМ</string>
+    <string name="reward_sec_traveler">ПУТЕШЕСТВЕННИК</string>
+    <string name="reward_sec_business">БИЗНЕС</string>
+
+    <string name="reward_item_hello">Привет!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Всегда на связи</string>
+    <string name="reward_item_counter">Счетчик</string>
+    <string name="reward_item_car_arrived">Машина приехала</string>
+    <string name="reward_item_shaker">Шейкер</string>
+    <string name="reward_item_tag">Тег</string>
+    <string name="reward_item_income_source">Источник дохода</string>
+
+    <string name="reward_item_commander">Комендант</string>
+    <string name="reward_item_our_club">Клуб своих</string>
+    <string name="reward_item_boss">Босс</string>
+    <string name="reward_item_emperor">Император</string>
+    <string name="reward_item_online">Онлайн</string>
+    <string name="reward_item_contactless_link">Бесконтактная связь</string>
+    <string name="reward_item_contactless">Бесконтактный</string>
+    <string name="reward_item_subscription">Подписка</string>
+    <string name="reward_item_vacation">Отпуск</string>
+    <string name="reward_item_travel_world">Путешествуй по миру</string>
+
+    <string name="reward_item_my_treat">Я угощаю</string>
+    <string name="reward_item_bonvivant">Бонвиван</string>
+    <string name="reward_item_gastronaut">Гастронавт</string>
+    <string name="reward_item_black_knight">Черный Рыцарь</string>
+    <string name="reward_item_feaster">Гуляка</string>
+    <string name="reward_item_hippocrates">Гиппократ</string>
+    <string name="reward_item_pi">Число Пи</string>
+    <string name="reward_item_hustle">Суета</string>
+
+    <string name="reward_item_leoman">Леомен</string>
+    <string name="reward_item_leocracy">Леократия</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Регулярность</string>
+    <string name="reward_item_habit">Привычка</string>
+    <string name="reward_item_addiction">Зависимость</string>
+    <string name="reward_item_shopaholic">Шопоголик</string>
+
+    <string name="reward_item_small_nice">Маленький, но приятный</string>
+    <string name="reward_item_picasso">Пикассо</string>
+    <string name="reward_item_like">Лайк</string>
+    <string name="reward_item_postman">Почтальон</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Отправляй</string>
+    <string name="reward_item_boundless">Без границ</string>
+    <string name="reward_item_growth">Рост</string>
+
+    <string name="reward_item_wealthy">Богатый</string>
+    <string name="reward_item_capitalist">Капиталист</string>
+    <string name="reward_item_vault">Копилка</string>
+    <string name="reward_item_squirrel">Белка</string>
+
+    <string name="reward_item_atm">Банкомат</string>
+    <string name="reward_item_for_later">На потом</string>
+    <string name="reward_item_lannister">Ланнистер</string>
+    <string name="reward_item_grace_period">Лп-период</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Баффетт</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Волк с Уолл-стрит</string>
+
+    <string name="reward_item_rendezvous">Рандеву</string>
+    <string name="reward_item_bread_reminder">Не забудь хлеб</string>
+    <string name="reward_item_chef_compliment">Комплимент от шефа</string>
+    <string name="reward_item_banquet">Застолье</string>
+    <string name="reward_item_michelin_star">Звезда Мишлен</string>
+    <string name="reward_item_not_tesla">Не Тесла</string>
+    <string name="reward_item_speed_racer">Лихач</string>
+    <string name="reward_item_fashion_week">Неделя моды</string>
+    <string name="reward_item_technician">Техник</string>
+    <string name="reward_item_interstellar">Интерстеллар</string>
+    <string name="reward_item_ocean_mind">Кладезь мудрости</string>
+    <string name="reward_item_starting_tomorrow">Начну с завтрашнего дня</string>
+
+    <string name="reward_item_columbus">Христофор Колумб</string>
+    <string name="reward_item_james_cook">Джеймс Кук</string>
+    <string name="reward_item_vasco_da_gama">Васко да Гама</string>
+    <string name="reward_item_amerigo_vespucci">Америго Веспуччи</string>
+    <string name="reward_item_willem_barentsz">Виллем Баренц</string>
+    <string name="reward_item_ferdinand_magellan">Фернан Магеллан</string>
+
+    <string name="reward_item_good_start">Хорошее начало</string>
+    <string name="reward_item_support">Поддержка</string>
+    <string name="reward_item_law_abiding">Законопослушный гражданин</string>
+    <string name="reward_item_edison">Эдисон</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Разблокировать</string>
+    <string name="card_action_unblock">Разблокировать пластиковую карту</string>
+    <string name="card_blocked_info_banner">Карта заблокирована. Вы можете продолжать совершать платежи в приложении и использовать карту в Google Pay. Если вы хотите заблокировать и платежи Google Pay, напишите в нашу службу поддержки.</string>
+    <string name="card_blocked_error">Ваша карта заблокирована. Вы не можете совершать операции по заблокированной карте.</string>
 </resources>

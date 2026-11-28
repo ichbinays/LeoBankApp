@@ -145,7 +145,7 @@ fun MainScreen(
                 TopUpFromCardScreen(
                     viewModel = topUpViewModel,
                     onBackClick = { navController.popBackStack() },
-                    onNextClick = { navController.navigate(Screens.TopUpAmountScreen("Başqa kartdan")) }
+                    onNextClick = { navController.navigate(Screens.TopUpAmountScreen("")) }
                 )
             }
             composable<Screens.TopUpAmountScreen> { backStackEntry ->

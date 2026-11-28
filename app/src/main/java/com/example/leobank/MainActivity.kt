@@ -10,10 +10,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.os.LocaleListCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.presentation.components.AppPinLockOverlay
+import com.example.leobank.presentation.components.SplashScreenOverlay
 import com.example.leobank.presentation.navigation.LeoBankApp
 import com.example.leobank.ui.theme.LeoBankTheme
 import com.example.leobank.util.AppLockManager
@@ -30,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var appLockManager: AppLockManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
 
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
@@ -59,6 +65,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             val isLocked by appLockManager.isLocked.collectAsState()
+            var showSplash by remember { mutableStateOf(true) }
 
             LeoBankTheme {
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -72,6 +79,12 @@ class MainActivity : AppCompatActivity() {
                                 sessionRepository.clearSession()
                                 appLockManager.resetLockState()
                             }
+                        )
+                    }
+
+                    if (showSplash) {
+                        SplashScreenOverlay(
+                            onSplashFinished = { showSplash = false }
                         )
                     }
                 }

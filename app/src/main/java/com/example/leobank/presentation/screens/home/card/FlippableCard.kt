@@ -28,10 +28,11 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.leobank.presentation.components.LeoCard
+import com.example.leobank.presentation.screens.home.animation.BlockableCard
 import com.example.leobank.presentation.screens.home.animation.CvvRevealAnimation
 import com.example.leobank.presentation.screens.home.animation.calculateCardMargin
 import com.example.leobank.presentation.screens.home.animation.card3DFlipAnimation
-import com.example.leobank.presentation.components.LeoCard
 import com.example.leobank.ui.theme.DarkTextSecondary
 
 const val CARD_ASPECT = 1.586f
@@ -44,6 +45,7 @@ fun FlippableCard(
     scrollOffset: () -> Int,
     cardData: CardUiModel = CardUiModel(),
     onCvvClick: () -> Unit = {},
+    onUnblockClick: () -> Unit = {},
     restMargin: Dp = 16.dp,
     detailMargin: Dp = 23.dp,
     modifier: Modifier = Modifier
@@ -71,13 +73,19 @@ fun FlippableCard(
                 }
             }
     ) {
-        if (showBack) {
-            Box(Modifier.graphicsLayer { rotationY = 180f }) {
-                CardBackFace(cardData = cardData, onCvvClick = onCvvClick)
-            }
-        } else {
-            Box(Modifier.fillMaxWidth().aspectRatio(CARD_ASPECT)) {
-                LeoCard(Modifier.fillMaxSize())
+        BlockableCard(
+            isBlocked = cardData.isBlocked,
+            isFlipped = showBack,
+            onUnblockClick = onUnblockClick
+        ) {
+            if (showBack) {
+                Box(Modifier.graphicsLayer { rotationY = 180f }) {
+                    CardBackFace(cardData = cardData, onCvvClick = onCvvClick)
+                }
+            } else {
+                Box(Modifier.fillMaxWidth().aspectRatio(CARD_ASPECT)) {
+                    LeoCard(Modifier.fillMaxSize(), isBlocked = cardData.isBlocked)
+                }
             }
         }
     }

@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
+import com.example.leobank.presentation.screens.home.animation.BlockedInfoBanner
 import com.example.leobank.ui.theme.DarkTextSecondary
 
 @Composable
@@ -28,6 +29,7 @@ fun CardDetailsContent(
     scrollState: ScrollState,
     cardAreaHeight: Dp,
     modifier: Modifier = Modifier,
+    isBlocked: Boolean = false,
     onBlockCardClick: () -> Unit = {},
     onReissueClick: () -> Unit = {},
     onCreditLimitClick: () -> Unit = {},
@@ -47,7 +49,16 @@ fun CardDetailsContent(
     ) {
         Spacer(Modifier.height(cardAreaHeight))
 
-        CardActionRow(Icons.Default.Lock, stringResource(R.string.card_action_block), stringResource(R.string.card_action_block_subtitle), onBlockCardClick)
+        BlockedInfoBanner(
+            visible = isBlocked,
+            text = stringResource(R.string.card_blocked_info_banner),
+            modifier = Modifier.padding(bottom = 12.dp)
+        )
+
+        val blockTitle = if (isBlocked) stringResource(R.string.card_action_unblock) else stringResource(R.string.card_action_block)
+        val blockSubtitle = if (isBlocked) null else stringResource(R.string.card_action_block_subtitle)
+
+        CardActionRow(Icons.Default.Lock, blockTitle, blockSubtitle, onBlockCardClick)
         CardActionRow(Icons.Default.Refresh, stringResource(R.string.card_action_reissue), stringResource(R.string.card_action_reissue_subtitle), onReissueClick)
         CardActionRow(Icons.Default.AccountBalance, stringResource(R.string.card_action_credit_limit), stringResource(R.string.card_action_credit_limit_subtitle), onCreditLimitClick)
         CardActionRow(Icons.Default.Tune, stringResource(R.string.card_action_limits), stringResource(R.string.card_action_limits_subtitle), onLimitsClick)
@@ -87,6 +98,7 @@ private fun CardActionRow(
         }
     }
 }
+
 @Preview
 @Composable
 fun CardDetailsContentPreview() {

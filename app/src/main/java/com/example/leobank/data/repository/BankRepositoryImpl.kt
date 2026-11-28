@@ -57,8 +57,7 @@ class BankRepositoryImpl @Inject constructor(
                     cvv = "409",
                     expireDate = "12/28",
                     balance = 0.0,
-                    cashbackBalance = 0.0,
-                    savingsBalance = 0.0
+                    cashbackBalance = 0.0
                 )
                 Result.success(defaultCard)
             }
@@ -71,7 +70,7 @@ class BankRepositoryImpl @Inject constructor(
         return try {
             val currentUserId = sessionRepository.getUserId()
             if (currentUserId.isEmpty()) {
-                return Result.success(emptyList())
+                return Result.failure(IllegalStateException("İstifadəçi daxil olmayıb"))
             }
 
             val snapshot = try {
@@ -86,11 +85,11 @@ class BankRepositoryImpl @Inject constructor(
                     .await()
             }
 
-            val userTx = snapshot.documents
-                .mapNotNull { it.toObject(TransactionEntity::class.java) }
-                .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
+            val txList = snapshot.documents.mapNotNull { doc ->
+                doc.toObject(TransactionEntity::class.java)?.toDomain()
+            }.sortedByDescending { it.timestampMillis }
 
-            Result.success(userTx.map { it.toDomain(context) })
+            Result.success(txList)
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -99,7 +98,6 @@ class BankRepositoryImpl @Inject constructor(
     override fun getCardFlow(): Flow<CardInfo> = callbackFlow {
         val currentUserId = sessionRepository.getUserId()
         if (currentUserId.isEmpty()) {
-            trySend(CardInfo())
             close()
             return@callbackFlow
         }
@@ -107,12 +105,22 @@ class BankRepositoryImpl @Inject constructor(
         val listener = firestore.collection("cards")
             .whereEqualTo("userId", currentUserId)
             .addSnapshotListener { snapshot, error ->
-                if (error != null || snapshot == null) {
-                    return@addSnapshotListener
-                }
+                if (error != null || snapshot == null) return@addSnapshotListener
                 val cardEntity = snapshot.documents.firstNotNullOfOrNull { it.toObject(CardEntity::class.java) }
                 if (cardEntity != null) {
                     trySend(cardEntity.toDomain())
+                } else {
+                    val defaultCard = CardInfo(
+                        cardId = "card_$currentUserId",
+                        cardHolderName = sessionRepository.getUserName().ifEmpty { "İSTİFADƏÇİ" },
+                        cardNumber = "4098 5844 7831 1465",
+                        cardNumberMasked = "•••• 1465",
+                        cvv = "409",
+                        expireDate = "12/28",
+                        balance = 0.0,
+                        cashbackBalance = 0.0
+                    )
+                    trySend(defaultCard)
                 }
             }
 
@@ -122,7 +130,6 @@ class BankRepositoryImpl @Inject constructor(
     override fun getTransactionsFlow(): Flow<List<Transaction>> = callbackFlow {
         val currentUserId = sessionRepository.getUserId()
         if (currentUserId.isEmpty()) {
-            trySend(emptyList())
             close()
             return@callbackFlow
         }
@@ -130,14 +137,10 @@ class BankRepositoryImpl @Inject constructor(
         val listener = firestore.collection("transactions")
             .whereEqualTo("userId", currentUserId)
             .addSnapshotListener { snapshot, error ->
-                if (error != null || snapshot == null) {
-                    return@addSnapshotListener
-                }
-                val txList = snapshot.documents
-                    .mapNotNull { it.toObject(TransactionEntity::class.java) }
-                    .sortedByDescending { it.timestamp?.toDate()?.time ?: 0L }
-                    .map { it.toDomain(context) }
-
+                if (error != null || snapshot == null) return@addSnapshotListener
+                val txList = snapshot.documents.mapNotNull { doc ->
+                    doc.toObject(TransactionEntity::class.java)?.toDomain()
+                }.sortedByDescending { it.timestampMillis }
                 trySend(txList)
             }
 
@@ -159,18 +162,22 @@ class BankRepositoryImpl @Inject constructor(
             val docRef = if (!querySnapshot.isEmpty) {
                 querySnapshot.documents.first().reference
             } else {
-                firestore.collection("cards").document()
+                firestore.collection("cards").document("card_$currentUserId")
             }
 
             val existingCard = if (!querySnapshot.isEmpty) {
                 querySnapshot.documents.first().toObject(CardEntity::class.java)
             } else null
 
+            if (existingCard?.isBlocked == true) {
+                return Result.failure(IllegalStateException("Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz."))
+            }
+
             val currentBalance = existingCard?.balance ?: 0.0
             val newBalance = currentBalance + amount
 
             val updatedEntity = (existingCard ?: CardEntity(
-                cardId = docRef.id,
+                cardId = "card_$currentUserId",
                 cardHolderName = sessionRepository.getUserName().ifEmpty { "İSTİFADƏÇİ" },
                 cardNumber = "4098 5844 7831 1465",
                 cvv = "409",
@@ -222,6 +229,10 @@ class BankRepositoryImpl @Inject constructor(
             val existingCard = doc.toObject(CardEntity::class.java)
                 ?: return Result.failure(IllegalStateException("Kart xətası"))
 
+            if (existingCard.isBlocked) {
+                return Result.failure(IllegalStateException("Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz."))
+            }
+
             if (existingCard.balance < amount) {
                 return Result.failure(IllegalStateException("Balansınızda kifayət qədər vəsait yoxdur"))
             }
@@ -257,6 +268,44 @@ class BankRepositoryImpl @Inject constructor(
             Result.success(updatedEntity.toDomain())
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    override suspend fun setCardBlocked(isBlocked: Boolean): Result<CardInfo> {
+        return try {
+            val currentUserId = sessionRepository.getUserId()
+            if (currentUserId.isEmpty()) {
+                return Result.failure(IllegalStateException("İstifadəçi daxil olmayıb"))
+            }
+
+            val querySnapshot = firestore.collection("cards")
+                .whereEqualTo("userId", currentUserId)
+                .get()
+                .await()
+
+            val docRef = if (!querySnapshot.isEmpty) {
+                querySnapshot.documents.first().reference
+            } else {
+                firestore.collection("cards").document("card_$currentUserId")
+            }
+
+            val existingEntity = if (!querySnapshot.isEmpty) {
+                querySnapshot.documents.first().toObject(CardEntity::class.java)
+            } else null
+
+            val updatedEntity = (existingEntity ?: CardEntity(
+                cardId = "card_$currentUserId",
+                cardHolderName = sessionRepository.getUserName().ifEmpty { "İSTİFADƏÇİ" },
+                cardNumber = "4098 5844 7831 1465",
+                cvv = "409",
+                expireDate = "12/28",
+                userId = currentUserId
+            )).copy(isBlocked = isBlocked)
+
+            docRef.set(updatedEntity).await()
+            Result.success(updatedEntity.toDomain())
+        } catch (e: Exception) {
+            getCard()
         }
     }
 }
