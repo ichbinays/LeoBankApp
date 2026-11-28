@@ -3,7 +3,7 @@ package com.example.leobank.presentation.screens.savings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.domain.model.Treasure
-import com.example.leobank.domain.repository.TreasureRepository
+import com.example.leobank.domain.usecase.savings.CreateTreasureUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,9 +13,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-
-
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 
 object TreasureColors {
@@ -27,7 +24,7 @@ object TreasureColors {
 
 @HiltViewModel
 class CreateTreasureViewModel @Inject constructor(
-    private val repository: TreasureRepository,
+    private val createTreasureUseCase: CreateTreasureUseCase,
     private val getCardUseCase: GetCardUseCase
 ) : ViewModel() {
 
@@ -72,11 +69,10 @@ class CreateTreasureViewModel @Inject constructor(
     ) {
         _uiState.update { it.copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            repository.createTreasure(
+            createTreasureUseCase(
                 name = name,
                 targetAmount = targetAmount,
-                colorHex = TreasureColors.random(),
-                initialAmount = initialDeposit
+                initialDeposit = initialDeposit
             ).onSuccess { treasure ->
                 _uiState.update { it.copy(isLoading = false) }
                 onSuccess(treasure)
@@ -94,11 +90,10 @@ class CreateTreasureViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, error = null) }
             val initial = state.initialAmount.toDoubleOrNull() ?: 0.0
 
-            repository.createTreasure(
+            createTreasureUseCase(
                 name = state.name.trim(),
                 targetAmount = state.targetAmount.toDoubleOrNull() ?: 0.0,
-                colorHex = TreasureColors.random(),
-                initialAmount = initial
+                initialDeposit = initial
             ).onSuccess { treasure ->
                 if (initial > 0.0) {
                     _uiState.update { it.copy(addedInfo = TreasureAddedInfo(treasure.name, initial)) }

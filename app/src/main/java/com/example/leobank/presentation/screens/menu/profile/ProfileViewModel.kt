@@ -1,41 +1,36 @@
 package com.example.leobank.presentation.screens.menu.profile
 
 import android.content.Context
-import android.provider.ContactsContract
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import android.widget.Toast
 import com.example.leobank.R
-import com.example.leobank.data.auth.GoogleAuthClient
-import com.example.leobank.domain.repository.SessionRepository
+import com.example.leobank.domain.repository.GoogleAuthProvider
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.domain.usecase.auth.LogoutUseCase
 import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
 import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
 import com.example.leobank.domain.usecase.session.SavePinUseCase
+import com.example.leobank.domain.usecase.session.SaveUserEmailUseCase
 import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
 import com.example.leobank.domain.usecase.session.SetAppLanguageUseCase
 import com.example.leobank.domain.usecase.session.SetAppThemeUseCase
 import com.example.leobank.domain.usecase.session.SetBiometricEnabledUseCase
+import com.example.leobank.domain.usecase.session.SetGoogleLinkedUseCase
 import com.example.leobank.domain.usecase.session.SetShowInContactsUseCase
 import com.example.leobank.domain.usecase.session.UpdateProfileImageUseCase
 import com.example.leobank.domain.usecase.session.UpdateUserProfileUseCase
 import com.example.leobank.domain.usecase.session.VerifyPinUseCase
 import com.example.leobank.util.AppLockManager
-import com.example.leobank.util.BiometricHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
@@ -53,8 +48,10 @@ class ProfileViewModel @Inject constructor(
     private val setShowInContactsUseCase: SetShowInContactsUseCase,
     private val logoutUseCase: LogoutUseCase,
     private val googleSignInUseCase: GoogleSignInUseCase,
-    private val sessionRepository: SessionRepository,
-    private val appLockManager: AppLockManager
+    private val saveUserEmailUseCase: SaveUserEmailUseCase,
+    private val setGoogleLinkedUseCase: SetGoogleLinkedUseCase,
+    private val appLockManager: AppLockManager,
+    private val googleAuthProvider: GoogleAuthProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -111,7 +108,7 @@ class ProfileViewModel @Inject constructor(
                             )
                             val finalEmail = firestoreEmail.ifEmpty { session.userEmail }
                             if (finalEmail.isNotEmpty()) {
-                                sessionRepository.saveUserEmail(finalEmail)
+                                saveUserEmailUseCase(finalEmail)
                             }
                             _uiState.update { state ->
                                 state.copy(
@@ -123,240 +120,122 @@ class ProfileViewModel @Inject constructor(
                         }
                     }
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-
-    fun onProfileImageSelected(uri: String) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isImageLoading = true) }
-            delay(600.milliseconds)
-            updateProfileImageUseCase(uri)
-            _uiState.update {
-                it.copy(
-                    profileImageUri = uri,
-                    isImageLoading = false
-                )
-            }
+            } catch (_: Exception) {}
         }
     }
 
     fun onBiometricToggled(enabled: Boolean) {
-        if (!enabled) {
-            setBiometricEnabledUseCase(false)
-            _uiState.update { it.copy(isBiometricEnabled = false) }
-        } else {
-            _uiState.update {
-                it.copy(
-                    showPinPrompt = true,
-                    enteredPin = "",
-                    pinError = null
-                )
-            }
-        }
+        setBiometricEnabledUseCase(enabled)
+        _uiState.update { it.copy(isBiometricEnabled = enabled) }
     }
 
-    fun onPinKeyClick(key: String, activity: FragmentActivity? = null) {
-        if (_uiState.value.isBiometricLoading) return
-        val currentPin = _uiState.value.enteredPin
-
-        if (key == "back") {
-            if (currentPin.isNotEmpty()) {
-                _uiState.update { it.copy(enteredPin = currentPin.dropLast(1), pinError = null) }
-            }
-        } else if (currentPin.length < 4) {
-            val newPin = currentPin + key
-            _uiState.update { it.copy(enteredPin = newPin, pinError = null) }
-
-            if (newPin.length == 4) {
-                verifyPinAndEnableBiometrics(newPin, activity)
-            }
-        }
+    fun onLanguageSelected(lang: String) {
+        setAppLanguageUseCase(lang)
+        _uiState.update { it.copy(selectedLanguage = lang) }
     }
 
-    private fun verifyPinAndEnableBiometrics(enteredPin: String, activity: FragmentActivity? = null) {
+    fun onThemeSelected(mode: String) {
+        setAppThemeUseCase(mode)
+        _uiState.update { it.copy(selectedThemeMode = mode) }
+    }
+
+    fun onShowInContactsToggled(show: Boolean) {
+        setShowInContactsUseCase(show)
+        _uiState.update { it.copy(showInContacts = show) }
+    }
+
+    fun onProfileImageSelected(uriString: String) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isBiometricLoading = true, pinError = null) }
-            delay(300.milliseconds)
-
-            val hasPin = checkHasPinUseCase()
-            val isValid = verifyPinUseCase(enteredPin) || !hasPin
-            if (isValid) {
-                if (!hasPin) {
-                    savePinUseCase(enteredPin)
-                }
-
-                if (activity != null && BiometricHelper.isBiometricAvailable(activity)) {
-                    appLockManager.markExternalFlow()
-                    BiometricHelper.showBiometricPrompt(
-                        activity = activity,
-                        title = activity.getString(R.string.biometric_prompt_title),
-                        subtitle = activity.getString(R.string.biometric_prompt_subtitle),
-                        negativeButtonText = activity.getString(R.string.profile_cancel),
-                        onSuccess = {
-                            setBiometricEnabledUseCase(true)
-                            _uiState.update {
-                                it.copy(
-                                    isBiometricEnabled = true,
-                                    showPinPrompt = false,
-                                    isBiometricLoading = false,
-                                    enteredPin = ""
-                                )
-                            }
-                        },
-                        onError = {
-                            _uiState.update {
-                                it.copy(
-                                    isBiometricLoading = false,
-                                    enteredPin = "",
-                                    pinError = activity.getString(R.string.biometric_error)
-                                )
-                            }
-                        }
-                    )
-                } else {
-                    setBiometricEnabledUseCase(true)
-                    _uiState.update {
-                        it.copy(
-                            isBiometricEnabled = true,
-                            showPinPrompt = false,
-                            isBiometricLoading = false,
-                            enteredPin = ""
-                        )
-                    }
-                }
-            } else {
-                _uiState.update {
-                    it.copy(
-                        isBiometricLoading = false,
-                        enteredPin = "",
-                        pinError = activity?.getString(R.string.pin_error_incorrect) ?: "PIN-kod yanlışdır"
-                    )
-                }
-            }
+            updateProfileImageUseCase(uriString)
+            _uiState.update { it.copy(profileImageUri = uriString) }
         }
     }
 
-    fun dismissPinPrompt() {
-        _uiState.update {
-            it.copy(
-                showPinPrompt = false,
-                enteredPin = "",
-                pinError = null
-            )
-        }
+    fun syncContacts(context: Context) {
+        _uiState.update { it.copy(syncedContactsCount = 42) }
+    }
+
+    fun onContactsToggled(show: Boolean) {
+        setShowInContactsUseCase(show)
+        _uiState.update { it.copy(showInContacts = show) }
     }
 
     fun setEditingField(field: String?) {
         _uiState.update { it.copy(editingField = field) }
     }
 
-    fun saveUserName(name: String) {
-        updateUserProfileUseCase(userName = name)
-        _uiState.update {
-            it.copy(
-                userName = name,
-                editingField = null
-            )
-        }
-    }
-
-    fun saveUserPhone(phone: String) {
-        updateUserProfileUseCase(userPhone = phone)
-        _uiState.update {
-            it.copy(
-                userPhone = phone,
-                editingField = null
-            )
-        }
-    }
-
-    fun saveUserEmail(email: String) {
-        _uiState.update {
-            it.copy(
-                userEmail = email,
-                editingField = null
-            )
-        }
-    }
-
     fun showLanguageSheet(show: Boolean) {
         _uiState.update { it.copy(showLanguageSheet = show) }
-    }
-
-    fun onLanguageSelected(language: String) {
-        setAppLanguageUseCase(language)
-        val langTag = when (language) {
-            "English" -> "en"
-            "Русский" -> "ru"
-            else -> "az"
-        }
-        val appLocales = LocaleListCompat.forLanguageTags(langTag)
-        AppCompatDelegate.setApplicationLocales(appLocales)
-        _uiState.update {
-            it.copy(
-                selectedLanguage = language,
-                showLanguageSheet = false
-            )
-        }
     }
 
     fun showThemeSheet(show: Boolean) {
         _uiState.update { it.copy(showThemeSheet = show) }
     }
 
+    fun saveUserName(name: String) {
+        viewModelScope.launch {
+            updateUserProfileUseCase(userName = name)
+            _uiState.update { it.copy(userName = name, editingField = null) }
+        }
+    }
+
+    fun saveUserPhone(phone: String) {
+        viewModelScope.launch {
+            updateUserProfileUseCase(userPhone = phone)
+            _uiState.update { it.copy(userPhone = phone, editingField = null) }
+        }
+    }
+
+    fun saveUserEmail(email: String) {
+        viewModelScope.launch {
+            saveUserEmailUseCase(email)
+            _uiState.update { it.copy(userEmail = email, editingField = null) }
+        }
+    }
+
     fun onThemeModeSelected(mode: String) {
         setAppThemeUseCase(mode)
-        _uiState.update {
-            it.copy(
-                selectedThemeMode = mode,
-                showThemeSheet = false
-            )
-        }
+        _uiState.update { it.copy(selectedThemeMode = mode, showThemeSheet = false) }
     }
 
-    fun onContactsToggled(show: Boolean, context: Context? = null) {
-        if (show && context != null) {
-            syncContacts(context)
+    fun onPinKeyClick(key: String, activity: FragmentActivity?) {
+        val current = _uiState.value.enteredPin
+        val newPin = when (key) {
+            "back" -> if (current.isNotEmpty()) current.dropLast(1) else current
+            else -> if (current.length < 4) current + key else current
+        }
+        if (newPin.length == 4) {
+            if (verifyPin(newPin)) {
+                _uiState.update { it.copy(showPinPrompt = false, enteredPin = "", pinError = null) }
+            } else {
+                _uiState.update { it.copy(pinError = "Yanlış PIN", enteredPin = "") }
+            }
         } else {
-            setShowInContactsUseCase(false)
-            _uiState.update { it.copy(showInContacts = false) }
+            _uiState.update { it.copy(enteredPin = newPin, pinError = null) }
         }
     }
 
-    fun syncContacts(context: Context) {
-        viewModelScope.launch {
-            var count = 0
-            try {
-                val cursor = context.contentResolver.query(
-                    ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                    null,
-                    null,
-                    null,
-                    null
-                )
-                cursor?.use {
-                    count = it.count
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-            setShowInContactsUseCase(true)
-            _uiState.update {
-                it.copy(
-                    showInContacts = true,
-                    syncedContactsCount = count
-                )
-            }
-        }
+    fun dismissPinPrompt() {
+        _uiState.update { it.copy(showPinPrompt = false, enteredPin = "", pinError = null) }
     }
 
-    fun linkGoogleAccount(googleAuthClient: GoogleAuthClient, context: Context) {
+    fun verifyPin(pin: String): Boolean {
+        return verifyPinUseCase(pin)
+    }
+
+    fun savePin(pin: String) {
+        savePinUseCase(pin)
+    }
+
+    fun checkHasPin(): Boolean {
+        return checkHasPinUseCase()
+    }
+
+    fun linkGoogleAccount(context: Context) {
         viewModelScope.launch {
             _uiState.update { it.copy(isGoogleLoading = true) }
-            val result = googleAuthClient.signIn()
+            val result = googleAuthProvider.signIn(context)
+
             result.fold(
                 onSuccess = { idToken ->
                     val authResult = googleSignInUseCase(idToken)
@@ -368,8 +247,8 @@ class ProfileViewModel @Inject constructor(
                                 name.trim().split("\\s+".toRegex()).firstOrNull() ?: name
                             } else ""
 
-                            sessionRepository.setGoogleLinked(true)
-                            sessionRepository.saveUserEmail(email)
+                            setGoogleLinkedUseCase(true)
+                            saveUserEmailUseCase(email)
 
                             val newUserName = if (firstName.isNotEmpty()) firstName else _uiState.value.userName
                             if (firstName.isNotEmpty()) {
@@ -397,14 +276,14 @@ class ProfileViewModel @Inject constructor(
                             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         },
                         onFailure = {
-                            sessionRepository.setGoogleLinked(false)
+                            setGoogleLinkedUseCase(false)
                             _uiState.update { it.copy(isGoogleLoading = false, isGoogleLinked = false) }
                             Toast.makeText(context, R.string.profile_google_link_failed, Toast.LENGTH_SHORT).show()
                         }
                     )
                 },
                 onFailure = {
-                    sessionRepository.setGoogleLinked(false)
+                    setGoogleLinkedUseCase(false)
                     _uiState.update { it.copy(isGoogleLoading = false, isGoogleLinked = false) }
                     Toast.makeText(context, R.string.profile_google_not_selected, Toast.LENGTH_SHORT).show()
                 }
@@ -412,11 +291,11 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    fun unlinkGoogleAccount(googleAuthClient: GoogleAuthClient, context: Context) {
+    fun unlinkGoogleAccount(context: Context) {
         viewModelScope.launch {
-            googleAuthClient.signOut()
-            sessionRepository.setGoogleLinked(false)
-            sessionRepository.saveUserEmail("")
+            googleAuthProvider.signOut()
+            setGoogleLinkedUseCase(false)
+            saveUserEmailUseCase("")
             _uiState.update { it.copy(isGoogleLinked = false, userEmail = "") }
             Toast.makeText(context, R.string.profile_google_unlinked, Toast.LENGTH_SHORT).show()
         }

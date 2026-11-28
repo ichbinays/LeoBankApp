@@ -1,6 +1,7 @@
 package com.example.leobank.domain.repository
 
 import com.example.leobank.domain.model.UserSession
+import kotlinx.coroutines.flow.StateFlow
 
 interface SessionRepository {
     fun saveUserSession(
@@ -22,7 +23,7 @@ interface SessionRepository {
     fun getAppLanguage(): String
     fun saveAppThemeMode(mode: String)
     fun getAppThemeMode(): String
-    val themeModeFlow: kotlinx.coroutines.flow.StateFlow<String>
+    val themeModeFlow: StateFlow<String>
     fun setShowInContacts(show: Boolean)
     fun isShowInContacts(): Boolean
     fun setGoogleLinked(linked: Boolean)

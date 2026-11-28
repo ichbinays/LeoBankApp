@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import com.example.leobank.data.auth.GoogleAuthClient
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.LeoKeypad
 import com.example.leobank.presentation.components.LinkGoogleContent
@@ -220,8 +219,7 @@ fun PhoneLoginScreen(
                             LeoButton(
                                 text = stringResource(R.string.phone_login_google_btn),
                                 onClick = { 
-                                    val googleAuthClient = GoogleAuthClient(context, webClientId)
-                                    viewModel.onGoogleSignIn(googleAuthClient) 
+                                    viewModel.onGoogleSignIn(context) 
                                 },
                                 isLoading = uiState.isGoogleLoading,
                                 enabled = !uiState.isLoading,

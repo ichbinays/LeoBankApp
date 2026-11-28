@@ -61,4 +61,10 @@ abstract class RepositoryModule {
     abstract fun bindInvestRepository(
         investRepositoryImpl: com.example.leobank.data.repository.InvestRepositoryImpl
     ): com.example.leobank.domain.repository.InvestRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindGoogleAuthProvider(
+        googleAuthClient: com.example.leobank.data.auth.GoogleAuthClient
+    ): com.example.leobank.domain.repository.GoogleAuthProvider
 }

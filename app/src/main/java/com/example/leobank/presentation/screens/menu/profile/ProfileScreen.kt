@@ -34,7 +34,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.example.leobank.data.auth.GoogleAuthClient
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -277,11 +276,10 @@ fun ProfileScreen(
                     checked = uiState.isGoogleLinked,
                     isLoading = uiState.isGoogleLoading,
                     onCheckedChange = { checked ->
-                        val googleAuthClient = GoogleAuthClient(context, webClientId)
                         if (checked) {
-                            viewModel.linkGoogleAccount(googleAuthClient, context)
+                            viewModel.linkGoogleAccount(context)
                         } else {
-                            viewModel.unlinkGoogleAccount(googleAuthClient, context)
+                            viewModel.unlinkGoogleAccount(context)
                         }
                     }
                 )

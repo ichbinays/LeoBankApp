@@ -1,12 +1,25 @@
 package com.example.leobank.data.repository
 
 import android.content.Context
-import android.content.SharedPreferences
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import com.example.leobank.domain.model.UserSession
 import com.example.leobank.domain.repository.SessionRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -14,28 +27,52 @@ import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "leobank_session_prefs")
+
 @Singleton
 class SessionRepositoryImpl @Inject constructor(
-    @ApplicationContext context: Context
+    @ApplicationContext private val context: Context
 ) : SessionRepository {
 
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences("leobank_session_prefs", Context.MODE_PRIVATE)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
-        private const val KEY_IS_LOGGED_IN = "key_is_logged_in"
-        private const val KEY_USER_ID = "key_user_id"
-        private const val KEY_USER_PHONE = "key_user_phone"
-        private const val KEY_USER_NAME = "key_user_name"
-        private const val KEY_PROFILE_IMAGE_URL = "key_profile_image_url"
-        private const val KEY_HASHED_PIN = "key_hashed_pin"
-        private const val KEY_BIOMETRIC_ENABLED = "key_biometric_enabled"
-        private const val KEY_CREATED_AT = "key_created_at"
-        private const val KEY_APP_LANGUAGE = "key_app_language"
-        private const val KEY_APP_THEME_MODE = "key_app_theme_mode"
-        private const val KEY_SHOW_IN_CONTACTS = "key_show_in_contacts"
-        private const val KEY_GOOGLE_LINKED = "key_google_linked"
-        private const val KEY_USER_EMAIL = "key_user_email"
+        private val KEY_IS_LOGGED_IN = booleanPreferencesKey("key_is_logged_in")
+        private val KEY_USER_ID = stringPreferencesKey("key_user_id")
+        private val KEY_USER_PHONE = stringPreferencesKey("key_user_phone")
+        private val KEY_USER_NAME = stringPreferencesKey("key_user_name")
+        private val KEY_PROFILE_IMAGE_URL = stringPreferencesKey("key_profile_image_url")
+        private val KEY_HASHED_PIN = stringPreferencesKey("key_hashed_pin")
+        private val KEY_PIN_SALT = stringPreferencesKey("key_pin_salt")
+        private val KEY_BIOMETRIC_ENABLED = booleanPreferencesKey("key_biometric_enabled")
+        private val KEY_CREATED_AT = stringPreferencesKey("key_created_at")
+        private val KEY_APP_LANGUAGE = stringPreferencesKey("key_app_language")
+        private val KEY_APP_THEME_MODE = stringPreferencesKey("key_app_theme_mode")
+        private val KEY_SHOW_IN_CONTACTS = booleanPreferencesKey("key_show_in_contacts")
+        private val KEY_GOOGLE_LINKED = booleanPreferencesKey("key_google_linked")
+        private val KEY_USER_EMAIL = stringPreferencesKey("key_user_email")
+    }
+
+    private val cachedPrefs = MutableStateFlow(runBlocking { context.dataStore.data.first() })
+
+    init {
+        scope.launch {
+            context.dataStore.data.collect { prefs ->
+                cachedPrefs.value = prefs
+            }
+        }
+    }
+
+    private fun <T> getPref(key: Preferences.Key<T>, default: T): T {
+        return cachedPrefs.value[key] ?: default
+    }
+
+    private fun putPref(block: suspend (MutablePreferences) -> Unit) {
+        scope.launch {
+            context.dataStore.edit { prefs ->
+                block(prefs)
+            }
+        }
     }
 
     override fun saveUserSession(
@@ -49,14 +86,14 @@ class SessionRepositoryImpl @Inject constructor(
             val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
             sdf.format(Date())
         }
-        prefs.edit()
-            .putBoolean(KEY_IS_LOGGED_IN, true)
-            .putString(KEY_USER_ID, userId)
-            .putString(KEY_USER_PHONE, phoneNumber)
-            .putString(KEY_USER_NAME, userName)
-            .putString(KEY_PROFILE_IMAGE_URL, profileImageUrl)
-            .putString(KEY_CREATED_AT, regDate)
-            .apply()
+        putPref { prefs ->
+            prefs[KEY_IS_LOGGED_IN] = true
+            prefs[KEY_USER_ID] = userId
+            prefs[KEY_USER_PHONE] = phoneNumber
+            prefs[KEY_USER_NAME] = userName
+            prefs[KEY_PROFILE_IMAGE_URL] = profileImageUrl
+            prefs[KEY_CREATED_AT] = regDate
+        }
     }
 
     override fun getUserSession(): UserSession {
@@ -67,7 +104,7 @@ class SessionRepositoryImpl @Inject constructor(
             userName = getUserName(),
             userEmail = getUserEmail(),
             profileImageUrl = getProfileImageUri(),
-            createdAt = prefs.getString(KEY_CREATED_AT, "") ?: "",
+            createdAt = getPref(KEY_CREATED_AT, ""),
             isBiometricEnabled = isBiometricEnabled(),
             language = getAppLanguage(),
             themeMode = getAppThemeMode(),
@@ -77,81 +114,89 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     override fun saveProfileImageUri(uri: String) {
-        prefs.edit().putString(KEY_PROFILE_IMAGE_URL, uri).apply()
+        putPref { it[KEY_PROFILE_IMAGE_URL] = uri }
     }
 
     override fun getProfileImageUri(): String {
-        return prefs.getString(KEY_PROFILE_IMAGE_URL, "") ?: ""
+        return getPref(KEY_PROFILE_IMAGE_URL, "")
     }
 
     override fun savePin(pin: String) {
-        val hashed = hashPin(pin)
-        prefs.edit()
-            .putString(KEY_HASHED_PIN, hashed)
-            .apply()
+        val salt = getPref(KEY_PIN_SALT, "")
+        val actualSalt = if (salt.isEmpty()) {
+            val newSalt = java.util.UUID.randomUUID().toString()
+            putPref { it[KEY_PIN_SALT] = newSalt }
+            newSalt
+        } else {
+            salt
+        }
+        val hashed = hashPin(pin, actualSalt)
+        putPref { it[KEY_HASHED_PIN] = hashed }
     }
 
     override fun verifyPin(pin: String): Boolean {
-        val storedHash = prefs.getString(KEY_HASHED_PIN, "") ?: ""
-        return storedHash.isNotEmpty() && storedHash == hashPin(pin)
+        val storedHash = getPref(KEY_HASHED_PIN, "")
+        val salt = getPref(KEY_PIN_SALT, "")
+        return storedHash.isNotEmpty() && storedHash == hashPin(pin, salt)
     }
 
-    override fun hasPin(): Boolean = !prefs.getString(KEY_HASHED_PIN, "").isNullOrEmpty()
+    override fun hasPin(): Boolean = getPref(KEY_HASHED_PIN, "").isNotEmpty()
 
     override fun setBiometricEnabled(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_BIOMETRIC_ENABLED, enabled).apply()
+        putPref { it[KEY_BIOMETRIC_ENABLED] = enabled }
     }
 
-    override fun isBiometricEnabled(): Boolean = prefs.getBoolean(KEY_BIOMETRIC_ENABLED, true)
+    override fun isBiometricEnabled(): Boolean = getPref(KEY_BIOMETRIC_ENABLED, true)
 
     override fun saveAppLanguage(language: String) {
-        prefs.edit().putString(KEY_APP_LANGUAGE, language).apply()
+        putPref { it[KEY_APP_LANGUAGE] = language }
     }
 
-    override fun getAppLanguage(): String = prefs.getString(KEY_APP_LANGUAGE, "Azərbaycan dili") ?: "Azərbaycan dili"
+    override fun getAppLanguage(): String = getPref(KEY_APP_LANGUAGE, "Azərbaycan dili")
 
-    private val _themeModeFlow = kotlinx.coroutines.flow.MutableStateFlow(getAppThemeMode())
-    override val themeModeFlow: kotlinx.coroutines.flow.StateFlow<String> = _themeModeFlow.asStateFlow()
+    private val _themeModeFlow = MutableStateFlow(getAppThemeMode())
+    override val themeModeFlow: StateFlow<String> = _themeModeFlow.asStateFlow()
 
     override fun saveAppThemeMode(mode: String) {
-        prefs.edit().putString(KEY_APP_THEME_MODE, mode).apply()
+        putPref { it[KEY_APP_THEME_MODE] = mode }
         _themeModeFlow.value = mode
     }
 
-    override fun getAppThemeMode(): String = prefs.getString(KEY_APP_THEME_MODE, "SYSTEM") ?: "SYSTEM"
+    override fun getAppThemeMode(): String = getPref(KEY_APP_THEME_MODE, "SYSTEM")
 
     override fun setShowInContacts(show: Boolean) {
-        prefs.edit().putBoolean(KEY_SHOW_IN_CONTACTS, show).apply()
+        putPref { it[KEY_SHOW_IN_CONTACTS] = show }
     }
 
-    override fun isShowInContacts(): Boolean = prefs.getBoolean(KEY_SHOW_IN_CONTACTS, true)
+    override fun isShowInContacts(): Boolean = getPref(KEY_SHOW_IN_CONTACTS, true)
 
     override fun setGoogleLinked(linked: Boolean) {
-        prefs.edit().putBoolean(KEY_GOOGLE_LINKED, linked).apply()
+        putPref { it[KEY_GOOGLE_LINKED] = linked }
     }
 
-    override fun isGoogleLinked(): Boolean = prefs.getBoolean(KEY_GOOGLE_LINKED, false)
+    override fun isGoogleLinked(): Boolean = getPref(KEY_GOOGLE_LINKED, false)
 
     override fun saveUserEmail(email: String) {
-        prefs.edit().putString(KEY_USER_EMAIL, email).apply()
+        putPref { it[KEY_USER_EMAIL] = email }
     }
 
-    override fun getUserEmail(): String = prefs.getString(KEY_USER_EMAIL, "") ?: ""
+    override fun getUserEmail(): String = getPref(KEY_USER_EMAIL, "")
 
-    override fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
+    override fun isLoggedIn(): Boolean = getPref(KEY_IS_LOGGED_IN, false)
 
-    override fun getUserId(): String = prefs.getString(KEY_USER_ID, "") ?: ""
+    override fun getUserId(): String = getPref(KEY_USER_ID, "")
 
-    override fun getUserPhone(): String = prefs.getString(KEY_USER_PHONE, "") ?: ""
+    override fun getUserPhone(): String = getPref(KEY_USER_PHONE, "")
 
-    override fun getUserName(): String = prefs.getString(KEY_USER_NAME, "") ?: ""
+    override fun getUserName(): String = getPref(KEY_USER_NAME, "")
 
     override fun clearSession() {
-        prefs.edit().clear().apply()
+        putPref { it.clear() }
     }
 
-    private fun hashPin(pin: String): String {
-        val bytes = MessageDigest.getInstance("SHA-256").digest(pin.toByteArray())
+    private fun hashPin(pin: String, salt: String): String {
+        val combined = pin + salt
+        val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
         return bytes.joinToString("") { "%02x".format(it) }
     }
 }

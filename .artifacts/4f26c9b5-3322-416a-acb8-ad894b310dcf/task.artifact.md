@@ -1,0 +1,5 @@
+- [x] Add Unit Tests and Mockk framework (Completed)
+- [ ] Clean Architecture Refactoring (ViewModels & GoogleAuthProvider abstraction)
+- [ ] Migrate SessionManager to DataStore & secure PIN hashing
+- [ ] Implement Responsive / Adaptive Navigation (Material 3 Adaptive Suite)
+- [ ] Final verification build and test run

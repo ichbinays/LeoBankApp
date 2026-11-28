@@ -2,7 +2,7 @@ package com.example.leobank.presentation.screens.savings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.leobank.domain.repository.TreasureRepository
+import com.example.leobank.domain.usecase.savings.CanCreateTreasureUseCase
 import com.example.leobank.domain.usecase.savings.GetSavingsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -21,7 +21,7 @@ sealed interface SavingsEvent {
 @HiltViewModel
 class SavingsViewModel @Inject constructor(
     private val getSavingsUseCase: GetSavingsUseCase,
-    private val treasureRepository: TreasureRepository
+    private val canCreateTreasureUseCase: CanCreateTreasureUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SavingsUiState())
@@ -62,7 +62,7 @@ class SavingsViewModel @Inject constructor(
         if (_uiState.value.isCreateTreasureLoading) return
         viewModelScope.launch {
             _uiState.update { it.copy(isCreateTreasureLoading = true) }
-            treasureRepository.canCreateTreasure()
+            canCreateTreasureUseCase()
                 .onSuccess { _events.send(SavingsEvent.OpenTreasureRules) }
                 .onFailure { e -> _uiState.update { it.copy(error = e.message) } }
             _uiState.update { it.copy(isCreateTreasureLoading = false) }

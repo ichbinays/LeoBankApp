@@ -1,5 +1,6 @@
 package com.example.leobank.presentation.screens.auth
 
+import android.content.Context
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -7,12 +8,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.R
-import com.example.leobank.data.auth.GoogleAuthClient
-import com.example.leobank.domain.repository.AuthRepository
-import com.example.leobank.domain.repository.SessionRepository
+import com.example.leobank.domain.repository.GoogleAuthProvider
+import com.example.leobank.domain.usecase.auth.GetUserByEmailUseCase
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
+import com.example.leobank.domain.usecase.auth.SaveUserToFirestoreUseCase
+import com.example.leobank.domain.usecase.session.IsGoogleLinkedUseCase
+import com.example.leobank.domain.usecase.session.SaveUserEmailUseCase
 import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
+import com.example.leobank.domain.usecase.session.SetGoogleLinkedUseCase
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.PhoneNumberFormatter
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -30,8 +34,12 @@ class PhoneLoginViewModel @Inject constructor(
     private val googleSignInUseCase: GoogleSignInUseCase,
     private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
     private val saveUserSessionUseCase: SaveUserSessionUseCase,
-    private val sessionRepository: SessionRepository,
-    private val authRepository: AuthRepository
+    private val isGoogleLinkedUseCase: IsGoogleLinkedUseCase,
+    private val saveUserEmailUseCase: SaveUserEmailUseCase,
+    private val setGoogleLinkedUseCase: SetGoogleLinkedUseCase,
+    private val getUserByEmailUseCase: GetUserByEmailUseCase,
+    private val saveUserToFirestoreUseCase: SaveUserToFirestoreUseCase,
+    private val googleAuthProvider: GoogleAuthProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
@@ -124,12 +132,13 @@ class PhoneLoginViewModel @Inject constructor(
     private fun processOtpConfirmation(code: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(otpCode = code, isSmsLoading = true) }
+            delay(500.milliseconds)
 
             val formattedPhone = _uiState.value.phoneNumber
             val user = getUserByPhoneUseCase(formattedPhone).getOrNull()
 
             val currentState = _uiState.value
-            val wasGoogleLinked = sessionRepository.isGoogleLinked() || currentState.isLinkingMode
+            val wasGoogleLinked = isGoogleLinkedUseCase() || currentState.isLinkingMode
             val googleName = currentState.pendingGoogleName
             val googleEmail = currentState.pendingGoogleEmail
             val googlePhoto = currentState.pendingGooglePhotoUrl
@@ -147,13 +156,13 @@ class PhoneLoginViewModel @Inject constructor(
             )
 
             if (googleEmail.isNotEmpty()) {
-                sessionRepository.saveUserEmail(googleEmail)
+                saveUserEmailUseCase(googleEmail)
             }
 
-            sessionRepository.setGoogleLinked(wasGoogleLinked)
+            setGoogleLinkedUseCase(wasGoogleLinked)
 
             if (wasGoogleLinked && googleEmail.isNotEmpty()) {
-                authRepository.saveUserToFirestore(
+                saveUserToFirestoreUseCase(
                     uid = finalUserId,
                     email = googleEmail,
                     name = finalName,
@@ -170,11 +179,11 @@ class PhoneLoginViewModel @Inject constructor(
         _uiState.update { it.copy(error = null) }
     }
 
-    fun onGoogleSignIn(googleAuthClient: GoogleAuthClient) {
+    fun onGoogleSignIn(context: Context) {
         if (_uiState.value.isLoading) return
         viewModelScope.launch {
             _uiState.update { it.copy(isGoogleLoading = true) }
-            val result = googleAuthClient.signIn()
+            val result = googleAuthProvider.signIn(context)
 
             result.fold(
                 onSuccess = { idToken ->
@@ -186,11 +195,11 @@ class PhoneLoginViewModel @Inject constructor(
                             val uid = user?.uid ?: "google_user_${System.currentTimeMillis()}"
                             val photoUrl = user?.photoUrl.orEmpty()
 
-                            sessionRepository.saveUserEmail(email)
-                            sessionRepository.setGoogleLinked(true)
+                            saveUserEmailUseCase(email)
+                            setGoogleLinkedUseCase(true)
 
-                            val existingUser = authRepository.getUserByEmail(email).getOrNull()
-                            val existingPhone = existingUser?.phone.orEmpty()
+                            val existingUser = getUserByEmailUseCase(email).getOrNull()
+                            val existingPhone = existingUser?.phone ?: ""
 
                             if (existingPhone.isNotEmpty()) {
                                 saveUserSessionUseCase(
