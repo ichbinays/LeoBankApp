@@ -131,7 +131,8 @@ class ProfileViewModel @Inject constructor(
 
     fun onLanguageSelected(lang: String) {
         setAppLanguageUseCase(lang)
-        _uiState.update { it.copy(selectedLanguage = lang) }
+        com.example.leobank.util.LocaleHelper.changeLanguage(lang)
+        _uiState.update { it.copy(selectedLanguage = lang, showLanguageSheet = false) }
     }
 
     fun onThemeSelected(mode: String) {

@@ -680,4 +680,8 @@
     <string name="card_action_unblock">Разблокировать пластиковую карту</string>
     <string name="card_blocked_info_banner">Карта заблокирована. Вы можете продолжать совершать платежи в приложении и использовать карту в Google Pay. Если вы хотите заблокировать и платежи Google Pay, напишите в нашу службу поддержки.</string>
     <string name="card_blocked_error">Ваша карта заблокирована. Вы не можете совершать операции по заблокированной карте.</string>
+    <string name="card_number_copied">Номер карты скопирован!</string>
+    <string name="profile_updated_success">Профиль успешно обновлен!</string>
+    <string name="pin_saved_success">ПИН-код успешно установлен!</string>
+    <string name="google_login_success">Успешный вход через Google!</string>
 </resources>

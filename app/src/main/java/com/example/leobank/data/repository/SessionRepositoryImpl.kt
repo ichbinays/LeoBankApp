@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -18,8 +19,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -53,10 +54,14 @@ class SessionRepositoryImpl @Inject constructor(
         private val KEY_USER_EMAIL = stringPreferencesKey("key_user_email")
     }
 
-    private val cachedPrefs = MutableStateFlow(runBlocking { context.dataStore.data.first() })
+    private val cachedPrefs = MutableStateFlow<Preferences>(emptyPreferences())
 
     init {
         scope.launch {
+            try {
+                val initial = context.dataStore.data.first()
+                cachedPrefs.value = initial
+            } catch (_: Exception) {}
             context.dataStore.data.collect { prefs ->
                 cachedPrefs.value = prefs
             }
@@ -67,7 +72,12 @@ class SessionRepositoryImpl @Inject constructor(
         return cachedPrefs.value[key] ?: default
     }
 
-    private fun putPref(block: suspend (MutablePreferences) -> Unit) {
+    private fun putPref(block: (MutablePreferences) -> Unit) {
+        cachedPrefs.update { current ->
+            val mutable = current.toMutablePreferences()
+            block(mutable)
+            mutable.toPreferences()
+        }
         scope.launch {
             context.dataStore.edit { prefs ->
                 block(prefs)
@@ -171,7 +181,7 @@ class SessionRepositoryImpl @Inject constructor(
     override fun isShowInContacts(): Boolean = getPref(KEY_SHOW_IN_CONTACTS, true)
 
     override fun setGoogleLinked(linked: Boolean) {
-        putPref { it[KEY_GOOGLE_LINKED] = linked }
+        putPref { it[KEY_GOOGLE_LINKED] = linked}
     }
 
     override fun isGoogleLinked(): Boolean = getPref(KEY_GOOGLE_LINKED, false)

@@ -37,7 +37,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import com.example.leobank.data.mapper.getLocalizedTransaction
+import com.example.leobank.domain.util.getLocalizedTransaction
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import com.example.leobank.presentation.components.TopSuccessBanner
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.colorResource
@@ -229,7 +232,17 @@ fun MainDashboardContent(
         )
     }
 
+    val clipboardManager = LocalClipboardManager.current
+    var successMessage by remember { mutableStateOf<String?>(null) }
+    val cardCopiedText = stringResource(R.string.card_number_copied)
+
     Box(modifier = Modifier.fillMaxSize()) {
+        TopSuccessBanner(
+            successMessage = successMessage,
+            onDismiss = { successMessage = null },
+            modifier = Modifier.zIndex(10f)
+        )
+
         DashboardHeader(
             sheet = sheet,
             detailScroll = detailScroll,
@@ -246,6 +259,11 @@ fun MainDashboardContent(
             cardData = cardModel,
             onCvvClick = {},
             onUnblockClick = { homeViewModel.toggleCardBlock() },
+            onCopyClick = {
+                val rawNumber = cardModel.number.ifEmpty { "4098 5844 7831 1465" }
+                clipboardManager.setText(AnnotatedString(rawNumber))
+                successMessage = cardCopiedText
+            },
             restMargin = HomeLayout.CardMargin,
             modifier = Modifier
                 .zIndex(if (detailVisible) 1.5f else 0f)

@@ -1,18 +1,12 @@
 package com.example.leobank.data.repository
 
-import android.app.Activity
 import com.example.leobank.data.mapper.toDomain
 import com.example.leobank.domain.model.User
 import com.example.leobank.domain.repository.AuthRepository
-import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.auth.PhoneAuthCredential
-import com.google.firebase.auth.PhoneAuthOptions
-import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
@@ -23,47 +17,6 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun signInWithGoogleToken(idToken: String): Result<User?> {
         return try {
             val credential = GoogleAuthProvider.getCredential(idToken, null)
-            val result = firebaseAuth.signInWithCredential(credential).await()
-            Result.success(result.user?.toDomain())
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    override suspend fun verifyPhoneNumber(
-        phone: String,
-        activity: Activity,
-        onCodeSent: (verificationId: String) -> Unit,
-        onVerificationCompleted: () -> Unit,
-        onError: (Exception) -> Unit
-    ) {
-        val options = PhoneAuthOptions.newBuilder(firebaseAuth)
-            .setPhoneNumber(phone)
-            .setTimeout(60L, TimeUnit.SECONDS)
-            .setActivity(activity)
-            .setCallbacks(object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-                override fun onVerificationCompleted(credential: PhoneAuthCredential) {
-                    onVerificationCompleted()
-                }
-
-                override fun onVerificationFailed(e: FirebaseException) {
-                    onError(e)
-                }
-
-                override fun onCodeSent(
-                    verificationId: String,
-                    token: PhoneAuthProvider.ForceResendingToken
-                ) {
-                    onCodeSent(verificationId)
-                }
-            })
-            .build()
-        PhoneAuthProvider.verifyPhoneNumber(options)
-    }
-
-    override suspend fun signInWithPhoneOtp(verificationId: String, code: String): Result<User?> {
-        return try {
-            val credential = PhoneAuthProvider.getCredential(verificationId, code)
             val result = firebaseAuth.signInWithCredential(credential).await()
             Result.success(result.user?.toDomain())
         } catch (e: Exception) {

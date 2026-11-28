@@ -677,4 +677,8 @@
     <string name="card_action_unblock">Plastik kartı blokdan çıxar</string>
     <string name="card_blocked_info_banner">Kart bloklanıb. Siz tətbiq daxilində ödəniş etməyə və kartınızı Google Pay-də istifadə etməyə davam edə bilərsiniz. Google Pay ödənişlərini də bloklamaq istəyirsinizsə, dəstək xidmətimizə yazın</string>
     <string name="card_blocked_error">Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz.</string>
+    <string name="card_number_copied">Kart nömrəsi kopyalandı!</string>
+    <string name="profile_updated_success">Profil uğurla yeniləndi!</string>
+    <string name="pin_saved_success">PIN uğurla təyin edildi!</string>
+    <string name="google_login_success">Google ilə uğurla daxil oldunuz!</string>
 </resources>

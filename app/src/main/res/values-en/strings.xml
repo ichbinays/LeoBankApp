@@ -680,4 +680,8 @@
     <string name="card_action_unblock">Unblock plastic card</string>
     <string name="card_blocked_info_banner">Card blocked. You can continue paying within the app and using your card in Google Pay. If you also want to block Google Pay payments, write to our support team.</string>
     <string name="card_blocked_error">Your card is blocked. You cannot perform transactions with a blocked card.</string>
+    <string name="card_number_copied">Card number copied!</string>
+    <string name="profile_updated_success">Profile updated successfully!</string>
+    <string name="pin_saved_success">PIN set successfully!</string>
+    <string name="google_login_success">Successfully signed in with Google!</string>
 </resources>

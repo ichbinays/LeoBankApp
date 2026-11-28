@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
@@ -46,6 +45,7 @@ fun FlippableCard(
     cardData: CardUiModel = CardUiModel(),
     onCvvClick: () -> Unit = {},
     onUnblockClick: () -> Unit = {},
+    onCopyClick: () -> Unit = {},
     restMargin: Dp = 16.dp,
     detailMargin: Dp = 23.dp,
     modifier: Modifier = Modifier
@@ -80,7 +80,7 @@ fun FlippableCard(
         ) {
             if (showBack) {
                 Box(Modifier.graphicsLayer { rotationY = 180f }) {
-                    CardBackFace(cardData = cardData, onCvvClick = onCvvClick)
+                    CardBackFace(cardData = cardData, onCvvClick = onCvvClick, onCopyClick = onCopyClick)
                 }
             } else {
                 Box(Modifier.fillMaxWidth().aspectRatio(CARD_ASPECT)) {
@@ -94,7 +94,8 @@ fun FlippableCard(
 @Composable
 fun CardBackFace(
     cardData: CardUiModel,
-    onCvvClick: () -> Unit = {}
+    onCvvClick: () -> Unit = {},
+    onCopyClick: () -> Unit = {}
 ) {
     val formattedNumber = if (cardData.number.contains(" ")) {
         cardData.number
@@ -141,7 +142,9 @@ fun CardBackFace(
                 imageVector = Icons.Default.ContentCopy,
                 contentDescription = "Copy",
                 tint = DarkTextSecondary,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable { onCopyClick() }
             )
         }
 

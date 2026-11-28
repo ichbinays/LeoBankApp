@@ -8,6 +8,7 @@ import com.example.leobank.data.repository.SessionRepositoryImpl
 import com.example.leobank.domain.repository.AuthRepository
 import com.example.leobank.domain.repository.BankRepository
 import com.example.leobank.domain.repository.EdvRepository
+import com.example.leobank.domain.repository.GoogleAuthProvider
 import com.example.leobank.domain.repository.SavingsRepository
 import com.example.leobank.domain.repository.SessionRepository
 import dagger.Binds
@@ -66,5 +67,5 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindGoogleAuthProvider(
         googleAuthClient: com.example.leobank.data.auth.GoogleAuthClient
-    ): com.example.leobank.domain.repository.GoogleAuthProvider
+    ): GoogleAuthProvider
 }
