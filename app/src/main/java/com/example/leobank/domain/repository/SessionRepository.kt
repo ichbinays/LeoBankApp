@@ -24,6 +24,7 @@ interface SessionRepository {
     fun saveAppThemeMode(mode: String)
     fun getAppThemeMode(): String
     val themeModeFlow: StateFlow<String>
+    val profileImageFlow: StateFlow<String>
     fun setShowInContacts(show: Boolean)
     fun isShowInContacts(): Boolean
     fun setGoogleLinked(linked: Boolean)

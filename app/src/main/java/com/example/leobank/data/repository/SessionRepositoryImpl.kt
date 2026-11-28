@@ -61,9 +61,11 @@ class SessionRepositoryImpl @Inject constructor(
             try {
                 val initial = context.dataStore.data.first()
                 cachedPrefs.value = initial
+                _profileImageFlow.value = getProfileImageUri()
             } catch (_: Exception) {}
             context.dataStore.data.collect { prefs ->
                 cachedPrefs.value = prefs
+                _profileImageFlow.value = getProfileImageUri()
             }
         }
     }
@@ -104,6 +106,7 @@ class SessionRepositoryImpl @Inject constructor(
             prefs[KEY_PROFILE_IMAGE_URL] = profileImageUrl
             prefs[KEY_CREATED_AT] = regDate
         }
+        _profileImageFlow.value = profileImageUrl
     }
 
     override fun getUserSession(): UserSession {
@@ -125,6 +128,7 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun saveProfileImageUri(uri: String) {
         putPref { it[KEY_PROFILE_IMAGE_URL] = uri }
+        _profileImageFlow.value = uri
     }
 
     override fun getProfileImageUri(): String {
@@ -167,6 +171,9 @@ class SessionRepositoryImpl @Inject constructor(
     private val _themeModeFlow = MutableStateFlow(getAppThemeMode())
     override val themeModeFlow: StateFlow<String> = _themeModeFlow.asStateFlow()
 
+    private val _profileImageFlow = MutableStateFlow(getProfileImageUri())
+    override val profileImageFlow: StateFlow<String> = _profileImageFlow.asStateFlow()
+
     override fun saveAppThemeMode(mode: String) {
         putPref { it[KEY_APP_THEME_MODE] = mode }
         _themeModeFlow.value = mode
@@ -202,6 +209,7 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun clearSession() {
         putPref { it.clear() }
+        _profileImageFlow.value = ""
     }
 
     private fun hashPin(pin: String, salt: String): String {
