@@ -1,11 +1,14 @@
 package com.example.leobank.presentation.screens.home.topup
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.leobank.R
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 import com.example.leobank.domain.usecase.bank.TopUpBalanceUseCase
 import com.example.leobank.util.*
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -43,7 +46,8 @@ data class TopUpUiState(
 @HiltViewModel
 class TopUpViewModel @Inject constructor(
     private val getCardUseCase: GetCardUseCase,
-    private val topUpBalanceUseCase: TopUpBalanceUseCase
+    private val topUpBalanceUseCase: TopUpBalanceUseCase,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TopUpUiState())
@@ -91,7 +95,7 @@ class TopUpViewModel @Inject constructor(
     fun start3DSecureVerification() {
         val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
         if (amount <= 0) {
-            _uiState.update { it.copy(errorMessage = "Düzgün məbləğ daxil edin") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
         _uiState.update { it.copy(processStep = 1, errorMessage = null) }
@@ -123,7 +127,7 @@ class TopUpViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             processStep = 0,
-                            errorMessage = error.message ?: "Əməliyyat uğursuz oldu"
+                            errorMessage = error.message ?: context.getString(R.string.topup_error_generic)
                         )
                     }
                 }

@@ -10,6 +10,7 @@ import com.example.leobank.domain.repository.GoogleAuthProvider
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.domain.usecase.auth.LogoutUseCase
+import com.example.leobank.domain.usecase.auth.SaveUserToFirestoreUseCase
 import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
 import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
 import com.example.leobank.domain.usecase.session.SavePinUseCase
@@ -38,6 +39,7 @@ class ProfileViewModel @Inject constructor(
     private val getUserSessionUseCase: GetUserSessionUseCase,
     private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
     private val saveUserSessionUseCase: SaveUserSessionUseCase,
+    private val saveUserToFirestoreUseCase: SaveUserToFirestoreUseCase,
     private val updateProfileImageUseCase: UpdateProfileImageUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
     private val verifyPinUseCase: VerifyPinUseCase,
@@ -108,9 +110,9 @@ class ProfileViewModel @Inject constructor(
                         val firestorePhoto = user.photoUrl.orEmpty()
 
                         val validUserId = session.userId.ifEmpty { user.uid }
-                        val validName = firestoreName.ifEmpty { cachedName }
-                        val validPhoto = firestorePhoto.ifEmpty { photoUri }
-                        val validEmail = firestoreEmail.ifEmpty { userEmail }
+                        val validName = cachedName.ifEmpty { firestoreName }
+                        val validPhoto = photoUri.ifEmpty { firestorePhoto }
+                        val validEmail = userEmail.ifEmpty { firestoreEmail }
 
                         saveUserSessionUseCase(
                             userId = validUserId,
@@ -129,6 +131,24 @@ class ProfileViewModel @Inject constructor(
                             )
                         }
                     }
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun syncProfileToFirestore() {
+        viewModelScope.launch {
+            try {
+                val currentSession = getUserSessionUseCase()
+                val uid = currentSession.userId.ifEmpty { firebaseAuth.currentUser?.uid ?: "" }
+                if (uid.isNotEmpty()) {
+                    saveUserToFirestoreUseCase(
+                        uid = uid,
+                        email = currentSession.userEmail,
+                        name = currentSession.userName,
+                        phone = currentSession.userPhone,
+                        photoUrl = currentSession.profileImageUrl
+                    )
                 }
             } catch (_: Exception) {}
         }
@@ -159,6 +179,7 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             updateProfileImageUseCase(uriString)
             _uiState.update { it.copy(profileImageUri = uriString) }
+            syncProfileToFirestore()
         }
     }
 
@@ -187,6 +208,7 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             updateUserProfileUseCase(userName = name)
             _uiState.update { it.copy(userName = name, editingField = null) }
+            syncProfileToFirestore()
         }
     }
 
@@ -194,6 +216,7 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             updateUserProfileUseCase(userPhone = phone)
             _uiState.update { it.copy(userPhone = phone, editingField = null) }
+            syncProfileToFirestore()
         }
     }
 
@@ -201,6 +224,7 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             saveUserEmailUseCase(email)
             _uiState.update { it.copy(userEmail = email, editingField = null) }
+            syncProfileToFirestore()
         }
     }
 
@@ -219,7 +243,8 @@ class ProfileViewModel @Inject constructor(
             if (verifyPin(newPin)) {
                 _uiState.update { it.copy(showPinPrompt = false, enteredPin = "", pinError = null) }
             } else {
-                _uiState.update { it.copy(pinError = "Yanlış PIN", enteredPin = "") }
+                val err = activity?.getString(R.string.pin_error_incorrect_pin) ?: "Yanlış PIN"
+                _uiState.update { it.copy(pinError = err, enteredPin = "") }
             }
         } else {
             _uiState.update { it.copy(enteredPin = newPin, pinError = null) }

@@ -42,6 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.leobank.R
 import com.example.leobank.domain.model.Treasure
 import com.example.leobank.presentation.components.LeoButton
+import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.util.toAmountInput
 import kotlinx.coroutines.delay
@@ -754,6 +755,10 @@ fun CreateTreasureFirstTopUpScreen(
                 localError = null
                 viewModel.onErrorDismissed()
             }
+        )
+
+        LeoLoadingOverlay(
+            isLoading = state.isLoading
         )
     }
 }

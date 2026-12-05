@@ -135,37 +135,56 @@ class PhoneLoginViewModel @Inject constructor(
             delay(500.milliseconds)
 
             val formattedPhone = _uiState.value.phoneNumber
-            val user = getUserByPhoneUseCase(formattedPhone).getOrNull()
+            val userByPhone = getUserByPhoneUseCase(formattedPhone).getOrNull()
 
             val currentState = _uiState.value
-            val wasGoogleLinked = isGoogleLinkedUseCase() || currentState.isLinkingMode
-            val googleName = currentState.pendingGoogleName
             val googleEmail = currentState.pendingGoogleEmail
+            val userByEmail = if (googleEmail.isNotEmpty()) getUserByEmailUseCase(googleEmail).getOrNull() else null
+
+            val user = userByPhone ?: userByEmail
+
+            val wasGoogleLinked = isGoogleLinkedUseCase() || currentState.isLinkingMode || googleEmail.isNotEmpty() || (user?.email?.isNotEmpty() == true)
+            val googleName = currentState.pendingGoogleName
             val googlePhoto = currentState.pendingGooglePhotoUrl
             val googleUid = currentState.pendingGoogleUid
 
-            val finalName = googleName.ifEmpty { user?.displayName.orEmpty().ifEmpty { "İstifadəçi" } }
-            val finalUserId = googleUid.ifEmpty { user?.uid ?: "user_${formattedPhone.filter { it.isDigit() }}" }
-            val finalPhoto = googlePhoto.ifEmpty { user?.photoUrl.orEmpty() }
+            val finalUserId = user?.uid?.takeIf { it.isNotEmpty() }
+                ?: googleUid.takeIf { it.isNotEmpty() }
+                ?: "user_${formattedPhone.filter { it.isDigit() }}"
+
+            val finalName = user?.displayName?.takeIf { it.isNotEmpty() }
+                ?: googleName.takeIf { it.isNotEmpty() }
+                ?: ""
+
+            val finalPhoto = user?.photoUrl?.takeIf { it.isNotEmpty() }
+                ?: googlePhoto.takeIf { it.isNotEmpty() }
+                ?: ""
+
+            val finalEmail = user?.email?.takeIf { it.isNotEmpty() }
+                ?: googleEmail.takeIf { it.isNotEmpty() }
+                ?: ""
+
+            val finalPhone = user?.phone?.takeIf { it.isNotEmpty() }
+                ?: formattedPhone
 
             saveUserSessionUseCase(
                 userId = finalUserId,
-                phoneNumber = formattedPhone,
+                phoneNumber = finalPhone,
                 userName = finalName,
                 profileImageUrl = finalPhoto
             )
 
-            if (googleEmail.isNotEmpty()) {
-                saveUserEmailUseCase(googleEmail)
+            if (finalEmail.isNotEmpty()) {
+                saveUserEmailUseCase(finalEmail)
             }
 
             setGoogleLinkedUseCase(wasGoogleLinked)
 
             saveUserToFirestoreUseCase(
                 uid = finalUserId,
-                email = googleEmail,
+                email = finalEmail,
                 name = finalName,
-                phone = formattedPhone,
+                phone = finalPhone,
                 photoUrl = finalPhoto
             )
 
@@ -188,50 +207,62 @@ class PhoneLoginViewModel @Inject constructor(
                     val authResult = googleSignInUseCase(idToken)
                     authResult.fold(
                         onSuccess = { user ->
-                            val firstName = extractFirstName(user?.displayName)
-                            val email = user?.email.orEmpty()
-                            val uid = user?.uid ?: "google_user_${System.currentTimeMillis()}"
-                            val photoUrl = user?.photoUrl.orEmpty()
+                            val googleEmail = user?.email.orEmpty()
+                            val googlePhoto = user?.photoUrl.orEmpty()
+                            val googleName = extractFirstName(user?.displayName)
+                            val googleUid = user?.uid.orEmpty()
 
-                            saveUserEmailUseCase(email)
+                            saveUserEmailUseCase(googleEmail)
                             setGoogleLinkedUseCase(true)
 
-                            val existingUser = getUserByEmailUseCase(email).getOrNull()
-                            val existingPhone = existingUser?.phone ?: ""
-                            val finalUid = existingUser?.uid ?: uid
-                            val finalPhone = existingPhone.ifEmpty { _uiState.value.phoneNumber }
+                            val existingUserByEmail = if (googleEmail.isNotEmpty()) getUserByEmailUseCase(googleEmail).getOrNull() else null
+                            val currentPhone = _uiState.value.phoneNumber.takeIf { it.length > 5 && it != "+994" }.orEmpty()
+                            val existingUserByPhone = if (currentPhone.isNotEmpty()) getUserByPhoneUseCase(currentPhone).getOrNull() else null
 
-                            saveUserToFirestoreUseCase(
-                                uid = finalUid,
-                                email = email,
-                                name = firstName,
-                                phone = finalPhone,
-                                photoUrl = photoUrl
-                            )
+                            val existingUser = existingUserByEmail ?: existingUserByPhone
 
-                            if (existingPhone.isNotEmpty()) {
+                            val finalUid = existingUser?.uid?.takeIf { it.isNotEmpty() } ?: googleUid
+                            val finalName = existingUser?.displayName?.takeIf { it.isNotEmpty() } ?: googleName
+                            val finalPhoto = existingUser?.photoUrl?.takeIf { it.isNotEmpty() } ?: googlePhoto
+                            val finalPhone = existingUser?.phone?.takeIf { it.isNotEmpty() && it != "+994" } ?: currentPhone
+
+                            if (finalPhone.isNotEmpty()) {
                                 saveUserSessionUseCase(
                                     userId = finalUid,
-                                    phoneNumber = existingPhone,
-                                    userName = firstName,
-                                    profileImageUrl = photoUrl
+                                    phoneNumber = finalPhone,
+                                    userName = finalName,
+                                    profileImageUrl = finalPhoto
+                                )
+                                saveUserToFirestoreUseCase(
+                                    uid = finalUid,
+                                    email = googleEmail,
+                                    name = finalName,
+                                    phone = finalPhone,
+                                    photoUrl = finalPhoto
                                 )
                                 _uiState.update { it.copy(isGoogleLoading = false, isSuccess = true) }
                             } else {
                                 saveUserSessionUseCase(
                                     userId = finalUid,
-                                    phoneNumber = _uiState.value.phoneNumber,
-                                    userName = firstName,
-                                    profileImageUrl = photoUrl
+                                    phoneNumber = "",
+                                    userName = finalName,
+                                    profileImageUrl = finalPhoto
+                                )
+                                saveUserToFirestoreUseCase(
+                                    uid = finalUid,
+                                    email = googleEmail,
+                                    name = finalName,
+                                    phone = "",
+                                    photoUrl = finalPhoto
                                 )
                                 _uiState.update {
                                     it.copy(
                                         isGoogleLoading = false,
                                         showLinkGoogleScreen = true,
-                                        pendingGoogleName = firstName,
-                                        pendingGoogleEmail = email,
-                                        pendingGooglePhotoUrl = photoUrl,
-                                        pendingGoogleUid = uid
+                                        pendingGoogleName = finalName,
+                                        pendingGoogleEmail = googleEmail,
+                                        pendingGooglePhotoUrl = finalPhoto,
+                                        pendingGoogleUid = finalUid
                                     )
                                 }
                             }
@@ -249,7 +280,7 @@ class PhoneLoginViewModel @Inject constructor(
     }
 
     private fun extractFirstName(fullName: String?): String {
-        if (fullName.isNullOrBlank()) return "İstifadəçi"
+        if (fullName.isNullOrBlank()) return ""
         return fullName.trim().split("\\s+".toRegex()).firstOrNull() ?: fullName
     }
 }

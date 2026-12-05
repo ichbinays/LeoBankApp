@@ -17,9 +17,9 @@ object BiometricHelper {
 
     fun showBiometricPrompt(
         activity: FragmentActivity,
-        title: String = "Biometrik giriş",
-        subtitle: String = "Davam etmək üçün barmaq izinizi istifadə edin",
-        negativeButtonText: String = "PIN Kod ilə giriş",
+        title: String = activity.getString(R.string.biometric_title),
+        subtitle: String = activity.getString(R.string.biometric_default_subtitle),
+        negativeButtonText: String = activity.getString(R.string.biometric_default_negative),
         onSuccess: () -> Unit,
         onError: (String) -> Unit = {}
     ) {

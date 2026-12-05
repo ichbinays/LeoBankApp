@@ -44,6 +44,7 @@ import com.example.leobank.R
 import com.example.leobank.domain.model.TreasureTransactionType
 import com.example.leobank.presentation.components.AnimatedBalanceText
 import com.example.leobank.presentation.components.LeoButton
+import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.presentation.screens.savings.components.LeoAmountInputScreen
 import java.util.Locale
@@ -777,6 +778,10 @@ fun TreasureDetailScreen(
         TopErrorBanner(
             errorMessage = uiState.error,
             onDismiss = viewModel::clearMessages
+        )
+
+        LeoLoadingOverlay(
+            isLoading = uiState.isLoading || uiState.isActionLoading
         )
     }
 }

@@ -28,6 +28,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.res.stringResource
+import com.example.leobank.R
+import java.util.Locale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -293,13 +296,16 @@ fun LeoAmountInputScreen(
                 }
             }
 
+            val minErrorMsg = stringResource(R.string.amount_input_error_min, String.format(Locale.US, "%.2f", minAmount))
+            val maxErrorMsg = stringResource(R.string.amount_input_error_max, String.format(Locale.US, "%.2f", effectiveMaxAmount))
+
             LeoButton(
                 text = buttonText,
                 onClick = {
                     if (numericAmount < minAmount) {
-                        errorMessage = "Məbləğ minimum %.2f ₼ olmalıdır".format(minAmount)
+                        errorMessage = minErrorMsg
                     } else if (numericAmount > effectiveMaxAmount) {
-                        errorMessage = "Məbləğ maksimum %.2f ₼ ola bilər".format(effectiveMaxAmount)
+                        errorMessage = maxErrorMsg
                     } else {
                         isSubmitting = true
                         focusManager.clearFocus()

@@ -37,8 +37,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-
         val themeMode = sessionRepository.getAppThemeMode()
         val nightMode = when (themeMode) {
             "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
@@ -77,7 +75,7 @@ class MainActivity : AppCompatActivity() {
                 Box(modifier = Modifier.fillMaxSize()) {
                     LeoBankApp(isLoggedIn = isLoggedIn, hasPin = hasPin)
 
-                    if (isLocked) {
+                    if (isLocked && isLoggedIn && hasPin) {
                         AppPinLockOverlay(
                             appLockManager = appLockManager,
                             sessionRepository = sessionRepository,

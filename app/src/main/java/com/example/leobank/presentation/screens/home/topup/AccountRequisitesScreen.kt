@@ -87,6 +87,11 @@ fun AccountRequisitesScreen(
                 .padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
+            val aznTitle = stringResource(R.string.bank_requisites_azn_title)
+            val usdTitle = stringResource(R.string.bank_requisites_usd_title)
+            val eurTitle = stringResource(R.string.bank_requisites_eur_title)
+            val ibanLabel = stringResource(R.string.bank_requisites_iban_label)
+
             RequisiteItem(
                 symbol = "₼",
                 circleColor = Color(0xFF7B78EE),
@@ -95,7 +100,7 @@ fun AccountRequisitesScreen(
                 onClick = {
                     selectedRequisite = RequisiteInfo(
                         currency = "AZN",
-                        title = "AZN Rekvizitləri (Ölkədaxili)",
+                        title = aznTitle,
                         iban = "AZ02LEO0000012345678901234",
                         bankName = "LeoBank / Unibank CB ASC",
                         swiftCode = "UBKZAZ22"
@@ -111,7 +116,7 @@ fun AccountRequisitesScreen(
                 onClick = {
                     selectedRequisite = RequisiteInfo(
                         currency = "USD",
-                        title = "USD Rekvizitləri (SWIFT)",
+                        title = usdTitle,
                         iban = "AZ02LEO000009876543210987",
                         bankName = "LeoBank / Unibank CB ASC",
                         swiftCode = "UBKZAZ22"
@@ -127,7 +132,7 @@ fun AccountRequisitesScreen(
                 onClick = {
                     selectedRequisite = RequisiteInfo(
                         currency = "EUR",
-                        title = "EUR Rekvizitləri (SWIFT)",
+                        title = eurTitle,
                         iban = "AZ02LEO000005555666677778",
                         bankName = "LeoBank / Unibank CB ASC",
                         swiftCode = "UBKZAZ22"
@@ -138,6 +143,7 @@ fun AccountRequisitesScreen(
     }
 
     selectedRequisite?.let { req ->
+        val ibanLabel = stringResource(R.string.bank_requisites_iban_label)
         ModalBottomSheet(
             onDismissRequest = { selectedRequisite = null },
             containerColor = Color(0xFF1C1C1E)
@@ -157,7 +163,7 @@ fun AccountRequisitesScreen(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 RequisiteDetailRow(
-                    label = "İBAN / Hesab Nömrəsi",
+                    label = ibanLabel,
                     value = req.iban,
                     onCopy = {
                         clipboardManager.setText(AnnotatedString(req.iban))

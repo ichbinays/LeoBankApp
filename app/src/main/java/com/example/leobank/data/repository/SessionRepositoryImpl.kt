@@ -55,6 +55,11 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     private val cachedPrefs = MutableStateFlow<Preferences>(emptyPreferences())
+    private val _themeModeFlow = MutableStateFlow("SYSTEM")
+    override val themeModeFlow: StateFlow<String> = _themeModeFlow.asStateFlow()
+
+    private val _profileImageFlow = MutableStateFlow("")
+    override val profileImageFlow: StateFlow<String> = _profileImageFlow.asStateFlow()
 
     init {
         scope.launch {
@@ -62,10 +67,13 @@ class SessionRepositoryImpl @Inject constructor(
                 val initial = context.dataStore.data.first()
                 cachedPrefs.value = initial
                 _profileImageFlow.value = getProfileImageUri()
+                _themeModeFlow.value = getAppThemeMode()
             } catch (_: Exception) {}
+
             context.dataStore.data.collect { prefs ->
                 cachedPrefs.value = prefs
                 _profileImageFlow.value = getProfileImageUri()
+                _themeModeFlow.value = getAppThemeMode()
             }
         }
     }
@@ -168,11 +176,6 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun getAppLanguage(): String = getPref(KEY_APP_LANGUAGE, "Azərbaycan dili")
 
-    private val _themeModeFlow = MutableStateFlow(getAppThemeMode())
-    override val themeModeFlow: StateFlow<String> = _themeModeFlow.asStateFlow()
-
-    private val _profileImageFlow = MutableStateFlow(getProfileImageUri())
-    override val profileImageFlow: StateFlow<String> = _profileImageFlow.asStateFlow()
 
     override fun saveAppThemeMode(mode: String) {
         putPref { it[KEY_APP_THEME_MODE] = mode }
@@ -203,7 +206,7 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun getUserId(): String {
         val rawId = getPref(KEY_USER_ID, "")
-        if (rawId.contains("+") || rawId.contains(" ") || (rawId.length in 9..15 && rawId.all { it.isDigit() })) {
+        if (rawId.startsWith("+") || rawId.contains(" ")) {
             val digits = rawId.filter { it.isDigit() }
             if (digits.isNotEmpty()) {
                 val normalizedId = "user_$digits"

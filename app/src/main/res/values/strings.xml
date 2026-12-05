@@ -691,4 +691,26 @@
     <string name="tx_title_top_up">Balansın artırılması (%1$s)</string>
     <string name="tx_title_transfer">Karta köçürmə (%1$s)</string>
     <string name="card_mask_format">•••• %1$s</string>
+
+    <!-- Shared & Validation Strings -->
+    <string name="user_default_name">İstifadəçi</string>
+    <string name="pin_error_incorrect_pin">Yanlış PIN</string>
+    <string name="treasure_topup_success">%1$s ₼ xəzinəyə əlavə edildi</string>
+    <string name="treasure_withdraw_success">%1$s ₼ kartınıza köçürüldü</string>
+    <string name="biometric_default_subtitle">Davam etmək üçün barmaq izinizi istifadə edin</string>
+    <string name="biometric_default_negative">PIN kod ilə giriş</string>
+    <string name="amount_input_error_min">Məbləğ minimum %1$s ₼ olmalıdır</string>
+    <string name="amount_input_error_max">Məbləğ maksimum %1$s ₼ ola bilər</string>
+    <string name="topup_error_invalid_amount">Düzgün məbləğ daxil edin</string>
+    <string name="topup_error_generic">Əməliyyat uğursuz oldu</string>
+    <string name="transfer_error_insufficient_balance">Balansınızda kifayət qədər vəsait yoxdur</string>
+    <string name="transfer_error_invalid_card">Kart nömrəsi yanlış daxil edilib</string>
+    <string name="transfer_error_incomplete_card">Kart nömrəsi tam daxil edilməyib</string>
+    <string name="transfer_error_generic">Köçürmə uğursuz oldu</string>
+    <string name="transfer_saved_contact">✓ Əlaqə saxlanıldı</string>
+    <string name="bank_requisites_azn_title">AZN Rekvizitləri (Ölkədaxili)</string>
+    <string name="bank_requisites_usd_title">USD Rekvizitləri (SWIFT)</string>
+    <string name="bank_requisites_eur_title">EUR Rekvizitləri (SWIFT)</string>
+    <string name="bank_requisites_iban_label">İBAN / Hesab Nömrəsi</string>
+    <string name="bank_default_name">Az. Beynəlxalq Bankı</string>
 </resources>

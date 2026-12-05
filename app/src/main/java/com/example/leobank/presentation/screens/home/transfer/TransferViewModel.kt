@@ -4,12 +4,14 @@ import android.content.Context
 import android.provider.ContactsContract
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.leobank.R
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 import com.example.leobank.domain.usecase.bank.TransferMoneyUseCase
 import com.example.leobank.domain.usecase.session.GetShowInContactsUseCase
 import com.example.leobank.domain.usecase.session.SetShowInContactsUseCase
 import com.example.leobank.util.*
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,7 +42,8 @@ class TransferViewModel @Inject constructor(
     private val getCardUseCase: GetCardUseCase,
     private val transferMoneyUseCase: TransferMoneyUseCase,
     private val getShowInContactsUseCase: GetShowInContactsUseCase,
-    private val setShowInContactsUseCase: SetShowInContactsUseCase
+    private val setShowInContactsUseCase: SetShowInContactsUseCase,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TransferUiState())
@@ -77,9 +80,10 @@ class TransferViewModel @Inject constructor(
         val enteredAmount = cleanedAmount.toDoubleOrNull() ?: 0.0
         val available = _uiState.value.availableBalance
 
+        val insufficientMsg = context.getString(R.string.transfer_error_insufficient_balance)
         val error = if (enteredAmount > available && available > 0.0) {
-            "Balansınızda kifayət qədər vəsait yoxdur"
-        } else if (_uiState.value.errorMessage == "Balansınızda kifayət qədər vəsait yoxdur") {
+            insufficientMsg
+        } else if (_uiState.value.errorMessage == insufficientMsg) {
             null
         } else {
             _uiState.value.errorMessage
@@ -175,12 +179,12 @@ class TransferViewModel @Inject constructor(
         val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
 
         if (amount <= 0) {
-            _uiState.update { it.copy(errorMessage = "Düzgün məbləğ daxil edin") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
 
         if (amount > _uiState.value.availableBalance) {
-            _uiState.update { it.copy(errorMessage = "Balansınızda kifayət qədər vəsait yoxdur") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_insufficient_balance)) }
             return
         }
 
@@ -192,7 +196,7 @@ class TransferViewModel @Inject constructor(
                     onSuccess()
                 }
                 .onFailure { error ->
-                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: "Köçürmə uğursuz oldu") }
+                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: context.getString(R.string.transfer_error_generic)) }
                 }
         }
     }
@@ -202,22 +206,22 @@ class TransferViewModel @Inject constructor(
         val recipient = _uiState.value.recipientCardNumber
 
         if (recipient.length < 16) {
-            _uiState.update { it.copy(errorMessage = "Kart nömrəsi tam daxil edilməyib") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_incomplete_card)) }
             return
         }
 
         if (!CardValidator.isCardNumberValid(recipient)) {
-            _uiState.update { it.copy(errorMessage = "Kart nömrəsi yanlış daxil edilib") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_invalid_card)) }
             return
         }
 
         if (amount <= 0) {
-            _uiState.update { it.copy(errorMessage = "Düzgün məbləğ daxil edin") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
 
         if (amount > _uiState.value.availableBalance) {
-            _uiState.update { it.copy(errorMessage = "Balansınızda kifayət qədər vəsait yoxdur") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_insufficient_balance)) }
             return
         }
 
@@ -228,7 +232,7 @@ class TransferViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = false, processStep = 1, isSuccess = true) }
                 }
                 .onFailure { error ->
-                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: "Köçürmə uğursuz oldu") }
+                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: context.getString(R.string.transfer_error_generic)) }
                 }
         }
     }

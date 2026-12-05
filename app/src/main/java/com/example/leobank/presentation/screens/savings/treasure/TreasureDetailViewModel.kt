@@ -1,7 +1,9 @@
 package com.example.leobank.presentation.screens.savings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.leobank.R
 import com.example.leobank.domain.model.TreasureTransaction
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 import com.example.leobank.domain.usecase.savings.BreakTreasureUseCase
@@ -10,6 +12,7 @@ import com.example.leobank.domain.usecase.savings.GetTreasureTransactionsUseCase
 import com.example.leobank.domain.usecase.savings.TopUpTreasureUseCase
 import com.example.leobank.domain.usecase.savings.WithdrawTreasureUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,7 +30,8 @@ class TreasureDetailViewModel @Inject constructor(
     private val getTreasureTransactionsUseCase: GetTreasureTransactionsUseCase,
     private val topUpTreasureUseCase: TopUpTreasureUseCase,
     private val withdrawTreasureUseCase: WithdrawTreasureUseCase,
-    private val breakTreasureUseCase: BreakTreasureUseCase
+    private val breakTreasureUseCase: BreakTreasureUseCase,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TreasureDetailUiState())
@@ -75,7 +79,9 @@ class TreasureDetailViewModel @Inject constructor(
             result.fold(
                 onSuccess = {
                     loadTreasure(currentTreasure.id)
-                    _uiState.update { it.copy(isActionLoading = false, successMessage = "$amount ₼ xəzinəyə əlavə edildi") }
+                    val formatted = String.format(Locale.US, "%.2f", amount)
+                    val msg = context.getString(R.string.treasure_topup_success, formatted)
+                    _uiState.update { it.copy(isActionLoading = false, successMessage = msg) }
                 },
                 onFailure = { error ->
                     _uiState.update { it.copy(isActionLoading = false, error = error.message) }
@@ -92,7 +98,9 @@ class TreasureDetailViewModel @Inject constructor(
             result.fold(
                 onSuccess = {
                     loadTreasure(currentTreasure.id)
-                    _uiState.update { it.copy(isActionLoading = false, successMessage = "$amount ₼ kartınıza köçürüldü") }
+                    val formatted = String.format(Locale.US, "%.2f", amount)
+                    val msg = context.getString(R.string.treasure_withdraw_success, formatted)
+                    _uiState.update { it.copy(isActionLoading = false, successMessage = msg) }
                 },
                 onFailure = { error ->
                     _uiState.update { it.copy(isActionLoading = false, error = error.message) }

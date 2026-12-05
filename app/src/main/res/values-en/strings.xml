@@ -694,4 +694,26 @@
     <string name="tx_title_top_up">Balance top-up (%1$s)</string>
     <string name="tx_title_transfer">Transfer to card (%1$s)</string>
     <string name="card_mask_format">•••• %1$s</string>
+
+    <!-- Shared & Validation Strings -->
+    <string name="user_default_name">User</string>
+    <string name="pin_error_incorrect_pin">Incorrect PIN</string>
+    <string name="treasure_topup_success">%1$s ₼ added to treasure</string>
+    <string name="treasure_withdraw_success">%1$s ₼ transferred to your card</string>
+    <string name="biometric_default_subtitle">Use your fingerprint to continue</string>
+    <string name="biometric_default_negative">Sign in with PIN code</string>
+    <string name="amount_input_error_min">Amount must be at least %1$s ₼</string>
+    <string name="amount_input_error_max">Amount can be at most %1$s ₼</string>
+    <string name="topup_error_invalid_amount">Enter a valid amount</string>
+    <string name="topup_error_generic">Operation failed</string>
+    <string name="transfer_error_insufficient_balance">Insufficient funds in your balance</string>
+    <string name="transfer_error_invalid_card">Invalid card number</string>
+    <string name="transfer_error_incomplete_card">Card number is incomplete</string>
+    <string name="transfer_error_generic">Transfer failed</string>
+    <string name="transfer_saved_contact">✓ Contact saved</string>
+    <string name="bank_requisites_azn_title">AZN Requisites (Domestic)</string>
+    <string name="bank_requisites_usd_title">USD Requisites (SWIFT)</string>
+    <string name="bank_requisites_eur_title">EUR Requisites (SWIFT)</string>
+    <string name="bank_requisites_iban_label">IBAN / Account Number</string>
+    <string name="bank_default_name">Int. Bank of Azerbaijan</string>
 </resources>
