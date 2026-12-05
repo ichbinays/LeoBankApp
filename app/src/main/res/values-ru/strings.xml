@@ -684,4 +684,14 @@
     <string name="profile_updated_success">Профиль успешно обновлен!</string>
     <string name="pin_saved_success">ПИН-код успешно установлен!</string>
     <string name="google_login_success">Успешный вход через Google!</string>
+    <string name="error_card_blocked">Ваша карта заблокирована. Вы не можете совершать операции по заблокированной карте.</string>
+    <string name="error_insufficient_funds">Недостаточно средств на балансе</string>
+    <string name="error_card_not_found">Карта не найдена</string>
+    <string name="error_not_authenticated">Пользователь не авторизован</string>
+    <string name="default_card_holder">ПОЛЬЗОВАТЕЛЬ</string>
+    <string name="tx_category_top_up">Пополнение</string>
+    <string name="tx_category_transfer">Переводы</string>
+    <string name="tx_title_top_up">Пополнение баланса (%1$s)</string>
+    <string name="tx_title_transfer">Перевод на карту (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
 </resources>

@@ -201,7 +201,27 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun isLoggedIn(): Boolean = getPref(KEY_IS_LOGGED_IN, false)
 
-    override fun getUserId(): String = getPref(KEY_USER_ID, "")
+    override fun getUserId(): String {
+        val rawId = getPref(KEY_USER_ID, "")
+        if (rawId.contains("+") || rawId.contains(" ") || (rawId.length in 9..15 && rawId.all { it.isDigit() })) {
+            val digits = rawId.filter { it.isDigit() }
+            if (digits.isNotEmpty()) {
+                val normalizedId = "user_$digits"
+                putPref { it[KEY_USER_ID] = normalizedId }
+                return normalizedId
+            }
+        }
+        if (rawId.isEmpty()) {
+            val phone = getUserPhone()
+            val digits = phone.filter { it.isDigit() }
+            if (digits.isNotEmpty()) {
+                val fallbackId = "user_$digits"
+                putPref { it[KEY_USER_ID] = fallbackId }
+                return fallbackId
+            }
+        }
+        return rawId
+    }
 
     override fun getUserPhone(): String = getPref(KEY_USER_PHONE, "")
 

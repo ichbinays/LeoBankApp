@@ -61,6 +61,12 @@ import coil.compose.AsyncImage
 import com.example.leobank.R
 import com.example.leobank.ui.theme.DarkAccentPurple
 import com.example.leobank.presentation.components.LeoPinScreen
+import com.example.leobank.presentation.components.ContactsPermissionDialog
+import com.example.leobank.presentation.components.TopErrorBanner
+import com.example.leobank.presentation.components.TopSuccessBanner
+import com.example.leobank.util.BiometricHelper
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.zIndex
 import java.io.File
 import java.io.FileOutputStream
 
@@ -136,15 +142,28 @@ fun ProfileScreen(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
+            viewModel.onContactsToggled(true)
             viewModel.syncContacts(context)
-            Toast.makeText(context, R.string.profile_contacts_synced, Toast.LENGTH_SHORT).show()
+            viewModel.showSuccessMessage(context.getString(R.string.profile_contacts_synced))
         } else {
             viewModel.onContactsToggled(false)
-            Toast.makeText(context, R.string.profile_contacts_perm_required, Toast.LENGTH_SHORT).show()
+            viewModel.showErrorMessage(context.getString(R.string.profile_contacts_perm_required))
         }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
+        TopSuccessBanner(
+            successMessage = uiState.successMessage,
+            onDismiss = { viewModel.clearSuccessMessage() },
+            modifier = Modifier.align(Alignment.TopCenter).zIndex(10f)
+        )
+
+        TopErrorBanner(
+            errorMessage = uiState.errorMessage,
+            onDismiss = { viewModel.clearErrorMessage() },
+            modifier = Modifier.align(Alignment.TopCenter).zIndex(10f)
+        )
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -289,7 +308,30 @@ fun ProfileScreen(
                     iconBgColor = Color(0xFF8B5CF6),
                     label = stringResource(R.string.profile_setting_biometric),
                     checked = uiState.isBiometricEnabled,
-                    onCheckedChange = { viewModel.onBiometricToggled(it) }
+                    onCheckedChange = { checked ->
+                        if (checked) {
+                            val isAvail = activity != null && BiometricHelper.isBiometricAvailable(activity)
+                            if (!isAvail) {
+                                viewModel.showErrorMessage(context.getString(R.string.biometric_error))
+                                viewModel.onBiometricToggled(false)
+                            } else {
+                                BiometricHelper.showBiometricPrompt(
+                                    activity = activity,
+                                    title = context.getString(R.string.biometric_prompt_title),
+                                    subtitle = context.getString(R.string.biometric_prompt_subtitle),
+                                    negativeButtonText = context.getString(R.string.profile_cancel),
+                                    onSuccess = {
+                                        viewModel.onBiometricToggled(true)
+                                    },
+                                    onError = {
+                                        viewModel.onBiometricToggled(false)
+                                    }
+                                )
+                            }
+                        } else {
+                            viewModel.onBiometricToggled(false)
+                        }
+                    }
                 )
 
                 ProfileSwitchItem(
@@ -299,15 +341,7 @@ fun ProfileScreen(
                     checked = uiState.showInContacts,
                     onCheckedChange = { checked ->
                         if (checked) {
-                            val hasPerm = ContextCompat.checkSelfPermission(
-                                context, Manifest.permission.READ_CONTACTS
-                            ) == PackageManager.PERMISSION_GRANTED
-                            if (hasPerm) {
-                                viewModel.syncContacts(context)
-                                Toast.makeText(context, R.string.profile_contacts_synced, Toast.LENGTH_SHORT).show()
-                            } else {
-                                contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                            }
+                            viewModel.showContactsDialog(true)
                         } else {
                             viewModel.onContactsToggled(false)
                         }
@@ -680,6 +714,19 @@ fun ProfileScreen(
                 }
             )
         }
+
+        if (uiState.showContactsDialog) {
+            ContactsPermissionDialog(
+                onAllow = {
+                    viewModel.showContactsDialog(false)
+                    contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                },
+                onDismiss = {
+                    viewModel.showContactsDialog(false)
+                    viewModel.onContactsToggled(false)
+                }
+            )
+        }
     }
 }
 
@@ -713,11 +760,11 @@ private fun ProfileInfoItem(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-            .padding(vertical = 12.dp),
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(32.dp),
             shape = CircleShape,
             color = iconBgColor
         ) {
@@ -726,24 +773,24 @@ private fun ProfileInfoItem(
                     imageVector = icon,
                     contentDescription = label,
                     tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
                 color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
-                fontSize = 12.sp
+                fontSize = 11.sp
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(1.dp))
             Text(
                 text = value,
                 color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
-                fontSize = 15.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
             )
         }
@@ -761,11 +808,11 @@ private fun ProfileSwitchItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp),
+            .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(32.dp),
             shape = CircleShape,
             color = iconBgColor
         ) {
@@ -774,12 +821,12 @@ private fun ProfileSwitchItem(
                     imageVector = icon,
                     contentDescription = label,
                     tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Text(
             text = label,
@@ -793,6 +840,7 @@ private fun ProfileSwitchItem(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            modifier = Modifier.scale(0.8f),
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
                 checkedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.toggleActive,
@@ -815,11 +863,11 @@ private fun ProfileCustomSwitchItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp),
+            .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(32.dp),
             shape = CircleShape,
             color = iconBgColor
         ) {
@@ -828,12 +876,12 @@ private fun ProfileCustomSwitchItem(
                     painter = painterResource(id = iconResId),
                     contentDescription = label,
                     tint = Color.Unspecified,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Text(
             text = label,
@@ -847,13 +895,14 @@ private fun ProfileCustomSwitchItem(
         if (isLoading) {
             CircularProgressIndicator(
                 color = com.example.leobank.ui.theme.LeoTheme.colors.accent,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(20.dp),
                 strokeWidth = 2.dp
             )
         } else {
             Switch(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
+                modifier = Modifier.scale(0.8f),
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
                     checkedTrackColor = com.example.leobank.ui.theme.LeoTheme.colors.toggleActive,
@@ -877,11 +926,11 @@ private fun ProfileTextSettingItem(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-            .padding(vertical = 12.dp),
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(32.dp),
             shape = CircleShape,
             color = iconBgColor
         ) {
@@ -890,24 +939,24 @@ private fun ProfileTextSettingItem(
                     imageVector = icon,
                     contentDescription = label,
                     tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
                 color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
-                fontSize = 12.sp
+                fontSize = 11.sp
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(1.dp))
             Text(
                 text = value,
                 color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
-                fontSize = 15.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Medium
             )
         }

@@ -1,4 +1,4 @@
-package com.example.leobank.domain.util
+package com.example.leobank.util
 
 import android.content.Context
 import com.example.leobank.R

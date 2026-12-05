@@ -1,4 +1,4 @@
-package com.example.leobank.presentation.util
+package com.example.leobank.util
 
 sealed interface InvestUiStateWrapper<out T> {
     data object Loading : InvestUiStateWrapper<Nothing>

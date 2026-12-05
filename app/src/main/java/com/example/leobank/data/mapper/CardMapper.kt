@@ -4,15 +4,16 @@ import com.example.leobank.data.model.CardEntity
 import com.example.leobank.domain.model.CardInfo
 
 fun CardEntity.toDomain(): CardInfo {
-    val maskedNumber = if (cardNumber.length >= 4) {
-        "•••• " + cardNumber.takeLast(4)
+    val rawNumber = cardNumber.ifEmpty { "4098 5844 7831 1465" }
+    val maskedNumber = if (rawNumber.length >= 4) {
+        "•••• " + rawNumber.takeLast(4)
     } else {
-        "•••• 8888"
+        "•••• 7865"
     }
     return CardInfo(
-        cardId = cardId,
-        cardHolderName = cardHolderName.ifEmpty { "Ays" },
-        cardNumber = cardNumber.ifEmpty { "4091 8888 8888 8888" },
+        cardId = cardId.ifEmpty { "card1" },
+        cardHolderName = cardHolderName.ifEmpty { "AYSUN AGHAZADE" },
+        cardNumber = rawNumber,
         cardNumberMasked = maskedNumber,
         cvv = cvv.ifEmpty { "409" },
         expireDate = expireDate.ifEmpty { "12/28" },

@@ -3,7 +3,7 @@ package com.example.leobank.presentation.screens.invest
 import androidx.annotation.StringRes
 import com.example.leobank.domain.model.HomeSuggestions
 import com.example.leobank.domain.model.Instrument
-import com.example.leobank.presentation.util.InvestUiStateWrapper
+import com.example.leobank.util.InvestUiStateWrapper
 
 enum class InvestTab { PORTFOLIO, STOCKS, CRYPTO, FUNDS }
 

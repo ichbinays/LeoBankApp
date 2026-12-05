@@ -684,4 +684,14 @@
     <string name="profile_updated_success">Profile updated successfully!</string>
     <string name="pin_saved_success">PIN set successfully!</string>
     <string name="google_login_success">Successfully signed in with Google!</string>
+    <string name="error_card_blocked">Your card is blocked. You cannot perform transactions with a blocked card.</string>
+    <string name="error_insufficient_funds">Insufficient funds in your balance</string>
+    <string name="error_card_not_found">Card not found</string>
+    <string name="error_not_authenticated">User not authenticated</string>
+    <string name="default_card_holder">USER</string>
+    <string name="tx_category_top_up">Top-up</string>
+    <string name="tx_category_transfer">Transfers</string>
+    <string name="tx_title_top_up">Balance top-up (%1$s)</string>
+    <string name="tx_title_transfer">Transfer to card (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
 </resources>

@@ -9,7 +9,7 @@ import com.example.leobank.domain.model.InstrumentPage
 import com.example.leobank.domain.model.Listing
 import com.example.leobank.domain.model.SymbolCatalog
 import com.example.leobank.domain.repository.InvestRepository
-import com.example.leobank.domain.util.runCatchingCancellable
+import com.example.leobank.util.runCatchingCancellable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

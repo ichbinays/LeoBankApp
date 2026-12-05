@@ -1,9 +1,9 @@
 package com.example.leobank.presentation.screens.menu.profile
 
 data class ProfileUiState(
-    val userName: String = "Ays",
-    val userPhone: String = "+994 50 752 30 23",
-    val userEmail: String = "aysunagazad@gmail.com",
+    val userName: String = "",
+    val userPhone: String = "",
+    val userEmail: String = "",
     val profileImageUri: String = "",
     val isGoogleLinked: Boolean = false,
     val isGoogleLoading: Boolean = false,
@@ -20,5 +20,8 @@ data class ProfileUiState(
     val selectedThemeMode: String = "SYSTEM",
     val showThemeSheet: Boolean = false,
     val syncedContactsCount: Int = 0,
-    val editingField: String? = null
+    val editingField: String? = null,
+    val showContactsDialog: Boolean = false,
+    val successMessage: String? = null,
+    val errorMessage: String? = null
 )

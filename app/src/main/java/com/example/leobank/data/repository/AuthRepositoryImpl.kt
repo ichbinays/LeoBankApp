@@ -26,8 +26,20 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun getUserByPhone(phone: String): Result<User?> {
         return try {
+            val digits = phone.filter { it.isDigit() }
+            val shortDigits = if (digits.startsWith("994")) digits.substring(3) else digits
+            val possiblePhones = listOf(
+                phone,
+                phone.replace(" ", ""),
+                digits,
+                shortDigits,
+                "0$shortDigits",
+                "+994$shortDigits",
+                "+994 $shortDigits"
+            ).filter { it.isNotEmpty() }.distinct()
+
             val snapshot = firestore.collection("users")
-                .whereEqualTo("phone", phone)
+                .whereIn("phone", possiblePhones.take(10))
                 .get()
                 .await()
 
@@ -37,7 +49,8 @@ class AuthRepositoryImpl @Inject constructor(
                     uid = doc.id,
                     email = doc.getString("email"),
                     displayName = doc.getString("name"),
-                    photoUrl = doc.getString("profileImageUrl")
+                    photoUrl = doc.getString("profileImageUrl"),
+                    phone = doc.getString("phone")
                 )
                 Result.success(user)
             } else {

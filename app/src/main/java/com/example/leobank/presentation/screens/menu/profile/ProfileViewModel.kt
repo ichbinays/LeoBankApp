@@ -24,6 +24,7 @@ import com.example.leobank.domain.usecase.session.UpdateProfileImageUseCase
 import com.example.leobank.domain.usecase.session.UpdateUserProfileUseCase
 import com.example.leobank.domain.usecase.session.VerifyPinUseCase
 import com.example.leobank.util.AppLockManager
+import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,7 +52,8 @@ class ProfileViewModel @Inject constructor(
     private val saveUserEmailUseCase: SaveUserEmailUseCase,
     private val setGoogleLinkedUseCase: SetGoogleLinkedUseCase,
     private val appLockManager: AppLockManager,
-    private val googleAuthProvider: GoogleAuthProvider
+    private val googleAuthProvider: GoogleAuthProvider,
+    private val firebaseAuth: FirebaseAuth
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState())
@@ -67,20 +69,26 @@ class ProfileViewModel @Inject constructor(
 
     fun loadProfile() {
         val session = getUserSessionUseCase()
-        val phone = session.userPhone.ifEmpty { "+994" }
-        val cachedName = session.userName
-        val photoUri = session.profileImageUrl
+        val currentUser = firebaseAuth.currentUser
+        val firebasePhoto = currentUser?.photoUrl?.toString().orEmpty()
+        val firebaseEmail = currentUser?.email.orEmpty()
+        val firebaseName = currentUser?.displayName.orEmpty()
+
+        val phone = session.userPhone.ifEmpty { currentUser?.phoneNumber.orEmpty() }
+        val cachedName = session.userName.ifEmpty { firebaseName }
+        val photoUri = session.profileImageUrl.ifEmpty { firebasePhoto }
+        val userEmail = session.userEmail.ifEmpty { firebaseEmail }
         val bioEnabled = session.isBiometricEnabled
         val lang = session.language
         val themeMode = session.themeMode
         val contactsEnabled = session.showInContacts
-        val googleLinked = session.isGoogleLinked
+        val googleLinked = session.isGoogleLinked || firebaseEmail.isNotEmpty()
 
         _uiState.update {
             it.copy(
                 userName = cachedName.ifEmpty { "İstifadəçi" },
                 userPhone = phone,
-                userEmail = session.userEmail,
+                userEmail = userEmail,
                 profileImageUri = photoUri,
                 isGoogleLinked = googleLinked,
                 isBiometricEnabled = bioEnabled,
@@ -95,28 +103,30 @@ class ProfileViewModel @Inject constructor(
                 if (phone.isNotEmpty()) {
                     val result = getUserByPhoneUseCase(phone)
                     result.getOrNull()?.let { user ->
-                        val firestoreName = user.displayName ?: ""
-                        val firestoreEmail = user.email ?: ""
-                        val firestorePhoto = user.photoUrl ?: ""
+                        val firestoreName = user.displayName.orEmpty()
+                        val firestoreEmail = user.email.orEmpty()
+                        val firestorePhoto = user.photoUrl.orEmpty()
 
-                        if (firestoreName.isNotEmpty()) {
-                            saveUserSessionUseCase(
-                                userId = session.userId.ifEmpty { user.uid },
-                                phoneNumber = phone,
-                                userName = firestoreName,
-                                profileImageUrl = firestorePhoto.ifEmpty { photoUri }
+                        val validUserId = session.userId.ifEmpty { user.uid }
+                        val validName = firestoreName.ifEmpty { cachedName }
+                        val validPhoto = firestorePhoto.ifEmpty { photoUri }
+                        val validEmail = firestoreEmail.ifEmpty { userEmail }
+
+                        saveUserSessionUseCase(
+                            userId = validUserId,
+                            phoneNumber = phone,
+                            userName = validName,
+                            profileImageUrl = validPhoto
+                        )
+                        if (validEmail.isNotEmpty()) {
+                            saveUserEmailUseCase(validEmail)
+                        }
+                        _uiState.update { state ->
+                            state.copy(
+                                userName = validName,
+                                userEmail = validEmail,
+                                profileImageUri = validPhoto.ifEmpty { state.profileImageUri }
                             )
-                            val finalEmail = firestoreEmail.ifEmpty { session.userEmail }
-                            if (finalEmail.isNotEmpty()) {
-                                saveUserEmailUseCase(finalEmail)
-                            }
-                            _uiState.update { state ->
-                                state.copy(
-                                    userName = firestoreName,
-                                    userEmail = finalEmail,
-                                    profileImageUri = if (state.profileImageUri.isEmpty()) firestorePhoto else state.profileImageUri
-                                )
-                            }
                         }
                     }
                 }
@@ -244,6 +254,7 @@ class ProfileViewModel @Inject constructor(
                         onSuccess = { user ->
                             val email = user?.email ?: ""
                             val name = user?.displayName ?: ""
+                            val googlePhoto = user?.photoUrl.orEmpty()
                             val firstName = if (name.isNotEmpty()) {
                                 name.trim().split("\\s+".toRegex()).firstOrNull() ?: name
                             } else ""
@@ -252,21 +263,27 @@ class ProfileViewModel @Inject constructor(
                             saveUserEmailUseCase(email)
 
                             val newUserName = if (firstName.isNotEmpty()) firstName else _uiState.value.userName
-                            if (firstName.isNotEmpty()) {
-                                saveUserSessionUseCase(
-                                    userId = _uiState.value.userPhone,
-                                    phoneNumber = _uiState.value.userPhone,
-                                    userName = firstName,
-                                    profileImageUrl = _uiState.value.profileImageUri
-                                )
+                            val newPhotoUri = googlePhoto.ifEmpty { _uiState.value.profileImageUri }
+
+                            val currentSession = getUserSessionUseCase()
+                            val validUserId = currentSession.userId.ifEmpty {
+                                user?.uid ?: "user_${_uiState.value.userPhone.filter { it.isDigit() }}"
                             }
+
+                            saveUserSessionUseCase(
+                                userId = validUserId,
+                                phoneNumber = _uiState.value.userPhone,
+                                userName = newUserName,
+                                profileImageUrl = newPhotoUri
+                            )
 
                             _uiState.update { state ->
                                 state.copy(
                                     isGoogleLinked = true,
                                     isGoogleLoading = false,
                                     userEmail = email.ifEmpty { state.userEmail },
-                                    userName = newUserName
+                                    userName = newUserName,
+                                    profileImageUri = newPhotoUri
                                 )
                             }
                             val msg = if (email.isNotEmpty()) {
@@ -306,5 +323,25 @@ class ProfileViewModel @Inject constructor(
         logoutUseCase()
         appLockManager.resetLockState()
         onSuccess()
+    }
+
+    fun showContactsDialog(show: Boolean) {
+        _uiState.update { it.copy(showContactsDialog = show) }
+    }
+
+    fun showSuccessMessage(message: String?) {
+        _uiState.update { it.copy(successMessage = message) }
+    }
+
+    fun clearSuccessMessage() {
+        _uiState.update { it.copy(successMessage = null) }
+    }
+
+    fun showErrorMessage(message: String?) {
+        _uiState.update { it.copy(errorMessage = message) }
+    }
+
+    fun clearErrorMessage() {
+        _uiState.update { it.copy(errorMessage = null) }
     }
 }

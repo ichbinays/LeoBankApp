@@ -37,7 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import com.example.leobank.domain.util.getLocalizedTransaction
+import com.example.leobank.util.getLocalizedTransaction
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import com.example.leobank.presentation.components.TopSuccessBanner
@@ -222,15 +222,27 @@ fun MainDashboardContent(
         sheet.close()
     }
 
-    val cardModel = remember(uiState.card) {
-        CardUiModel(
-            number = uiState.card.cardNumber,
-            expiry = uiState.card.expireDate,
-            cvvHint = "😎👽",
-            cvvCode = uiState.card.cvv,
-            isBlocked = uiState.card.isBlocked
-        )
+    var lastValidNumber by remember { mutableStateOf("") }
+    var lastValidExpiry by remember { mutableStateOf("") }
+    var lastValidCvv by remember { mutableStateOf("") }
+
+    if (uiState.card.cardNumber.isNotEmpty()) {
+        lastValidNumber = uiState.card.cardNumber
     }
+    if (uiState.card.expireDate.isNotEmpty()) {
+        lastValidExpiry = uiState.card.expireDate
+    }
+    if (uiState.card.cvv.isNotEmpty()) {
+        lastValidCvv = uiState.card.cvv
+    }
+
+    val cardModel = CardUiModel(
+        number = if (lastValidNumber.isNotEmpty()) lastValidNumber else uiState.card.cardNumber.ifEmpty { "4098 5844 7831 1465" },
+        expiry = if (lastValidExpiry.isNotEmpty()) lastValidExpiry else uiState.card.expireDate.ifEmpty { "12/28" },
+        cvvHint = "😎👽",
+        cvvCode = if (lastValidCvv.isNotEmpty()) lastValidCvv else uiState.card.cvv.ifEmpty { "409" },
+        isBlocked = uiState.card.isBlocked
+    )
 
     val clipboardManager = LocalClipboardManager.current
     var successMessage by remember { mutableStateOf<String?>(null) }

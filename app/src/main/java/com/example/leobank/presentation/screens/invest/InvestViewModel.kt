@@ -7,7 +7,7 @@ import com.example.leobank.domain.model.InstrumentCategory
 import com.example.leobank.domain.usecase.invest.GetHomeSuggestionsUseCase
 import com.example.leobank.domain.usecase.invest.GetInstrumentsPageUseCase
 import com.example.leobank.domain.usecase.invest.GetLogoUrlUseCase
-import com.example.leobank.presentation.util.InvestUiStateWrapper
+import com.example.leobank.util.InvestUiStateWrapper
 import com.example.leobank.presentation.util.userMessageRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview

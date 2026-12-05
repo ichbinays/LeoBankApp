@@ -161,15 +161,13 @@ class PhoneLoginViewModel @Inject constructor(
 
             setGoogleLinkedUseCase(wasGoogleLinked)
 
-            if (wasGoogleLinked && googleEmail.isNotEmpty()) {
-                saveUserToFirestoreUseCase(
-                    uid = finalUserId,
-                    email = googleEmail,
-                    name = finalName,
-                    phone = formattedPhone,
-                    photoUrl = finalPhoto
-                )
-            }
+            saveUserToFirestoreUseCase(
+                uid = finalUserId,
+                email = googleEmail,
+                name = finalName,
+                phone = formattedPhone,
+                photoUrl = finalPhoto
+            )
 
             _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
         }
@@ -200,10 +198,20 @@ class PhoneLoginViewModel @Inject constructor(
 
                             val existingUser = getUserByEmailUseCase(email).getOrNull()
                             val existingPhone = existingUser?.phone ?: ""
+                            val finalUid = existingUser?.uid ?: uid
+                            val finalPhone = existingPhone.ifEmpty { _uiState.value.phoneNumber }
+
+                            saveUserToFirestoreUseCase(
+                                uid = finalUid,
+                                email = email,
+                                name = firstName,
+                                phone = finalPhone,
+                                photoUrl = photoUrl
+                            )
 
                             if (existingPhone.isNotEmpty()) {
                                 saveUserSessionUseCase(
-                                    userId = existingUser?.uid ?: uid,
+                                    userId = finalUid,
                                     phoneNumber = existingPhone,
                                     userName = firstName,
                                     profileImageUrl = photoUrl
@@ -211,7 +219,7 @@ class PhoneLoginViewModel @Inject constructor(
                                 _uiState.update { it.copy(isGoogleLoading = false, isSuccess = true) }
                             } else {
                                 saveUserSessionUseCase(
-                                    userId = uid,
+                                    userId = finalUid,
                                     phoneNumber = _uiState.value.phoneNumber,
                                     userName = firstName,
                                     profileImageUrl = photoUrl

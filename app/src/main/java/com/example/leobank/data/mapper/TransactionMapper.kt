@@ -3,7 +3,7 @@ package com.example.leobank.data.mapper
 import android.content.Context
 import com.example.leobank.data.model.TransactionEntity
 import com.example.leobank.domain.model.Transaction
-import com.example.leobank.domain.util.getLocalizedTransaction
+import com.example.leobank.util.getLocalizedTransaction
 
 fun TransactionEntity.toDomain(context: Context? = null): Transaction {
     val domainTx = Transaction(

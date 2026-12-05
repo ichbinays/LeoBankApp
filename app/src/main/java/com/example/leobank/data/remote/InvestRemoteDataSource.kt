@@ -7,8 +7,6 @@ import com.google.gson.Gson
 import retrofit2.HttpException
 import javax.inject.Inject
 
-class ApiException(message: String?) : Exception(message ?: "API xətası")
-
 class InvestRemoteDataSource @Inject constructor(
     private val api: TwelveDataApi,
     private val gson: Gson

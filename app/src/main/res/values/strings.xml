@@ -681,4 +681,14 @@
     <string name="profile_updated_success">Profil uğurla yeniləndi!</string>
     <string name="pin_saved_success">PIN uğurla təyin edildi!</string>
     <string name="google_login_success">Google ilə uğurla daxil oldunuz!</string>
+    <string name="error_card_blocked">Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz.</string>
+    <string name="error_insufficient_funds">Balansınızda kifayət qədər vəsait yoxdur</string>
+    <string name="error_card_not_found">Kart tapılmadı</string>
+    <string name="error_not_authenticated">İstifadəçi daxil olmayıb</string>
+    <string name="default_card_holder">İSTİFADƏÇİ</string>
+    <string name="tx_category_top_up">Köçürmə</string>
+    <string name="tx_category_transfer">Köçürmələr</string>
+    <string name="tx_title_top_up">Balansın artırılması (%1$s)</string>
+    <string name="tx_title_transfer">Karta köçürmə (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
 </resources>

@@ -50,7 +50,7 @@ import com.example.leobank.domain.model.Instrument
 import com.example.leobank.presentation.components.LeoButton
 import com.example.leobank.presentation.components.LeoLoadingIndicator
 import com.example.leobank.presentation.components.TopErrorBanner
-import com.example.leobank.presentation.util.InvestUiStateWrapper
+import com.example.leobank.util.InvestUiStateWrapper
 import com.example.leobank.presentation.util.formatMoney
 import com.example.leobank.presentation.util.formatPercent
 import com.example.leobank.presentation.util.formatUsd
