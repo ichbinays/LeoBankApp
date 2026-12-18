@@ -1,0 +1,719 @@
+<resources>
+    <string name="app_name">LeoBank</string>
+    <string name="home_category_grocery">Продукты и супермаркеты</string>
+    <string name="support_title">Поддержка</string>
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay — веселый и удобный способ оплаты</string>
+    <string name="onboarding_analytics_title">Отличная аналитика для контроля ваших финансов</string>
+    <string name="onboarding_support_title">Поддержка клиентов 24/7 быстрая и всегда на вашей стороне</string>
+    <string name="onboarding_cashback_title">Мгновенный кешбэк до 10% в бакалеях, ресторанах, такси и других категориях</string>
+    <string name="onboarding_card_title">Дебетовая и кредитная карта 2-в-1 для ежедневного использования</string>
+    <string name="onboarding_btn_start">Начать</string>
+    <string name="onboarding_category_cafe">Кафе и ресторан</string>
+    <string name="onboarding_category_beauty">Красота и медицина</string>
+    <string name="onboarding_category_sport">Спорт и развлечения</string>
+    <string name="onboarding_nav_category">КАТЕГОРИИ</string>
+    <string name="phone_login_title">Введите номер телефона или войдите через Google</string>
+    <string name="phone_login_verify_title">Введите мобильный номер</string>
+    <string name="phone_login_verify_subtitle">Для получения OTP кода</string>
+    <string name="phone_login_terms_prefix">Нажимая кнопки входа, вы соглашаетесь с  </string>
+    <string name="phone_login_terms_link"> условиями и тарифами</string>
+    <string name="phone_login_google_btn">Войти через Google</string>
+    <string name="phone_login_sms_btn">Войти с помощью SMS-пароля</string>
+    <string name="phone_login_delete_content_desc">Удалить</string>
+    <string name="phone_login_error_format">Ваш мобильный номер должен быть введен в формате +994 XX XXX XX XX</string>
+    <string name="phone_login_confirm_btn">Номер телефона верный</string>
+    <string name="phone_login_edit_btn">Редактировать</string>
+    <string name="unknown_error">Произошла неизвестная ошибка</string>
+    <string name="error_network">Проверьте подключение к интернету</string>
+    <string name="error_timeout">Превышено время ожидания. Попробуйте снова</string>
+    <string name="error_auth_failed">Произошла ошибка аутентификации. Проверьте данные</string>
+    <string name="error_data_load">Произошла ошибка при загрузке данных</string>
+    <string name="link_google_title">Привяжите свой номер телефона к Google в Leobank</string>
+    <string name="link_google_description">После этого вы сможете входить через Google, не вводя номер телефона и SMS</string>
+    <string name="link_google_btn">Далее</string>
+
+    <string name="otp_title">Введите код из SMS</string>
+    <string name="otp_description">Код отправлен на номер %1$s</string>
+    <string name="otp_footer_prefix">SMS не приходит? </string>
+    <string name="otp_footer_link">Заказать звонок</string>
+
+    <string name="support_bottom_sheet_title">ПОДДЕРЖКА 24/7</string>
+    <string name="support_whatsapp">WhatsApp</string>
+    <string name="support_telegram">Telegram</string>
+    <string name="support_facebook">Facebook</string>
+    <string name="support_viber">Viber</string>
+    <string name="support_language_label">Язык</string>
+    <string name="support_language_current">Русский язык</string>
+
+    <string name="about_bank_title">О банке</string>
+    <string name="about_bank_description">Leobank — первый цифровой банк Азербайджана. Мы упростили все банковские процедуры, создали удобное приложение и выгодную кредитную карту</string>
+    <string name="about_bank_terms">Условия и правила обслуживания</string>
+    <string name="about_bank_credit_bureau">Согласие на запрос в кредитное бюро</string>
+    <string name="about_bank_asan_finans">Заявление о согласии ASAN Finance</string>
+    <string name="about_bank_rates">Тарифы</string>
+    <string name="about_bank_privacy">Политика конфиденциальности</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_savings">Копилка</string>
+    <string name="nav_invest">Инвестиции</string>
+    <string name="nav_cashback">Кэшбэк</string>
+    <string name="nav_menu">Менyn</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Пополнение\nбаланса</string>
+    <string name="home_action_transfer">Перевод на\nкарту</string>
+    <string name="home_action_payments">Другие\nплатежи</string>
+
+    <string name="date_today">СЕГОДНЯ</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Заблокировать пластиковую карту</string>
+    <string name="card_action_block_subtitle">Вы можете разблокировать ее в любое время</string>
+    <string name="card_action_reissue">Перевыпуск карты</string>
+    <string name="card_action_reissue_subtitle">Физическая или виртуальная</string>
+    <string name="card_action_credit_limit">Получить кредитный лимит</string>
+    <string name="card_action_credit_limit_subtitle">До 15 000 ₼</string>
+    <string name="card_action_limits">Лимиты</string>
+    <string name="card_action_limits_subtitle">Для переводов и снятия наличных</string>
+    <string name="card_action_status">Улучшите статус вашей карты 😎</string>
+    <string name="card_action_pin">Изменить PIN-код</string>
+    <string name="card_action_security">Настройки безопасности</string>
+    <string name="card_action_security_subtitle">Платежные настройки</string>
+    <string name="card_action_subscriptions">Управление подписками</string>
+    <string name="card_action_subscriptions_subtitle">Все сервисы, привязанные к карте</string>
+    <string name="card_action_statements">Выписки и справки</string>
+    <string name="card_action_account_details">Реквизиты счета</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Награды</string>
+    <string name="rewards_count">Открыто: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Рейтинг наград</string>
+    <string name="rewards_soon">Скоро здесь будут стикеры...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Айс, с днем рождения!</string>
+    <string name="home_promo_gift">У нас есть для вас подарок – двойной кешбэк</string>
+
+    <!-- Months -->
+    <string name="month_jan">Янв</string>
+    <string name="month_feb">Фев</string>
+    <string name="month_mar">Мар</string>
+    <string name="month_apr">Апр</string>
+    <string name="month_may">Май</string>
+    <string name="month_jun">Июн</string>
+    <string name="month_jul">Июл</string>
+    <string name="month_aug">Авг</string>
+    <string name="month_sep">Сен</string>
+    <string name="month_oct">Окт</string>
+    <string name="month_nov">Ноя</string>
+    <string name="month_dec">Дек</string>
+
+    <!-- PIN & Biometric -->
+    <string name="pin_title">PIN-код</string>
+    <string name="pin_confirm_title">Повторите PIN-код</string>
+    <string name="pin_unlock_title">Введите PIN-код для входа в приложение</string>
+    <string name="pin_forgot">Забыли PIN-код?</string>
+    <string name="pin_mismatch">PIN-коды не совпадают</string>
+    <string name="biometric_title">Разрешить приложению «LeoBank» использовать биометрическую аутентификацию?</string>
+    <string name="biometric_desc">Биометрические данные будут использоваться для более быстрого и безопасного входа.</string>
+    <string name="biometric_allow">Разрешить</string>
+    <string name="biometric_skip">Запретить</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Сканируйте чек и получайте НДС обратно</string>
+    <string name="edv_description">Leobank сотрудничает с ABB по возврату НДС. На следующей странице вы можете зарегистрироваться или войти. Это займет всего минуту</string>
+    <string name="edv_start_btn">Начать</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Основной</string>
+    <string name="menu_upgrade_status">Улучшить статус карты</string>
+    <string name="menu_business_account">Счет ИП и кредит</string>
+    <string name="menu_child_card">Открыть детскую карту</string>
+    <string name="menu_cashback">Кэшбэк</string>
+    <string name="menu_credits">Кредиты</string>
+    <string name="menu_credits_sub">До 50 000 ₼</string>
+    <string name="menu_savings">Накопления</string>
+    <string name="menu_expenses">Статистика расходов</string>
+    <string name="menu_invite">Пригласить</string>
+    <string name="menu_invite_sub">По 3 ₼ каждому</string>
+    <string name="menu_invite_business">Пригласить ИП</string>
+    <string name="menu_invite_business_sub">По 20 ₼ каждому</string>
+    <string name="menu_invite_banner_title">Пригласи друга, получите по 3 ₼</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Профиль и настройки</string>
+    <string name="menu_rates">Курсы валют</string>
+    <string name="menu_tips">Советы</string>
+    <string name="menu_faq">Часто задаваемые вопросы</string>
+    <string name="menu_tariffs">Тарифы</string>
+    <string name="menu_support">Поддержка 24/7</string>
+    <string name="menu_instagram">Leobank в Instagram</string>
+    <string name="menu_atms">Отделения и банкоматы</string>
+    <string name="menu_open_banking">Открытый банкинг</string>
+    <string name="menu_open_banking_sub">Управление счетами Leo</string>
+    <string name="menu_credit_settings">Настройки кредитования</string>
+
+    <!-- Savings Screen -->
+    <string name="savings_amount_subtitle">Сумма вклада</string>
+    <string name="savings_action_open_deposit">Открыть\nдепозит</string>
+    <string name="savings_action_create_treasure">Создать\nкопилку</string>
+    <string name="savings_title_deposits">Депозиты</string>
+    <string name="savings_deposits_desc_1">Надежно храните и приумножайте свои деньги с депозитом Leobank. Открыть депозит выгоднее и безопаснее, чем хранить деньги дома</string>
+    <string name="savings_deposits_desc_2">Настраивайте условия депозита под свои цели. Выбирайте подходящие условия в приложении Leobank и открывайте срочный депозит с возможностью пополнения или без нее.</string>
+    <string name="savings_deposits_desc_3">Откройте депозит, не выходя из дома! Подтвердите личность с помощью Sima İmza и переводите деньги с карты на депозит</string>
+    <string name="savings_deposits_desc_4">Мы позаботились о безопасности. Ваши вклады защищены Азербайджанским Фондом Страхования Вкладов</string>
+
+    <string name="savings_title_treasures">Копилки</string>
+    <string name="savings_treasures_desc_1">Позволяет незаметно копить даже крупные суммы денег</string>
+    <string name="savings_treasures_desc_2">Получайте ежемесячный процент: 6% годовых для карт Leo Black и Детской, и 7% для владельцев карт Leo Prime</string>
+    <string name="savings_treasures_desc_3">Открывайте на любой срок, пополняйте баланс в любое время и снимайте накопления без потери начисленных процентов</string>
+
+    <string name="savings_title_interest">Процент на остаток</string>
+    <string name="savings_interest_desc_1">Просто храните деньги на карте Leo и получайте процент</string>
+    <string name="savings_interest_desc_2">Процентная ставка для карт Black и Детской: 5% годовых (от 10₼ до 999.99₼) или 6% годовых (от 1000₼ и выше)</string>
+    <string name="savings_interest_desc_3">Для карты Leo Prime — 7% годовых на весь остаток</string>
+
+    <!-- Savings Info / О накоплениях -->
+    <string name="savings_about_title">О накоплениях</string>
+    <string name="savings_about_topic_deposit">Депозит</string>
+    <string name="savings_about_topic_treasure">Копилка</string>
+    <string name="savings_about_topic_interest">Процент на остаток карты</string>
+    <string name="savings_about_deposit_desc">Положите деньги в банк на определенный срок и получайте доход до 10.5% годовых.</string>
+    <string name="savings_about_treasure_desc">Создайте Копилку для своей цели и копите деньги с помощью автоматических правил.</string>
+    <string name="savings_about_interest_desc">Проценты начисляются ежедневно на остаток на карте и выплачиваются в конце месяца.</string>
+
+    <string name="savings_detail_deposit_title">Депозиты</string>
+    <string name="savings_detail_deposit_item1">Надежно храните и приумножайте свои деньги с депозитом Leobank. Открыть депозит выгоднее и безопаснее, чем хранить деньги дома</string>
+    <string name="savings_detail_deposit_item2">Настраивайте условия депозита под свои цели. Для получения максимальной выгоды выбирайте срок, ставку и удобный способ выплаты процентов</string>
+    <string name="savings_detail_deposit_item3">Откройте депозит, даже не выходя из дома! Вы сможете подтвердить личность по видеосвязи с сотрудником банка и перевести деньги с карты на депозит</string>
+    <string name="savings_detail_deposit_item4">Мы позаботились и о безопасности. Ваши вклады защищены Азербайджанским Фондом Страхования Вкладов</string>
+
+    <string name="savings_detail_treasure_title">Копилки</string>
+    <string name="savings_detail_treasure_item1">Используя карту Leo, вы можете копить деньги на новый телефон, долгожданное путешествие и другие цели</string>
+    <string name="savings_detail_treasure_item2">Кроме того, вы будете получать процент на свои накопления: 6% годовых для владельцев карт Leo Black и 7% годовых для владельцев карт Prime. Проценты выплачиваются раз в месяц на ваш баланс Копилки</string>
+    <string name="savings_detail_treasure_item3">Настройте удобные правила накопления, например: процент от трат, округление трат или остатка, регулярные платежи</string>
+    <string name="savings_detail_treasure_item4">Помимо выбранных правил, добавляйте любую сумму в Копилку в любое время</string>
+    <string name="savings_detail_treasure_item5">Создайте одну или несколько Копилок, укажите свою цель и целевую сумму</string>
+    <string name="savings_detail_treasure_item6">Вы можете закрыть Копилку в любое время. При этом вы не потеряете начисленные проценты. Просто нажмите кнопку "Разбить копилку", и накопленные деньги вместе с процентами мгновенно переведутся на вашу карту</string>
+
+    <string name="savings_detail_interest_title">Процент на остаток личных средств</string>
+    <string name="savings_detail_interest_item1">Получайте доход на остаток личных средств на вашей карте Leobank! Просто храните деньги на карте Leo и получайте вознаграждения</string>
+    <string name="savings_detail_interest_item2">Проценты начисляются ежедневно на суммы свыше 10₼ и выплачиваются 1-го числа каждого месяца</string>
+    <string name="savings_detail_interest_black_header">Для карт Leo Black и Детской:</string>
+    <string name="savings_detail_interest_black_bullet1">От 10₼ до 999.99₼ — 5% годовых</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ и выше — 6% годовых</string>
+    <string name="savings_detail_interest_black_bullet3">Минимальная выплата — 1₼</string>
+    <string name="savings_detail_interest_prime_header">Для карты Leo Prime:</string>
+    <string name="savings_detail_interest_prime_bullet1">7% годовых — на весь остаток личных средств</string>
+    <string name="savings_detail_interest_prime_bullet2">Минимальная выплата — 0.05₼</string>
+    <string name="savings_detail_interest_tip">Чем больше средств вы храните на карте, тем выше ваш доход</string>
+    <string name="menu_logout">Выйти</string>
+    <string name="home_no_transactions">Пока нет транзакций</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Профиль и настройки</string>
+    <string name="profile_edit_btn">Редактировать</string>
+    <string name="profile_label_name">Как к вам обращаться?</string>
+    <string name="profile_label_phone">Телефон</string>
+    <string name="profile_label_email">Эл. почта</string>
+    <string name="profile_setting_google">Вход через Google</string>
+    <string name="profile_setting_biometric">Вход по биометрическим данным</string>
+    <string name="profile_setting_contacts">Показывать в контактах других пользователей</string>
+    <string name="profile_setting_language">Язык</string>
+    <string name="profile_setting_mode">Режим приложения</string>
+    <string name="profile_mode_default">По умолчанию</string>
+    <string name="profile_logout">Выйти</string>
+    <string name="profile_photo_camera">Сделать фото</string>
+    <string name="profile_photo_gallery">Выбрать из галереи</string>
+    <string name="profile_logout_confirm_msg">Вы уверены, что хотите выйти из аккаунта?</string>
+    <string name="profile_cancel">Отмена</string>
+    <string name="profile_save">Сохранить</string>
+    <string name="profile_next">Далее</string>
+    <string name="profile_google_linked_success">Аккаунт Google привязан: %1$s</string>
+    <string name="profile_google_linked_success_generic">Аккаунт Google успешно привязан</string>
+    <string name="profile_google_link_failed">Не удалось связать аккаунт Google</string>
+    <string name="profile_google_not_selected">Аккаунт Google не выбран</string>
+    <string name="profile_google_unlinked">Аккаунт Google отвязан</string>
+    <string name="profile_contacts_synced">Контакты синхронизированы</string>
+    <string name="profile_contacts_perm_required">Требуется разрешение к контактам</string>
+    <string name="profile_camera_file_error">Не удалось создать файл для камеры</string>
+    <string name="profile_camera_app_not_found">Приложение камеры не найдено</string>
+    <string name="profile_camera_perm_required">Требуется разрешение на камеру</string>
+    <string name="profile_data_updated">Данные обновлены</string>
+    <string name="profile_name_edit_title">Как к вам обращаться?</string>
+    <string name="profile_name_edit_subtitle">Например, \"Ваше Высочество\" :)</string>
+    <string name="profile_name_placeholder">Имя</string>
+    <string name="profile_phone_edit_title">Изменить номер телефона</string>
+    <string name="profile_phone_edit_subtitle">Введите новый номер телефона</string>
+    <string name="profile_email_edit_title">Редактировать email</string>
+    <string name="profile_mode_system">Как в системе</string>
+    <string name="profile_mode_dark">Темная</string>
+    <string name="profile_mode_light">Светлая</string>
+    <string name="pin_error_incorrect">Неверный PIN-код</string>
+    <string name="pin_max_attempts_error">PIN заблокирован после 5 неверных попыток. Войдите снова.</string>
+    <string name="biometric_error">Ошибка биометрической аутентификации</string>
+    <string name="biometric_prompt_title">Биометрическая аутентификация</string>
+    <string name="biometric_prompt_subtitle">Используйте отпечаток пальца или лицо для подтверждения входа</string>
+
+    <!-- Top Up Resources -->
+    <string name="topup_title_options">Пополнение баланса карты</string>
+    <string name="topup_option_google_pay">С другой карты (Google Pay)</string>
+    <string name="topup_option_google_pay_sub">Самый быстрый выбор</string>
+    <string name="topup_option_other_bank">Перевод из другого банка</string>
+    <string name="topup_option_other_card">С другой карты</string>
+    <string name="topup_option_other_card_sub">Вам нужно ввести номер карты</string>
+    <string name="topup_option_cash">Наличными</string>
+    <string name="topup_option_requisites">Реквизиты счета</string>
+    <string name="topup_option_requisites_sub">SWIFT и внутренний</string>
+
+    <string name="topup_title_other_bank">Пополнение баланса из другого банка</string>
+    <string name="topup_other_bank_card_label">По номеру карты</string>
+    <string name="topup_other_bank_step1">Скопируйте номер карты Leobank</string>
+    <string name="topup_other_bank_step2">Введите номер карты в приложении другого банка</string>
+    <string name="topup_other_bank_step3">Укажите сумму перевода и подтвердите операцию</string>
+    <string name="topup_copied_toast">Номер карты скопирован</string>
+
+    <string name="topup_title_from_card">Пополнение баланса с другой карты</string>
+    <string name="topup_label_card_number">Номер карты</string>
+    <string name="topup_label_expiry">ММ/ГГ</string>
+    <string name="topup_label_cvv">CVV</string>
+    <string name="topup_btn_next">Далее</string>
+    <string name="topup_card_placeholder_number">0000 0000 0000 0000</string>
+    <string name="topup_card_placeholder_expiry">00/00</string>
+    <string name="topup_card_placeholder_cvv">000</string>
+    <string name="topup_source_other_card">С другой карты</string>
+    <string name="topup_success_toast">Баланс успешно пополнен!</string>
+    <string name="topup_invalid_amount_error">Введите корректную сумму</string>
+    <string name="topup_step_connecting">Связь с банком...</string>
+    <string name="topup_step_connecting_sub">Запрос отправляется в банк</string>
+    <string name="topup_step_confirming">Подтверждение операции...</string>
+    <string name="topup_step_confirming_sub">Обработка платежа банком</string>
+    <string name="topup_step_success">Баланс успешно пополнен!</string>
+    <string name="error_card_number_incomplete">Номер карты введен не полностью</string>
+    <string name="error_card_number_invalid">Номер карты введен неверно</string>
+    <string name="error_expiry_missing">Срок действия не указан</string>
+    <string name="error_expiry_invalid">Срок действия карты введен неверно</string>
+    <string name="error_cvv_missing">CVV не указан</string>
+    <string name="error_cvv_invalid">Код CVV введен неверно</string>
+    <string name="error_invalid_amount">Введите корректную сумму</string>
+
+    <string name="transfer_perm_title">Разрешите доступ к контактам</string>
+    <string name="transfer_perm_sub">Вы сможете легко отправлять деньги и пополнять мобильный баланс вашим контактам</string>
+    <string name="transfer_perm_btn_allow">Разрешить</string>
+    <string name="transfer_perm_btn_later">Позже</string>
+    <string name="transfer_contacts_title">Контакты</string>
+    <string name="transfer_contacts_count_format">%1$d контактов</string>
+    <string name="transfer_success_title">Перевод отправлен</string>
+    <string name="transfer_success_btn">Готово</string>
+    <string name="transfer_success_status">Оплата прошла успешно</string>
+    <string name="transfer_label_recipient_account">Счет</string>
+    <string name="transfer_btn_save_contact">🦊 Сохранить контакт</string>
+    <string name="transfer_label_sender">Отправитель</string>
+    <string name="transfer_label_date">Дата</string>
+    <string name="transfer_label_forecast">Прогноз</string>
+    <string name="transfer_btn_cancel_payment">Отменить платеж</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Успешно оплачено</string>
+    <string name="success_label_account">Счет</string>
+    <string name="success_label_sender">Отправитель</string>
+    <string name="success_label_date">Дата</string>
+    <string name="success_label_forecast">Прогноз</string>
+    <string name="success_contact_save">Сохранить контакт</string>
+    <string name="success_contact_saved">Контакт сохранен</string>
+    <string name="success_cancel_payment">Отменить платеж</string>
+
+    <string name="new_card_transfer_title">Перевод на новую карту</string>
+    <string name="transfer_enter_card_number">Введите номер карты</string>
+    <string name="transfer_search_placeholder">Поиск по имени или карте</string>
+    <string name="transfer_comment_placeholder">Комментарий</string>
+    <string name="transfer_balance_format">Баланс %1$s ₼</string>
+    <string name="transfer_default_contact_name">Контакт</string>
+    <string name="error_insufficient_balance">Недостаточно средств на балансе</string>
+
+    <string name="tx_title_topup_format">Пополнение баланса (%1$s)</string>
+    <string name="tx_title_transfer_format">Перевод на карту (%1$s)</string>
+    <string name="tx_title_transfer_default">Перевод на карту</string>
+    <string name="tx_title_income_transfer_format">Перевод от %1$s</string>
+    <string name="tx_subtitle_card_transfer">Перевод на карту</string>
+    <string name="tx_subtitle_topup">Пополнение баланса</string>
+    <string name="tx_category_topup">Пополнение</string>
+    <string name="tx_category_transfers">Переводы</string>
+    <string name="tx_category_groceries">Продукты и супермаркеты</string>
+    <string name="tx_category_transport">Транспорт</string>
+    <string name="tx_category_restaurants">Рестораны и кафе</string>
+    <string name="tx_category_utilities">Коммунальные услуги</string>
+    <string name="tx_category_services">Услуги</string>
+    <string name="tx_category_books">Книги и канцтовары</string>
+    <string name="tx_category_restaurants_cafes">Рестораны и кафе</string>
+    <string name="tx_category_transport_taxi">Транспорт и такси</string>
+    <string name="tx_category_topup_card">Пополнение карты</string>
+    <string name="tx_category_card_transfer">Перевод на карту</string>
+    <string name="tx_category_mobile_payments">Мобильные платежи</string>
+    <string name="tx_category_clothing">Одежда и обувь</string>
+    <string name="tx_category_pharmacy">Аптека и здоровье</string>
+    <string name="tx_category_utility_payments">Коммунальные платежи</string>
+    <string name="tx_category_entertainment">Развлечения и Кино</string>
+    <string name="tx_category_vat_cashback">Возврат НДС</string>
+    <string name="tx_detail_category">Категория</string>
+    <string name="tx_detail_balance">Баланс</string>
+    <string name="tx_detail_date_time">Дата и время</string>
+    <string name="tx_detail_comment">Комментарий</string>
+    <string name="tx_detail_ask_question">Задать вопрос</string>
+
+    <string name="payments_title">Платежи и переводы</string>
+    <string name="payments_section_services">ОПЛАТА УСЛУГ</string>
+    <string name="payments_section_transfers">ПЕРЕВОДЫ</string>
+    <string name="payments_item_mobile">Пополнение мобильного баланса</string>
+    <string name="payments_item_utilities">Коммунальные и интернет</string>
+    <string name="payments_item_loans">Оплата кредита</string>
+    <string name="payments_sub_loans">Kontakt Home, Irshad, Soliton...</string>
+    <string name="payments_item_sports">Спорт и развлечения</string>
+    <string name="payments_sub_sports">Ставки, игры, лотереи</string>
+    <string name="payments_item_dyp">Штрафы ГАИ</string>
+    <string name="payments_item_parking">Оплата парковки</string>
+    <string name="payments_item_gov">Государственные платежи</string>
+    <string name="payments_item_tax">Оплата Налоговой службе</string>
+    <string name="payments_item_card_transfer">Перевод на карту</string>
+    <string name="payments_item_qr">QR Платежи</string>
+    <string name="payments_item_shake">Встряхни и плати</string>
+    <string name="payments_sub_shake">Перевод поблизости</string>
+    <string name="payments_item_regular">Регулярный платеж</string>
+    <string name="payments_item_anipay">Перевод AniPay</string>
+
+    <string name="currency_rates_section_general">КУРС ВАЛЮТ</string>
+    <string name="currency_rates_section_special">ПО СПЕЦИАЛЬНЫМ КАТЕГОРИЯМ</string>
+
+    <string name="support_section_messengers">МЕССЕНДЖЕРЫ</string>
+    <string name="support_section_phone">ТЕЛЕФОН</string>
+    <string name="support_label_in_az">В Азербайджане</string>
+    <string name="support_label_abroad">Для звонков из-за границы</string>
+
+    <string name="azericard_title">Подтвердите пополнение баланса</string>
+    <string name="azericard_note">Войдите в мобильное приложение банка на своем устройстве, чтобы подтвердить платеж.</string>
+    <string name="azericard_label_store">Магазин:</string>
+    <string name="azericard_store_value">Leobank Mobile Application</string>
+    <string name="azericard_label_desc">Описание:</string>
+    <string name="azericard_desc_value">Application</string>
+    <string name="azericard_label_amount">Сумма:</string>
+    <string name="azericard_label_date">Дата:</string>
+    <string name="azericard_label_card_number">Номер карты:</string>
+    <string name="azericard_btn_sms">SMS Пароль</string>
+    <string name="azericard_link_exit">Выход</string>
+    <string name="azericard_link_help">❓ Помощь</string>
+    <string name="azericard_copyright">Copyright 2008-2026 3D-Secure payment services provided by AzeriCard.</string>
+
+    <string name="success_screen_title">Перевод отправлен</string>
+    <string name="success_screen_save_card_note">Вы можете сохранить карту *%1$s для будущих переводов</string>
+    <string name="success_screen_save_card_btn">Сохранить карту</string>
+    <string name="success_screen_card_saved">Карта сохранена</string>
+    <string name="success_screen_btn_done">Готово</string>
+
+    <string name="topup_title_amount">Ввод суммы</string>
+    <string name="topup_amount_label">Сумма (%1$s)</string>
+    <string name="topup_btn_topup">Пополнить баланс</string>
+    <string name="topup_commission_note">Leobank не взимает комиссию за этот перевод, но некоторые банки могут взимать комиссию со своей стороны</string>
+
+    <string name="topup_title_requisites">Реквизиты счета</string>
+    <string name="topup_req_manat">В манатах</string>
+    <string name="topup_req_manat_sub">Внутренний</string>
+    <string name="topup_req_dollar">В долларах</string>
+    <string name="topup_req_dollar_sub">SWIFT</string>
+    <string name="topup_req_euro">В евро</string>
+    <string name="topup_req_euro_sub">SWIFT</string>
+
+    <!-- Transfer Resources -->
+    <string name="transfer_title">Перевод на карту</string>
+    <string name="transfer_available_balance">Доступный баланс:</string>
+    <string name="transfer_label_recipient">Номер карты получателя</string>
+    <string name="transfer_label_amount">Сумма перевода</string>
+    <string name="transfer_btn_submit">Перевести</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">На что копите деньги?</string>
+    <string name="treasure_name_subtitle">Например, «На iPhone 20» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">Далее</string>
+    <string name="treasure_btn_save">Сохранить</string>
+    <string name="treasure_btn_topup">Пополнить баланс</string>
+    <string name="treasure_btn_skip">Пропустить</string>
+
+    <string name="treasure_target_title">Сумма, которую хотите накопить</string>
+    <string name="treasure_target_subtitle">Целевая сумма для копилки «%1$s»</string>
+    <string name="treasure_topup_first_title">Совершите первое пополнение</string>
+    <string name="treasure_topup_first_subtitle">🤑 Будете получать 6% годовых</string>
+
+    <string name="treasure_rules_title">Правила накопления</string>
+    <string name="treasure_rule_balance_rounding">Округление баланса</string>
+    <string name="treasure_rule_balance_rounding_desc">Пример: в конце дня баланс составляет 998.23 ₼, вы выбрали округление до 10 ₼. В конце дня в Копилку переведется 8.23 ₼.</string>
+
+    <string name="treasure_rule_expense_rounding">Округление трат</string>
+    <string name="treasure_rule_expense_rounding_desc">Пример: вы совершаете покупку на 45.70 ₼. Вы выбрали округление трат до 10 ₼. С карты спишется 50 ₼, и 4.30 ₼ переведется в Копилку.</string>
+
+    <string name="treasure_rule_expense_percentage">Процент от трат</string>
+    <string name="treasure_rule_expense_percentage_desc">Пример: вы покупаете на 100 ₼. Вы выбрали 10% от трат. С карты спишется 110 ₼, и 10 ₼ переведется в Копилку.</string>
+
+    <string name="treasure_rule_regular_payment">Регулярные платежи</string>
+    <string name="treasure_rule_regular_payment_desc">Пример: вы можете настроить автоматическое пополнение баланса Копилки на 5 ₼ каждый день</string>
+
+    <string name="treasure_detail_action_topup">Пополнить</string>
+    <string name="treasure_detail_action_share">Поделиться</string>
+    <string name="treasure_detail_action_settings">Настройки</string>
+    <string name="treasure_detail_action_withdraw">Снять</string>
+
+    <string name="treasure_detail_saved">Накоплено</string>
+    <string name="treasure_detail_target">Цель</string>
+    <string name="treasure_detail_created_date">Дата создания</string>
+    <string name="treasure_detail_earned_interest">Заработано %</string>
+    <string name="treasure_detail_empty_state">Вы еще не копили деньги</string>
+    <string name="treasure_detail_active_state">Ваша копилка активна 💰</string>
+
+    <string name="treasure_success_payment_title">Успешный платеж!</string>
+    <string name="treasure_success_added_msg">В Копилку добавлено %1$s 💰</string>
+
+    <string name="treasure_dialog_topup_title">Пополнить баланс</string>
+    <string name="treasure_dialog_withdraw_title">Снять деньги из копилки</string>
+    <string name="treasure_dialog_amount_label">Введите сумму:</string>
+    <string name="treasure_dialog_confirm_add">Пополнить</string>
+    <string name="treasure_dialog_confirm_withdraw">Снять</string>
+    <string name="treasure_dialog_cancel">Отмена</string>
+    <string name="treasure_list_header">КОПИЛКИ</string>
+
+    <string name="treasure_topup_title">Пополнение баланса копилки</string>
+    <string name="treasure_topup_method_header">КАК ВЫ ХОТИТЕ ПОПОЛНИТЬ БАЛАНС КОПИЛКИ?</string>
+    <string name="treasure_topup_method_card">С карты Leo</string>
+    <string name="treasure_topup_method_card_sub">Доступно %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Необходимо ввести сумму</string>
+    <string name="treasure_error_empty_name">Введите название копилки</string>
+    <string name="treasure_error_empty_target">Введите целевую сумму</string>
+    <string name="treasure_error_insufficient_balance">Введенная сумма превышает баланс на вашей карте (%1$s)</string>
+    <string name="treasure_tx_topup">Пополнение баланса</string>
+    <string name="treasure_tx_interest">Выплата процентов</string>
+    <string name="treasure_tx_withdrawal">Снятие средств</string>
+
+    <string name="treasure_withdraw_header">Снять</string>
+    <string name="treasure_withdraw_partial_title">Снять часть средств</string>
+    <string name="treasure_withdraw_partial_subtitle">Копилка «%1$s»</string>
+    <string name="treasure_withdraw_partial_available">Сейчас в Копилке %1$s</string>
+    <string name="treasure_withdraw_break_title">Разбить копилку</string>
+    <string name="treasure_error_withdraw_exceeds">В Копилке недостаточно средств</string>
+
+    <string name="treasure_break_confirm_title">Хотите открыть копилку?</string>
+    <string name="treasure_break_confirm_btn">Разбить копилку</string>
+    <string name="treasure_break_success_title">Копилка разбита</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Выберите срок и процентную ставку</string>
+    <string name="deposit_open_guarantee_subtitle">Мы банк. Поэтому ваши вклады защищены Фондом Страхования Вкладов</string>
+    <string name="deposit_open_sheet_title">Положите деньги в банк на определенный срок и получайте доход!</string>
+    <string name="deposit_open_sheet_item1">Зарабатывайте от 7.5% до 10.5% годовых (в зависимости от срока вклада)</string>
+    <string name="deposit_open_sheet_item2">Вы сами выбираете срок вклада и способ получения процентов (ежемесячно или в конце срока)</string>
+    <string name="deposit_open_sheet_item3">Все вклады застрахованы Фондом Страхования Вкладов АР</string>
+    <string name="deposit_open_sheet_ok">ОК</string>
+    <string name="deposit_open_tab_end_of_term">Проценты в конце срока</string>
+    <string name="deposit_open_tab_monthly">Ежемесячно на карту</string>
+    <string name="deposit_open_badge_tax_free">Без налога</string>
+    <string name="deposit_open_support">Поддержка</string>
+    <string name="deposit_open_btn_next">Далее</string>
+    <string name="deposit_open_next">Далее</string>
+
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Автоматическое накопление</string>
+    <string name="treasure_rule_1_desc">Остатки от округления ваших трат автоматически копируются в Копилку.</string>
+    <string name="treasure_rule_2_title">Высокий процентный доход</string>
+    <string name="treasure_rule_2_desc">На накопленную сумму ежемесячно начисляются проценты, увеличивая ваш доход.</string>
+    <string name="treasure_rule_3_title">Свободный вывод</string>
+    <string name="treasure_rule_3_desc">Вы можете перевести часть или всю сумму на карту без комиссии в любое время.</string>
+    <string name="treasure_rules_start">Создать Копилку</string>
+    <string name="treasure_rules_next">Далее</string>
+    <string name="treasure_create_title">Создание Копилки</string>
+    <string name="treasure_field_name">Название Копилки</string>
+    <string name="treasure_field_target">Целевая сумма</string>
+    <string name="treasure_field_initial">Первоначальный взнос (необязательно)</string>
+    <string name="treasure_initial_hint">💡 Если вы не укажете сумму, Копилка создастся с балансом 0 ₼.</string>
+    <string name="treasure_create_btn">Создать Копилку</string>
+    <string name="treasure_added_message">В вашу Копилку успешно добавлено %1$s ₼! 💰</string>
+    <string name="treasure_added_done">Готово</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Автомобиль</item>
+        <item>Путешествие</item>
+        <item>Обучение</item>
+        <item>Ремонт</item>
+    </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Портфель</string>
+    <string name="invest_tab_stocks">Акции</string>
+    <string name="invest_tab_crypto">Крипто</string>
+    <string name="invest_tab_funds">Фонды</string>
+    <string name="invest_invested">Инвестировано</string>
+    <string name="invest_earned">Заработано</string>
+    <string name="invest_search_placeholder">Символ или название</string>
+    <string name="invest_starting_stocks_title">АКЦИИ ОТ 5 ₼</string>
+    <string name="invest_top_picks_title">ГЛАВНЫЕ ВЫБОРЫ</string>
+    <string name="invest_course_category">Основы инвестиций</string>
+    <string name="invest_course_title">Курс для начинающих инвесторов</string>
+    <string name="invest_buy_amount_format">Купить %1$s на 50 ₼</string>
+    <string name="invest_no_results">Результаты не найдены</string>
+    <string name="invest_data_load_error">Не удалось загрузить данные</string>
+    <string name="invest_retry">Повторить</string>
+    <string name="invest_info_desc">Информация</string>
+    <string name="invest_notifications_desc">Уведомления</string>
+    <string name="invest_search_desc">Поиск</string>
+    <string name="invest_close_desc">Закрыть</string>
+    <string name="invest_error_network">Проверьте подключение к интернету</string>
+    <string name="invest_error_auth">Ошибка при загрузке данных. Попробуйте еще раз.</string>
+    <string name="invest_error_server">Временная ошибка службы. Попробуйте позже.</string>
+    <string name="invest_error_general">Произошла ошибка. Попробуйте еще раз.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Пополнение «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">Перевод из копилки «%1$s»</string>
+    <string name="tx_title_treasure_break_format">Копилка «%1$s» разбита</string>
+    <string name="category_treasure">Копилка</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">НОВИЧОК</string>
+    <string name="reward_sec_experienced">ОПЫТНЫЙ</string>
+    <string name="reward_sec_fun_challenge">ВЕСЕЛЫЙ ЧЕЛЛЕНДЖ</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">МАСТЕР ПРИЛОЖЕНИЯ</string>
+    <string name="reward_sec_savings">НАКОПЛЕНИЯ</string>
+    <string name="reward_sec_credit_expert">КРЕДИТНЫЙ ЭКСПЕРТ</string>
+    <string name="reward_sec_investor">ИНВЕСТОР</string>
+    <string name="reward_sec_payment_expert">ЭКСПЕРТ ПО ПЛАТЕЖАМ</string>
+    <string name="reward_sec_traveler">ПУТЕШЕСТВЕННИК</string>
+    <string name="reward_sec_business">БИЗНЕС</string>
+
+    <string name="reward_item_hello">Привет!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Всегда на связи</string>
+    <string name="reward_item_counter">Счетчик</string>
+    <string name="reward_item_car_arrived">Машина приехала</string>
+    <string name="reward_item_shaker">Шейкер</string>
+    <string name="reward_item_tag">Тег</string>
+    <string name="reward_item_income_source">Источник дохода</string>
+
+    <string name="reward_item_commander">Комендант</string>
+    <string name="reward_item_our_club">Клуб своих</string>
+    <string name="reward_item_boss">Босс</string>
+    <string name="reward_item_emperor">Император</string>
+    <string name="reward_item_online">Онлайн</string>
+    <string name="reward_item_contactless_link">Бесконтактная связь</string>
+    <string name="reward_item_contactless">Бесконтактный</string>
+    <string name="reward_item_subscription">Подписка</string>
+    <string name="reward_item_vacation">Отпуск</string>
+    <string name="reward_item_travel_world">Путешествуй по миру</string>
+
+    <string name="reward_item_my_treat">Я угощаю</string>
+    <string name="reward_item_bonvivant">Бонвиван</string>
+    <string name="reward_item_gastronaut">Гастронавт</string>
+    <string name="reward_item_black_knight">Черный Рыцарь</string>
+    <string name="reward_item_feaster">Гуляка</string>
+    <string name="reward_item_hippocrates">Гиппократ</string>
+    <string name="reward_item_pi">Число Пи</string>
+    <string name="reward_item_hustle">Суета</string>
+
+    <string name="reward_item_leoman">Леомен</string>
+    <string name="reward_item_leocracy">Леократия</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Регулярность</string>
+    <string name="reward_item_habit">Привычка</string>
+    <string name="reward_item_addiction">Зависимость</string>
+    <string name="reward_item_shopaholic">Шопоголик</string>
+
+    <string name="reward_item_small_nice">Маленький, но приятный</string>
+    <string name="reward_item_picasso">Пикассо</string>
+    <string name="reward_item_like">Лайк</string>
+    <string name="reward_item_postman">Почтальон</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Отправляй</string>
+    <string name="reward_item_boundless">Без границ</string>
+    <string name="reward_item_growth">Рост</string>
+
+    <string name="reward_item_wealthy">Богатый</string>
+    <string name="reward_item_capitalist">Капиталист</string>
+    <string name="reward_item_vault">Копилка</string>
+    <string name="reward_item_squirrel">Белка</string>
+
+    <string name="reward_item_atm">Банкомат</string>
+    <string name="reward_item_for_later">На потом</string>
+    <string name="reward_item_lannister">Ланнистер</string>
+    <string name="reward_item_grace_period">Лп-период</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Баффетт</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Волк с Уолл-стрит</string>
+
+    <string name="reward_item_rendezvous">Рандеву</string>
+    <string name="reward_item_bread_reminder">Не забудь хлеб</string>
+    <string name="reward_item_chef_compliment">Комплимент от шефа</string>
+    <string name="reward_item_banquet">Застолье</string>
+    <string name="reward_item_michelin_star">Звезда Мишлен</string>
+    <string name="reward_item_not_tesla">Не Тесла</string>
+    <string name="reward_item_speed_racer">Лихач</string>
+    <string name="reward_item_fashion_week">Неделя моды</string>
+    <string name="reward_item_technician">Техник</string>
+    <string name="reward_item_interstellar">Интерстеллар</string>
+    <string name="reward_item_ocean_mind">Кладезь мудрости</string>
+    <string name="reward_item_starting_tomorrow">Начну с завтрашнего дня</string>
+
+    <string name="reward_item_columbus">Христофор Колумб</string>
+    <string name="reward_item_james_cook">Джеймс Кук</string>
+    <string name="reward_item_vasco_da_gama">Васко да Гама</string>
+    <string name="reward_item_amerigo_vespucci">Америго Веспуччи</string>
+    <string name="reward_item_willem_barentsz">Виллем Баренц</string>
+    <string name="reward_item_ferdinand_magellan">Фернан Магеллан</string>
+
+    <string name="reward_item_good_start">Хорошее начало</string>
+    <string name="reward_item_support">Поддержка</string>
+    <string name="reward_item_law_abiding">Законопослушный гражданин</string>
+    <string name="reward_item_edison">Эдисон</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Разблокировать</string>
+    <string name="card_action_unblock">Разблокировать пластиковую карту</string>
+    <string name="card_blocked_info_banner">Карта заблокирована. Вы можете продолжать совершать платежи в приложении и использовать карту в Google Pay. Если вы хотите заблокировать и платежи Google Pay, напишите в нашу службу поддержки.</string>
+    <string name="card_blocked_error">Ваша карта заблокирована. Вы не можете совершать операции по заблокированной карте.</string>
+    <string name="card_number_copied">Номер карты скопирован!</string>
+    <string name="profile_updated_success">Профиль успешно обновлен!</string>
+    <string name="pin_saved_success">ПИН-код успешно установлен!</string>
+    <string name="google_login_success">Успешный вход через Google!</string>
+    <string name="error_card_blocked">Ваша карта заблокирована. Вы не можете совершать операции по заблокированной карте.</string>
+    <string name="error_insufficient_funds">Недостаточно средств на балансе</string>
+    <string name="error_card_not_found">Карта не найдена</string>
+    <string name="error_not_authenticated">Пользователь не авторизован</string>
+    <string name="default_card_holder">ПОЛЬЗОВАТЕЛЬ</string>
+    <string name="tx_category_top_up">Пополнение</string>
+    <string name="tx_category_transfer">Переводы</string>
+    <string name="tx_title_top_up">Пополнение баланса (%1$s)</string>
+    <string name="tx_title_transfer">Перевод на карту (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
+
+    <!-- Shared & Validation Strings -->
+    <string name="user_default_name">Пользователь</string>
+    <string name="pin_error_incorrect_pin">Неверный PIN</string>
+    <string name="treasure_topup_success">%1$s ₼ добавлено в копилку</string>
+    <string name="treasure_withdraw_success">%1$s ₼ переведено на вашу карту</string>
+    <string name="biometric_default_subtitle">Используйте отпечаток пальца для продолжения</string>
+    <string name="biometric_default_negative">Войти по PIN-коду</string>
+    <string name="amount_input_error_min">Сумма должна быть не менее %1$s ₼</string>
+    <string name="amount_input_error_max">Сумма может быть не более %1$s ₼</string>
+    <string name="topup_error_invalid_amount">Введите корректную сумму</string>
+    <string name="topup_error_generic">Операция не удалась</string>
+    <string name="transfer_error_insufficient_balance">Недостаточно средств на балансе</string>
+    <string name="transfer_error_invalid_card">Неверный номер карты</string>
+    <string name="transfer_error_incomplete_card">Номер карты введен не полностью</string>
+    <string name="transfer_error_generic">Перевод не удался</string>
+    <string name="transfer_saved_contact">✓ Контакт сохранен</string>
+    <string name="bank_requisites_azn_title">Реквизиты AZN (Внутренний)</string>
+    <string name="bank_requisites_usd_title">Реквизиты USD (SWIFT)</string>
+    <string name="bank_requisites_eur_title">Реквизиты EUR (SWIFT)</string>
+    <string name="bank_requisites_iban_label">IBAN / Номер счета</string>
+    <string name="bank_default_name">Межд. Банк Азербайджана</string>
+</resources>

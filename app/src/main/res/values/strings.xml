@@ -1,3 +1,716 @@
 <resources>
     <string name="app_name">LeoBank</string>
+    <string name="home_category_grocery">Ərzaq və supermarket</string>
+    <string name="support_title">Dəstək</string>
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay —\nödəməyin əyləncəli\nvə rahat yolu</string>
+    <string name="onboarding_analytics_title">Maliyyənizə nəzarət\netmək üçün gözəl\nanalitika</string>
+    <string name="onboarding_support_title">24/7 müştəri dəstəyi\nsürətli və həmişə sizin\ntərəfinizdədir</string>
+    <string name="onboarding_cashback_title">Baqqal, restoranlar, taksi\nvə digər kateqoriyalarda\n10%-ə qədər ani cashback</string>
+    <string name="onboarding_card_title">Gündəlik istifadəniz üçün\n2-in-1 debet və kredit\nkartı</string>
+    <string name="onboarding_btn_start">Başla</string>
+    <string name="onboarding_category_cafe">Kafe və restoran</string>
+    <string name="onboarding_category_beauty">Gözəllik və tibb</string>
+    <string name="onboarding_category_sport">İdman və əyləncə</string>
+    <string name="onboarding_nav_category">KATEQORİYALAR</string>
+    <string name="phone_login_title">Telefon nömrənizi daxil edin və ya Google ilə daxil olun</string>
+    <string name="phone_login_verify_title">Mobil nömrənizi daxil edin</string>
+    <string name="phone_login_verify_subtitle">OTP kodunu əldə etmək üçün</string>
+    <string name="phone_login_terms_prefix">Giriş düymələrini klikləməklə razılaşırsınız  </string>
+    <string name="phone_login_terms_link"> şərtlər və tariflər</string>
+    <string name="phone_login_google_btn">Google vasitəsilə giriş</string>
+    <string name="phone_login_sms_btn">SMS parolu ilə daxil olun</string>
+    <string name="phone_login_delete_content_desc">Silmək</string>
+    <string name="phone_login_error_format">Mobil nömrənizi +994 XX XXX XX XX formatında daxil edilməlidir</string>
+    <string name="phone_login_confirm_btn">Telefon nömrəsi düzgündür</string>
+    <string name="phone_login_edit_btn">Redaktə et</string>
+    <string name="unknown_error">Bilinməyən xəta baş verdi</string>
+    <string name="error_network">İnternet bağlantınızı yoxlayın</string>
+    <string name="error_timeout">Bağlantı vaxtı bitdi. Yenidən cəhd edin</string>
+    <string name="error_auth_failed">Giriş xətası baş verdi. Məlumatları yoxlayın</string>
+    <string name="error_data_load">Məlumat yüklənərkən xəta baş verdi</string>
+    <string name="link_google_title">Leobank-da telefon nömrənizi Google ilə əlaqələndirin</string>
+    <string name="link_google_description">Bundan sonra telefon nömrənizi və SMS-i daxil etmədən Google vasitəsilə daxil ola biləcəksiniz</string>
+    <string name="link_google_btn">İrəli</string>
+
+    <string name="otp_title">SMS-lə gələn kodu daxil edin</string>
+    <string name="otp_description">Kod %1$s nömrəsinə göndərildi</string>
+    <string name="otp_footer_prefix">SMS gəlmir? </string>
+    <string name="otp_footer_link">Zəng sifariş etmək</string>
+
+    <string name="support_bottom_sheet_title">DƏSTƏK 24/7</string>
+    <string name="support_whatsapp">WhatsApp</string>
+    <string name="support_telegram">Telegram</string>
+    <string name="support_facebook">Facebook</string>
+    <string name="support_viber">Viber</string>
+    <string name="support_language_label">Dil</string>
+    <string name="support_language_current">Azərbaycan dili</string>
+
+    <string name="about_bank_title">Bank haqqında</string>
+    <string name="about_bank_description">Leobank – Azərbaycanın ilk rəqəmsal bankıdır. Biz bütün bank prosedurlarını sadələşdirib, əlverişli bir tətbiqi və sərfəli kredit kartını yaratdıq</string>
+    <string name="about_bank_terms">Şərtlər və xidmət qaydaları</string>
+    <string name="about_bank_credit_bureau">Kredit bürosuna edilən sorğuya razılıq</string>
+    <string name="about_bank_asan_finans">ASAN Finans razılıq ərizəsi</string>
+    <string name="about_bank_rates">Tariflər</string>
+    <string name="about_bank_privacy">Gizlilik siyasəti</string>
+
+    <string name="nav_home">Əsas səhifə</string>
+    <string name="nav_savings">Yığım</string>
+    <string name="nav_invest">Sərmayələr</string>
+    <string name="nav_cashback">ƏDV geri al</string>
+    <string name="nav_menu">Menyü</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Balansın\nartırılması</string>
+    <string name="home_action_transfer">Karta\nköçürmə</string>
+    <string name="home_action_payments">Digər\nödənişlər</string>
+
+    <string name="date_today">BU GÜN</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Plastik kartı blokla</string>
+    <string name="card_action_block_subtitle">İstənilən vaxt onu blokdan çıxara bilərsiniz</string>
+    <string name="card_action_reissue">Kartın təkrar buraxılışı</string>
+    <string name="card_action_reissue_subtitle">Fiziki və ya virtual</string>
+    <string name="card_action_credit_limit">Kredit limiti əldə etmək</string>
+    <string name="card_action_credit_limit_subtitle">15 000 ₼ qədər</string>
+    <string name="card_action_limits">Limitlər</string>
+    <string name="card_action_limits_subtitle">Köçürmə və nağdlaşdırma üzrə</string>
+    <string name="card_action_status">Kartınızın statusunu təkmilləşdirin 😎</string>
+    <string name="card_action_pin">PIN-kod dəyişmək</string>
+    <string name="card_action_security">Təhlükəsizlik ayarları</string>
+    <string name="card_action_security_subtitle">Ödəniş parametrləri</string>
+    <string name="card_action_subscriptions">Abunə idarəetməsi</string>
+    <string name="card_action_subscriptions_subtitle">Kartla bağlı olan bütün servislər</string>
+    <string name="card_action_statements">Çıxarışlar və arayışlar</string>
+    <string name="card_action_account_details">Hesab rekvizitləri</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Mükafatlar</string>
+    <string name="rewards_count">Açılıb: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Mükafatlar üzrə sıralama</string>
+    <string name="rewards_soon">Tezliklə burada stikerlər olacaq...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Ays, doğum gününüz mübarək!</string>
+    <string name="home_promo_gift">Sizə hədiyyəmiz var – ikiqat keşbek</string>
+
+    <!-- Months -->
+    <string name="month_jan">Yan</string>
+    <string name="month_feb">Fev</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Apr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">İyun</string>
+    <string name="month_jul">İyul</string>
+    <string name="month_aug">Avq</string>
+    <string name="month_sep">Sen</string>
+    <string name="month_oct">Okt</string>
+    <string name="month_nov">Noy</string>
+    <string name="month_dec">Dek</string>
+
+    <!-- PIN & Biometric -->
+    <string name="pin_title">PIN kod</string>
+    <string name="pin_confirm_title">PIN kodu təkrarlayın</string>
+    <string name="pin_unlock_title">Tətbiqə daxil olmaq üçün PIN kodu daxil edin</string>
+    <string name="pin_forgot">PIN kodu unutmusunuz?</string>
+    <string name="pin_mismatch">PIN kodlar üst-üstə düşmür</string>
+    <string name="biometric_title">LeoBank tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
+    <string name="biometric_desc">Tətbiqə daha sürətli və təhlükəsiz daxil olmaq üçün biometrik məlumatlarınızdan istifadə olunacaq.</string>
+    <string name="biometric_allow">İcazə ver</string>
+    <string name="biometric_skip">İmtina et</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Alış-veriş qəbzini skan edin və ƏDV geri alın</string>
+    <string name="edv_description">Leobank ƏDV qaytarılması üzrə ABB ilə əməkdaşlıq edir. Növbəti səhifədə qeydiyyatdan keçə və ya login edə bilərsiniz. Bu cəmi bir dəqiqə çəkəcək</string>
+    <string name="edv_start_btn">Başlamaq</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Əsas</string>
+    <string name="menu_upgrade_status">Kartınızın statusunu təkmilləşdirin</string>
+    <string name="menu_business_account">Fərdi sahibkar hesabı və kredit</string>
+    <string name="menu_child_card">Uşaq kartı açın</string>
+    <string name="menu_cashback">Cashback</string>
+    <string name="menu_credits">Kreditlər</string>
+    <string name="menu_credits_sub">50 000 ₼-dək</string>
+    <string name="menu_savings">Yığım</string>
+    <string name="menu_expenses">Xərcləmə statistikası</string>
+    <string name="menu_invite">Dəvət etmək</string>
+    <string name="menu_invite_sub">Hərəyə 3 ₼</string>
+    <string name="menu_invite_business">Fərdi sahibkar dəvət et</string>
+    <string name="menu_invite_business_sub">Hərəyə 20 ₼</string>
+    <string name="menu_invite_banner_title">Dostunu dəvət et, hərəniz 3 qazanın</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Profil və ayarlar</string>
+    <string name="menu_rates">Valyuta məzənnəsi</string>
+    <string name="menu_tips">İpucular</string>
+    <string name="menu_faq">Tez-tez verilən suallar</string>
+    <string name="menu_tariffs">Tariflər</string>
+    <string name="menu_support">Dəstək 24/7</string>
+    <string name="menu_instagram">Leobank Instagramda</string>
+    <string name="menu_atms">Filiallar və ATM</string>
+    <string name="menu_open_banking">Açıq Bankçılıq</string>
+    <string name="menu_open_banking_sub">Leo hesablarının idarə olunması</string>
+    <string name="menu_credit_settings">Kreditləşmə ayarları</string>
+
+    <!-- Savings / Yığım Screen -->
+    <string name="savings_amount_subtitle">Əmanət məbləği</string>
+    <string name="savings_action_open_deposit">Depozit\nhesabı aç</string>
+    <string name="savings_action_create_treasure">Xəzinə\nyarat</string>
+    <string name="savings_title_deposits">Depozitlər</string>
+    <string name="savings_deposits_desc_1">Leobank depozit hesabı ilə pulunuzu etibarlı şəkildə saxlayın və artırın. Depozit hesabı açmaq pulunuzu evdə saxlamaqdan daha sərfəli və təhlükəsizdir</string>
+    <string name="savings_deposits_desc_2">Depozit şərtlərini məqsədlərinizə uyğun şəkildə təyin edin. Maksimum mənfəət əldə etmək üçün Leobank tətbiqində sizə uyğun şərtləri seçərək artırılma imkanı olan və ya olmayan müddətli depozit aça bilərsiniz.</string>
+    <string name="savings_deposits_desc_3">Evinizi belə tərk etmədən depozit hesabı açın! Siz Sima İmza vasitəsilə kimliyinizi təsdiq edə və kartınızdan depozit hesabınıza pul yatıra biləcəksiniz</string>
+    <string name="savings_deposits_desc_4">Biz təhlükəsizlik tədbirləri də görmüşük. Əmanətləriniz Azərbaycan Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+
+    <string name="savings_title_treasures">Xəzinələr</string>
+    <string name="savings_treasures_desc_1">Fərqinə varmadan belə böyük məbləğdə pul yığmağınıza imkan verir</string>
+    <string name="savings_treasures_desc_2">Aylıq faiz qazanın: Leo Black və Uşaq kartları üçün illik 6%, Leo Prime kart sahibləri üçün isə 7%</string>
+    <string name="savings_treasures_desc_3">İstənilən müddətə aça, istənilən vaxt balansınızı artıra və yığılmış faizi itirmədən yığılmış məbləği çəkə bilərsiniz</string>
+
+    <string name="savings_title_interest">Balansa faiz</string>
+    <string name="savings_interest_desc_1">Sadəcə pulunuzu Leo kartında saxlasanız, faiz qazanırsınız</string>
+    <string name="savings_interest_desc_2">Qara və Uşaq kartları üçün faiz dərəcəsi: illik 5% (10₼-dan 999.99₼-a qədər balanslar üçün) və ya illik 6% (1000₼ və daha çox balanslar üçün)</string>
+    <string name="savings_interest_desc_3">Leo Prime kartı üçün — bütün balans üzrə illik 7%</string>
+
+    <!-- Savings Info / Pul yığmaq haqqında -->
+    <string name="savings_about_title">Pul yığmaq haqqında</string>
+    <string name="savings_about_topic_deposit">Depozit</string>
+    <string name="savings_about_topic_treasure">Xəzinə</string>
+    <string name="savings_about_topic_interest">Kart qalığı üzrə faiz</string>
+    <string name="savings_about_deposit_desc">Müəyyən müddətə banka pul qoyun və illik 10.5%-dək yüksək faiz gəliri əldə edin.</string>
+    <string name="savings_about_treasure_desc">Məqsədiniz üçün xüsusi Xəzinə yaradın və avtomatik qaydalarla pul toplayın.</string>
+    <string name="savings_about_interest_desc">Kartınızdakı mövcud qalıq balansa hər gün faiz hesablanır və ayın sonunda kartınıza köçürülür.</string>
+
+    <string name="savings_detail_deposit_title">Depozitlər</string>
+    <string name="savings_detail_deposit_item1">Leobank depozit hesabı ilə pulunuzu etibarlı şəkildə saxlayın və artırın. Depozit hesabı açmaq pulunuzu evdə saxlamaqdan daha sərfəli və təhlükəsizdir</string>
+    <string name="savings_detail_deposit_item2">Depozit şərtlərini məqsədlərinizə uyğun şəkildə təyin edin. Maksimum mənfəət əldə etmək üçün faiz ödənişinin müddətini, dərəcəsini və sizə rahat üsulu seçin</string>
+    <string name="savings_detail_deposit_item3">Evinizi belə tərk etmədən depozit hesabı açın! Siz bank işçisi ilə video zəng vasitəsilə kimliyinizi təsdiq edə və kartınızdan depozit hesabınıza pul yatıra biləcəksiniz</string>
+    <string name="savings_detail_deposit_item4">Biz təhlükəsizlik tədbirləri də görmüşük. Əmanətləriniz Azərbaycan Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+
+    <string name="savings_detail_treasure_title">Xəzinələr</string>
+    <string name="savings_detail_treasure_item1">Leo kartdan istifadə edərək yeni telefon, çoxdan gözlənilən səyahət və digər məqsədlər üçün pul yığa bilərsiniz</string>
+    <string name="savings_detail_treasure_item2">Bundan əlavə, siz əmanətlərinizə faiz qazanacaqsınız: Leo qara kart sahibləri illik 6%, Prime kart sahibləri isə illik 7%. Faizlər ayda bir dəfə Xəzinə balansınıza ödənilir</string>
+    <string name="savings_detail_treasure_item3">Rahat yığım qaydalarını təyin edin, məsələn: xərclərdən faiz, xərc və ya qalığın yuvarlaqlaşdırılması, müntəzam ödənişlər</string>
+    <string name="savings_detail_treasure_item4">Seçilmiş qaydalardan əlavə, istənilən vaxt istənilən məbləği Xəzinəyə əlavə edin</string>
+    <string name="savings_detail_treasure_item5">Bir və ya bir neçə Xəzinə yaradın, məqsədinizi və hədəf məbləği təyin edin</string>
+    <string name="savings_detail_treasure_item6">İstənilən vaxt Xəzinəni bağlaya bilərsiniz. Bu halda, siz hesablanmış faizləri itirməyəcəksiniz. Sadəcə "Xəzinəni sındır" düyməsinə basın və yığılmış pullar faizləri ilə birgə dərhal kartınıza köçürüləcək</string>
+
+    <string name="savings_detail_interest_title">Şəxsi vəsait qalığına faiz</string>
+    <string name="savings_detail_interest_item1">Leobank kartınızdakı şəxsi vəsait qalığı üzrə gəlir əldə edin! Sadəcə Leo kartınızda pul saxlayın və mükafatlar qazanın</string>
+    <string name="savings_detail_interest_item2">Faizlər 10₼-dan çox məbləğlərə gündəlik hesablanır və hər ayın 1-də ödənilir</string>
+    <string name="savings_detail_interest_black_header">Leo Black və Uşaq Kartı üçün:</string>
+    <string name="savings_detail_interest_black_bullet1">10₼-dan 999.99₼-a qədər — illik 5%</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ və yuxarı — illik 6%</string>
+    <string name="savings_detail_interest_black_bullet3">Minimum ödəniş — 1₼</string>
+    <string name="savings_detail_interest_prime_header">Leo Prime Kartı üçün:</string>
+    <string name="savings_detail_interest_prime_bullet1">İllik 7% — bütün şəxsi vəsait qalığına</string>
+    <string name="savings_detail_interest_prime_bullet2">Minimum ödəniş — 0.05₼</string>
+    <string name="savings_detail_interest_tip">Kartınızda nə qədər çox vəsait saxlasanız, gəliriniz bir o qədər yüksək olur</string>
+    <string name="menu_logout">Çıxış</string>
+    <string name="home_no_transactions">Hələ ki heç bir əməliyyat yoxdur</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Profil və ayarlar</string>
+    <string name="profile_edit_btn">Düzəliş et</string>
+    <string name="profile_label_name">Sizə necə müraciət edək?</string>
+    <string name="profile_label_phone">Telefon</string>
+    <string name="profile_label_email">E-poçt</string>
+    <string name="profile_setting_google">Google vasitəsilə giriş</string>
+    <string name="profile_setting_biometric">Biometrik məlumatlarla giriş</string>
+    <string name="profile_setting_contacts">Digər istifadəçilərin əlaqələr kitabçasında göstər</string>
+    <string name="profile_setting_language">Dil</string>
+    <string name="profile_setting_mode">Tətbiqin rejimi</string>
+    <string name="profile_mode_default">Defolt</string>
+    <string name="profile_logout">Çıxış</string>
+    <string name="profile_photo_camera">Şəkil çəkmək</string>
+    <string name="profile_photo_gallery">Qalereyadan yükləmək</string>
+    <string name="profile_logout_confirm_msg">Hesabdan çıxmaq istədiyinizə əminsiniz?</string>
+    <string name="profile_cancel">Ləğv et</string>
+    <string name="profile_save">Yadda saxla</string>
+    <string name="profile_next">İrəli</string>
+    <string name="profile_google_linked_success">Google hesabı bağlandı: %1$s</string>
+    <string name="profile_google_linked_success_generic">Google hesabı uğurla bağlandı</string>
+    <string name="profile_google_link_failed">Google ilə bağlantı uğursuz oldu</string>
+    <string name="profile_google_not_selected">Google hesabı seçilmədi</string>
+    <string name="profile_google_unlinked">Google hesabı ayrıldı</string>
+    <string name="profile_contacts_synced">Əlaqələr kitabçası sinxronlaşdırıldı</string>
+    <string name="profile_contacts_perm_required">Əlaqələr kitabçasına icazə lazımdır</string>
+    <string name="profile_camera_file_error">Kamera üçün fayl yaradıla bilmədi</string>
+    <string name="profile_camera_app_not_found">Kamera tətbiqi tapılmadı</string>
+    <string name="profile_camera_perm_required">Kamera icazəsi lazımdır</string>
+    <string name="profile_data_updated">Məlumatlar yeniləndi</string>
+    <string name="profile_name_edit_title">Sizə necə müraciət edək?</string>
+    <string name="profile_name_edit_subtitle">Məsələn, \"Əlahəzrət\" :)</string>
+    <string name="profile_name_placeholder">Ad</string>
+    <string name="profile_phone_edit_title">Telefon nömrəsini dəyişmək</string>
+    <string name="profile_phone_edit_subtitle">Yeni telefon nömrəsini daxil edin</string>
+    <string name="profile_email_edit_title">Email redaktə etmək</string>
+    <string name="profile_mode_system">Sistemə uyğun</string>
+    <string name="profile_mode_dark">Qaranlıq</string>
+    <string name="profile_mode_light">İşıqlı</string>
+    <string name="pin_error_incorrect">PIN-kod yanlışdır</string>
+    <string name="pin_max_attempts_error">PIN 5 dəfə səhv daxil edildiyi üçün kilidləndi. Yenidən daxil olun.</string>
+    <string name="biometric_error">Biometrik doğrulama xətası</string>
+    <string name="biometric_prompt_title">Biometrik doğrulama</string>
+    <string name="biometric_prompt_subtitle">Girişi təsdiqləmək üçün barmaq izi və ya üzdən istifadə edin</string>
+
+    <!-- Top Up Resources -->
+    <string name="topup_title_options">Kart balansının artırılması</string>
+    <string name="topup_option_google_pay">Başqa kartdan (Google Pay)</string>
+    <string name="topup_option_google_pay_sub">Ən sürətli seçim</string>
+    <string name="topup_option_other_bank">Digər bankdan köçürmə</string>
+    <string name="topup_option_other_card">Başqa kartdan</string>
+    <string name="topup_option_other_card_sub">Kart nömrəsini daxil etməlisiniz</string>
+    <string name="topup_option_cash">Nağd pul ilə</string>
+    <string name="topup_option_requisites">Hesab rekvizitləri ilə</string>
+    <string name="topup_option_requisites_sub">SWIFT və ölkədaxili</string>
+
+    <string name="topup_title_other_bank">Kart balansının başqa bankdan artırılması</string>
+    <string name="topup_other_bank_card_label">Kart nömrəsi ilə</string>
+    <string name="topup_other_bank_step1">Leobank kartınızın nömrəsini kopyalayın</string>
+    <string name="topup_other_bank_step2">Kartın nömrəsini digər bankın tətbiqində daxil edin</string>
+    <string name="topup_other_bank_step3">Köçürmə məbləğini göstərin və əməliyyatı təsdiləyin</string>
+    <string name="topup_copied_toast">Kart nömrəsi kopyalandı</string>
+
+    <string name="topup_title_from_card">Balansın digər kartdan artırılması</string>
+    <string name="topup_label_card_number">Kart nömrəsi</string>
+    <string name="topup_label_expiry">MM/YY</string>
+    <string name="topup_label_cvv">CVV</string>
+    <string name="topup_btn_next">İrəli</string>
+    <string name="topup_card_placeholder_number">0000 0000 0000 0000</string>
+    <string name="topup_card_placeholder_expiry">00/00</string>
+    <string name="topup_card_placeholder_cvv">000</string>
+    <string name="topup_source_other_card">Başqa kartdan</string>
+    <string name="topup_success_toast">Balans uğurla artırıldı!</string>
+    <string name="topup_invalid_amount_error">Düzgün məbləğ daxil edin</string>
+    <string name="topup_step_connecting">Bankla əlaqə qurulur...</string>
+    <string name="topup_step_connecting_sub">Qarşı banka müraciət edilir</string>
+    <string name="topup_step_confirming">Əməliyyat təsdiqlənir...</string>
+    <string name="topup_step_confirming_sub">Qarşı bank tərəfindən sorğu emal olunur</string>
+    <string name="topup_step_success">Balans uğurla artırıldı!</string>
+    <string name="error_card_number_incomplete">Kart nömrəsi tam daxil edilməyib</string>
+    <string name="error_card_number_invalid">Kart nömrəsi yanlış daxil edilib</string>
+    <string name="error_expiry_missing">Tarix qeyd edilməyib</string>
+    <string name="error_expiry_invalid">Kartın son istifadə tarixi yanlış daxil edilib</string>
+    <string name="error_cvv_missing">CVV qeyd edilməyib</string>
+    <string name="error_cvv_invalid">CVV kodu yanlış daxil edilib</string>
+    <string name="error_invalid_amount">Düzgün məbləğ daxil edin</string>
+
+    <string name="transfer_perm_title">Kontaktlara girişə icazə verin</string>
+    <string name="transfer_perm_sub">Siz pul göndərə və mobil balansınızı asanlıqla kontaktlarınıza yükləyə biləcəksiniz</string>
+    <string name="transfer_perm_btn_allow">İcazə ver</string>
+    <string name="transfer_perm_btn_later">Sonra</string>
+    <string name="transfer_contacts_title">Telefon kitabçası</string>
+    <string name="transfer_contacts_count_format">%1$d əlaqə</string>
+    <string name="transfer_success_title">Köçürmə göndərildi</string>
+    <string name="transfer_success_btn">Hazırdır</string>
+    <string name="transfer_success_status">Uğurla ödəniş edildi</string>
+    <string name="transfer_label_recipient_account">Hesab</string>
+    <string name="transfer_btn_save_contact">🦊 Əlaqəni yadda saxla</string>
+    <string name="transfer_label_sender">Göndərən</string>
+    <string name="transfer_label_date">Tarix</string>
+    <string name="transfer_label_forecast">Proqnoz</string>
+    <string name="transfer_btn_cancel_payment">Ödənişi ləğv et</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Uğurla ödənildi</string>
+    <string name="success_label_account">Hesab</string>
+    <string name="success_label_sender">Göndərən</string>
+    <string name="success_label_date">Tarix</string>
+    <string name="success_label_forecast">Proqnoz</string>
+    <string name="success_contact_save">Əlaqəni yadda saxla</string>
+    <string name="success_contact_saved">Əlaqə yadda saxlandı</string>
+    <string name="success_cancel_payment">Ödənişi ləğv et</string>
+
+    <string name="new_card_transfer_title">Yeni karta köçürmə</string>
+    <string name="transfer_enter_card_number">Kart nömrəsini daxil edin</string>
+    <string name="transfer_search_placeholder">Ada və ya karta görə axtarış</string>
+    <string name="transfer_comment_placeholder">Şərh</string>
+    <string name="transfer_balance_format">Balans %1$s ₼</string>
+    <string name="transfer_default_contact_name">Kontakt</string>
+    <string name="error_insufficient_balance">Balansınızda kifayət qədər vəsait yoxdur</string>
+
+    <string name="tx_title_topup_format">Balansın artırılması (%1$s)</string>
+    <string name="tx_title_transfer_format">Karta köçürmə (%1$s)</string>
+    <string name="tx_title_transfer_default">Karta köçürmə</string>
+    <string name="tx_title_income_transfer_format">%1$s tərəfindən köçürmə</string>
+    <string name="tx_subtitle_card_transfer">Karta köçürmə</string>
+    <string name="tx_subtitle_topup">Balans artımı</string>
+    <string name="tx_category_topup">Köçürmə</string>
+    <string name="tx_category_transfers">Köçürmələr</string>
+    <string name="tx_category_groceries">Ərzaq və supermarketlər</string>
+    <string name="tx_category_transport">Nəqliyyat</string>
+    <string name="tx_category_restaurants">Restoran və kafelər</string>
+    <string name="tx_category_utilities">Kommunal xidmətlər</string>
+    <string name="tx_category_services">Xidmətlər</string>
+    <string name="tx_category_books">Kitablar və dəftərxana</string>
+    <string name="tx_category_restaurants_cafes">Restoran və kafe</string>
+    <string name="tx_category_transport_taxi">Nəqliyyat və Taksi</string>
+    <string name="tx_category_topup_card">Kart hesabının artımı</string>
+    <string name="tx_category_card_transfer">Karta köçürmə</string>
+    <string name="tx_category_mobile_payments">Mobil ödənişlər</string>
+    <string name="tx_category_clothing">Geyim və ayaqqabı</string>
+    <string name="tx_category_pharmacy">Aptek və səhiyyə</string>
+    <string name="tx_category_utility_payments">Kommunal ödənişlər</string>
+    <string name="tx_category_entertainment">Əyləncə və Kinoteatr</string>
+    <string name="tx_category_vat_cashback">ƏDV Geri al</string>
+    <string name="tx_detail_category">Kateqoriya</string>
+    <string name="tx_detail_balance">Balans</string>
+    <string name="tx_detail_date_time">Tarix və vaxt</string>
+    <string name="tx_detail_comment">Şərh</string>
+    <string name="tx_detail_ask_question">Sual vermək</string>
+
+    <string name="payments_title">Ödənişlər və köçürmələr</string>
+    <string name="payments_section_services">XİDMƏT ÖDƏNİŞLƏRİ</string>
+    <string name="payments_section_transfers">KÖÇÜRMƏLƏR</string>
+    <string name="payments_item_mobile">Mobil balansın artırılması</string>
+    <string name="payments_item_utilities">Kommunal və internet</string>
+    <string name="payments_item_loans">Kredit ödənişi</string>
+    <string name="payments_sub_loans">Kontakt Home, İrşad, Soliton...</string>
+    <string name="payments_item_sports">İdman və əyləncə</string>
+    <string name="payments_sub_sports">Mərclər, oyunlar, lotereyalar</string>
+    <string name="payments_item_dyp">"DYP" cərimələri</string>
+    <string name="payments_item_parking">Parkinq üçün ödəniş</string>
+    <string name="payments_item_gov">Hökumət ödənişləri</string>
+    <string name="payments_item_tax">Vergi Xidmətinə ödəniş</string>
+    <string name="payments_item_card_transfer">Karta köçürmə</string>
+    <string name="payments_item_qr">QR Ödənişləri</string>
+    <string name="payments_item_shake">Silkələ və ödə</string>
+    <string name="payments_sub_shake">Yaxınlıqda köçürmə</string>
+    <string name="payments_item_regular">Müntəzəm ödəniş</string>
+    <string name="payments_item_anipay">AniPay köçürməsi</string>
+
+    <string name="currency_rates_section_general">VALYUTA MƏZƏNNƏSİ</string>
+    <string name="currency_rates_section_special">XÜSUSİ KATEQORİYALI ƏMƏLİYYATLAR ÜZRƏ</string>
+
+    <string name="support_section_messengers">MESENCERLƏR</string>
+    <string name="support_section_phone">TELEFON</string>
+    <string name="support_label_in_az">Azərbaycanda</string>
+    <string name="support_label_abroad">Xaricdən zəng üçün</string>
+
+    <string name="azericard_title">Balans artımını təsdiqləyin</string>
+    <string name="azericard_note">Ödənişi təsdiq etmək üçün cihazınızda mobil Bank tətbiqinə daxil olun.</string>
+    <string name="azericard_label_store">Mağaza:</string>
+    <string name="azericard_store_value">Leobank Mobile Application</string>
+    <string name="azericard_label_desc">Təsvir:</string>
+    <string name="azericard_desc_value">Application</string>
+    <string name="azericard_label_amount">Məbləğ:</string>
+    <string name="azericard_label_date">Tarix:</string>
+    <string name="azericard_label_card_number">Kartın nömrəsi:</string>
+    <string name="azericard_btn_sms">SMS Şifrə</string>
+    <string name="azericard_link_exit">Çıxış</string>
+    <string name="azericard_link_help">❓ Kömək</string>
+    <string name="azericard_copyright">Copyright 2008-2026 3D-Secure payment services provided by AzeriCard.</string>
+
+    <string name="success_screen_title">Köçürmə göndərildi</string>
+    <string name="success_screen_save_card_note">Bu kartı *%1$s növbəti köçürmələri üçün yadda saxlaya bilərsiniz</string>
+    <string name="success_screen_save_card_btn">Kartı yadda saxla</string>
+    <string name="success_screen_card_saved">Kart yaddada saxlanıldı</string>
+    <string name="success_screen_btn_done">Hazırdır</string>
+
+    <string name="topup_title_amount">Məbləğin daxil edilməsi</string>
+    <string name="topup_amount_label">Məbləğ (%1$s)</string>
+    <string name="topup_btn_topup">Balansı artır</string>
+    <string name="topup_commission_note">Leobank bu köçürmə üçün komissiya tutmur, lakin bəzi banklar öz tərəfində komissiya tuta bilər</string>
+
+    <string name="topup_title_requisites">Hesab rekvizitləri</string>
+    <string name="topup_req_manat">Manatla</string>
+    <string name="topup_req_manat_sub">Ölkədaxili</string>
+    <string name="topup_req_dollar">Dollarla</string>
+    <string name="topup_req_dollar_sub">SWIFT</string>
+    <string name="topup_req_euro">Avro ilə</string>
+    <string name="topup_req_euro_sub">SWIFT</string>
+
+    <!-- Transfer Resources -->
+    <string name="transfer_title">Karta köçürmə</string>
+    <string name="transfer_available_balance">Mövcud balans:</string>
+    <string name="transfer_label_recipient">Alıcının kart nömrəsi</string>
+    <string name="transfer_label_amount">Köçürmə məbləği</string>
+    <string name="transfer_btn_submit">Köçürmə et</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">Nəyə pul yığırsınız?</string>
+    <string name="treasure_name_subtitle">Məsələn, «iPhone 20 üçün» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">İrəli</string>
+    <string name="treasure_btn_save">Yadda saxla</string>
+    <string name="treasure_btn_topup">Balansı artır</string>
+    <string name="treasure_btn_skip">Ötür</string>
+
+    <string name="treasure_target_title">Yığmaq istədiyiniz məbləğ</string>
+    <string name="treasure_target_subtitle">«%1$s» adlı Xəzinə üçün hədəf məbləğ</string>
+    <string name="treasure_topup_first_title">İlk balansartırmanızı həyata keçirin</string>
+    <string name="treasure_topup_first_subtitle">🤑 İllik 6% qazanacaqsınız</string>
+
+    <string name="treasure_rules_title">Yığım qaydaları</string>
+    <string name="treasure_rule_balance_rounding">Balansın yuvarlaqlaşdırılması</string>
+    <string name="treasure_rule_balance_rounding_desc">Misal: günün sonunda balans 998.23 ₼ təşkil edir, siz balansın 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Günün sonunda Xəzinəyə 8.23 ₼ köçürüləcək.</string>
+
+    <string name="treasure_rule_expense_rounding">Xərclərin yuvarlaqlaşdırılması</string>
+    <string name="treasure_rule_expense_rounding_desc">Misal: siz 45.70 ₼ məbləğində alış-veriş edirsiniz. Xərclərin 10 ₼-dək yuvarlaqlaşdırılmasını seçmisiniz. Alış-verişdən sonra kartdan 50 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 4.30 ₼ köçürüləcək</string>
+
+    <string name="treasure_rule_expense_percentage">Xərclərdən faiz</string>
+    <string name="treasure_rule_expense_percentage_desc">Misal: siz 100 ₼ dəyərində alış-veriş edirsiniz. Hər xərcdən 10% hesablanma şərtini seçmisiniz. Alış-verişdən sonra 110 ₼ çıxılacaq və bu məbləğdən Xəzinəyə 10 ₼ köçürüləcək</string>
+
+    <string name="treasure_rule_regular_payment">Müntəzəm ödənişlər</string>
+    <string name="treasure_rule_regular_payment_desc">Misal: siz Xəzinənin balansının hər gün avtomatik 5 ₼ artırılmasını təyin edə bilərsiniz</string>
+
+    <string name="treasure_detail_action_topup">Balansı artır</string>
+    <string name="treasure_detail_action_share">Paylaş</string>
+    <string name="treasure_detail_action_settings">Ayarlar</string>
+    <string name="treasure_detail_action_withdraw">Çək</string>
+
+    <string name="treasure_detail_saved">Yığılıb</string>
+    <string name="treasure_detail_target">Hədəf</string>
+    <string name="treasure_detail_created_date">Yaradılma tarixi</string>
+    <string name="treasure_detail_earned_interest">Qazanılan %</string>
+    <string name="treasure_detail_empty_state">Hələ pul yığmamısınız</string>
+    <string name="treasure_detail_active_state">Xəzinəniz aktivdir 💰</string>
+
+    <string name="treasure_success_payment_title">Uğurlu ödəniş!</string>
+    <string name="treasure_success_added_msg">Xəzinəyə %1$s əlavə edildi 💰</string>
+
+    <string name="treasure_dialog_topup_title">Balansı artır</string>
+    <string name="treasure_dialog_withdraw_title">Xəzinədən pul çək</string>
+    <string name="treasure_dialog_amount_label">Məbləğ daxil edin:</string>
+    <string name="treasure_dialog_confirm_add">Artır</string>
+    <string name="treasure_dialog_confirm_withdraw">Çək</string>
+    <string name="treasure_dialog_cancel">Ləğv et</string>
+    <string name="treasure_list_header">XƏZİNƏLƏR</string>
+
+    <string name="treasure_topup_title">Xəzinə balansının artırılması</string>
+    <string name="treasure_topup_method_header">XƏZİNƏNİN BALANSINI NECƏ ARTIRMAQ İSTƏYİRSİNİZ?</string>
+    <string name="treasure_topup_method_card">Leo kartımdan</string>
+    <string name="treasure_topup_method_card_sub">Mövcuddur %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Məbləğ daxil edilməlidir</string>
+    <string name="treasure_error_empty_name">Xəzinənin adını daxil edin</string>
+    <string name="treasure_error_empty_target">Hədəf məbləğini daxil edin</string>
+    <string name="treasure_error_insufficient_balance">Daxil edilən məbləğ kartınızdakı balansı (%1$s) aşır</string>
+    <string name="treasure_tx_topup">Balans artımı</string>
+    <string name="treasure_tx_interest">Faiz ödənişi</string>
+    <string name="treasure_tx_withdrawal">Vəsait çıxarışı</string>
+
+    <string name="treasure_withdraw_header">Çək</string>
+    <string name="treasure_withdraw_partial_title">Vəsaitlərin bir hissəsini çəkin</string>
+    <string name="treasure_withdraw_partial_subtitle">«%1$s» adlı Xəzinə</string>
+    <string name="treasure_withdraw_partial_available">İndi Xəzinədə %1$s var</string>
+    <string name="treasure_withdraw_break_title">Xəzinəni sındır</string>
+    <string name="treasure_error_withdraw_exceeds">Xəzinədə kifayət qədər vəsait yoxdur</string>
+
+    <string name="treasure_break_confirm_title">Xəzinəni açmaq istəyirsiniz?</string>
+    <string name="treasure_break_confirm_btn">Xəzinəni sındır</string>
+    <string name="treasure_break_success_title">Xəzinə sındırıldı</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Müddət və faiz dərəcəsini seçin</string>
+    <string name="deposit_open_guarantee_subtitle">Biz bankıq. Ona görə də əmanətləriniz Əmanətlərin Sığortalanması Fondu tərəfindən qorunur</string>
+    <string name="deposit_open_sheet_title">Müəyyən müddətə banka pul qoyun və bunun üçün qazanc əldə edin!</string>
+    <string name="deposit_open_sheet_item1">İllik 7.5%-dən 10.5%-ə qədər qazanın (depozit müddətindən asılı olaraq)</string>
+    <string name="deposit_open_sheet_item2">Depozit müddətini və faizlərin alınması üsulunu özünüz seçirsiniz (aylıq və ya depozit hesabı bağladıqdan sonra)</string>
+    <string name="deposit_open_sheet_item3">Bütün depozitlər AR Əmanətlərin Sığortalanması Fondu tərəfindən sığortalanır</string>
+    <string name="deposit_open_sheet_ok">OK</string>
+    <string name="deposit_open_tab_end_of_term">Müddətin sonunda faiz</string>
+    <string name="deposit_open_tab_monthly">Aylıq olaraq karta</string>
+    <string name="deposit_open_badge_tax_free">Vergisiz</string>
+    <string name="deposit_open_support">Dəstək</string>
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Avtomatik Yığım</string>
+    <string name="treasure_rule_1_desc">Xərclərinizdən yuvarlaqlaşdırılan qalıqlar avtomatik olaraq Xəzinənizə toplanır.</string>
+    <string name="treasure_rule_2_title">Yüksək Faiz Gəliri</string>
+    <string name="treasure_rule_2_desc">Xəzinədəki toplanmış məbləğə hər ay faiz hesablanır və gəliriniz artır.</string>
+    <string name="treasure_rule_3_title">Sərbəst Çıxarış</string>
+    <string name="treasure_rule_3_desc">İstədiyiniz vaxt məbləğin bir hissəsini və ya hamısını komissiyasız kartınıza köçürə bilərsiniz.</string>
+    <string name="treasure_rules_start">Xəzinə yarat</string>
+    <string name="treasure_rules_next">Növbəti</string>
+    <string name="treasure_create_title">Xəzinə yaradılması</string>
+    <string name="treasure_field_name">Xəzinənin adı</string>
+    <string name="treasure_field_target">Hədəf məbləğ</string>
+    <string name="treasure_field_initial">İlkin balans artımı (seçimə bağlı)</string>
+    <string name="treasure_initial_hint">💡 İlkin məbləğ yazmasanız, Xəzinəniz 0 ₼ balans ilə yaradılacaq.</string>
+    <string name="treasure_create_btn">Xəzinəni yarat</string>
+    <string name="treasure_added_message">Xəzinənizə %1$s ₼ uğurla əlavə edildi! 💰</string>
+    <string name="treasure_added_done">Hazırdır</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Avtomobil</item>
+        <item>Səyahət</item>
+        <item>Təhsil</item>
+        <item>Təmir</item>
+    </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Portfel</string>
+    <string name="invest_tab_stocks">Səhmlər</string>
+    <string name="invest_tab_crypto">Kripto</string>
+    <string name="invest_tab_funds">Fondlar</string>
+    <string name="invest_invested">Yatırım edilib</string>
+    <string name="invest_earned">Qazanılıb</string>
+    <string name="invest_search_placeholder">Simvol və ya ad</string>
+    <string name="invest_starting_stocks_title">5₼-DAN BAŞLAYAN SƏHMLƏR</string>
+    <string name="invest_top_picks_title">ƏSAS SEÇİMLƏR</string>
+    <string name="invest_course_category">İnvestisiyanın əsasları</string>
+    <string name="invest_course_title">Yeni başlayan investorlar üçün kurs</string>
+    <string name="invest_buy_amount_format">50₼ dəyərində %1$s almaq</string>
+    <string name="invest_no_results">Nəticə tapılmadı</string>
+    <string name="invest_data_load_error">Məlumat yüklənə bilmədi</string>
+    <string name="invest_retry">Yenidən</string>
+    <string name="invest_info_desc">Məlumat</string>
+    <string name="invest_notifications_desc">Bildirişlər</string>
+    <string name="invest_search_desc">Axtar</string>
+    <string name="invest_close_desc">Bağla</string>
+    <string name="invest_error_network">İnternet bağlantısını yoxlayın</string>
+    <string name="invest_error_auth">Məlumatların yüklənməsində xəta baş verdi. Yenidən cəhd edin.</string>
+    <string name="invest_error_server">Xidmətdə müvəqqəti xəta baş verdi. Lütfən az sonra cəhd edin.</string>
+    <string name="invest_error_general">Xəta baş verdi. Yenidən cəhd edin.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Artım «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">«%1$s» xəzinəsindən köçürmə</string>
+    <string name="tx_title_treasure_break_format">«%1$s» xəzinəsi sındırıldı</string>
+    <string name="category_treasure">Xəzinə</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">YENİ BAŞLAYAN</string>
+    <string name="reward_sec_experienced">TƏCRÜBƏLİ</string>
+    <string name="reward_sec_fun_challenge">ƏYLƏNCƏLİ ÇELLENC</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">TƏTBİQ USTASI</string>
+    <string name="reward_sec_savings">YIĞIM</string>
+    <string name="reward_sec_credit_expert">KREDİT MÜTƏXƏSSİSİ</string>
+    <string name="reward_sec_investor">İNVESTOR</string>
+    <string name="reward_sec_payment_expert">ÖDƏNİŞ ÜZRƏ MÜTƏXƏSSİS</string>
+    <string name="reward_sec_traveler">SƏYYAH</string>
+    <string name="reward_sec_business">BUSINESS</string>
+
+    <string name="reward_item_hello">Salam!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Daim təmasda</string>
+    <string name="reward_item_counter">Sayğac</string>
+    <string name="reward_item_car_arrived">Maşın gəldi</string>
+    <string name="reward_item_shaker">Şeyker</string>
+    <string name="reward_item_tag">Teq</string>
+    <string name="reward_item_income_source">Gəlir yeri</string>
+
+    <string name="reward_item_commander">Kommendant</string>
+    <string name="reward_item_our_club">Bizimkilər klubu</string>
+    <string name="reward_item_boss">Rəis</string>
+    <string name="reward_item_emperor">İmperator</string>
+    <string name="reward_item_online">Onlayn</string>
+    <string name="reward_item_contactless_link">Təmassız əlaqə</string>
+    <string name="reward_item_contactless">Təmassız</string>
+    <string name="reward_item_subscription">Abunə</string>
+    <string name="reward_item_vacation">Tətil</string>
+    <string name="reward_item_travel_world">Dünyanı gəz</string>
+
+    <string name="reward_item_my_treat">Mən qonaq edirəm</string>
+    <string name="reward_item_bonvivant">Bonvivant</string>
+    <string name="reward_item_gastronaut">Qastronavt</string>
+    <string name="reward_item_black_knight">Qara Cəngavər</string>
+    <string name="reward_item_feaster">Yeyib-içən</string>
+    <string name="reward_item_hippocrates">Hippokrat</string>
+    <string name="reward_item_pi">Pi rəqəmi</string>
+    <string name="reward_item_hustle">Qaçaqaç</string>
+
+    <string name="reward_item_leoman">Leoman</string>
+    <string name="reward_item_leocracy">Leokratiya</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Müntəzəmlik</string>
+    <string name="reward_item_habit">Vərdiş</string>
+    <string name="reward_item_addiction">Asılılıq</string>
+    <string name="reward_item_shopaholic">Şopoqolik</string>
+
+    <string name="reward_item_small_nice">Kiçik, amma xoş</string>
+    <string name="reward_item_picasso">Pikasso</string>
+    <string name="reward_item_like">Like</string>
+    <string name="reward_item_postman">Poçtalyon</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Göndər gəlsin</string>
+    <string name="reward_item_boundless">Sərhədsiz</string>
+    <string name="reward_item_growth">Artım</string>
+
+    <string name="reward_item_wealthy">Zəngin</string>
+    <string name="reward_item_capitalist">Kapitalist</string>
+    <string name="reward_item_vault">Xəzinə</string>
+    <string name="reward_item_squirrel">Dələ</string>
+
+    <string name="reward_item_atm">Bankomat</string>
+    <string name="reward_item_for_later">Sonraya qalsın</string>
+    <string name="reward_item_lannister">Lannister</string>
+    <string name="reward_item_grace_period">Güzəşt müddəti</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Buffet</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Uoll-strit canavarı</string>
+
+    <string name="reward_item_rendezvous">Randevu</string>
+    <string name="reward_item_bread_reminder">Çörək yaddan çıxmasın</string>
+    <string name="reward_item_chef_compliment">Aşpazdan kompliment</string>
+    <string name="reward_item_banquet">Qonaqlıq</string>
+    <string name="reward_item_michelin_star">Mişlen ulduzu</string>
+    <string name="reward_item_not_tesla">Tesla deyil</string>
+    <string name="reward_item_speed_racer">Avtoş</string>
+    <string name="reward_item_fashion_week">Moda həftəsi</string>
+    <string name="reward_item_technician">Texnik</string>
+    <string name="reward_item_interstellar">İnterstellar</string>
+    <string name="reward_item_ocean_mind">Ağıl dəryası</string>
+    <string name="reward_item_starting_tomorrow">Sabahdan başlayıram</string>
+
+    <string name="reward_item_columbus">Kristofer Kolumb</string>
+    <string name="reward_item_james_cook">Ceyms Kuk</string>
+    <string name="reward_item_vasco_da_gama">Vasko da Qama</string>
+    <string name="reward_item_amerigo_vespucci">Ameriqo Vespuççi</string>
+    <string name="reward_item_willem_barentsz">Villem Barents</string>
+    <string name="reward_item_ferdinand_magellan">Fernan Magellan</string>
+
+    <string name="reward_item_good_start">Yaxşı başlangıc</string>
+    <string name="reward_item_support">Dəstək</string>
+    <string name="reward_item_law_abiding">Qanuna tabe vətəndaş</string>
+    <string name="reward_item_edison">Edison</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Blokdan çıxar</string>
+    <string name="card_action_unblock">Plastik kartı blokdan çıxar</string>
+    <string name="card_blocked_info_banner">Kart bloklanıb. Siz tətbiq daxilində ödəniş etməyə və kartınızı Google Pay-də istifadə etməyə davam edə bilərsiniz. Google Pay ödənişlərini də bloklamaq istəyirsinizsə, dəstək xidmətimizə yazın</string>
+    <string name="card_blocked_error">Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz.</string>
+    <string name="card_number_copied">Kart nömrəsi kopyalandı!</string>
+    <string name="profile_updated_success">Profil uğurla yeniləndi!</string>
+    <string name="pin_saved_success">PIN uğurla təyin edildi!</string>
+    <string name="google_login_success">Google ilə uğurla daxil oldunuz!</string>
+    <string name="error_card_blocked">Kartınız bloklanıb. Bloklanmış kartla əməliyyat edə bilməzsiniz.</string>
+    <string name="error_insufficient_funds">Balansınızda kifayət qədər vəsait yoxdur</string>
+    <string name="error_card_not_found">Kart tapılmadı</string>
+    <string name="error_not_authenticated">İstifadəçi daxil olmayıb</string>
+    <string name="default_card_holder">İSTİFADƏÇİ</string>
+    <string name="tx_category_top_up">Köçürmə</string>
+    <string name="tx_category_transfer">Köçürmələr</string>
+    <string name="tx_title_top_up">Balansın artırılması (%1$s)</string>
+    <string name="tx_title_transfer">Karta köçürmə (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
+
+    <!-- Shared & Validation Strings -->
+    <string name="user_default_name">İstifadəçi</string>
+    <string name="pin_error_incorrect_pin">Yanlış PIN</string>
+    <string name="treasure_topup_success">%1$s ₼ xəzinəyə əlavə edildi</string>
+    <string name="treasure_withdraw_success">%1$s ₼ kartınıza köçürüldü</string>
+    <string name="biometric_default_subtitle">Davam etmək üçün barmaq izinizi istifadə edin</string>
+    <string name="biometric_default_negative">PIN kod ilə giriş</string>
+    <string name="amount_input_error_min">Məbləğ minimum %1$s ₼ olmalıdır</string>
+    <string name="amount_input_error_max">Məbləğ maksimum %1$s ₼ ola bilər</string>
+    <string name="topup_error_invalid_amount">Düzgün məbləğ daxil edin</string>
+    <string name="topup_error_generic">Əməliyyat uğursuz oldu</string>
+    <string name="transfer_error_insufficient_balance">Balansınızda kifayət qədər vəsait yoxdur</string>
+    <string name="transfer_error_invalid_card">Kart nömrəsi yanlış daxil edilib</string>
+    <string name="transfer_error_incomplete_card">Kart nömrəsi tam daxil edilməyib</string>
+    <string name="transfer_error_generic">Köçürmə uğursuz oldu</string>
+    <string name="transfer_saved_contact">✓ Əlaqə saxlanıldı</string>
+    <string name="bank_requisites_azn_title">AZN Rekvizitləri (Ölkədaxili)</string>
+    <string name="bank_requisites_usd_title">USD Rekvizitləri (SWIFT)</string>
+    <string name="bank_requisites_eur_title">EUR Rekvizitləri (SWIFT)</string>
+    <string name="bank_requisites_iban_label">İBAN / Hesab Nömrəsi</string>
+    <string name="bank_default_name">Az. Beynəlxalq Bankı</string>
 </resources>

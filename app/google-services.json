@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "654290387068",
+    "project_id": "leobank-c5de5",
+    "storage_bucket": "leobank-c5de5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:654290387068:android:ca96880ca76ca77d2949f9",
+        "android_client_info": {
+          "package_name": "com.example.leobank"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "654290387068-682gb5ksne256s43dun3s08bk8bpe6ip.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.leobank",
+            "certificate_hash": "d2064ed4320d78cdc06f7ef376a8aaaba22acf67"
+          }
+        },
+        {
+          "client_id": "654290387068-kv7l7e7gec4h7kpbc9jqr78qt5ndh46v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANQeZjpE7yvTacUbLvvEwE1BuVkPNj7bc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "654290387068-kv7l7e7gec4h7kpbc9jqr78qt5ndh46v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

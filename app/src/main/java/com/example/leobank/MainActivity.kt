@@ -1,91 +1,103 @@
-package com.example.leobank
+﻿package com.example.leobank
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.core.os.LocaleListCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.leobank.domain.repository.SessionRepository
+import com.example.leobank.presentation.components.AppPinLockOverlay
+import com.example.leobank.presentation.components.SplashScreenOverlay
+import com.example.leobank.presentation.navigation.LeoBankApp
 import com.example.leobank.ui.theme.LeoBankTheme
+import com.example.leobank.util.AppLockManager
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-class MainActivity : ComponentActivity() {
+@AndroidEntryPoint
+class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var sessionRepository: SessionRepository
+
+    @Inject
+    lateinit var appLockManager: AppLockManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val themeMode = sessionRepository.getAppThemeMode()
+        val nightMode = when (themeMode) {
+            "DARK" -> AppCompatDelegate.MODE_NIGHT_YES
+            "LIGHT" -> AppCompatDelegate.MODE_NIGHT_NO
+            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+        AppCompatDelegate.setDefaultNightMode(nightMode)
+
+        val savedLang = sessionRepository.getAppLanguage()
+        val langTag = when (savedLang) {
+            "English" -> "en"
+            "Русский" -> "ru"
+            else -> "az"
+        }
+        val currentLocales = AppCompatDelegate.getApplicationLocales()
+        if (currentLocales.isEmpty || currentLocales.get(0)?.language != langTag) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
+        }
+
+        val isLoggedIn = sessionRepository.isLoggedIn()
+        val hasPin = sessionRepository.hasPin()
+
         enableEdgeToEdge()
         setContent {
-            LeoBankTheme {
-                LeoBankApp()
+            val themeModeStr by sessionRepository.themeModeFlow.collectAsState()
+            val appThemeMode = when (themeModeStr) {
+                "DARK" -> com.example.leobank.ui.theme.AppThemeMode.DARK
+                "LIGHT" -> com.example.leobank.ui.theme.AppThemeMode.LIGHT
+                else -> com.example.leobank.ui.theme.AppThemeMode.SYSTEM
             }
-        }
-    }
-}
 
-@PreviewScreenSizes
-@Composable
-fun LeoBankApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
+            val isLocked by appLockManager.isLocked.collectAsState()
+            var showSplash by remember { mutableStateOf(true) }
 
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            painterResource(it.icon),
-                            contentDescription = it.label
+            LeoBankTheme(themeMode = appThemeMode) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    LeoBankApp(isLoggedIn = isLoggedIn, hasPin = hasPin)
+
+                    if (isLocked && isLoggedIn && hasPin) {
+                        AppPinLockOverlay(
+                            appLockManager = appLockManager,
+                            sessionRepository = sessionRepository,
+                            onLogoutRequired = {
+                                sessionRepository.clearSession()
+                                appLockManager.resetLockState()
+                            }
                         )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
-                )
+                    }
+
+                    if (showSplash) {
+                        SplashScreenOverlay(
+                            onSplashFinished = { showSplash = false }
+                        )
+                    }
+                }
             }
         }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
     }
-}
 
-enum class AppDestinations(
-    val label: String,
-    val icon: Int,
-) {
-    HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
-    PROFILE("Profile", R.drawable.ic_account_box),
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LeoBankTheme {
-        Greeting("Android")
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        appLockManager.onUserInteraction()
     }
 }

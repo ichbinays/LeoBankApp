@@ -1,0 +1,719 @@
+<resources>
+    <string name="app_name">LeoBank</string>
+    <string name="home_category_grocery">Grocery and supermarket</string>
+    <string name="support_title">Support</string>
+    <string name="onboarding_shake_to_pay_title">Shake-to-pay — a fun and convenient way to pay</string>
+    <string name="onboarding_analytics_title">Great analytics to control your finances</string>
+    <string name="onboarding_support_title">24/7 customer support is fast and always by your side</string>
+    <string name="onboarding_cashback_title">Up to 10% instant cashback on groceries, restaurants, taxis and other categories</string>
+    <string name="onboarding_card_title">2-in-1 debit and credit card for your daily use</string>
+    <string name="onboarding_btn_start">Start</string>
+    <string name="onboarding_category_cafe">Cafe and restaurant</string>
+    <string name="onboarding_category_beauty">Beauty and medicine</string>
+    <string name="onboarding_category_sport">Sport and entertainment</string>
+    <string name="onboarding_nav_category">CATEGORIES</string>
+    <string name="phone_login_title">Enter your phone number or sign in with Google</string>
+    <string name="phone_login_verify_title">Enter your mobile number</string>
+    <string name="phone_login_verify_subtitle">To get the OTP code</string>
+    <string name="phone_login_terms_prefix">By clicking the sign-in buttons you agree to  </string>
+    <string name="phone_login_terms_link"> terms and tariffs</string>
+    <string name="phone_login_google_btn">Sign in with Google</string>
+    <string name="phone_login_sms_btn">Sign in with SMS password</string>
+    <string name="phone_login_delete_content_desc">Delete</string>
+    <string name="phone_login_error_format">Your mobile number must be entered in the format +994 XX XXX XX XX</string>
+    <string name="phone_login_confirm_btn">Phone number is correct</string>
+    <string name="phone_login_edit_btn">Edit</string>
+    <string name="unknown_error">An unknown error occurred</string>
+    <string name="error_network">Please check your internet connection</string>
+    <string name="error_timeout">Connection timed out. Please try again</string>
+    <string name="error_auth_failed">Authentication error occurred. Please verify your details</string>
+    <string name="error_data_load">An error occurred while loading data</string>
+    <string name="link_google_title">Link your phone number with Google in Leobank</string>
+    <string name="link_google_description">After this, you will be able to log in via Google without entering your phone number and SMS</string>
+    <string name="link_google_btn">Next</string>
+
+    <string name="otp_title">Enter the code received via SMS</string>
+    <string name="otp_description">Code sent to %1$s</string>
+    <string name="otp_footer_prefix">SMS not arriving? </string>
+    <string name="otp_footer_link">Request a call</string>
+
+    <string name="support_bottom_sheet_title">SUPPORT 24/7</string>
+    <string name="support_whatsapp">WhatsApp</string>
+    <string name="support_telegram">Telegram</string>
+    <string name="support_facebook">Facebook</string>
+    <string name="support_viber">Viber</string>
+    <string name="support_language_label">Language</string>
+    <string name="support_language_current">English</string>
+
+    <string name="about_bank_title">About the bank</string>
+    <string name="about_bank_description">Leobank is the first digital bank in Azerbaijan. We simplified all banking procedures, created a convenient application and a profitable credit card</string>
+    <string name="about_bank_terms">Terms and conditions of service</string>
+    <string name="about_bank_credit_bureau">Consent to inquiry to the credit bureau</string>
+    <string name="about_bank_asan_finans">ASAN Finance consent application</string>
+    <string name="about_bank_rates">Rates</string>
+    <string name="about_bank_privacy">Privacy policy</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_savings">Savings</string>
+    <string name="nav_invest">Invest</string>
+    <string name="nav_cashback">VAT back</string>
+    <string name="nav_menu">Menu</string>
+
+    <!-- Home Screen Actions -->
+    <string name="home_action_topup">Balance\ntop-up</string>
+    <string name="home_action_transfer">Card\ntransfer</string>
+    <string name="home_action_payments">Other\npayments</string>
+
+    <string name="date_today">TODAY</string>
+
+    <!-- Card Actions -->
+    <string name="card_action_block">Block plastic card</string>
+    <string name="card_action_block_subtitle">You can unblock it anytime</string>
+    <string name="card_action_reissue">Card reissue</string>
+    <string name="card_action_reissue_subtitle">Physical or virtual</string>
+    <string name="card_action_credit_limit">Get credit limit</string>
+    <string name="card_action_credit_limit_subtitle">Up to 15,000 ₼</string>
+    <string name="card_action_limits">Limits</string>
+    <string name="card_action_limits_subtitle">For transfers and cash withdrawals</string>
+    <string name="card_action_status">Upgrade your card status 😎</string>
+    <string name="card_action_pin">Change PIN code</string>
+    <string name="card_action_security">Security settings</string>
+    <string name="card_action_security_subtitle">Payment settings</string>
+    <string name="card_action_subscriptions">Subscription management</string>
+    <string name="card_action_subscriptions_subtitle">All services connected to the card</string>
+    <string name="card_action_statements">Statements and certificates</string>
+    <string name="card_action_account_details">Account details</string>
+
+    <!-- Rewards Screen -->
+    <string name="rewards_title">Rewards</string>
+    <string name="rewards_count">Opened: %1$d/%2$d</string>
+    <string name="rewards_ranking">🏆 Rewards ranking</string>
+    <string name="rewards_soon">Soon there will be stickers here...</string>
+
+    <!-- Promo -->
+    <string name="home_promo_birthday">Ays, happy birthday!</string>
+    <string name="home_promo_gift">We have a gift for you – double cashback</string>
+
+    <!-- Months -->
+    <string name="month_jan">Jan</string>
+    <string name="month_feb">Feb</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Apr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">Jun</string>
+    <string name="month_jul">Jul</string>
+    <string name="month_aug">Aug</string>
+    <string name="month_sep">Sep</string>
+    <string name="month_oct">Oct</string>
+    <string name="month_nov">Nov</string>
+    <string name="month_dec">Dec</string>
+
+    <!-- PIN & Biometric -->
+    <string name="pin_title">PIN code</string>
+    <string name="pin_confirm_title">Confirm PIN code</string>
+    <string name="pin_unlock_title">Enter PIN code to open app</string>
+    <string name="pin_forgot">Forgot PIN code?</string>
+    <string name="pin_mismatch">PIN codes do not match</string>
+    <string name="biometric_title">Allow «LeoBank» to use biometric authentication?</string>
+    <string name="biometric_desc">Biometric authentication will be used for faster and more secure sign-in.</string>
+    <string name="biometric_allow">Allow</string>
+    <string name="biometric_skip">Don\'t Allow</string>
+
+    <!-- ƏDV / EDV -->
+    <string name="edv_title">Scan shopping receipt and get VAT back</string>
+    <string name="edv_description">Leobank cooperates with ABB for VAT refund. You can register or log in on the next page. This will only take a minute.</string>
+    <string name="edv_start_btn">Start</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_card_main">Main</string>
+    <string name="menu_upgrade_status">Upgrade card status</string>
+    <string name="menu_business_account">Individual entrepreneur account &amp; credit</string>
+    <string name="menu_child_card">Open child card</string>
+    <string name="menu_cashback">Cashback</string>
+    <string name="menu_credits">Credits</string>
+    <string name="menu_credits_sub">Up to 50 000 ₼</string>
+    <string name="menu_savings">Savings</string>
+    <string name="menu_expenses">Expense statistics</string>
+    <string name="menu_invite">Invite</string>
+    <string name="menu_invite_sub">3 ₼ each</string>
+    <string name="menu_invite_business">Invite entrepreneur</string>
+    <string name="menu_invite_business_sub">20 ₼ each</string>
+    <string name="menu_invite_banner_title">Invite a friend, get 3 ₼ each</string>
+    <string name="menu_invite_banner_url">https://leobank.az/rr/m820e</string>
+    <string name="menu_profile">Profile &amp; settings</string>
+    <string name="menu_rates">Exchange rates</string>
+    <string name="menu_tips">Tips</string>
+    <string name="menu_faq">Frequently asked questions</string>
+    <string name="menu_tariffs">Tariffs</string>
+    <string name="menu_support">Support 24/7</string>
+    <string name="menu_instagram">Leobank on Instagram</string>
+    <string name="menu_atms">Branches &amp; ATMs</string>
+    <string name="menu_open_banking">Open Banking</string>
+    <string name="menu_open_banking_sub">Manage Leo accounts</string>
+    <string name="menu_credit_settings">Credit settings</string>
+
+    <!-- Savings Screen -->
+    <string name="savings_amount_subtitle">Deposit amount</string>
+    <string name="savings_action_open_deposit">Open deposit\naccount</string>
+    <string name="savings_action_create_treasure">Create\ntreasure</string>
+    <string name="savings_title_deposits">Deposits</string>
+    <string name="savings_deposits_desc_1">Keep and grow your money securely with a Leobank deposit account. Opening a deposit account is more profitable and safer than keeping your money at home</string>
+    <string name="savings_deposits_desc_2">Set deposit terms according to your goals. To get maximum benefit, choose the terms that suit you in the Leobank app and open a fixed deposit with or without top-up option.</string>
+    <string name="savings_deposits_desc_3">Open a deposit account without leaving your home! Verify your identity using Sima Sign and transfer funds from your card to your deposit account</string>
+    <string name="savings_deposits_desc_4">We have also taken security measures. Your deposits are protected by the Azerbaijan Deposit Insurance Fund</string>
+
+    <string name="savings_title_treasures">Treasures</string>
+    <string name="savings_treasures_desc_1">Allows you to save large amounts of money without even noticing</string>
+    <string name="savings_treasures_desc_2">Earn monthly interest: 6% per annum for Leo Black and Child cards, and 7% for Leo Prime cardholders</string>
+    <string name="savings_treasures_desc_3">Open for any period, top up your balance anytime, and withdraw accumulated funds without losing accrued interest</string>
+
+    <string name="savings_title_interest">Interest on balance</string>
+    <string name="savings_interest_desc_1">Earn interest simply by keeping your money in your Leo card</string>
+    <string name="savings_interest_desc_2">Interest rate for Black and Child cards: 5% per annum (for balances from 10₼ to 999.99₼) or 6% per annum (for balances of 1000₼ or more)</string>
+    <string name="savings_interest_desc_3">For Leo Prime card — 7% per annum on the entire balance</string>
+
+    <!-- Savings Info / About Savings -->
+    <string name="savings_about_title">About Savings</string>
+    <string name="savings_about_topic_deposit">Deposit</string>
+    <string name="savings_about_topic_treasure">Treasure</string>
+    <string name="savings_about_topic_interest">Interest on card balance</string>
+    <string name="savings_about_deposit_desc">Deposit money in the bank for a fixed period and earn high interest up to 10.5% annually.</string>
+    <string name="savings_about_treasure_desc">Create a special Vault for your goal and save money with automatic rules.</string>
+    <string name="savings_about_interest_desc">Interest is calculated daily on your card balance and paid out at the end of the month.</string>
+
+    <string name="savings_detail_deposit_title">Deposits</string>
+    <string name="savings_detail_deposit_item1">Keep and grow your money securely with a Leobank deposit account. Opening a deposit account is more profitable and safer than keeping your money at home</string>
+    <string name="savings_detail_deposit_item2">Set deposit terms according to your goals. To get maximum benefit, choose the term, rate and method convenient for you for interest payment</string>
+    <string name="savings_detail_deposit_item3">Open a deposit account without even leaving your home! You can verify your identity via video call with a bank officer and deposit money from your card to your deposit account</string>
+    <string name="savings_detail_deposit_item4">We have also taken security measures. Your deposits are protected by the Azerbaijan Deposit Insurance Fund</string>
+
+    <string name="savings_detail_treasure_title">Treasures</string>
+    <string name="savings_detail_treasure_item1">Using your Leo card, you can save money for a new phone, long-awaited trip and other goals</string>
+    <string name="savings_detail_treasure_item2">In addition, you will earn interest on your savings: 6% per annum for Leo Black cardholders and 7% per annum for Prime cardholders. Interest is paid once a month to your Treasure balance</string>
+    <string name="savings_detail_treasure_item3">Set up convenient savings rules, for example: percentage of expenses, rounding up expenses or balance, regular payments</string>
+    <string name="savings_detail_treasure_item4">In addition to selected rules, add any amount to your Treasure at any time</string>
+    <string name="savings_detail_treasure_item5">Create one or multiple Treasures, set your goal and target amount</string>
+    <string name="savings_detail_treasure_item6">You can close the Treasure at any time. In this case, you will not lose accrued interest. Just press the "Break the piggy bank" button and the accumulated money together with interest will be immediately transferred to your card</string>
+
+    <string name="savings_detail_interest_title">Interest on personal balance</string>
+    <string name="savings_detail_interest_item1">Earn income on the balance of personal funds in your Leobank card! Simply keep money in your Leo card and earn rewards</string>
+    <string name="savings_detail_interest_item2">Interest is calculated daily on amounts over 10₼ and paid on the 1st of each month</string>
+    <string name="savings_detail_interest_black_header">For Leo Black and Child Card:</string>
+    <string name="savings_detail_interest_black_bullet1">From 10₼ to 999.99₼ — 5% per annum</string>
+    <string name="savings_detail_interest_black_bullet2">1000₼ and above — 6% per annum</string>
+    <string name="savings_detail_interest_black_bullet3">Minimum payout — 1₼</string>
+    <string name="savings_detail_interest_prime_header">For Leo Prime Card:</string>
+    <string name="savings_detail_interest_prime_bullet1">7% per annum — on the entire personal balance</string>
+    <string name="savings_detail_interest_prime_bullet2">Minimum payout — 0.05₼</string>
+    <string name="savings_detail_interest_tip">The more funds you keep on your card, the higher your income will be</string>
+    <string name="menu_logout">Log out</string>
+    <string name="home_no_transactions">No transactions yet</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">Profile &amp; settings</string>
+    <string name="profile_edit_btn">Edit</string>
+    <string name="profile_label_name">How should we address you?</string>
+    <string name="profile_label_phone">Phone</string>
+    <string name="profile_label_email">Email</string>
+    <string name="profile_setting_google">Sign in with Google</string>
+    <string name="profile_setting_biometric">Sign in with biometrics</string>
+    <string name="profile_setting_contacts">Show in other users\' contacts</string>
+    <string name="profile_setting_language">Language</string>
+    <string name="profile_setting_mode">App mode</string>
+    <string name="profile_mode_default">Default</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_photo_camera">Take a photo</string>
+    <string name="profile_photo_gallery">Choose from gallery</string>
+    <string name="profile_logout_confirm_msg">Are you sure you want to log out?</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_next">Next</string>
+    <string name="profile_google_linked_success">Google account linked: %1$s</string>
+    <string name="profile_google_linked_success_generic">Google account linked successfully</string>
+    <string name="profile_google_link_failed">Connection with Google failed</string>
+    <string name="profile_google_not_selected">Google account not selected</string>
+    <string name="profile_google_unlinked">Google account unlinked</string>
+    <string name="profile_contacts_synced">Contacts synchronized</string>
+    <string name="profile_contacts_perm_required">Contacts permission required</string>
+    <string name="profile_camera_file_error">Could not create file for camera</string>
+    <string name="profile_camera_app_not_found">Camera app not found</string>
+    <string name="profile_camera_perm_required">Camera permission required</string>
+    <string name="profile_data_updated">Data updated</string>
+    <string name="profile_name_edit_title">How should we address you?</string>
+    <string name="profile_name_edit_subtitle">For example, \"Your Highness\" :)</string>
+    <string name="profile_name_placeholder">Name</string>
+    <string name="profile_phone_edit_title">Change phone number</string>
+    <string name="profile_phone_edit_subtitle">Enter new phone number</string>
+    <string name="profile_email_edit_title">Edit email</string>
+    <string name="profile_mode_system">Match system</string>
+    <string name="profile_mode_dark">Dark</string>
+    <string name="profile_mode_light">Light</string>
+    <string name="pin_error_incorrect">Incorrect PIN code</string>
+    <string name="pin_max_attempts_error">PIN locked after 5 failed attempts. Please sign in again.</string>
+    <string name="biometric_error">Biometric authentication error</string>
+    <string name="biometric_prompt_title">Biometric authentication</string>
+    <string name="biometric_prompt_subtitle">Use fingerprint or face recognition to confirm login</string>
+
+    <!-- Top Up Resources -->
+    <string name="topup_title_options">Card balance top-up</string>
+    <string name="topup_option_google_pay">From another card (Google Pay)</string>
+    <string name="topup_option_google_pay_sub">Fastest choice</string>
+    <string name="topup_option_other_bank">Transfer from another bank</string>
+    <string name="topup_option_other_card">From another card</string>
+    <string name="topup_option_other_card_sub">You need to enter card number</string>
+    <string name="topup_option_cash">With cash</string>
+    <string name="topup_option_requisites">Account requisites</string>
+    <string name="topup_option_requisites_sub">SWIFT and domestic</string>
+
+    <string name="topup_title_other_bank">Top up balance from another bank</string>
+    <string name="topup_other_bank_card_label">By card number</string>
+    <string name="topup_other_bank_step1">Copy your Leobank card number</string>
+    <string name="topup_other_bank_step2">Enter the card number in the other bank app</string>
+    <string name="topup_other_bank_step3">Specify transfer amount and confirm transaction</string>
+    <string name="topup_copied_toast">Card number copied</string>
+
+    <string name="topup_title_from_card">Top up balance from another card</string>
+    <string name="topup_label_card_number">Card number</string>
+    <string name="topup_label_expiry">MM/YY</string>
+    <string name="topup_label_cvv">CVV</string>
+    <string name="topup_btn_next">Next</string>
+    <string name="topup_card_placeholder_number">0000 0000 0000 0000</string>
+    <string name="topup_card_placeholder_expiry">00/00</string>
+    <string name="topup_card_placeholder_cvv">000</string>
+    <string name="topup_source_other_card">From another card</string>
+    <string name="topup_success_toast">Balance topped up successfully!</string>
+    <string name="topup_invalid_amount_error">Enter a valid amount</string>
+    <string name="topup_step_connecting">Connecting to bank...</string>
+    <string name="topup_step_connecting_sub">Requesting transaction from bank</string>
+    <string name="topup_step_confirming">Confirming transaction...</string>
+    <string name="topup_step_confirming_sub">Processing payment with bank</string>
+    <string name="topup_step_success">Balance topped up successfully!</string>
+    <string name="error_card_number_incomplete">Card number is incomplete</string>
+    <string name="error_card_number_invalid">Card number was entered incorrectly</string>
+    <string name="error_expiry_missing">Expiry date is missing</string>
+    <string name="error_expiry_invalid">Card expiry date was entered incorrectly</string>
+    <string name="error_cvv_missing">CVV is missing</string>
+    <string name="error_cvv_invalid">CVV code was entered incorrectly</string>
+    <string name="error_invalid_amount">Enter a valid amount</string>
+
+    <string name="transfer_perm_title">Allow access to contacts</string>
+    <string name="transfer_perm_sub">You will be able to easily send money and top up mobile balance to your contacts</string>
+    <string name="transfer_perm_btn_allow">Allow</string>
+    <string name="transfer_perm_btn_later">Later</string>
+    <string name="transfer_contacts_title">Contacts</string>
+    <string name="transfer_contacts_count_format">%1$d contacts</string>
+    <string name="transfer_success_title">Transfer sent</string>
+    <string name="transfer_success_btn">Done</string>
+    <string name="transfer_success_status">Payment successful</string>
+    <string name="transfer_label_recipient_account">Account</string>
+    <string name="transfer_btn_save_contact">🦊 Save contact</string>
+    <string name="transfer_label_sender">Sender</string>
+    <string name="transfer_label_date">Date</string>
+    <string name="transfer_label_forecast">Forecast</string>
+    <string name="transfer_btn_cancel_payment">Cancel payment</string>
+
+    <string name="success_amount_format">%1$s ₼</string>
+    <string name="success_status_paid">Paid successfully</string>
+    <string name="success_label_account">Account</string>
+    <string name="success_label_sender">Sender</string>
+    <string name="success_label_date">Date</string>
+    <string name="success_label_forecast">Forecast</string>
+    <string name="success_contact_save">Save contact</string>
+    <string name="success_contact_saved">Contact saved</string>
+    <string name="success_cancel_payment">Cancel payment</string>
+
+    <string name="new_card_transfer_title">Transfer to new card</string>
+    <string name="transfer_enter_card_number">Enter card number</string>
+    <string name="transfer_search_placeholder">Search by name or card</string>
+    <string name="transfer_comment_placeholder">Comment</string>
+    <string name="transfer_balance_format">Balance %1$s ₼</string>
+    <string name="transfer_default_contact_name">Contact</string>
+    <string name="error_insufficient_balance">Insufficient balance</string>
+
+    <string name="tx_title_topup_format">Top-up (%1$s)</string>
+    <string name="tx_title_transfer_format">Card transfer (%1$s)</string>
+    <string name="tx_title_transfer_default">Card transfer</string>
+    <string name="tx_title_income_transfer_format">Transfer from %1$s</string>
+    <string name="tx_subtitle_card_transfer">Card transfer</string>
+    <string name="tx_subtitle_topup">Top-up</string>
+    <string name="tx_category_topup">Top-up</string>
+    <string name="tx_category_transfers">Transfers</string>
+    <string name="tx_category_groceries">Groceries &amp; supermarkets</string>
+    <string name="tx_category_transport">Transport</string>
+    <string name="tx_category_restaurants">Restaurants &amp; cafes</string>
+    <string name="tx_category_utilities">Utilities</string>
+    <string name="tx_category_services">Services</string>
+    <string name="tx_category_books">Books &amp; stationery</string>
+    <string name="tx_category_restaurants_cafes">Restaurants &amp; cafes</string>
+    <string name="tx_category_transport_taxi">Transport &amp; Taxi</string>
+    <string name="tx_category_topup_card">Card account top-up</string>
+    <string name="tx_category_card_transfer">Card transfer</string>
+    <string name="tx_category_mobile_payments">Mobile payments</string>
+    <string name="tx_category_clothing">Clothing &amp; shoes</string>
+    <string name="tx_category_pharmacy">Pharmacy &amp; healthcare</string>
+    <string name="tx_category_utility_payments">Utility payments</string>
+    <string name="tx_category_entertainment">Entertainment &amp; Cinema</string>
+    <string name="tx_category_vat_cashback">VAT cashback</string>
+    <string name="tx_detail_category">Category</string>
+    <string name="tx_detail_balance">Balance</string>
+    <string name="tx_detail_date_time">Date and time</string>
+    <string name="tx_detail_comment">Comment</string>
+    <string name="tx_detail_ask_question">Ask a question</string>
+
+    <string name="payments_title">Payments and transfers</string>
+    <string name="payments_section_services">SERVICE PAYMENTS</string>
+    <string name="payments_section_transfers">TRANSFERS</string>
+    <string name="payments_item_mobile">Mobile balance top-up</string>
+    <string name="payments_item_utilities">Utilities &amp; internet</string>
+    <string name="payments_item_loans">Loan payment</string>
+    <string name="payments_sub_loans">Kontakt Home, Irshad, Soliton...</string>
+    <string name="payments_item_sports">Sports &amp; entertainment</string>
+    <string name="payments_sub_sports">Bets, games, lotteries</string>
+    <string name="payments_item_dyp">Traffic police fines</string>
+    <string name="payments_item_parking">Parking payment</string>
+    <string name="payments_item_gov">Government payments</string>
+    <string name="payments_item_tax">Tax Service payment</string>
+    <string name="payments_item_card_transfer">Card transfer</string>
+    <string name="payments_item_qr">QR Payments</string>
+    <string name="payments_item_shake">Shake and pay</string>
+    <string name="payments_sub_shake">Nearby transfer</string>
+    <string name="payments_item_regular">Regular payment</string>
+    <string name="payments_item_anipay">AniPay transfer</string>
+
+    <string name="currency_rates_section_general">EXCHANGE RATES</string>
+    <string name="currency_rates_section_special">FOR SPECIAL CATEGORY TRANSACTIONS</string>
+
+    <string name="support_section_messengers">MESSENGERS</string>
+    <string name="support_section_phone">PHONE</string>
+    <string name="support_label_in_az">In Azerbaijan</string>
+    <string name="support_label_abroad">For calls from abroad</string>
+
+    <string name="azericard_title">Confirm balance top-up</string>
+    <string name="azericard_note">Log in to your mobile Bank app on your device to confirm payment.</string>
+    <string name="azericard_label_store">Merchant:</string>
+    <string name="azericard_store_value">Leobank Mobile Application</string>
+    <string name="azericard_label_desc">Description:</string>
+    <string name="azericard_desc_value">Application</string>
+    <string name="azericard_label_amount">Amount:</string>
+    <string name="azericard_label_date">Date:</string>
+    <string name="azericard_label_card_number">Card number:</string>
+    <string name="azericard_btn_sms">SMS Code</string>
+    <string name="azericard_link_exit">Exit</string>
+    <string name="azericard_link_help">❓ Help</string>
+    <string name="azericard_copyright">Copyright 2008-2026 3D-Secure payment services provided by AzeriCard.</string>
+
+    <string name="success_screen_title">Transfer sent</string>
+    <string name="success_screen_save_card_note">You can save card *%1$s for future transfers</string>
+    <string name="success_screen_save_card_btn">Save card</string>
+    <string name="success_screen_card_saved">Card saved</string>
+    <string name="success_screen_btn_done">Done</string>
+
+    <string name="topup_title_amount">Enter amount</string>
+    <string name="topup_amount_label">Amount (%1$s)</string>
+    <string name="topup_btn_topup">Top up balance</string>
+    <string name="topup_commission_note">Leobank does not charge a fee for this transfer, but some banks may charge a fee on their end</string>
+
+    <string name="topup_title_requisites">Account requisites</string>
+    <string name="topup_req_manat">In Manat</string>
+    <string name="topup_req_manat_sub">Domestic</string>
+    <string name="topup_req_dollar">In Dollars</string>
+    <string name="topup_req_dollar_sub">SWIFT</string>
+    <string name="topup_req_euro">In Euros</string>
+    <string name="topup_req_euro_sub">SWIFT</string>
+
+    <!-- Transfer Resources -->
+    <string name="transfer_title">Card transfer</string>
+    <string name="transfer_available_balance">Available balance:</string>
+    <string name="transfer_label_recipient">Recipient card number</string>
+    <string name="transfer_label_amount">Transfer amount</string>
+    <string name="transfer_btn_submit">Transfer</string>
+
+    <!-- Treasure Resources -->
+    <string name="treasure_name_title">What are you saving money for?</string>
+    <string name="treasure_name_subtitle">For example, «For iPhone 20» 😎</string>
+    <string name="treasure_name_hint">...</string>
+    <string name="treasure_btn_next">Next</string>
+    <string name="treasure_btn_save">Save</string>
+    <string name="treasure_btn_topup">Top up balance</string>
+    <string name="treasure_btn_skip">Skip</string>
+
+    <string name="treasure_target_title">Target amount you want to save</string>
+    <string name="treasure_target_subtitle">Target amount for vault "%1$s"</string>
+    <string name="treasure_topup_first_title">Make your first deposit</string>
+    <string name="treasure_topup_first_subtitle">🤑 You will earn 6% annually</string>
+
+    <string name="treasure_rules_title">Savings rules</string>
+    <string name="treasure_rule_balance_rounding">Balance rounding</string>
+    <string name="treasure_rule_balance_rounding_desc">Example: at the end of the day balance is 998.23 ₼, you chose rounding up to 10 ₼. 8.23 ₼ will be transferred to Vault.</string>
+
+    <string name="treasure_rule_expense_rounding">Expense rounding</string>
+    <string name="treasure_rule_expense_rounding_desc">Example: you spend 45.70 ₼. You selected rounding up to 10 ₼. 50 ₼ will be charged and 4.30 ₼ transferred to Vault.</string>
+
+    <string name="treasure_rule_expense_percentage">Percentage from expenses</string>
+    <string name="treasure_rule_expense_percentage_desc">Example: you purchase 100 ₼. You set 10%. 110 ₼ will be deducted and 10 ₼ transferred to Vault.</string>
+
+    <string name="treasure_rule_regular_payment">Regular payments</string>
+    <string name="treasure_rule_regular_payment_desc">Example: you can set automatic daily top-up of 5 ₼ to your Vault</string>
+
+    <string name="treasure_detail_action_topup">Top up</string>
+    <string name="treasure_detail_action_share">Share</string>
+    <string name="treasure_detail_action_settings">Settings</string>
+    <string name="treasure_detail_action_withdraw">Withdraw</string>
+
+    <string name="treasure_detail_saved">Saved</string>
+    <string name="treasure_detail_target">Target</string>
+    <string name="treasure_detail_created_date">Creation date</string>
+    <string name="treasure_detail_earned_interest">Earned %</string>
+    <string name="treasure_detail_empty_state">You haven\'t saved any money yet</string>
+    <string name="treasure_detail_active_state">Your vault is active 💰</string>
+
+    <string name="treasure_success_payment_title">Successful payment!</string>
+    <string name="treasure_success_added_msg">Added %1$s to Vault 💰</string>
+
+    <string name="treasure_dialog_topup_title">Top up balance</string>
+    <string name="treasure_dialog_withdraw_title">Withdraw from Vault</string>
+    <string name="treasure_dialog_amount_label">Enter amount:</string>
+    <string name="treasure_dialog_confirm_add">Top up</string>
+    <string name="treasure_dialog_confirm_withdraw">Withdraw</string>
+    <string name="treasure_dialog_cancel">Cancel</string>
+    <string name="treasure_list_header">VAULTS</string>
+
+    <string name="treasure_topup_title">Top up vault balance</string>
+    <string name="treasure_topup_method_header">HOW DO YOU WANT TO TOP UP THE VAULT BALANCE?</string>
+    <string name="treasure_topup_method_card">From Leo card</string>
+    <string name="treasure_topup_method_card_sub">Available %1$s</string>
+    <string name="treasure_topup_method_gpay">G Pay</string>
+
+    <string name="treasure_error_empty_amount">Please enter an amount</string>
+    <string name="treasure_error_empty_name">Please enter a vault name</string>
+    <string name="treasure_error_empty_target">Please enter a target amount</string>
+    <string name="treasure_error_insufficient_balance">Entered amount exceeds your available card balance (%1$s)</string>
+    <string name="treasure_tx_topup">Balance top-up</string>
+    <string name="treasure_tx_interest">Interest payout</string>
+    <string name="treasure_tx_withdrawal">Withdrawal</string>
+
+    <string name="treasure_withdraw_header">Withdraw</string>
+    <string name="treasure_withdraw_partial_title">Withdraw partial funds</string>
+    <string name="treasure_withdraw_partial_subtitle">Vault «%1$s»</string>
+    <string name="treasure_withdraw_partial_available">Currently in Vault: %1$s</string>
+    <string name="treasure_withdraw_break_title">Break vault</string>
+    <string name="treasure_error_withdraw_exceeds">Not enough funds in Vault</string>
+
+    <string name="treasure_break_confirm_title">Do you want to open the vault?</string>
+    <string name="treasure_break_confirm_btn">Break vault</string>
+    <string name="treasure_break_success_title">Vault broken</string>
+
+    <!-- Deposit Resources -->
+    <string name="deposit_open_title">Select term and interest rate</string>
+    <string name="deposit_open_guarantee_subtitle">We are a bank. Therefore your deposits are protected by the Deposit Insurance Fund</string>
+    <string name="deposit_open_sheet_title">Deposit money in the bank for a fixed period and earn profit!</string>
+    <string name="deposit_open_sheet_item1">Earn from 7.5% up to 10.5% annually (depending on deposit term)</string>
+    <string name="deposit_open_sheet_item2">You choose the term and payout method yourself (monthly or at the end of the term)</string>
+    <string name="deposit_open_sheet_item3">All deposits are insured by the Deposit Insurance Fund of AR</string>
+    <string name="deposit_open_sheet_ok">OK</string>
+    <string name="deposit_open_tab_end_of_term">Interest at end of term</string>
+    <string name="deposit_open_tab_monthly">Monthly to card</string>
+    <string name="deposit_open_badge_tax_free">Tax free</string>
+    <string name="deposit_open_support">Support</string>
+    <string name="deposit_open_btn_next">Next</string>
+    <string name="deposit_open_next">Next</string>
+
+    <!-- Treasure Creation Flow Resources -->
+    <string name="treasure_rule_1_title">Automatic Savings</string>
+    <string name="treasure_rule_1_desc">Round-up change from your spending is automatically collected into your Vault.</string>
+    <string name="treasure_rule_2_title">High Interest Yield</string>
+    <string name="treasure_rule_2_desc">Interest is calculated monthly on your collected amount, increasing your profit.</string>
+    <string name="treasure_rule_3_title">Flexible Withdrawal</string>
+    <string name="treasure_rule_3_desc">You can transfer part or all of the amount to your card free of commission at any time.</string>
+    <string name="treasure_rules_start">Create Vault</string>
+    <string name="treasure_rules_next">Next</string>
+    <string name="treasure_create_title">Create Vault</string>
+    <string name="treasure_field_name">Vault Name</string>
+    <string name="treasure_field_target">Target Amount</string>
+    <string name="treasure_field_initial">Initial Top-up (optional)</string>
+    <string name="treasure_initial_hint">💡 If you do not specify an amount, your Vault will be created with 0 ₼ balance.</string>
+    <string name="treasure_create_btn">Create Vault</string>
+    <string name="treasure_added_message">%1$s ₼ successfully added to your Vault! 💰</string>
+    <string name="treasure_added_done">Done</string>
+
+    <string-array name="treasure_name_suggestions">
+        <item>iPhone 20</item>
+        <item>Car</item>
+        <item>Travel</item>
+        <item>Education</item>
+        <item>Renovation</item>
+    </string-array>
+
+    <!-- Invest Resources -->
+    <string name="invest_tab_portfolio">Portfolio</string>
+    <string name="invest_tab_stocks">Stocks</string>
+    <string name="invest_tab_crypto">Crypto</string>
+    <string name="invest_tab_funds">Funds</string>
+    <string name="invest_invested">Invested</string>
+    <string name="invest_earned">Earned</string>
+    <string name="invest_search_placeholder">Symbol or name</string>
+    <string name="invest_starting_stocks_title">STOCKS FROM $5</string>
+    <string name="invest_top_picks_title">TOP PICKS</string>
+    <string name="invest_course_category">Basics of investing</string>
+    <string name="invest_course_title">Course for beginner investors</string>
+    <string name="invest_buy_amount_format">Buy $50 worth of %1$s</string>
+    <string name="invest_no_results">No results found</string>
+    <string name="invest_data_load_error">Failed to load data</string>
+    <string name="invest_retry">Retry</string>
+    <string name="invest_info_desc">Information</string>
+    <string name="invest_notifications_desc">Notifications</string>
+    <string name="invest_search_desc">Search</string>
+    <string name="invest_close_desc">Close</string>
+    <string name="invest_error_network">Please check your internet connection</string>
+    <string name="invest_error_auth">Error loading data. Please try again.</string>
+    <string name="invest_error_server">Temporary service error. Please try again later.</string>
+    <string name="invest_error_general">An error occurred. Please try again.</string>
+
+    <!-- Savings & Treasure Transaction Strings -->
+    <string name="tx_title_treasure_topup_format">Top-up «%1$s»</string>
+    <string name="tx_title_treasure_withdraw_format">Transfer from «%1$s» vault</string>
+    <string name="tx_title_treasure_break_format">«%1$s» vault broken</string>
+    <string name="category_treasure">Vault</string>
+
+    <!-- Rewards Screen Sections & Badges -->
+    <string name="reward_sec_beginner">BEGINNER</string>
+    <string name="reward_sec_experienced">EXPERIENCED</string>
+    <string name="reward_sec_fun_challenge">FUN CHALLENGE</string>
+    <string name="reward_sec_cashless_guru">CASHLESS GURU</string>
+    <string name="reward_sec_app_master">APP MASTER</string>
+    <string name="reward_sec_savings">SAVINGS</string>
+    <string name="reward_sec_credit_expert">CREDIT EXPERT</string>
+    <string name="reward_sec_investor">INVESTOR</string>
+    <string name="reward_sec_payment_expert">PAYMENT EXPERT</string>
+    <string name="reward_sec_traveler">TRAVELER</string>
+    <string name="reward_sec_business">BUSINESS</string>
+
+    <string name="reward_item_hello">Hello!</string>
+    <string name="reward_item_first_love">First love</string>
+    <string name="reward_item_in_touch">Always in touch</string>
+    <string name="reward_item_counter">Counter</string>
+    <string name="reward_item_car_arrived">Car arrived</string>
+    <string name="reward_item_shaker">Shaker</string>
+    <string name="reward_item_tag">Tag</string>
+    <string name="reward_item_income_source">Income source</string>
+
+    <string name="reward_item_commander">Commandant</string>
+    <string name="reward_item_our_club">Our community club</string>
+    <string name="reward_item_boss">Chief</string>
+    <string name="reward_item_emperor">Emperor</string>
+    <string name="reward_item_online">Online</string>
+    <string name="reward_item_contactless_link">Contactless link</string>
+    <string name="reward_item_contactless">Contactless</string>
+    <string name="reward_item_subscription">Subscription</string>
+    <string name="reward_item_vacation">Vacation</string>
+    <string name="reward_item_travel_world">Travel the world</string>
+
+    <string name="reward_item_my_treat">My treat</string>
+    <string name="reward_item_bonvivant">Bon vivant</string>
+    <string name="reward_item_gastronaut">Gastronaut</string>
+    <string name="reward_item_black_knight">Dark Knight</string>
+    <string name="reward_item_feaster">Feaster</string>
+    <string name="reward_item_hippocrates">Hippocrates</string>
+    <string name="reward_item_pi">Pi number</string>
+    <string name="reward_item_hustle">Hustle</string>
+
+    <string name="reward_item_leoman">Leoman</string>
+    <string name="reward_item_leocracy">Leocracy</string>
+    <string name="reward_item_simply_best">You\'re simply the best!</string>
+    <string name="reward_item_creme_de_creme">Crème de la crème</string>
+    <string name="reward_item_regularity">Regularity</string>
+    <string name="reward_item_habit">Habit</string>
+    <string name="reward_item_addiction">Addiction</string>
+    <string name="reward_item_shopaholic">Shopaholic</string>
+
+    <string name="reward_item_small_nice">Small, but nice</string>
+    <string name="reward_item_picasso">Picasso</string>
+    <string name="reward_item_like">Like</string>
+    <string name="reward_item_postman">Postman</string>
+    <string name="reward_item_go_dutch">Go Dutch</string>
+    <string name="reward_item_send_it">Send it</string>
+    <string name="reward_item_boundless">Boundless</string>
+    <string name="reward_item_growth">Growth</string>
+
+    <string name="reward_item_wealthy">Wealthy</string>
+    <string name="reward_item_capitalist">Capitalist</string>
+    <string name="reward_item_vault">Vault</string>
+    <string name="reward_item_squirrel">Squirrel</string>
+
+    <string name="reward_item_atm">ATM</string>
+    <string name="reward_item_for_later">Save for later</string>
+    <string name="reward_item_lannister">Lannister</string>
+    <string name="reward_item_grace_period">Grace period</string>
+
+    <string name="reward_item_money3">Money, Money, Money</string>
+    <string name="reward_item_buffet">Buffett</string>
+    <string name="reward_item_blackrock">BlackRock</string>
+    <string name="reward_item_wallstreet_wolf">Wolf of Wall Street</string>
+
+    <string name="reward_item_rendezvous">Rendezvous</string>
+    <string name="reward_item_bread_reminder">Don\'t forget the bread</string>
+    <string name="reward_item_chef_compliment">Chef\'s compliment</string>
+    <string name="reward_item_banquet">Banquet</string>
+    <string name="reward_item_michelin_star">Michelin star</string>
+    <string name="reward_item_not_tesla">Not Tesla</string>
+    <string name="reward_item_speed_racer">Speed racer</string>
+    <string name="reward_item_fashion_week">Fashion week</string>
+    <string name="reward_item_technician">Technician</string>
+    <string name="reward_item_interstellar">Interstellar</string>
+    <string name="reward_item_ocean_mind">Ocean of wisdom</string>
+    <string name="reward_item_starting_tomorrow">Starting tomorrow</string>
+
+    <string name="reward_item_columbus">Christopher Columbus</string>
+    <string name="reward_item_james_cook">James Cook</string>
+    <string name="reward_item_vasco_da_gama">Vasco da Gama</string>
+    <string name="reward_item_amerigo_vespucci">Amerigo Vespucci</string>
+    <string name="reward_item_willem_barentsz">Willem Barentsz</string>
+    <string name="reward_item_ferdinand_magellan">Ferdinand Magellan</string>
+
+    <string name="reward_item_good_start">Good start</string>
+    <string name="reward_item_support">Support</string>
+    <string name="reward_item_law_abiding">Law-abiding citizen</string>
+    <string name="reward_item_edison">Edison</string>
+
+    <!-- Card Blocked Strings -->
+    <string name="card_unblock_label">Unblock card</string>
+    <string name="card_action_unblock">Unblock plastic card</string>
+    <string name="card_blocked_info_banner">Card blocked. You can continue paying within the app and using your card in Google Pay. If you also want to block Google Pay payments, write to our support team.</string>
+    <string name="card_blocked_error">Your card is blocked. You cannot perform transactions with a blocked card.</string>
+    <string name="card_number_copied">Card number copied!</string>
+    <string name="profile_updated_success">Profile updated successfully!</string>
+    <string name="pin_saved_success">PIN set successfully!</string>
+    <string name="google_login_success">Successfully signed in with Google!</string>
+    <string name="error_card_blocked">Your card is blocked. You cannot perform transactions with a blocked card.</string>
+    <string name="error_insufficient_funds">Insufficient funds in your balance</string>
+    <string name="error_card_not_found">Card not found</string>
+    <string name="error_not_authenticated">User not authenticated</string>
+    <string name="default_card_holder">USER</string>
+    <string name="tx_category_top_up">Top-up</string>
+    <string name="tx_category_transfer">Transfers</string>
+    <string name="tx_title_top_up">Balance top-up (%1$s)</string>
+    <string name="tx_title_transfer">Transfer to card (%1$s)</string>
+    <string name="card_mask_format">•••• %1$s</string>
+
+    <!-- Shared & Validation Strings -->
+    <string name="user_default_name">User</string>
+    <string name="pin_error_incorrect_pin">Incorrect PIN</string>
+    <string name="treasure_topup_success">%1$s ₼ added to treasure</string>
+    <string name="treasure_withdraw_success">%1$s ₼ transferred to your card</string>
+    <string name="biometric_default_subtitle">Use your fingerprint to continue</string>
+    <string name="biometric_default_negative">Sign in with PIN code</string>
+    <string name="amount_input_error_min">Amount must be at least %1$s ₼</string>
+    <string name="amount_input_error_max">Amount can be at most %1$s ₼</string>
+    <string name="topup_error_invalid_amount">Enter a valid amount</string>
+    <string name="topup_error_generic">Operation failed</string>
+    <string name="transfer_error_insufficient_balance">Insufficient funds in your balance</string>
+    <string name="transfer_error_invalid_card">Invalid card number</string>
+    <string name="transfer_error_incomplete_card">Card number is incomplete</string>
+    <string name="transfer_error_generic">Transfer failed</string>
+    <string name="transfer_saved_contact">✓ Contact saved</string>
+    <string name="bank_requisites_azn_title">AZN Requisites (Domestic)</string>
+    <string name="bank_requisites_usd_title">USD Requisites (SWIFT)</string>
+    <string name="bank_requisites_eur_title">EUR Requisites (SWIFT)</string>
+    <string name="bank_requisites_iban_label">IBAN / Account Number</string>
+    <string name="bank_default_name">Int. Bank of Azerbaijan</string>
+</resources>
