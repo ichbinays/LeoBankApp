@@ -161,16 +161,22 @@ class BankRepositoryImpl @Inject constructor(
         check(amount > 0) { context.getString(R.string.error_invalid_amount) }
         val link = resolveLink()
         loadOrCreateCard(link)
-        val updated = changeBalance(link, delta = amount)
 
-        saveTransaction(
-            link = link,
+        val txId = UUID.randomUUID().toString()
+        val transaction = TransactionEntity(
+            id = txId,
             amount = amount,
+            cardId = link.cardId,
             category = context.getString(R.string.tx_category_top_up),
             iconName = ICON_TOP_UP,
             isIncome = true,
-            title = context.getString(R.string.tx_title_top_up, sourceDescription)
+            isDeclined = false,
+            timestamp = Timestamp.now(),
+            title = context.getString(R.string.tx_title_top_up, sourceDescription),
+            userId = link.userId
         )
+
+        val updated = changeBalance(link = link, delta = amount, transaction = transaction)
         updated.toDomain()
     }
 
@@ -182,7 +188,6 @@ class BankRepositoryImpl @Inject constructor(
         check(amount > 0) { context.getString(R.string.error_invalid_amount) }
         val link = resolveLink()
         loadOrCreateCard(link)
-        val updated = changeBalance(link, delta = -amount)
 
         val digits = recipientCardNumber.filter { it.isDigit() }
         val recipientLabel = if (digits.length == CARD_DIGITS && recipientCardNumber.length <= CARD_INPUT_MAX_LENGTH) {
@@ -191,20 +196,33 @@ class BankRepositoryImpl @Inject constructor(
             recipientCardNumber
         }
 
-        saveTransaction(
-            link = link,
+        val txId = UUID.randomUUID().toString()
+        val transaction = TransactionEntity(
+            id = txId,
             amount = amount,
+            cardId = link.cardId,
             category = context.getString(R.string.tx_category_transfer),
             iconName = ICON_TRANSFER,
             isIncome = false,
+            isDeclined = false,
+            timestamp = Timestamp.now(),
             title = context.getString(R.string.tx_title_transfer, recipientLabel),
+            userId = link.userId,
             comment = comment
         )
+
+        val updated = changeBalance(link = link, delta = -amount, transaction = transaction)
         updated.toDomain()
     }
 
-    private suspend fun changeBalance(link: CardLink, delta: Double): CardEntity {
+    private suspend fun changeBalance(
+        link: CardLink,
+        delta: Double,
+        transaction: TransactionEntity
+    ): CardEntity {
         val ref = cardRef(link)
+        val historyRef = firestore.collection(COL_TRANSACTIONS).document(transaction.id)
+
         return firestore.runTransaction { tx ->
             val card = tx.get(ref).toCardEntity()
                 ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
@@ -216,34 +234,9 @@ class BankRepositoryImpl @Inject constructor(
                 throw IllegalStateException(context.getString(R.string.error_insufficient_funds))
             }
             tx.update(ref, FIELD_BALANCE, newBalance)
+            tx.set(historyRef, transaction)
             card.copy(balance = newBalance)
         }.await()
-    }
-
-    private suspend fun saveTransaction(
-        link: CardLink,
-        amount: Double,
-        category: String,
-        iconName: String,
-        isIncome: Boolean,
-        title: String,
-        comment: String = ""
-    ) {
-        val id = UUID.randomUUID().toString()
-        val entity = TransactionEntity(
-            id = id,
-            amount = amount,
-            cardId = link.cardId,
-            category = category,
-            iconName = iconName,
-            isIncome = isIncome,
-            isDeclined = false,
-            timestamp = Timestamp.now(),
-            title = title,
-            userId = link.userId,
-            comment = comment
-        )
-        firestore.collection(COL_TRANSACTIONS).document(id).set(entity).await()
     }
 
     private inline fun <T> safeCall(block: () -> T): Result<T> =

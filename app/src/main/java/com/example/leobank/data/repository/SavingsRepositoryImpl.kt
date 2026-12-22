@@ -394,22 +394,16 @@ class SavingsRepositoryImpl @Inject constructor(
             .get()
             .await()
 
-        val cardDoc = cardSnapshot.documents.firstOrNull()
-        var cardId = ""
-        if (cardDoc != null) {
-            val cardEntity = cardDoc.toObject(CardEntity::class.java)
-            if (cardEntity != null) {
-                cardId = cardEntity.cardId
-                val newBalance = (cardEntity.balance - amount).coerceAtLeast(0.0)
-                cardDoc.reference.update("balance", newBalance).await()
-            }
-        }
+        val cardDoc = cardSnapshot.documents.firstOrNull() ?: return
+        val cardRef = cardDoc.reference
+        val cardEntity = cardDoc.toObject(CardEntity::class.java) ?: return
 
         val txId = UUID.randomUUID().toString()
+        val txRef = firestore.collection("transactions").document(txId)
         val txEntity = TransactionEntity(
             id = txId,
             amount = amount,
-            cardId = cardId,
+            cardId = cardEntity.cardId,
             category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
             isIncome = isIncome,
@@ -418,7 +412,14 @@ class SavingsRepositoryImpl @Inject constructor(
             title = title,
             userId = currentUserId
         )
-        firestore.collection("transactions").document(txId).set(txEntity).await()
+
+        firestore.runTransaction { tx ->
+            val snap = tx.get(cardRef)
+            val currentBalance = snap.getDouble("balance") ?: cardEntity.balance
+            val newBalance = (currentBalance - amount).coerceAtLeast(0.0)
+            tx.update(cardRef, "balance", newBalance)
+            tx.set(txRef, txEntity)
+        }.await()
     }
 
     private suspend fun recordTransactionAndAddBalance(
@@ -431,22 +432,16 @@ class SavingsRepositoryImpl @Inject constructor(
             .get()
             .await()
 
-        val cardDoc = cardSnapshot.documents.firstOrNull()
-        var cardId = ""
-        if (cardDoc != null) {
-            val cardEntity = cardDoc.toObject(CardEntity::class.java)
-            if (cardEntity != null) {
-                cardId = cardEntity.cardId
-                val newBalance = cardEntity.balance + amount
-                cardDoc.reference.update("balance", newBalance).await()
-            }
-        }
+        val cardDoc = cardSnapshot.documents.firstOrNull() ?: return
+        val cardRef = cardDoc.reference
+        val cardEntity = cardDoc.toObject(CardEntity::class.java) ?: return
 
         val txId = UUID.randomUUID().toString()
+        val txRef = firestore.collection("transactions").document(txId)
         val txEntity = TransactionEntity(
             id = txId,
             amount = amount,
-            cardId = cardId,
+            cardId = cardEntity.cardId,
             category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
             isIncome = true,
@@ -455,7 +450,14 @@ class SavingsRepositoryImpl @Inject constructor(
             title = title,
             userId = currentUserId
         )
-        firestore.collection("transactions").document(txId).set(txEntity).await()
+
+        firestore.runTransaction { tx ->
+            val snap = tx.get(cardRef)
+            val currentBalance = snap.getDouble("balance") ?: cardEntity.balance
+            val newBalance = currentBalance + amount
+            tx.update(cardRef, "balance", newBalance)
+            tx.set(txRef, txEntity)
+        }.await()
     }
 
     private fun TreasureEntity.toDomain(): Treasure {

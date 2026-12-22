@@ -1,5 +1,6 @@
 package com.example.leobank.presentation.screens.home.topup
 
+import android.content.Context
 import app.cash.turbine.test
 import com.example.leobank.domain.model.CardInfo
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
@@ -22,6 +23,7 @@ class TopUpViewModelTest {
 
     private val getCardUseCase: GetCardUseCase = mockk(relaxed = true)
     private val topUpBalanceUseCase: TopUpBalanceUseCase = mockk(relaxed = true)
+    private val context: Context = mockk(relaxed = true)
     private val testDispatcher = StandardTestDispatcher()
 
     @Before
@@ -37,7 +39,7 @@ class TopUpViewModelTest {
 
     @Test
     fun `initial state loads custom user card from use case`() = runTest {
-        val viewModel = TopUpViewModel(getCardUseCase, topUpBalanceUseCase)
+        val viewModel = TopUpViewModel(getCardUseCase, topUpBalanceUseCase, context)
         testDispatcher.scheduler.advanceUntilIdle()
 
         viewModel.uiState.test {
@@ -51,7 +53,7 @@ class TopUpViewModelTest {
         val errorMessage = "Top-up failed"
         coEvery { topUpBalanceUseCase(any(), any()) } returns Result.failure(RuntimeException(errorMessage))
 
-        val viewModel = TopUpViewModel(getCardUseCase, topUpBalanceUseCase)
+        val viewModel = TopUpViewModel(getCardUseCase, topUpBalanceUseCase, context)
         testDispatcher.scheduler.advanceUntilIdle()
 
         viewModel.onAmountTextChanged("50")
