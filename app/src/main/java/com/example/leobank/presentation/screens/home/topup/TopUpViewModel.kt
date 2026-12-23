@@ -19,6 +19,7 @@ import javax.inject.Inject
 
 data class TopUpUiState(
     val userCardNumber: String = "4098 5844 7831 1465",
+    val cardHolderName: String = "",
     val otherCardNumber: String = "",
     val expireDate: String = "",
     val cvv: String = "",
@@ -67,7 +68,12 @@ class TopUpViewModel @Inject constructor(
                 } else {
                     cardInfo.cardNumber.ifEmpty { "4098 5844 7831 1465" }
                 }
-                _uiState.update { it.copy(userCardNumber = formattedNumber) }
+                _uiState.update { 
+                    it.copy(
+                        userCardNumber = formattedNumber,
+                        cardHolderName = cardInfo.cardHolderName
+                    ) 
+                }
             }
         }
     }

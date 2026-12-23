@@ -27,6 +27,8 @@ data class TransferUiState(
     val amountText: String = "",
     val searchQuery: String = "",
     val availableBalance: BigDecimal = BigDecimal.ZERO,
+    val cardHolderName: String = "",
+    val cardNumber: String = "",
     val isLoading: Boolean = false,
     val isContactsLoading: Boolean = true,
     val isSuccess: Boolean = false,
@@ -57,7 +59,13 @@ class TransferViewModel @Inject constructor(
     fun loadCard() {
         viewModelScope.launch {
             getCardUseCase().onSuccess { cardInfo ->
-                _uiState.update { it.copy(availableBalance = cardInfo.balance) }
+                _uiState.update { 
+                    it.copy(
+                        availableBalance = cardInfo.balance,
+                        cardHolderName = cardInfo.cardHolderName,
+                        cardNumber = cardInfo.cardNumber
+                    ) 
+                }
             }
         }
     }

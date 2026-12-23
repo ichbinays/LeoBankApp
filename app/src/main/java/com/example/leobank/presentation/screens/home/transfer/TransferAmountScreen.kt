@@ -133,6 +133,10 @@ fun TransferAmountScreen(
                 val digits = uiState.recipientCardNumber.filter { it.isDigit() }
                 if (digits.length >= 4) digits.takeLast(4) else "3349"
             }
+            val userLast4 = remember(uiState.cardNumber) {
+                val digits = uiState.cardNumber.filter { it.isDigit() }
+                if (digits.length >= 4) digits.takeLast(4) else "1465"
+            }
             val bankName = remember(uiState.recipientCardNumber) {
                 val info = BankBinHelper.getBankInfo(uiState.recipientCardNumber)
                 info.bankName.ifEmpty { "Az. Beynəlxalq Bankı" }
@@ -145,8 +149,8 @@ fun TransferAmountScreen(
                 amount = formattedAmount,
                 receiverAccount = "*$last4",
                 receiverBank = bankName,
-                senderName = "Aysun Ağazadə",
-                senderAccount = "*1465 | Leobank",
+                senderName = uiState.cardHolderName.ifEmpty { "İstifadəçi" },
+                senderAccount = "*$userLast4 | Leobank",
                 dateTime = currentDateFormatted,
                 isContactSaved = false
             )

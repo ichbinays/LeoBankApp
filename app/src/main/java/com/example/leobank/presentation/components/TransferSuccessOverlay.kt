@@ -30,7 +30,8 @@ import java.util.Locale
 fun TransferSuccessOverlay(
     amountText: String,
     recipientCardNumber: String,
-    userName: String = "Aysun Ağazadə",
+    userName: String = "İstifadəçi",
+    senderCardNumber: String = "",
     onFinish: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -48,6 +49,11 @@ fun TransferSuccessOverlay(
     val last4 = remember(recipientCardNumber) {
         val digits = recipientCardNumber.filter { it.isDigit() }
         if (digits.length >= 4) digits.takeLast(4) else "3349"
+    }
+
+    val senderLast4 = remember(senderCardNumber) {
+        val digits = senderCardNumber.filter { it.isDigit() }
+        if (digits.length >= 4) digits.takeLast(4) else "1465"
     }
 
     val bankName = remember(recipientCardNumber) {
@@ -175,13 +181,13 @@ fun TransferSuccessOverlay(
                         )
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                text = userName.ifEmpty { "Aysun Ağazadə" },
+                                text = userName.ifEmpty { "İstifadəçi" },
                                 color = colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "*1465 | Leobank",
+                                text = "*$senderLast4 | Leobank",
                                 color = colors.textSecondary,
                                 fontSize = 12.sp
                             )
