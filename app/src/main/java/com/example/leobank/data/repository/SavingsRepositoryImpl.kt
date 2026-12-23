@@ -220,22 +220,6 @@ class SavingsRepositoryImpl @Inject constructor(
                 earnedInterest = BigDecimal.ZERO
             )
 
-            localTreasures.add(0, newTreasure)
-
-            if (initialDeposit > BigDecimal.ZERO) {
-                val list = localTreasureTransactions.getOrPut(id) { mutableListOf() }
-                list.add(
-                    TreasureTransaction(
-                        id = UUID.randomUUID().toString(),
-                        treasureId = id,
-                        titleResId = R.string.treasure_tx_topup,
-                        amount = initialDeposit,
-                        timestampMillis = System.currentTimeMillis(),
-                        type = TreasureTransactionType.TOP_UP
-                    )
-                )
-            }
-
             val entity = TreasureEntity(
                 id = id,
                 userId = currentUserId,
@@ -252,19 +236,70 @@ class SavingsRepositoryImpl @Inject constructor(
             )
 
             if (currentUserId.isNotEmpty()) {
-                try {
-                    firestore.collection("treasures").document(id).set(entity).await()
+                val treasureRef = firestore.collection("treasures").document(id)
 
-                    if (initialDeposit > BigDecimal.ZERO) {
-                        recordTransactionAndDeductBalance(
-                            currentUserId = currentUserId,
-                            amount = initialDeposit,
-                            title = context.getString(R.string.tx_title_treasure_topup_format, name),
-                            isIncome = false
+                if (initialDeposit > BigDecimal.ZERO) {
+                    val cardSnapshot = firestore.collection("cards")
+                        .whereEqualTo("userId", currentUserId)
+                        .get()
+                        .await()
+                    val cardDoc = cardSnapshot.documents.firstOrNull()
+                        ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+                    val cardRef = cardDoc.reference
+
+                    val txId = UUID.randomUUID().toString()
+                    val txRef = firestore.collection("transactions").document(txId)
+                    val title = context.getString(R.string.tx_title_treasure_topup_format, name)
+
+                    firestore.runTransaction { tx ->
+                        val cardSnap = tx.get(cardRef)
+                        val currentCard = cardSnap.toObject(CardEntity::class.java)
+                            ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+                        val currentBalance = currentCard.balance.toBigDecimal()
+
+                        if (currentBalance < initialDeposit) {
+                            throw IllegalStateException(context.getString(R.string.error_insufficient_funds))
+                        }
+
+                        val newBalance = currentBalance.subtract(initialDeposit)
+
+                        val txEntity = TransactionEntity(
+                            id = txId,
+                            amount = initialDeposit.toDouble(),
+                            cardId = currentCard.cardId,
+                            category = context.getString(R.string.category_treasure),
+                            iconName = "ic_treasure",
+                            isIncome = false,
+                            isDeclined = false,
+                            timestamp = Timestamp.now(),
+                            title = title,
+                            userId = currentUserId
                         )
-                    }
-                } catch (_: Exception) {
+
+                        tx.update(cardRef, "balance", newBalance.toDouble())
+                        tx.set(txRef, txEntity)
+                        tx.set(treasureRef, entity)
+                    }.await()
+                } else {
+                    firestore.runTransaction { tx ->
+                        tx.set(treasureRef, entity)
+                    }.await()
                 }
+            }
+
+            localTreasures.add(0, newTreasure)
+            if (initialDeposit > BigDecimal.ZERO) {
+                val list = localTreasureTransactions.getOrPut(id) { mutableListOf() }
+                list.add(
+                    TreasureTransaction(
+                        id = UUID.randomUUID().toString(),
+                        treasureId = id,
+                        titleResId = R.string.treasure_tx_topup,
+                        amount = initialDeposit,
+                        timestampMillis = System.currentTimeMillis(),
+                        type = TreasureTransactionType.TOP_UP
+                    )
+                )
             }
 
             Result.success(newTreasure)
@@ -275,40 +310,80 @@ class SavingsRepositoryImpl @Inject constructor(
 
     override suspend fun topUpTreasure(treasureId: String, amount: BigDecimal): Result<Boolean> {
         return try {
+            if (amount <= BigDecimal.ZERO) {
+                return Result.failure(IllegalArgumentException("Amount must be greater than zero"))
+            }
+
+            val currentUserId = sessionRepository.getUserId()
+
+            if (currentUserId.isNotEmpty()) {
+                val cardSnapshot = firestore.collection("cards")
+                    .whereEqualTo("userId", currentUserId)
+                    .get()
+                    .await()
+                val cardDoc = cardSnapshot.documents.firstOrNull()
+                    ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+                val cardRef = cardDoc.reference
+
+                val treasureRef = firestore.collection("treasures").document(treasureId)
+                val txId = UUID.randomUUID().toString()
+                val txRef = firestore.collection("transactions").document(txId)
+
+                firestore.runTransaction { tx ->
+                    val treasureSnap = tx.get(treasureRef)
+                    val cardSnap = tx.get(cardRef)
+
+                    val currentTreasure = treasureSnap.toObject(TreasureEntity::class.java)
+                        ?: throw IllegalStateException("Treasure not found")
+                    val currentCard = cardSnap.toObject(CardEntity::class.java)
+                        ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+
+                    val currentCardBalance = currentCard.balance.toBigDecimal()
+                    if (currentCardBalance < amount) {
+                        throw IllegalStateException(context.getString(R.string.error_insufficient_funds))
+                    }
+
+                    val newTreasureAmount = currentTreasure.currentAmount.toBigDecimal().add(amount)
+                    val newCardBalance = currentCardBalance.subtract(amount)
+
+                    val txEntity = TransactionEntity(
+                        id = txId,
+                        amount = amount.toDouble(),
+                        cardId = currentCard.cardId,
+                        category = context.getString(R.string.category_treasure),
+                        iconName = "ic_treasure",
+                        isIncome = false,
+                        isDeclined = false,
+                        timestamp = Timestamp.now(),
+                        title = context.getString(R.string.tx_title_treasure_topup_format, currentTreasure.name),
+                        userId = currentUserId
+                    )
+
+                    tx.update(treasureRef, "currentAmount", newTreasureAmount.toDouble())
+                    tx.update(cardRef, "balance", newCardBalance.toDouble())
+                    tx.set(txRef, txEntity)
+                }.await()
+            }
+
             val index = localTreasures.indexOfFirst { it.id == treasureId }
             if (index != -1) {
                 val old = localTreasures[index]
                 val updated = old.copy(currentAmount = old.currentAmount.add(amount))
                 localTreasures[index] = updated
-
-                val list = localTreasureTransactions.getOrPut(treasureId) { mutableListOf() }
-                list.add(0,
-                    TreasureTransaction(
-                        id = UUID.randomUUID().toString(),
-                        treasureId = treasureId,
-                        titleResId = R.string.treasure_tx_topup,
-                        amount = amount,
-                        timestampMillis = System.currentTimeMillis(),
-                        type = TreasureTransactionType.TOP_UP
-                    )
-                )
-
-                val currentUserId = sessionRepository.getUserId()
-                if (currentUserId.isNotEmpty()) {
-                    try {
-                        firestore.collection("treasures").document(treasureId)
-                            .update("currentAmount", updated.currentAmount.toDouble())
-                            .await()
-
-                        recordTransactionAndDeductBalance(
-                            currentUserId = currentUserId,
-                            amount = amount,
-                            title = context.getString(R.string.tx_title_treasure_topup_format, old.name),
-                            isIncome = false
-                        )
-                    } catch (_: Exception) {}
-                }
             }
+
+            val list = localTreasureTransactions.getOrPut(treasureId) { mutableListOf() }
+            list.add(0,
+                TreasureTransaction(
+                    id = UUID.randomUUID().toString(),
+                    treasureId = treasureId,
+                    titleResId = R.string.treasure_tx_topup,
+                    amount = amount,
+                    timestampMillis = System.currentTimeMillis(),
+                    type = TreasureTransactionType.TOP_UP
+                )
+            )
+
             Result.success(true)
         } catch (e: Exception) {
             Result.failure(e)
@@ -317,40 +392,81 @@ class SavingsRepositoryImpl @Inject constructor(
 
     override suspend fun withdrawTreasure(treasureId: String, amount: BigDecimal): Result<Boolean> {
         return try {
+            if (amount <= BigDecimal.ZERO) {
+                return Result.failure(IllegalArgumentException("Amount must be greater than zero"))
+            }
+
+            val currentUserId = sessionRepository.getUserId()
+
+            if (currentUserId.isNotEmpty()) {
+                val cardSnapshot = firestore.collection("cards")
+                    .whereEqualTo("userId", currentUserId)
+                    .get()
+                    .await()
+                val cardDoc = cardSnapshot.documents.firstOrNull()
+                    ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+                val cardRef = cardDoc.reference
+
+                val treasureRef = firestore.collection("treasures").document(treasureId)
+                val txId = UUID.randomUUID().toString()
+                val txRef = firestore.collection("transactions").document(txId)
+
+                firestore.runTransaction { tx ->
+                    val treasureSnap = tx.get(treasureRef)
+                    val cardSnap = tx.get(cardRef)
+
+                    val currentTreasure = treasureSnap.toObject(TreasureEntity::class.java)
+                        ?: throw IllegalStateException("Treasure not found")
+                    val currentCard = cardSnap.toObject(CardEntity::class.java)
+                        ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+
+                    val currentTreasureAmount = currentTreasure.currentAmount.toBigDecimal()
+                    if (currentTreasureAmount < amount) {
+                        throw IllegalStateException("Insufficient treasure balance")
+                    }
+
+                    val newTreasureAmount = currentTreasureAmount.subtract(amount)
+                    val newCardBalance = currentCard.balance.toBigDecimal().add(amount)
+
+                    val txEntity = TransactionEntity(
+                        id = txId,
+                        amount = amount.toDouble(),
+                        cardId = currentCard.cardId,
+                        category = context.getString(R.string.category_treasure),
+                        iconName = "ic_treasure",
+                        isIncome = true,
+                        isDeclined = false,
+                        timestamp = Timestamp.now(),
+                        title = context.getString(R.string.tx_title_treasure_withdraw_format, currentTreasure.name),
+                        userId = currentUserId
+                    )
+
+                    tx.update(treasureRef, "currentAmount", newTreasureAmount.toDouble())
+                    tx.update(cardRef, "balance", newCardBalance.toDouble())
+                    tx.set(txRef, txEntity)
+                }.await()
+            }
+
             val index = localTreasures.indexOfFirst { it.id == treasureId }
             if (index != -1) {
                 val old = localTreasures[index]
                 val updatedAmount = old.currentAmount.subtract(amount).max(BigDecimal.ZERO)
                 val updated = old.copy(currentAmount = updatedAmount)
                 localTreasures[index] = updated
-
-                val list = localTreasureTransactions.getOrPut(treasureId) { mutableListOf() }
-                list.add(0,
-                    TreasureTransaction(
-                        id = UUID.randomUUID().toString(),
-                        treasureId = treasureId,
-                        titleResId = R.string.treasure_tx_withdrawal,
-                        amount = amount,
-                        timestampMillis = System.currentTimeMillis(),
-                        type = TreasureTransactionType.WITHDRAWAL
-                    )
-                )
-
-                val currentUserId = sessionRepository.getUserId()
-                if (currentUserId.isNotEmpty()) {
-                    try {
-                        firestore.collection("treasures").document(treasureId)
-                            .update("currentAmount", updatedAmount.toDouble())
-                            .await()
-
-                        recordTransactionAndAddBalance(
-                            currentUserId = currentUserId,
-                            amount = amount,
-                            title = context.getString(R.string.tx_title_treasure_withdraw_format, old.name)
-                        )
-                    } catch (_: Exception) {}
-                }
             }
+
+            val list = localTreasureTransactions.getOrPut(treasureId) { mutableListOf() }
+            list.add(0,
+                TreasureTransaction(
+                    id = UUID.randomUUID().toString(),
+                    treasureId = treasureId,
+                    titleResId = R.string.treasure_tx_withdrawal,
+                    amount = amount,
+                    timestampMillis = System.currentTimeMillis(),
+                    type = TreasureTransactionType.WITHDRAWAL
+                )
+            )
+
             Result.success(true)
         } catch (e: Exception) {
             Result.failure(e)
@@ -359,108 +475,66 @@ class SavingsRepositoryImpl @Inject constructor(
 
     override suspend fun breakTreasure(treasureId: String): Result<Boolean> {
         return try {
+            val currentUserId = sessionRepository.getUserId()
+
+            if (currentUserId.isNotEmpty()) {
+                val cardSnapshot = firestore.collection("cards")
+                    .whereEqualTo("userId", currentUserId)
+                    .get()
+                    .await()
+                val cardDoc = cardSnapshot.documents.firstOrNull()
+                    ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+                val cardRef = cardDoc.reference
+
+                val treasureRef = firestore.collection("treasures").document(treasureId)
+
+                firestore.runTransaction { tx ->
+                    val treasureSnap = tx.get(treasureRef)
+                    val cardSnap = tx.get(cardRef)
+
+                    val currentTreasure = treasureSnap.toObject(TreasureEntity::class.java)
+                        ?: throw IllegalStateException("Treasure not found")
+                    val currentCard = cardSnap.toObject(CardEntity::class.java)
+                        ?: throw IllegalStateException(context.getString(R.string.error_card_not_found))
+
+                    val treasureAmount = currentTreasure.currentAmount.toBigDecimal()
+
+                    tx.delete(treasureRef)
+
+                    if (treasureAmount > BigDecimal.ZERO) {
+                        val txId = UUID.randomUUID().toString()
+                        val txRef = firestore.collection("transactions").document(txId)
+                        val newCardBalance = currentCard.balance.toBigDecimal().add(treasureAmount)
+
+                        val txEntity = TransactionEntity(
+                            id = txId,
+                            amount = treasureAmount.toDouble(),
+                            cardId = currentCard.cardId,
+                            category = context.getString(R.string.category_treasure),
+                            iconName = "ic_treasure",
+                            isIncome = true,
+                            isDeclined = false,
+                            timestamp = Timestamp.now(),
+                            title = context.getString(R.string.tx_title_treasure_break_format, currentTreasure.name),
+                            userId = currentUserId
+                        )
+
+                        tx.update(cardRef, "balance", newCardBalance.toDouble())
+                        tx.set(txRef, txEntity)
+                    }
+                }.await()
+            }
+
             val index = localTreasures.indexOfFirst { it.id == treasureId }
             if (index != -1) {
-                val treasure = localTreasures.removeAt(index)
-                val currentUserId = sessionRepository.getUserId()
-
-                if (currentUserId.isNotEmpty()) {
-                    try {
-                        firestore.collection("treasures").document(treasureId).delete().await()
-
-                        if (treasure.currentAmount > BigDecimal.ZERO) {
-                            recordTransactionAndAddBalance(
-                                currentUserId = currentUserId,
-                                amount = treasure.currentAmount,
-                                title = context.getString(R.string.tx_title_treasure_break_format, treasure.name)
-                            )
-                        }
-                    } catch (_: Exception) {}
-                }
+                localTreasures.removeAt(index)
             }
+            localTreasureTransactions.remove(treasureId)
+
             Result.success(true)
         } catch (e: Exception) {
             Result.failure(e)
         }
-    }
-
-    private suspend fun recordTransactionAndDeductBalance(
-        currentUserId: String,
-        amount: BigDecimal,
-        title: String,
-        isIncome: Boolean
-    ) {
-        val cardSnapshot = firestore.collection("cards")
-            .whereEqualTo("userId", currentUserId)
-            .get()
-            .await()
-
-        val cardDoc = cardSnapshot.documents.firstOrNull() ?: return
-        val cardRef = cardDoc.reference
-        val cardEntity = cardDoc.toObject(CardEntity::class.java) ?: return
-
-        val txId = UUID.randomUUID().toString()
-        val txRef = firestore.collection("transactions").document(txId)
-        val txEntity = TransactionEntity(
-            id = txId,
-            amount = amount.toDouble(),
-            cardId = cardEntity.cardId,
-            category = context.getString(R.string.category_treasure),
-            iconName = "ic_treasure",
-            isIncome = isIncome,
-            isDeclined = false,
-            timestamp = Timestamp.now(),
-            title = title,
-            userId = currentUserId
-        )
-
-        firestore.runTransaction { tx ->
-            val snap = tx.get(cardRef)
-            val currentCard = snap.toObject(CardEntity::class.java) ?: cardEntity
-            val currentBalance = currentCard.balance.toBigDecimal()
-            val newBalance = currentBalance.subtract(amount).max(BigDecimal.ZERO)
-            tx.update(cardRef, "balance", newBalance.toDouble())
-            tx.set(txRef, txEntity)
-        }.await()
-    }
-
-    private suspend fun recordTransactionAndAddBalance(
-        currentUserId: String,
-        amount: BigDecimal,
-        title: String
-    ) {
-        val cardSnapshot = firestore.collection("cards")
-            .whereEqualTo("userId", currentUserId)
-            .get()
-            .await()
-
-        val cardDoc = cardSnapshot.documents.firstOrNull() ?: return
-        val cardRef = cardDoc.reference
-        val cardEntity = cardDoc.toObject(CardEntity::class.java) ?: return
-
-        val txId = UUID.randomUUID().toString()
-        val txRef = firestore.collection("transactions").document(txId)
-        val txEntity = TransactionEntity(
-            id = txId,
-            amount = amount.toDouble(),
-            cardId = cardEntity.cardId,
-            category = context.getString(R.string.category_treasure),
-            iconName = "ic_treasure",
-            isIncome = true,
-            isDeclined = false,
-            timestamp = Timestamp.now(),
-            title = title,
-            userId = currentUserId
-        )
-
-        firestore.runTransaction { tx ->
-            val snap = tx.get(cardRef)
-            val currentCard = snap.toObject(CardEntity::class.java) ?: cardEntity
-            val currentBalance = currentCard.balance.toBigDecimal()
-            val newBalance = currentBalance.add(amount)
-            tx.update(cardRef, "balance", newBalance.toDouble())
-            tx.set(txRef, txEntity)
-        }.await()
     }
 
     private fun TreasureEntity.toDomain(): Treasure {
