@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 import javax.inject.Inject
 
 data class TopUpUiState(
@@ -93,8 +94,8 @@ class TopUpViewModel @Inject constructor(
     }
 
     fun start3DSecureVerification() {
-        val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
-        if (amount <= 0) {
+        val amount = _uiState.value.amountText.toBigDecimalOrNull() ?: BigDecimal.ZERO
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
@@ -106,8 +107,8 @@ class TopUpViewModel @Inject constructor(
     }
 
     fun confirmTransaction(sourceDescription: String = "") {
-        val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
-        if (amount <= 0) return
+        val amount = _uiState.value.amountText.toBigDecimalOrNull() ?: BigDecimal.ZERO
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) return
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }

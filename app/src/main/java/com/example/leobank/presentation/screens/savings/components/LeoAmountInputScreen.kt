@@ -31,6 +31,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.res.stringResource
 import com.example.leobank.R
 import java.util.Locale
+import java.math.BigDecimal
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -55,16 +56,16 @@ fun LeoAmountInputScreen(
     subtitle: String? = null,
     availableNote: String? = null,
     initialAmount: String = "",
-    minAmount: Double = 0.01,
-    maxAmount: Double = 100_000.0,
-    maxAllowedAmount: Double? = null,
-    presetAmounts: List<Pair<Double, String>>? = null,
+    minAmount: BigDecimal = BigDecimal("0.01"),
+    maxAmount: BigDecimal = BigDecimal("100000.0"),
+    maxAllowedAmount: BigDecimal? = null,
+    presetAmounts: List<Pair<BigDecimal, String>>? = null,
     buttonText: String = "Davam et",
     isLoading: Boolean = false,
     errorMessageRes: String? = null,
-    onAmountSubmitted: ((Double) -> Unit)? = null,
+    onAmountSubmitted: ((BigDecimal) -> Unit)? = null,
     onBackClick: (() -> Unit)? = null,
-    onSave: ((Double) -> Unit)? = null,
+    onSave: ((BigDecimal) -> Unit)? = null,
     onBack: (() -> Unit)? = null,
     onInfoClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -96,7 +97,7 @@ fun LeoAmountInputScreen(
     }
 
     val showLoading = isLoading || isSubmitting
-    val numericAmount = textFieldValue.text.toDoubleOrNull() ?: 0.0
+    val numericAmount = textFieldValue.text.toBigDecimalOrNull() ?: BigDecimal.ZERO
     val colors = LeoTheme.colors
 
     Box(
@@ -258,7 +259,7 @@ fun LeoAmountInputScreen(
                             modifier = Modifier
                                 .clip(CircleShape)
                                 .clickable {
-                                    val str = if (valAmt % 1.0 == 0.0) valAmt.toInt().toString() else valAmt.toString()
+                                    val str = valAmt.toPlainString()
                                     textFieldValue = TextFieldValue(text = str, selection = TextRange(str.length))
                                 },
                             shape = CircleShape,
@@ -274,7 +275,7 @@ fun LeoAmountInputScreen(
                         }
                     }
                 }
-            } else if (minAmount > 0.0) {
+            } else if (minAmount.compareTo(BigDecimal.ZERO) > 0) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -287,7 +288,7 @@ fun LeoAmountInputScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(
-                            text = "Min. %.2f ₼".format(minAmount),
+                            text = "Min. %.2f ₼".format(Locale.US, minAmount),
                             color = colors.textSecondary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -302,9 +303,9 @@ fun LeoAmountInputScreen(
             LeoButton(
                 text = buttonText,
                 onClick = {
-                    if (numericAmount < minAmount) {
+                    if (numericAmount.compareTo(minAmount) < 0) {
                         errorMessage = minErrorMsg
-                    } else if (numericAmount > effectiveMaxAmount) {
+                    } else if (numericAmount.compareTo(effectiveMaxAmount) > 0) {
                         errorMessage = maxErrorMsg
                     } else {
                         isSubmitting = true

@@ -16,11 +16,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.example.leobank.ui.theme.LeoTheme
+import java.math.BigDecimal
 import java.util.Locale
 
 @Composable
 fun AnimatedBalanceText(
-    targetBalance: Double,
+    targetBalance: BigDecimal,
     modifier: Modifier = Modifier,
     color: Color = LeoTheme.colors.textPrimary,
     fontSize: TextUnit = 28.sp,
@@ -31,25 +32,26 @@ fun AnimatedBalanceText(
     textAlign: TextAlign = TextAlign.Start,
     durationMillis: Int = 1000
 ) {
-    var previousBalance by rememberSaveable { mutableDoubleStateOf(-1.0) }
+    val targetFloat = targetBalance.toFloat()
+    var previousBalance by rememberSaveable { mutableStateOf(BigDecimal("-1")) }
     val animatable = remember {
-        Animatable(if (previousBalance >= 0) targetBalance.toFloat() else 0f)
+        Animatable(if (previousBalance.compareTo(BigDecimal.ZERO) >= 0) targetFloat else 0f)
     }
 
     LaunchedEffect(targetBalance) {
-        if (previousBalance < 0) {
+        if (previousBalance.compareTo(BigDecimal.ZERO) < 0) {
             animatable.snapTo(0f)
             animatable.animateTo(
-                targetValue = targetBalance.toFloat(),
+                targetValue = targetFloat,
                 animationSpec = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing)
             )
-        } else if (previousBalance != targetBalance) {
+        } else if (previousBalance.compareTo(targetBalance) != 0) {
             animatable.animateTo(
-                targetValue = targetBalance.toFloat(),
+                targetValue = targetFloat,
                 animationSpec = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing)
             )
         } else {
-            animatable.snapTo(targetBalance.toFloat())
+            animatable.snapTo(targetFloat)
         }
         previousBalance = targetBalance
     }
@@ -79,7 +81,7 @@ fun AnimatedBalanceText(
 
 @Composable
 fun AnimatedSplitBalanceText(
-    targetBalance: Double,
+    targetBalance: BigDecimal,
     modifier: Modifier = Modifier,
     color: Color = LeoTheme.colors.textPrimary,
     mainFontSize: TextUnit = 44.sp,
@@ -89,25 +91,26 @@ fun AnimatedSplitBalanceText(
     textAlign: TextAlign = TextAlign.Center,
     durationMillis: Int = 1000
 ) {
-    var previousBalance by rememberSaveable { mutableDoubleStateOf(-1.0) }
+    val targetFloat = targetBalance.toFloat()
+    var previousBalance by rememberSaveable { mutableStateOf(BigDecimal("-1")) }
     val animatable = remember {
-        Animatable(if (previousBalance >= 0) targetBalance.toFloat() else 0f)
+        Animatable(if (previousBalance.compareTo(BigDecimal.ZERO) >= 0) targetFloat else 0f)
     }
 
     LaunchedEffect(targetBalance) {
-        if (previousBalance < 0) {
+        if (previousBalance.compareTo(BigDecimal.ZERO) < 0) {
             animatable.snapTo(0f)
             animatable.animateTo(
-                targetValue = targetBalance.toFloat(),
+                targetValue = targetFloat,
                 animationSpec = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing)
             )
-        } else if (previousBalance != targetBalance) {
+        } else if (previousBalance.compareTo(targetBalance) != 0) {
             animatable.animateTo(
-                targetValue = targetBalance.toFloat(),
+                targetValue = targetFloat,
                 animationSpec = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing)
             )
         } else {
-            animatable.snapTo(targetBalance.toFloat())
+            animatable.snapTo(targetFloat)
         }
         previousBalance = targetBalance
     }

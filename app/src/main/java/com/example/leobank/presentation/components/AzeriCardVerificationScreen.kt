@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.leobank.R
 import kotlinx.coroutines.delay
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -52,7 +53,7 @@ fun AzeriCardVerificationScreen(
     }
 
     val formattedAmount = remember(amountText) {
-        val amount = amountText.toDoubleOrNull() ?: 1.0
+        val amount = amountText.toBigDecimalOrNull() ?: BigDecimal.ONE
         String.format(Locale.US, "%.2f AZN", amount)
     }
 

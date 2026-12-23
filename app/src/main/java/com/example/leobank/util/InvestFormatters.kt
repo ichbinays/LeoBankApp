@@ -2,6 +2,7 @@ package com.example.leobank.presentation.util
 
 import androidx.annotation.StringRes
 import com.example.leobank.R
+import java.math.BigDecimal
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -15,7 +16,7 @@ fun formatPrice(p: Double): String = when {
 
 fun formatUsd(p: Double): String = "$" + formatPrice(p)
 
-fun formatMoney(amount: Double): String = "$" + String.format(Locale.US, "%,.2f", amount)
+fun formatMoney(amount: BigDecimal): String = "$" + String.format(Locale.US, "%,.2f", amount)
 
 fun formatPercent(v: Double): String = String.format(Locale.US, "%+.3f%%", v)
 

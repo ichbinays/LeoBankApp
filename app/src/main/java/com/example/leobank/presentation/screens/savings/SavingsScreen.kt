@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.presentation.components.TopErrorBanner
 import java.util.Locale
+import java.math.BigDecimal
 import androidx.core.graphics.toColorInt
 import com.example.leobank.ui.theme.LeoBankTheme
 
@@ -80,7 +81,7 @@ fun SavingsScreen(
     val collapseProgress = (firstItemOffset.value / 250f).coerceIn(0f, 1f)
     val hasTreasures = uiState.savingsInfo.treasures.isNotEmpty()
     val totalTreasuresSum = remember(uiState.savingsInfo.treasures) {
-        uiState.savingsInfo.treasures.sumOf { it.currentAmount }
+        uiState.savingsInfo.treasures.fold(BigDecimal.ZERO) { acc, t -> acc.add(t.currentAmount) }
     }
 
     val savingsColors = com.example.leobank.ui.theme.LeoTheme.colors
@@ -231,8 +232,8 @@ private fun TreasureItemRow(
     }
 
     val progress = remember(treasure.currentAmount, treasure.targetAmount) {
-        if (treasure.targetAmount > 0) {
-            (treasure.currentAmount / treasure.targetAmount).toFloat().coerceIn(0f, 1f)
+        if (treasure.targetAmount.compareTo(BigDecimal.ZERO) > 0) {
+            treasure.currentAmount.divide(treasure.targetAmount, 4, java.math.RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f)
         } else 0f
     }
 
@@ -306,7 +307,7 @@ private fun TreasureItemRow(
                     fontSize = 13.sp
                 )
                 Text(
-                    text = String.format("%.0f ₼", treasure.targetAmount),
+                    text = String.format(Locale.US, "%.0f ₼", treasure.targetAmount),
                     color = com.example.leobank.ui.theme.LeoTheme.colors.textSecondary,
                     fontSize = 13.sp
                 )
@@ -394,7 +395,7 @@ private fun SavingsInfoItem(
 
 @Composable
 private fun SavingsHeader(
-    totalSavings: Double,
+    totalSavings: BigDecimal,
     collapseProgress: Float,
     isCreateLoading: Boolean = false,
     onInfoClick: () -> Unit = {},

@@ -47,6 +47,7 @@ import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.util.toAmountInput
 import kotlinx.coroutines.delay
 import java.util.Locale
+import java.math.BigDecimal
 
 private val AccentColor = Color(0xFFB497E7)
 private val MutedColor = Color(0xFF8E8E93)
@@ -201,7 +202,7 @@ fun CreateTreasureNameScreen(
 fun CreateTreasureTargetScreen(
     treasureName: String,
     onBackClick: () -> Unit,
-    onNextClick: (Double) -> Unit
+    onNextClick: (BigDecimal) -> Unit
 ) {
     var textFieldValue by remember { mutableStateOf(TextFieldValue("")) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -285,8 +286,8 @@ fun CreateTreasureTargetScreen(
             LeoButton(
                 text = stringResource(R.string.treasure_btn_save),
                 onClick = {
-                    val amount = textFieldValue.text.toDoubleOrNull() ?: 0.0
-                    if (amount <= 0.0) {
+                    val amount = textFieldValue.text.toBigDecimalOrNull() ?: BigDecimal.ZERO
+                    if (amount.compareTo(BigDecimal.ZERO) <= 0) {
                         errorMessage = emptyTargetError
                     } else {
                         onNextClick(amount)
@@ -306,7 +307,7 @@ fun CreateTreasureTargetScreen(
                     .padding(bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                listOf(100 to "100 ₼", 1000 to "1 000 ₼", 10000 to "10 000 ₼").forEach { (value, label) ->
+                listOf(BigDecimal(100) to "100 ₼", BigDecimal(1000) to "1 000 ₼", BigDecimal(10000) to "10 000 ₼").forEach { (value, label) ->
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -314,9 +315,9 @@ fun CreateTreasureTargetScreen(
                             .clip(CircleShape)
                             .background(ChipBgColor)
                             .clickable {
-                                val current = textFieldValue.text.toDoubleOrNull() ?: 0.0
-                                val newAmount = (current + value).toLong()
-                                val newText = newAmount.toString()
+                                val current = textFieldValue.text.toBigDecimalOrNull() ?: BigDecimal.ZERO
+                                val newAmount = current.add(value)
+                                val newText = newAmount.toPlainString()
                                 textFieldValue = TextFieldValue(
                                     text = newText,
                                     selection = TextRange(newText.length)
@@ -341,14 +342,14 @@ fun CreateTreasureTargetScreen(
 @Composable
 fun CreateTreasureRulesScreen(
     treasureName: String,
-    targetAmount: Double,
+    targetAmount: BigDecimal,
     onBackClick: () -> Unit,
-    onNextClick: (balanceRounding: Double, expenseRounding: Double, expensePercentage: Double, regularPayment: Double) -> Unit
+    onNextClick: (balanceRounding: BigDecimal, expenseRounding: BigDecimal, expensePercentage: Double, regularPayment: BigDecimal) -> Unit
 ) {
-    var selectedBalanceRounding by remember { mutableStateOf(0.0) }
-    var selectedExpenseRounding by remember { mutableStateOf(0.0) }
+    var selectedBalanceRounding by remember { mutableStateOf(BigDecimal.ZERO) }
+    var selectedExpenseRounding by remember { mutableStateOf(BigDecimal.ZERO) }
     var selectedExpensePercentage by remember { mutableStateOf(0.0) }
-    var regularPayment by remember { mutableStateOf(0.0) }
+    var regularPayment by remember { mutableStateOf(BigDecimal.ZERO) }
 
     Column(
         modifier = Modifier
@@ -382,7 +383,7 @@ fun CreateTreasureRulesScreen(
             RuleSection(
                 emoji = "💰",
                 title = stringResource(R.string.treasure_rule_balance_rounding),
-                options = listOf(0.0 to "0 ₼", 1.0 to "1 ₼", 5.0 to "5 ₼", 10.0 to "10 ₼"),
+                options = listOf(BigDecimal.ZERO to "0 ₼", BigDecimal(1) to "1 ₼", BigDecimal(5) to "5 ₼", BigDecimal(10) to "10 ₼"),
                 selected = selectedBalanceRounding,
                 onSelect = { selectedBalanceRounding = it },
                 description = stringResource(R.string.treasure_rule_balance_rounding_desc)
@@ -393,15 +394,13 @@ fun CreateTreasureRulesScreen(
             RuleSection(
                 emoji = "🛍️",
                 title = stringResource(R.string.treasure_rule_expense_rounding),
-                options = listOf(0.0 to "0 ₼", 1.0 to "1 ₼", 5.0 to "5 ₼", 10.0 to "10 ₼"),
+                options = listOf(BigDecimal.ZERO to "0 ₼", BigDecimal(1) to "1 ₼", BigDecimal(5) to "5 ₼", BigDecimal(10) to "10 ₼"),
                 selected = selectedExpenseRounding,
                 onSelect = { selectedExpenseRounding = it },
                 description = stringResource(R.string.treasure_rule_expense_rounding_desc)
             )
 
-            HorizontalDivider(color = Color(0xFF1C1C1E), thickness = 1.dp)
-
-            RuleSection(
+            RuleSectionPercent(
                 emoji = "🍕",
                 title = stringResource(R.string.treasure_rule_expense_percentage),
                 options = listOf(0.0 to "0%", 1.0 to "1%", 3.0 to "3%", 5.0 to "5%", 7.0 to "7%", 10.0 to "10%"),
@@ -439,7 +438,7 @@ fun CreateTreasureRulesScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(
-                            onClick = { if (regularPayment >= 5.0) regularPayment -= 5.0 },
+                            onClick = { if (regularPayment.compareTo(BigDecimal(5)) >= 0) regularPayment = regularPayment.subtract(BigDecimal(5)) },
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(Icons.Default.Remove, contentDescription = "Decrease", tint = Color.White)
@@ -448,7 +447,7 @@ fun CreateTreasureRulesScreen(
                         Spacer(modifier = Modifier.width(4.dp))
 
                         IconButton(
-                            onClick = { regularPayment += 5.0 },
+                            onClick = { regularPayment = regularPayment.add(BigDecimal(5)) },
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(Icons.Default.Add, contentDescription = "Increase", tint = Color.White)
@@ -489,6 +488,61 @@ fun CreateTreasureRulesScreen(
 
 @Composable
 private fun RuleSection(
+    emoji: String,
+    title: String,
+    options: List<Pair<BigDecimal, String>>,
+    selected: BigDecimal,
+    onSelect: (BigDecimal) -> Unit,
+    description: String
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(emoji, fontSize = 18.sp)
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(title, color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(CircleShape)
+                .background(FieldColor)
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            options.forEach { (value, label) ->
+                val isSelected = selected.compareTo(value) == 0
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(38.dp)
+                        .clip(CircleShape)
+                        .background(if (isSelected) AccentColor else Color.Transparent)
+                        .clickable { onSelect(value) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        color = if (isSelected) Color.Black else Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                    )
+                }
+            }
+        }
+
+        Text(
+            text = description,
+            color = MutedColor,
+            fontSize = 12.sp,
+            lineHeight = 16.sp
+        )
+    }
+}
+
+@Composable
+private fun RuleSectionPercent(
     emoji: String,
     title: String,
     options: List<Pair<Double, String>>,
@@ -545,11 +599,11 @@ private fun RuleSection(
 @Composable
 fun CreateTreasureFirstTopUpScreen(
     name: String,
-    targetAmount: Double,
-    balanceRounding: Double,
-    expenseRounding: Double,
+    targetAmount: BigDecimal,
+    balanceRounding: BigDecimal,
+    expenseRounding: BigDecimal,
     expensePercentage: Double,
-    regularPayment: Double,
+    regularPayment: BigDecimal,
     onBackClick: () -> Unit,
     onSuccess: (Treasure) -> Unit,
     viewModel: CreateTreasureViewModel = hiltViewModel()
@@ -565,10 +619,10 @@ fun CreateTreasureFirstTopUpScreen(
     )
 
     val enteredAmount = remember(textFieldValue.text) {
-        textFieldValue.text.toDoubleOrNull() ?: 0.0
+        textFieldValue.text.toBigDecimalOrNull() ?: BigDecimal.ZERO
     }
     val isInsufficientBalance = remember(enteredAmount, state.availableBalance) {
-        state.availableBalance > 0.0 && enteredAmount > state.availableBalance
+        state.availableBalance.compareTo(BigDecimal.ZERO) > 0 && enteredAmount.compareTo(state.availableBalance) > 0
     }
 
     LaunchedEffect(Unit) {
@@ -605,7 +659,7 @@ fun CreateTreasureFirstTopUpScreen(
                             expenseRounding = expenseRounding,
                             expensePercentage = expensePercentage,
                             regularPayment = regularPayment,
-                            initialDeposit = 0.0,
+                            initialDeposit = BigDecimal.ZERO,
                             onSuccess = onSuccess
                         )
                     }
@@ -724,7 +778,7 @@ fun CreateTreasureFirstTopUpScreen(
                     .padding(bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                listOf(5 to "5 ₼", 10 to "10 ₼", 50 to "50 ₼", 100 to "100 ₼").forEach { (value, label) ->
+                listOf(BigDecimal(5) to "5 ₼", BigDecimal(10) to "10 ₼", BigDecimal(50) to "50 ₼", BigDecimal(100) to "100 ₼").forEach { (value, label) ->
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -732,9 +786,9 @@ fun CreateTreasureFirstTopUpScreen(
                             .clip(CircleShape)
                             .background(ChipBgColor)
                             .clickable {
-                                val current = textFieldValue.text.toDoubleOrNull() ?: 0.0
-                                val newAmount = (current + value).toLong()
-                                val newText = newAmount.toString()
+                                val current = textFieldValue.text.toBigDecimalOrNull() ?: BigDecimal.ZERO
+                                val newAmount = current.add(value)
+                                val newText = newAmount.toPlainString()
                                 textFieldValue = TextFieldValue(
                                     text = newText,
                                     selection = TextRange(newText.length)

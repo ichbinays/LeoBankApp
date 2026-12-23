@@ -19,13 +19,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.math.BigDecimal
 import javax.inject.Inject
 
 data class TransferUiState(
     val recipientCardNumber: String = "",
     val amountText: String = "",
     val searchQuery: String = "",
-    val availableBalance: Double = 0.0,
+    val availableBalance: BigDecimal = BigDecimal.ZERO,
     val isLoading: Boolean = false,
     val isContactsLoading: Boolean = true,
     val isSuccess: Boolean = false,
@@ -77,11 +78,11 @@ class TransferViewModel @Inject constructor(
 
     fun onAmountTextChanged(amount: String) {
         val cleanedAmount = amount.toAmountInput(maxIntegerDigits = 8, maxFractionDigits = 2)
-        val enteredAmount = cleanedAmount.toDoubleOrNull() ?: 0.0
+        val enteredAmount = cleanedAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val available = _uiState.value.availableBalance
 
         val insufficientMsg = context.getString(R.string.transfer_error_insufficient_balance)
-        val error = if (enteredAmount > available && available > 0.0) {
+        val error = if (enteredAmount.compareTo(available) > 0 && available.compareTo(BigDecimal.ZERO) > 0) {
             insufficientMsg
         } else if (_uiState.value.errorMessage == insufficientMsg) {
             null
@@ -93,9 +94,9 @@ class TransferViewModel @Inject constructor(
     }
 
     fun addQuickAmount(addValue: Long) {
-        val currentAmount = _uiState.value.amountText.toLongOrNull() ?: 0L
-        val newAmount = (currentAmount + addValue).coerceAtMost(99999999L)
-        onAmountTextChanged(newAmount.toString())
+        val currentAmount = _uiState.value.amountText.toBigDecimalOrNull() ?: BigDecimal.ZERO
+        val newAmount = currentAmount.add(BigDecimal(addValue)).min(BigDecimal("99999999"))
+        onAmountTextChanged(newAmount.toPlainString())
     }
 
     fun checkAndLoadContacts(context: Context, hasOSPermission: Boolean) {
@@ -176,14 +177,14 @@ class TransferViewModel @Inject constructor(
     }
 
     fun executeContactTransfer(recipientPhone: String, comment: String = "", onSuccess: () -> Unit = {}) {
-        val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
+        val amount = _uiState.value.amountText.toBigDecimalOrNull() ?: BigDecimal.ZERO
 
-        if (amount <= 0) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
 
-        if (amount > _uiState.value.availableBalance) {
+        if (amount.compareTo(_uiState.value.availableBalance) > 0) {
             _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_insufficient_balance)) }
             return
         }
@@ -202,7 +203,7 @@ class TransferViewModel @Inject constructor(
     }
 
     fun executeTransfer(onSuccess: () -> Unit) {
-        val amount = _uiState.value.amountText.toDoubleOrNull() ?: 0.0
+        val amount = _uiState.value.amountText.toBigDecimalOrNull() ?: BigDecimal.ZERO
         val recipient = _uiState.value.recipientCardNumber
 
         if (recipient.length < 16) {
@@ -215,12 +216,12 @@ class TransferViewModel @Inject constructor(
             return
         }
 
-        if (amount <= 0) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             _uiState.update { it.copy(errorMessage = context.getString(R.string.topup_error_invalid_amount)) }
             return
         }
 
-        if (amount > _uiState.value.availableBalance) {
+        if (amount.compareTo(_uiState.value.availableBalance) > 0) {
             _uiState.update { it.copy(errorMessage = context.getString(R.string.transfer_error_insufficient_balance)) }
             return
         }

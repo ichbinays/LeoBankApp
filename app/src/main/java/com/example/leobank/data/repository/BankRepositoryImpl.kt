@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.tasks.await
+import java.math.BigDecimal
 import java.util.UUID
 import javax.inject.Inject
 
@@ -157,15 +158,15 @@ class BankRepositoryImpl @Inject constructor(
             }
         }
 
-    override suspend fun topUpBalance(amount: Double, sourceDescription: String): Result<CardInfo> = safeCall {
-        check(amount > 0) { context.getString(R.string.error_invalid_amount) }
+    override suspend fun topUpBalance(amount: BigDecimal, sourceDescription: String): Result<CardInfo> = safeCall {
+        check(amount > BigDecimal.ZERO) { context.getString(R.string.error_invalid_amount) }
         val link = resolveLink()
         loadOrCreateCard(link)
 
         val txId = UUID.randomUUID().toString()
         val transaction = TransactionEntity(
             id = txId,
-            amount = amount,
+            amount = amount.toDouble(),
             cardId = link.cardId,
             category = context.getString(R.string.tx_category_top_up),
             iconName = ICON_TOP_UP,
@@ -182,10 +183,10 @@ class BankRepositoryImpl @Inject constructor(
 
     override suspend fun transferMoney(
         recipientCardNumber: String,
-        amount: Double,
+        amount: BigDecimal,
         comment: String
     ): Result<CardInfo> = safeCall {
-        check(amount > 0) { context.getString(R.string.error_invalid_amount) }
+        check(amount > BigDecimal.ZERO) { context.getString(R.string.error_invalid_amount) }
         val link = resolveLink()
         loadOrCreateCard(link)
 
@@ -199,7 +200,7 @@ class BankRepositoryImpl @Inject constructor(
         val txId = UUID.randomUUID().toString()
         val transaction = TransactionEntity(
             id = txId,
-            amount = amount,
+            amount = amount.toDouble(),
             cardId = link.cardId,
             category = context.getString(R.string.tx_category_transfer),
             iconName = ICON_TRANSFER,
@@ -217,7 +218,7 @@ class BankRepositoryImpl @Inject constructor(
 
     private suspend fun changeBalance(
         link: CardLink,
-        delta: Double,
+        delta: BigDecimal,
         transaction: TransactionEntity
     ): CardEntity {
         val ref = cardRef(link)
@@ -229,13 +230,14 @@ class BankRepositoryImpl @Inject constructor(
             if (card.isBlocked) {
                 throw IllegalStateException(context.getString(R.string.error_card_blocked))
             }
-            val newBalance = card.balance + delta
-            if (newBalance < 0) {
+            val currentBalance = card.balance.toBigDecimal()
+            val newBalance = currentBalance + delta
+            if (newBalance < BigDecimal.ZERO) {
                 throw IllegalStateException(context.getString(R.string.error_insufficient_funds))
             }
-            tx.update(ref, FIELD_BALANCE, newBalance)
+            tx.update(ref, FIELD_BALANCE, newBalance.toDouble())
             tx.set(historyRef, transaction)
-            card.copy(balance = newBalance)
+            card.copy(balance = newBalance.toDouble())
         }.await()
     }
 

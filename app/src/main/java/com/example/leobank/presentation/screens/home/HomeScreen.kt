@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import java.math.BigDecimal
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
@@ -472,7 +473,7 @@ private fun QuickActionItem(
 }
 
 @Composable
-fun BalanceView(balance: Double, currency: String = "₼") {
+fun BalanceView(balance: BigDecimal, currency: String = "₼") {
     com.example.leobank.presentation.components.AnimatedSplitBalanceText(
         targetBalance = balance,
         mainFontSize = 40.sp,

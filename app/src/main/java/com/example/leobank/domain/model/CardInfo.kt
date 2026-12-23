@@ -1,5 +1,7 @@
 package com.example.leobank.domain.model
 
+import java.math.BigDecimal
+
 data class CardInfo(
     val cardId: String = "",
     val cardHolderName: String = "",
@@ -7,9 +9,9 @@ data class CardInfo(
     val cardNumberMasked: String = "",
     val cvv: String = "",
     val expireDate: String = "",
-    val balance: Double = 0.0,
-    val cashbackBalance: Double = 0.0,
-    val savingsBalance: Double = 0.0,
+    val balance: BigDecimal = BigDecimal.ZERO,
+    val cashbackBalance: BigDecimal = BigDecimal.ZERO,
+    val savingsBalance: BigDecimal = BigDecimal.ZERO,
     val isBlocked: Boolean = false,
     val currency: String = "₼",
     val cardType: String = "VISA"

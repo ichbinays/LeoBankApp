@@ -2,6 +2,7 @@ package com.example.leobank.domain.usecase.savings
 
 import com.example.leobank.domain.model.Treasure
 import com.example.leobank.domain.repository.SavingsRepository
+import java.math.BigDecimal
 import javax.inject.Inject
 
 class CreateTreasureUseCase @Inject constructor(
@@ -9,12 +10,12 @@ class CreateTreasureUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         name: String,
-        targetAmount: Double,
-        balanceRounding: Double = 0.0,
-        expenseRounding: Double = 0.0,
+        targetAmount: BigDecimal,
+        balanceRounding: BigDecimal = BigDecimal.ZERO,
+        expenseRounding: BigDecimal = BigDecimal.ZERO,
         expensePercentage: Double = 0.0,
-        regularPayment: Double = 0.0,
-        initialDeposit: Double = 0.0
+        regularPayment: BigDecimal = BigDecimal.ZERO,
+        initialDeposit: BigDecimal = BigDecimal.ZERO
     ): Result<Treasure> {
         return savingsRepository.createTreasure(
             name = name,

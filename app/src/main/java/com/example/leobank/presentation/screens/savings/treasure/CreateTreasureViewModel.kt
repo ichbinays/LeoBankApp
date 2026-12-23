@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 import javax.inject.Inject
 import com.example.leobank.domain.usecase.bank.GetCardUseCase
 
@@ -59,12 +60,12 @@ class CreateTreasureViewModel @Inject constructor(
 
     fun createTreasure(
         name: String,
-        targetAmount: Double,
-        balanceRounding: Double = 0.0,
-        expenseRounding: Double = 0.0,
+        targetAmount: BigDecimal,
+        balanceRounding: BigDecimal = BigDecimal.ZERO,
+        expenseRounding: BigDecimal = BigDecimal.ZERO,
         expensePercentage: Double = 0.0,
-        regularPayment: Double = 0.0,
-        initialDeposit: Double = 0.0,
+        regularPayment: BigDecimal = BigDecimal.ZERO,
+        initialDeposit: BigDecimal = BigDecimal.ZERO,
         onSuccess: (Treasure) -> Unit = {}
     ) {
         _uiState.update { it.copy(isLoading = true, error = null) }
@@ -88,14 +89,15 @@ class CreateTreasureViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
-            val initial = state.initialAmount.toDoubleOrNull() ?: 0.0
+            val initial = state.initialAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO
+            val target = state.targetAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO
 
             createTreasureUseCase(
                 name = state.name.trim(),
-                targetAmount = state.targetAmount.toDoubleOrNull() ?: 0.0,
+                targetAmount = target,
                 initialDeposit = initial
             ).onSuccess { treasure ->
-                if (initial > 0.0) {
+                if (initial.compareTo(BigDecimal.ZERO) > 0) {
                     _uiState.update { it.copy(addedInfo = TreasureAddedInfo(treasure.name, initial)) }
                 } else {
                     _finished.send(Unit)

@@ -2,6 +2,7 @@ package com.example.leobank.domain.repository
 
 import com.example.leobank.domain.model.SavingsInfo
 import com.example.leobank.domain.model.Treasure
+import java.math.BigDecimal
 
 interface SavingsRepository {
     suspend fun getSavingsInfo(): Result<SavingsInfo>
@@ -9,14 +10,14 @@ interface SavingsRepository {
     suspend fun getTreasureById(id: String): Result<Treasure?>
     suspend fun createTreasure(
         name: String,
-        targetAmount: Double,
-        balanceRounding: Double,
-        expenseRounding: Double,
+        targetAmount: BigDecimal,
+        balanceRounding: BigDecimal,
+        expenseRounding: BigDecimal,
         expensePercentage: Double,
-        regularPayment: Double,
-        initialDeposit: Double
+        regularPayment: BigDecimal,
+        initialDeposit: BigDecimal
     ): Result<Treasure>
-    suspend fun topUpTreasure(treasureId: String, amount: Double): Result<Boolean>
-    suspend fun withdrawTreasure(treasureId: String, amount: Double): Result<Boolean>
+    suspend fun topUpTreasure(treasureId: String, amount: BigDecimal): Result<Boolean>
+    suspend fun withdrawTreasure(treasureId: String, amount: BigDecimal): Result<Boolean>
     suspend fun breakTreasure(treasureId: String): Result<Boolean>
 }

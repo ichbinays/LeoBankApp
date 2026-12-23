@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.math.BigDecimal
 
 class GetCardUseCaseTest {
 
@@ -17,7 +18,7 @@ class GetCardUseCaseTest {
 
     @Test
     fun `invoke calls repository getCard and returns success`() = runTest {
-        val expectedCard = CardInfo(cardNumber = "4098 5844 7831 1465", balance = 200.0, currency = "₼")
+        val expectedCard = CardInfo(cardNumber = "4098 5844 7831 1465", balance = BigDecimal("200.0"), currency = "₼")
         coEvery { bankRepository.getCard() } returns Result.success(expectedCard)
 
         val result = useCase()

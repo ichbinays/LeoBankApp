@@ -40,6 +40,7 @@ import com.example.leobank.presentation.screens.home.transfer.NewCardTransferScr
 import com.example.leobank.presentation.screens.home.transfer.TransferAmountScreen
 import com.example.leobank.presentation.screens.home.transfer.TransferMoneyScreen
 import com.example.leobank.presentation.screens.home.transfer.TransferViewModel
+import java.math.BigDecimal
 
 @Composable
 fun MainScreen(
@@ -277,7 +278,7 @@ fun MainScreen(
                         navController.navigate(
                             Screens.CreateTreasureRulesScreen(
                                 name = route.name,
-                                targetAmount = targetAmount
+                                targetAmount = targetAmount.toPlainString()
                             )
                         )
                     }
@@ -287,17 +288,17 @@ fun MainScreen(
                 val route = backStackEntry.toRoute<Screens.CreateTreasureRulesScreen>()
                 com.example.leobank.presentation.screens.savings.CreateTreasureRulesScreen(
                     treasureName = route.name,
-                    targetAmount = route.targetAmount,
+                    targetAmount = route.targetAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO,
                     onBackClick = { navController.popBackStack() },
                     onNextClick = { balanceRounding, expenseRounding, expensePercentage, regularPayment ->
                         navController.navigate(
                             Screens.CreateTreasureFirstTopUpScreen(
                                 name = route.name,
                                 targetAmount = route.targetAmount,
-                                balanceRounding = balanceRounding,
-                                expenseRounding = expenseRounding,
+                                balanceRounding = balanceRounding.toPlainString(),
+                                expenseRounding = expenseRounding.toPlainString(),
                                 expensePercentage = expensePercentage,
-                                regularPayment = regularPayment
+                                regularPayment = regularPayment.toPlainString()
                             )
                         )
                     }
@@ -307,11 +308,11 @@ fun MainScreen(
                 val route = backStackEntry.toRoute<Screens.CreateTreasureFirstTopUpScreen>()
                 com.example.leobank.presentation.screens.savings.CreateTreasureFirstTopUpScreen(
                     name = route.name,
-                    targetAmount = route.targetAmount,
-                    balanceRounding = route.balanceRounding,
-                    expenseRounding = route.expenseRounding,
+                    targetAmount = route.targetAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO,
+                    balanceRounding = route.balanceRounding.toBigDecimalOrNull() ?: BigDecimal.ZERO,
+                    expenseRounding = route.expenseRounding.toBigDecimalOrNull() ?: BigDecimal.ZERO,
                     expensePercentage = route.expensePercentage,
-                    regularPayment = route.regularPayment,
+                    regularPayment = route.regularPayment.toBigDecimalOrNull() ?: BigDecimal.ZERO,
                     onBackClick = { navController.popBackStack() },
                     onSuccess = { treasure ->
                         navController.navigate(Screens.TreasureDetailScreen(treasureId = treasure.id)) {
