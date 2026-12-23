@@ -5,8 +5,15 @@
 }
 -keep class com.example.leobank.data.model.** { *; }
 
-# Domain Model Classes
--keep class com.example.leobank.domain.model.** { *; }
+#Remote ( Invest )
+-keepclassmembers class com.example.leobank.data.remote.dto.** {
+    <fields>;
+    <methods>;
+}
+-keep class com.example.leobank.data.remote.dto.** { *; }
 
-# Keep Firestore PropertyName getter/setter annotations
+
+# Keep Firestore PropertyName getter/setter annotations, gson annotations, and inner classes
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepattributes com.google.gson.annotations.SerializedName
+-keepattributes com.google.gson.annotations.Expose
