@@ -107,6 +107,10 @@ fun ContactTransferAmountScreen(
             .then(trTopBgModifier)
     ) {
         if (uiState.processStep == 1) {
+            val userLast4 = remember(uiState.cardNumber) {
+                val digits = uiState.cardNumber.filter { it.isDigit() }
+                if (digits.length >= 4) digits.takeLast(4) else "1465"
+            }
             val formattedAmount = remember(uiState.amountText) {
                 val digits = uiState.amountText.filter { it.isDigit() }
                 if (digits.isEmpty()) "0" else digits.reversed().chunked(3).joinToString(" ").reversed()
@@ -119,8 +123,8 @@ fun ContactTransferAmountScreen(
                 amount = formattedAmount,
                 receiverAccount = contactPhone,
                 receiverBank = contactName,
-                senderName = "Aysun Ağazadə",
-                senderAccount = "*1465 | Leobank",
+                senderName = uiState.cardHolderName.ifEmpty { "İstifadəçi" },
+                senderAccount = "*$userLast4 | Leobank",
                 dateTime = currentDateFormatted,
                 isContactSaved = false
             )

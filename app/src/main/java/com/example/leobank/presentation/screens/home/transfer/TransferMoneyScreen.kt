@@ -382,6 +382,8 @@ fun TransferMoneyScreen(
             TransferSuccessOverlay(
                 amountText = uiState.amountText,
                 recipientCardNumber = uiState.recipientCardNumber,
+                userName = uiState.cardHolderName.ifEmpty { "İstifadəçi" },
+                senderCardNumber = uiState.cardNumber,
                 onFinish = {
                     viewModel.finishTransferFlow {
                         onSuccess()

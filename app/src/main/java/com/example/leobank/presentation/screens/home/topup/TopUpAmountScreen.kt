@@ -132,12 +132,17 @@ fun TopUpAmountScreen(
                 if (digits.length >= 4) digits.takeLast(4) else "8798"
             }
 
+            val userLast4 = remember(uiState.userCardNumber) {
+                val digits = uiState.userCardNumber.filter { it.isDigit() }
+                if (digits.length >= 4) digits.takeLast(4) else "1465"
+            }
+
             val successUiModel = TopUpSuccessUiModel(
                 amount = formattedAmount,
                 receiverAccount = "*$last4",
                 receiverBank = uiState.bankInfo.bankName.ifEmpty { "Kapital Bank" },
-                senderName = "Aysun Ağazadə",
-                senderAccount = "*1465 | Leobank",
+                senderName = uiState.cardHolderName.ifEmpty { "İstifadəçi" },
+                senderAccount = "*$userLast4 | Leobank",
                 dateTime = SimpleDateFormat("H:mm, dd.MM.yyyy", Locale.getDefault()).format(Date()),
                 isContactSaved = false
             )
