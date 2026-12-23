@@ -17,9 +17,9 @@ fun CardEntity.toDomain(): CardInfo {
         cardNumberMasked = maskedNumber,
         cvv = cvv.ifEmpty { "409" },
         expireDate = expireDate.ifEmpty { "12/28" },
-        balance = balance,
-        cashbackBalance = cashbackBalance,
-        savingsBalance = savingsBalance,
+        balance = balance.toBigDecimal(),
+        cashbackBalance = cashbackBalance.toBigDecimal(),
+        savingsBalance = savingsBalance.toBigDecimal(),
         isBlocked = isBlocked,
         currency = "₼",
         cardType = "VISA"

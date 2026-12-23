@@ -17,6 +17,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
+import java.math.BigDecimal
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TopUpViewModelTest {
@@ -29,7 +30,7 @@ class TopUpViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        coEvery { getCardUseCase() } returns Result.success(CardInfo(cardNumber = "1111 2222 3333 4444", balance = 100.0, currency = "₼"))
+        coEvery { getCardUseCase() } returns Result.success(CardInfo(cardNumber = "1111 2222 3333 4444", balance = BigDecimal("100.0"), currency = "₼"))
     }
 
     @After

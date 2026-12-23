@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.South
@@ -48,6 +47,7 @@ import com.example.leobank.presentation.components.LeoLoadingOverlay
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.presentation.screens.savings.components.LeoAmountInputScreen
 import java.util.Locale
+import java.math.BigDecimal
 
 private val AccentColor = Color(0xFFB497E7)
 
@@ -70,7 +70,7 @@ fun TreasureDetailScreen(
     var showTopUpBottomSheet by remember { mutableStateOf(false) }
     var showBreakConfirmBottomSheet by remember { mutableStateOf(false) }
     var showBreakSuccessOverlay by remember { mutableStateOf(false) }
-    var selectedTopUpAmount by remember { mutableDoubleStateOf(0.0) }
+    var selectedTopUpAmount by remember { mutableStateOf(BigDecimal.ZERO) }
 
     val treasure = uiState.treasure
     val scrollState = rememberScrollState()
@@ -245,7 +245,7 @@ fun TreasureDetailScreen(
                                         fontSize = 14.sp
                                     )
                                     AnimatedBalanceText(
-                                        targetBalance = treasure?.currentAmount ?: 0.0,
+                                        targetBalance = treasure?.currentAmount ?: BigDecimal.ZERO,
                                         color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold
@@ -255,9 +255,11 @@ fun TreasureDetailScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
 
                                 val progress = remember(treasure?.currentAmount, treasure?.targetAmount) {
-                                    val current = treasure?.currentAmount ?: 0.0
-                                    val target = treasure?.targetAmount ?: 1.0
-                                    (current / target).toFloat().coerceIn(0f, 1f)
+                                    val current = treasure?.currentAmount ?: BigDecimal.ZERO
+                                    val target = treasure?.targetAmount ?: BigDecimal.ONE
+                                    if (target.compareTo(BigDecimal.ZERO) > 0) {
+                                        current.divide(target, 4, java.math.RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f)
+                                    } else 0f
                                 }
 
                                 LinearProgressIndicator(
@@ -428,10 +430,10 @@ fun TreasureDetailScreen(
                 subtitle = stringResource(R.string.treasure_topup_first_subtitle),
                 buttonText = stringResource(R.string.treasure_btn_next),
                 presetAmounts = listOf(
-                    10.0 to "+10 ₼",
-                    20.0 to "+20 ₼",
-                    50.0 to "+50 ₼",
-                    100.0 to "+100 ₼"
+                    BigDecimal(10) to "+10 ₼",
+                    BigDecimal(20) to "+20 ₼",
+                    BigDecimal(50) to "+50 ₼",
+                    BigDecimal(100) to "+100 ₼"
                 ),
                 maxAllowedAmount = uiState.cardBalance,
                 onSave = { amount ->
@@ -462,12 +464,12 @@ fun TreasureDetailScreen(
                 ),
                 buttonText = stringResource(R.string.treasure_detail_action_withdraw),
                 presetAmounts = listOf(
-                    10.0 to "10 ₼",
-                    20.0 to "20 ₼",
-                    50.0 to "50 ₼",
-                    100.0 to "100 ₼"
+                    BigDecimal(10) to "10 ₼",
+                    BigDecimal(20) to "20 ₼",
+                    BigDecimal(50) to "50 ₼",
+                    BigDecimal(100) to "100 ₼"
                 ),
-                maxAllowedAmount = treasure?.currentAmount ?: 0.0,
+                maxAllowedAmount = treasure?.currentAmount ?: BigDecimal.ZERO,
                 onSave = { amount ->
                     viewModel.withdraw(amount)
                     showPartialWithdrawScreen = false

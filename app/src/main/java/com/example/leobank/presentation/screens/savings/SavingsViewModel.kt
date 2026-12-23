@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 import javax.inject.Inject
 
 sealed interface SavingsEvent {
@@ -35,7 +36,7 @@ class SavingsViewModel @Inject constructor(
     }
 
     fun loadSavings(forceRefresh: Boolean = false) {
-        if (!forceRefresh && _uiState.value.savingsInfo.totalSavings > 0.0) {
+        if (!forceRefresh && _uiState.value.savingsInfo.totalSavings.compareTo(BigDecimal.ZERO) > 0) {
             viewModelScope.launch {
                 val result = getSavingsUseCase()
                 result.onSuccess { savingsInfo ->

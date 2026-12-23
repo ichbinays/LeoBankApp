@@ -1,10 +1,12 @@
 package com.example.leobank.domain.model
 
+import java.math.BigDecimal
+
 data class Transaction(
     val id: String = "",
     val title: String = "",
     val category: String = "",
-    val amount: Double = 0.0,
+    val amount: BigDecimal = BigDecimal.ZERO,
     val currency: String = "₼",
     val cardId: String = "",
     val iconName: String = "",

@@ -1,5 +1,7 @@
 package com.example.leobank.data.model
 
+import com.google.firebase.firestore.PropertyName
+
 data class TreasureEntity(
     val id: String = "",
     val userId: String = "",
@@ -12,5 +14,5 @@ data class TreasureEntity(
     val expenseRounding: Double = 0.0,
     val expensePercentage: Double = 0.0,
     val regularPayment: Double = 0.0,
-    val earnedInterest: Double = 0.0
+    val earnedInterest: Double = 0.0,
 )

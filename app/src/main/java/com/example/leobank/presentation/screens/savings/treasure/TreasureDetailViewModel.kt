@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -45,7 +46,7 @@ class TreasureDetailViewModel @Inject constructor(
             val txResult = getTreasureTransactionsUseCase(id)
 
             val treasure = treasureResult.getOrNull()
-            val cardBalance = cardResult.getOrNull()?.balance ?: 0.0
+            val cardBalance = cardResult.getOrNull()?.balance ?: BigDecimal.ZERO
             val transactions = txResult.getOrDefault(emptyList())
 
             val grouped = groupTransactionsByDate(transactions)
@@ -66,12 +67,12 @@ class TreasureDetailViewModel @Inject constructor(
         val dateFormat = SimpleDateFormat("d MMM", Locale.getDefault())
         return list.groupBy { tx ->
             val dateStr = dateFormat.format(Date(tx.timestampMillis)).uppercase()
-            val sum = list.filter { dateFormat.format(Date(it.timestampMillis)).uppercase() == dateStr }.sumOf { it.amount }
+            val sum = list.filter { dateFormat.format(Date(it.timestampMillis)).uppercase() == dateStr }.fold(BigDecimal.ZERO) { acc, t -> acc.add(t.amount) }
             "$dateStr ${String.format(Locale.US, "%.2f", sum)} ₼"
         }
     }
 
-    fun topUp(amount: Double) {
+    fun topUp(amount: BigDecimal) {
         val currentTreasure = _uiState.value.treasure ?: return
         _uiState.update { it.copy(isActionLoading = true) }
         viewModelScope.launch {
@@ -90,7 +91,7 @@ class TreasureDetailViewModel @Inject constructor(
         }
     }
 
-    fun withdraw(amount: Double) {
+    fun withdraw(amount: BigDecimal) {
         val currentTreasure = _uiState.value.treasure ?: return
         _uiState.update { it.copy(isActionLoading = true) }
         viewModelScope.launch {

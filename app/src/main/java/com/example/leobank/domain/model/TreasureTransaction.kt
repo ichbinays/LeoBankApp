@@ -1,5 +1,7 @@
 package com.example.leobank.domain.model
 
+import java.math.BigDecimal
+
 enum class TreasureTransactionType {
     TOP_UP,
     INTEREST,
@@ -11,7 +13,7 @@ data class TreasureTransaction(
     val treasureId: String = "",
     val titleResId: Int? = null,
     val title: String = "",
-    val amount: Double = 0.0,
+    val amount: BigDecimal = BigDecimal.ZERO,
     val timestampMillis: Long = System.currentTimeMillis(),
     val type: TreasureTransactionType = TreasureTransactionType.TOP_UP
 )

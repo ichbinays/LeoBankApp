@@ -1,12 +1,13 @@
 package com.example.leobank.presentation.screens.menu
 
 import com.example.leobank.domain.model.CardInfo
+import java.math.BigDecimal
 import java.util.Locale
 
 data class MenuUiState(
     val isLoading: Boolean = false,
     val card: CardInfo = CardInfo(),
-    val totalSavings: Double = 0.0,
+    val totalSavings: BigDecimal = BigDecimal.ZERO,
     val profileImageUrl: String = "",
     val errorResId: Int? = null
 ) {

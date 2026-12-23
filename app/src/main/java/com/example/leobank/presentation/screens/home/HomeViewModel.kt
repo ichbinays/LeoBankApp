@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -91,8 +92,8 @@ class HomeViewModel @Inject constructor(
             .groupBy { formatGroupKey(it.timestampMillis) }
             .map { (_, list) ->
                 val firstTx = list.firstOrNull()
-                val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.sumOf { it.amount }
-                val totalStr = if (totalExpense > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
+                val totalExpense = list.filter { !it.isIncome && !it.isDeclined }.fold(BigDecimal.ZERO) { acc, tx -> acc.add(tx.amount) }
+                val totalStr = if (totalExpense.compareTo(BigDecimal.ZERO) > 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null
                 DateGroupData(
                     date = formatTimestamp(firstTx?.timestampMillis),
                     latestTimestamp = firstTx?.timestampMillis,

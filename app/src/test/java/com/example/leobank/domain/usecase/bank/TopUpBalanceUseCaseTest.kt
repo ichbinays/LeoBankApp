@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.math.BigDecimal
 
 class TopUpBalanceUseCaseTest {
 
@@ -17,9 +18,9 @@ class TopUpBalanceUseCaseTest {
 
     @Test
     fun `invoke calls repository topUpBalance and returns success`() = runTest {
-        val amount = 50.0
+        val amount = BigDecimal("50.0")
         val description = "Test topup"
-        val expectedCard = CardInfo(cardNumber = "4098 5844 7831 1465", balance = 150.0, currency = "₼")
+        val expectedCard = CardInfo(cardNumber = "4098 5844 7831 1465", balance = BigDecimal("150.0"), currency = "₼")
         coEvery { bankRepository.topUpBalance(amount, description) } returns Result.success(expectedCard)
 
         val result = useCase(amount, description)
@@ -31,7 +32,7 @@ class TopUpBalanceUseCaseTest {
 
     @Test
     fun `invoke returns failure when repository fails`() = runTest {
-        val amount = 50.0
+        val amount = BigDecimal("50.0")
         val exception = RuntimeException("Network error")
         coEvery { bankRepository.topUpBalance(amount, any()) } returns Result.failure(exception)
 

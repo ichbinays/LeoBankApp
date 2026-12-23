@@ -15,6 +15,7 @@ import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -35,17 +36,17 @@ class SavingsRepositoryImpl @Inject constructor(
 
     override suspend fun createTreasure(
         name: String,
-        targetAmount: Double,
+        targetAmount: BigDecimal,
         colorHex: String,
-        initialAmount: Double
+        initialAmount: BigDecimal
     ): Result<Treasure> {
         return createTreasure(
             name = name,
             targetAmount = targetAmount,
-            balanceRounding = 0.0,
-            expenseRounding = 0.0,
+            balanceRounding = BigDecimal.ZERO,
+            expenseRounding = BigDecimal.ZERO,
             expensePercentage = 0.0,
-            regularPayment = 0.0,
+            regularPayment = BigDecimal.ZERO,
             initialDeposit = initialAmount
         )
     }
@@ -62,11 +63,11 @@ class SavingsRepositoryImpl @Inject constructor(
 
         val treasure = localTreasures.find { it.id == treasureId } ?: return Result.success(emptyList())
 
-        if (treasure.currentAmount > 0.0) {
+        if (treasure.currentAmount > BigDecimal.ZERO) {
             val list = mutableListOf<TreasureTransaction>()
             val now = System.currentTimeMillis()
 
-            if (treasure.earnedInterest > 0.0) {
+            if (treasure.earnedInterest > BigDecimal.ZERO) {
                 list.add(
                     TreasureTransaction(
                         id = UUID.randomUUID().toString(),
@@ -79,8 +80,8 @@ class SavingsRepositoryImpl @Inject constructor(
                 )
             }
 
-            val depositAmount = (treasure.currentAmount - treasure.earnedInterest).coerceAtLeast(0.0)
-            if (depositAmount > 0.0) {
+            val depositAmount = treasure.currentAmount.subtract(treasure.earnedInterest).max(BigDecimal.ZERO)
+            if (depositAmount > BigDecimal.ZERO) {
                 list.add(
                     TreasureTransaction(
                         id = UUID.randomUUID().toString(),
@@ -118,22 +119,22 @@ class SavingsRepositoryImpl @Inject constructor(
             } else null
 
             val cardEntity = snapshot?.documents?.firstNotNullOfOrNull { it.toObject(CardEntity::class.java) }
-            val cardSavingsBalance = cardEntity?.savingsBalance ?: 0.0
+            val cardSavingsBalance = cardEntity?.savingsBalance?.toBigDecimal() ?: BigDecimal.ZERO
 
-            val treasuresTotalSum = treasures.sumOf { it.currentAmount }
-            val totalSavings = cardSavingsBalance + treasuresTotalSum
+            val treasuresTotalSum = treasures.fold(BigDecimal.ZERO) { acc, t -> acc.add(t.currentAmount) }
+            val totalSavings = cardSavingsBalance.add(treasuresTotalSum)
 
             Result.success(
                 SavingsInfo(
                     totalSavings = totalSavings,
                     currency = "₼",
-                    depositsCount = if (cardSavingsBalance > 0) 1 else 0,
+                    depositsCount = if (cardSavingsBalance > BigDecimal.ZERO) 1 else 0,
                     treasuresCount = treasures.size,
                     treasures = treasures
                 )
             )
         } catch (e: Exception) {
-            val totalSavings = localTreasures.sumOf { it.currentAmount }
+            val totalSavings = localTreasures.fold(BigDecimal.ZERO) { acc, t -> acc.add(t.currentAmount) }
             Result.success(
                 SavingsInfo(
                     totalSavings = totalSavings,
@@ -192,12 +193,12 @@ class SavingsRepositoryImpl @Inject constructor(
 
     override suspend fun createTreasure(
         name: String,
-        targetAmount: Double,
-        balanceRounding: Double,
-        expenseRounding: Double,
+        targetAmount: BigDecimal,
+        balanceRounding: BigDecimal,
+        expenseRounding: BigDecimal,
         expensePercentage: Double,
-        regularPayment: Double,
-        initialDeposit: Double
+        regularPayment: BigDecimal,
+        initialDeposit: BigDecimal
     ): Result<Treasure> {
         return try {
             val currentUserId = sessionRepository.getUserId()
@@ -216,12 +217,12 @@ class SavingsRepositoryImpl @Inject constructor(
                 expenseRounding = expenseRounding,
                 expensePercentage = expensePercentage,
                 regularPayment = regularPayment,
-                earnedInterest = 0.0
+                earnedInterest = BigDecimal.ZERO
             )
 
             localTreasures.add(0, newTreasure)
 
-            if (initialDeposit > 0.0) {
+            if (initialDeposit > BigDecimal.ZERO) {
                 val list = localTreasureTransactions.getOrPut(id) { mutableListOf() }
                 list.add(
                     TreasureTransaction(
@@ -239,14 +240,14 @@ class SavingsRepositoryImpl @Inject constructor(
                 id = id,
                 userId = currentUserId,
                 name = name,
-                targetAmount = targetAmount,
-                currentAmount = initialDeposit,
+                targetAmount = targetAmount.toDouble(),
+                currentAmount = initialDeposit.toDouble(),
                 colorHex = colorHex,
                 createdAt = createdAtFormatted,
-                balanceRounding = balanceRounding,
-                expenseRounding = expenseRounding,
+                balanceRounding = balanceRounding.toDouble(),
+                expenseRounding = expenseRounding.toDouble(),
                 expensePercentage = expensePercentage,
-                regularPayment = regularPayment,
+                regularPayment = regularPayment.toDouble(),
                 earnedInterest = 0.0
             )
 
@@ -254,7 +255,7 @@ class SavingsRepositoryImpl @Inject constructor(
                 try {
                     firestore.collection("treasures").document(id).set(entity).await()
 
-                    if (initialDeposit > 0) {
+                    if (initialDeposit > BigDecimal.ZERO) {
                         recordTransactionAndDeductBalance(
                             currentUserId = currentUserId,
                             amount = initialDeposit,
@@ -272,12 +273,12 @@ class SavingsRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun topUpTreasure(treasureId: String, amount: Double): Result<Boolean> {
+    override suspend fun topUpTreasure(treasureId: String, amount: BigDecimal): Result<Boolean> {
         return try {
             val index = localTreasures.indexOfFirst { it.id == treasureId }
             if (index != -1) {
                 val old = localTreasures[index]
-                val updated = old.copy(currentAmount = old.currentAmount + amount)
+                val updated = old.copy(currentAmount = old.currentAmount.add(amount))
                 localTreasures[index] = updated
 
                 val list = localTreasureTransactions.getOrPut(treasureId) { mutableListOf() }
@@ -296,7 +297,7 @@ class SavingsRepositoryImpl @Inject constructor(
                 if (currentUserId.isNotEmpty()) {
                     try {
                         firestore.collection("treasures").document(treasureId)
-                            .update("currentAmount", updated.currentAmount)
+                            .update("currentAmount", updated.currentAmount.toDouble())
                             .await()
 
                         recordTransactionAndDeductBalance(
@@ -314,12 +315,12 @@ class SavingsRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun withdrawTreasure(treasureId: String, amount: Double): Result<Boolean> {
+    override suspend fun withdrawTreasure(treasureId: String, amount: BigDecimal): Result<Boolean> {
         return try {
             val index = localTreasures.indexOfFirst { it.id == treasureId }
             if (index != -1) {
                 val old = localTreasures[index]
-                val updatedAmount = (old.currentAmount - amount).coerceAtLeast(0.0)
+                val updatedAmount = old.currentAmount.subtract(amount).max(BigDecimal.ZERO)
                 val updated = old.copy(currentAmount = updatedAmount)
                 localTreasures[index] = updated
 
@@ -339,7 +340,7 @@ class SavingsRepositoryImpl @Inject constructor(
                 if (currentUserId.isNotEmpty()) {
                     try {
                         firestore.collection("treasures").document(treasureId)
-                            .update("currentAmount", updatedAmount)
+                            .update("currentAmount", updatedAmount.toDouble())
                             .await()
 
                         recordTransactionAndAddBalance(
@@ -367,7 +368,7 @@ class SavingsRepositoryImpl @Inject constructor(
                     try {
                         firestore.collection("treasures").document(treasureId).delete().await()
 
-                        if (treasure.currentAmount > 0) {
+                        if (treasure.currentAmount > BigDecimal.ZERO) {
                             recordTransactionAndAddBalance(
                                 currentUserId = currentUserId,
                                 amount = treasure.currentAmount,
@@ -385,7 +386,7 @@ class SavingsRepositoryImpl @Inject constructor(
 
     private suspend fun recordTransactionAndDeductBalance(
         currentUserId: String,
-        amount: Double,
+        amount: BigDecimal,
         title: String,
         isIncome: Boolean
     ) {
@@ -402,7 +403,7 @@ class SavingsRepositoryImpl @Inject constructor(
         val txRef = firestore.collection("transactions").document(txId)
         val txEntity = TransactionEntity(
             id = txId,
-            amount = amount,
+            amount = amount.toDouble(),
             cardId = cardEntity.cardId,
             category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
@@ -415,16 +416,17 @@ class SavingsRepositoryImpl @Inject constructor(
 
         firestore.runTransaction { tx ->
             val snap = tx.get(cardRef)
-            val currentBalance = snap.getDouble("balance") ?: cardEntity.balance
-            val newBalance = (currentBalance - amount).coerceAtLeast(0.0)
-            tx.update(cardRef, "balance", newBalance)
+            val currentCard = snap.toObject(CardEntity::class.java) ?: cardEntity
+            val currentBalance = currentCard.balance.toBigDecimal()
+            val newBalance = currentBalance.subtract(amount).max(BigDecimal.ZERO)
+            tx.update(cardRef, "balance", newBalance.toDouble())
             tx.set(txRef, txEntity)
         }.await()
     }
 
     private suspend fun recordTransactionAndAddBalance(
         currentUserId: String,
-        amount: Double,
+        amount: BigDecimal,
         title: String
     ) {
         val cardSnapshot = firestore.collection("cards")
@@ -440,7 +442,7 @@ class SavingsRepositoryImpl @Inject constructor(
         val txRef = firestore.collection("transactions").document(txId)
         val txEntity = TransactionEntity(
             id = txId,
-            amount = amount,
+            amount = amount.toDouble(),
             cardId = cardEntity.cardId,
             category = context.getString(R.string.category_treasure),
             iconName = "ic_treasure",
@@ -453,9 +455,10 @@ class SavingsRepositoryImpl @Inject constructor(
 
         firestore.runTransaction { tx ->
             val snap = tx.get(cardRef)
-            val currentBalance = snap.getDouble("balance") ?: cardEntity.balance
-            val newBalance = currentBalance + amount
-            tx.update(cardRef, "balance", newBalance)
+            val currentCard = snap.toObject(CardEntity::class.java) ?: cardEntity
+            val currentBalance = currentCard.balance.toBigDecimal()
+            val newBalance = currentBalance.add(amount)
+            tx.update(cardRef, "balance", newBalance.toDouble())
             tx.set(txRef, txEntity)
         }.await()
     }
@@ -464,15 +467,15 @@ class SavingsRepositoryImpl @Inject constructor(
         return Treasure(
             id = id,
             name = name,
-            targetAmount = targetAmount,
-            currentAmount = currentAmount,
+            targetAmount = targetAmount.toBigDecimal(),
+            currentAmount = currentAmount.toBigDecimal(),
             colorHex = colorHex,
             createdAt = createdAt,
-            balanceRounding = balanceRounding,
-            expenseRounding = expenseRounding,
+            balanceRounding = balanceRounding.toBigDecimal(),
+            expenseRounding = expenseRounding.toBigDecimal(),
             expensePercentage = expensePercentage,
-            regularPayment = regularPayment,
-            earnedInterest = earnedInterest
+            regularPayment = regularPayment.toBigDecimal(),
+            earnedInterest = earnedInterest.toBigDecimal()
         )
     }
 

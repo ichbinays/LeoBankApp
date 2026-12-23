@@ -42,6 +42,7 @@ import com.example.leobank.ui.theme.PastelOrange
 import com.example.leobank.ui.theme.PastelPink
 import com.example.leobank.ui.theme.PastelPurple
 import com.example.leobank.ui.theme.PastelTeal
+import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -51,7 +52,7 @@ fun TransactionDetailOverlay(
     transaction: Transaction,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    availableBalance: Double = 155.0,
+    availableBalance: BigDecimal = BigDecimal("155.0"),
     onGoToSavings: (() -> Unit)? = null
 ) {
     BackHandler(onBack = onDismiss)

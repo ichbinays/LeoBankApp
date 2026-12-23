@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.example.leobank.domain.model.HomeSuggestions
 import com.example.leobank.domain.model.Instrument
 import com.example.leobank.util.InvestUiStateWrapper
+import java.math.BigDecimal
 
 enum class InvestTab { PORTFOLIO, STOCKS, CRYPTO, FUNDS }
 
@@ -18,9 +19,9 @@ data class InvestUiState(
     val searchActive: Boolean = false,
     val query: String = "",
 
-    val balance: Double = 0.0,
-    val invested: Double = 0.0,
-    val earned: Double = 0.0,
+    val balance: BigDecimal = BigDecimal.ZERO,
+    val invested: BigDecimal = BigDecimal.ZERO,
+    val earned: BigDecimal = BigDecimal.ZERO,
 
     val home: InvestUiStateWrapper<HomeSuggestions> = InvestUiStateWrapper.Loading,
 

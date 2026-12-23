@@ -48,6 +48,7 @@ import com.example.leobank.R
 import com.example.leobank.domain.model.HomeSuggestions
 import com.example.leobank.domain.model.Instrument
 import com.example.leobank.presentation.components.LeoButton
+import java.math.BigDecimal
 import com.example.leobank.presentation.components.LeoLoadingIndicator
 import com.example.leobank.presentation.components.TopErrorBanner
 import com.example.leobank.util.InvestUiStateWrapper
@@ -279,7 +280,7 @@ private fun InstrumentDetailSheet(
 }
 
 @Composable
-private fun BalanceText(amount: Double, dollarsSize: TextUnit, centsSize: TextUnit) {
+private fun BalanceText(amount: BigDecimal, dollarsSize: TextUnit, centsSize: TextUnit) {
     val text = formatMoney(amount)
     val dollars = text.substringBeforeLast('.')
     val cents = "." + text.substringAfterLast('.')
@@ -294,7 +295,7 @@ private fun BalanceText(amount: Double, dollarsSize: TextUnit, centsSize: TextUn
 
 @Composable
 private fun TopBar(
-    balance: Double,
+    balance: BigDecimal,
     collapseFraction: Float,
     onInfo: () -> Unit,
     onBell: () -> Unit,
