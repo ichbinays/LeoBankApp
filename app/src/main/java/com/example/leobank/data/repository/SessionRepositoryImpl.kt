@@ -62,14 +62,16 @@ class SessionRepositoryImpl @Inject constructor(
     override val profileImageFlow: StateFlow<String> = _profileImageFlow.asStateFlow()
 
     init {
-        scope.launch {
-            try {
-                val initial = context.dataStore.data.first()
-                cachedPrefs.value = initial
-                _profileImageFlow.value = getProfileImageUri()
-                _themeModeFlow.value = getAppThemeMode()
-            } catch (_: Exception) {}
+        try {
+            val initial = kotlinx.coroutines.runBlocking(Dispatchers.IO) {
+                context.dataStore.data.first()
+            }
+            cachedPrefs.value = initial
+            _profileImageFlow.value = getProfileImageUri()
+            _themeModeFlow.value = getAppThemeMode()
+        } catch (_: Exception) {}
 
+        scope.launch {
             context.dataStore.data.collect { prefs ->
                 cachedPrefs.value = prefs
                 _profileImageFlow.value = getProfileImageUri()
@@ -79,7 +81,17 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     private fun <T> getPref(key: Preferences.Key<T>, default: T): T {
-        return cachedPrefs.value[key] ?: default
+        val current = cachedPrefs.value
+        if (current == emptyPreferences()) {
+            try {
+                val initial = kotlinx.coroutines.runBlocking(Dispatchers.IO) {
+                    context.dataStore.data.first()
+                }
+                cachedPrefs.value = initial
+                return initial[key] ?: default
+            } catch (_: Exception) {}
+        }
+        return current[key] ?: default
     }
 
     private fun putPref(block: (MutablePreferences) -> Unit) {
@@ -168,7 +180,7 @@ class SessionRepositoryImpl @Inject constructor(
         putPref { it[KEY_BIOMETRIC_ENABLED] = enabled }
     }
 
-    override fun isBiometricEnabled(): Boolean = getPref(KEY_BIOMETRIC_ENABLED, true)
+    override fun isBiometricEnabled(): Boolean = getPref(KEY_BIOMETRIC_ENABLED, false)
 
     override fun saveAppLanguage(language: String) {
         putPref { it[KEY_APP_LANGUAGE] = language }
@@ -236,8 +248,15 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     private fun hashPin(pin: String, salt: String): String {
-        val combined = pin + salt
-        val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
+        return try {
+            val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt.toByteArray(Charsets.UTF_8), 10_000, 256)
+            val factory = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+            val bytes = factory.generateSecret(spec).encoded
+            bytes.joinToString("") { "%02x".format(it) }
+        } catch (_: Exception) {
+            val combined = pin + salt
+            val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
+            bytes.joinToString("") { "%02x".format(it) }
+        }
     }
 }

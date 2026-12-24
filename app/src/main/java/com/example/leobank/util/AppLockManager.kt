@@ -39,13 +39,15 @@ class AppLockManager @Inject constructor(
         if (!shouldLock()) {
             _isLocked.value = false
             backgroundedAt = 0L
+            externalFlowDeadline = 0L
             return
         }
 
         val now = SystemClock.elapsedRealtime()
-        val inExternalFlow = now <= externalFlowDeadline
+        val inExternalFlow = externalFlowDeadline > 0L && now <= externalFlowDeadline
+        val wasBackgroundedLongEnough = backgroundedAt > 0L && (now - backgroundedAt >= BACKGROUND_TIMEOUT_MS)
 
-        if (!inExternalFlow) {
+        if (!inExternalFlow || wasBackgroundedLongEnough) {
             lock()
         }
         backgroundedAt = 0L
@@ -81,11 +83,14 @@ class AppLockManager @Inject constructor(
     }
 
     fun unlock() {
+        externalFlowDeadline = 0L
         _isLocked.value = false
         onUserInteraction()
     }
 
     fun resetLockState() {
+        externalFlowDeadline = 0L
+        backgroundedAt = 0L
         _isLocked.value = false
         handler.removeCallbacks(inactivityLock)
     }

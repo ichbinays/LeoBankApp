@@ -23,6 +23,14 @@ fun LeoBankApp(
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
 
+    androidx.compose.runtime.LaunchedEffect(isLoggedIn) {
+        if (!isLoggedIn) {
+            navController.navigate(Screens.PhoneLoginScreen) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }
+
     val startDestination: Screens = remember(isLoggedIn, hasPin) {
         if (!isLoggedIn) {
             Screens.OnboardingScreen
@@ -68,6 +76,11 @@ fun LeoBankApp(
                 onNavigateHome = {
                     navController.navigate(Screens.MainScreen) {
                         popUpTo(Screens.PinSetupScreen) { inclusive = true }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.navigate(Screens.PhoneLoginScreen) {
+                        popUpTo(0) { inclusive = true }
                     }
                 },
                 onSupportClick = {
