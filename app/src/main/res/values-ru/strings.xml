@@ -692,7 +692,15 @@
     <string name="error_insufficient_funds">Недостаточно средств на балансе</string>
     <string name="error_card_not_found">Карта не найдена</string>
     <string name="error_not_authenticated">Пользователь не авторизован</string>
-    <string name="default_card_holder">ПОЛЬЗОВАТЕЛЬ</string>
+    <string name="default_card_holder">ДЕРЖАТЕЛЬ КАРТЫ</string>
+    <string name="card_holder_title">Имя держателя карты</string>
+    <string name="card_holder_subtitle">Будет указано на карте и чеках</string>
+    <string name="card_holder_placeholder">FULL NAME</string>
+    <string name="card_holder_continue">Продолжить</string>
+    <string name="card_holder_error">Пожалуйста, введите имя и фамилию</string>
+    <string name="card_holder_error_format">Пожалуйста, введите Имя и Фамилию (мин. 2 слова, от 2 букв каждое)</string>
+    <string name="card_holder_error_repeated">Символ не может повторяться более 3 раз подряд</string>
+    <string name="card_holder_error_blocked">Это имя не разрешено</string>
     <string name="tx_category_top_up">Пополнение</string>
     <string name="tx_category_transfer">Переводы</string>
     <string name="tx_title_top_up">Пополнение баланса (%1$s)</string>

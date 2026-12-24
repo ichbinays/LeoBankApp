@@ -66,6 +66,7 @@ fun PhoneLoginScreen(
     onTermsClick: () -> Unit = {},
     onSupportClick: () -> Unit = {},
     onNavigateHome: () -> Unit = {},
+    onNavigateToCardHolderName: () -> Unit = {},
     viewModel: PhoneLoginViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
         checkNotNull<androidx.lifecycle.ViewModelStoreOwner>(LocalViewModelStoreOwner.current) {
                 "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
@@ -85,7 +86,11 @@ fun PhoneLoginScreen(
 
     LaunchedEffect(uiState.isSuccess) {
         if (uiState.isSuccess) {
-            onNavigateHome()
+            if (uiState.needsCardHolderName) {
+                onNavigateToCardHolderName()
+            } else {
+                onNavigateHome()
+            }
         }
     }
 

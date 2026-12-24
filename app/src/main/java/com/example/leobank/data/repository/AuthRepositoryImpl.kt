@@ -78,13 +78,15 @@ class AuthRepositoryImpl @Inject constructor(
                     ?: doc.getString("phoneNumber")
                     ?: doc.getString("userPhone")
                     ?: phone
+                val cardHolderVal = doc.getString("cardHolderName") ?: ""
 
                 val user = User(
                     uid = uidVal,
                     email = emailVal,
                     displayName = nameVal,
                     photoUrl = photoVal,
-                    phone = phoneVal
+                    phone = phoneVal,
+                    cardHolderName = cardHolderVal
                 )
                 Result.success(user)
             } else {
@@ -131,13 +133,15 @@ class AuthRepositoryImpl @Inject constructor(
                     ?: doc.getString("phoneNumber")
                     ?: doc.getString("userPhone")
                     ?: ""
+                val cardHolderVal = doc.getString("cardHolderName") ?: ""
 
                 val user = User(
                     uid = uidVal,
                     email = emailVal,
                     displayName = nameVal,
                     photoUrl = photoVal,
-                    phone = phoneVal
+                    phone = phoneVal,
+                    cardHolderName = cardHolderVal
                 )
                 Result.success(user)
             } else {
@@ -153,7 +157,8 @@ class AuthRepositoryImpl @Inject constructor(
         email: String,
         name: String,
         phone: String,
-        photoUrl: String
+        photoUrl: String,
+        cardHolderName: String
     ): Result<Unit> {
         return try {
             val userData = mutableMapOf<String, Any>()
@@ -162,6 +167,7 @@ class AuthRepositoryImpl @Inject constructor(
             if (name.isNotEmpty()) userData["name"] = name
             if (phone.isNotEmpty()) userData["phone"] = phone
             if (photoUrl.isNotEmpty()) userData["profileImageUrl"] = photoUrl
+            if (cardHolderName.isNotEmpty()) userData["cardHolderName"] = cardHolderName
 
             firestore.collection("users").document(uid).set(userData, SetOptions.merge()).await()
             Result.success(Unit)

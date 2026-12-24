@@ -515,6 +515,8 @@
     <string name="deposit_open_sheet_item2">Depozit müddətini və faizlərin alınması üsulunu özünüz seçirsiniz (aylıq və ya depozit hesabı bağladıqdan sonra)</string>
     <string name="deposit_open_sheet_item3">Bütün depozitlər AR Əmanətlərin Sığortalanması Fondu tərəfindən sığortalanır</string>
     <string name="deposit_open_sheet_ok">OK</string>
+    <string name="deposit_open_btn_next">Növbəti</string>
+    <string name="deposit_open_next">Növbəti</string>
     <string name="deposit_open_tab_end_of_term">Müddətin sonunda faiz</string>
     <string name="deposit_open_tab_monthly">Aylıq olaraq karta</string>
     <string name="deposit_open_badge_tax_free">Vergisiz</string>
@@ -689,7 +691,15 @@
     <string name="error_insufficient_funds">Balansınızda kifayət qədər vəsait yoxdur</string>
     <string name="error_card_not_found">Kart tapılmadı</string>
     <string name="error_not_authenticated">İstifadəçi daxil olmayıb</string>
-    <string name="default_card_holder">İSTİFADƏÇİ</string>
+    <string name="default_card_holder">KART SAHİBİ</string>
+    <string name="card_holder_title">Kart üzərində ad və soyad</string>
+    <string name="card_holder_subtitle">Plastik kartın və qəbzlərin üzərində yazılacaq</string>
+    <string name="card_holder_placeholder">FULL NAME</string>
+    <string name="card_holder_continue">Davam et</string>
+    <string name="card_holder_error">Zəhmət olmasa Ad və Soyad daxil edin</string>
+    <string name="card_holder_error_format">Zəhmət olmasa Ad və Soyad daxil edin (ən azı 2 söz, hər biri min. 2 hərf)</string>
+    <string name="card_holder_error_repeated">Eyni hərf ard-arda 3 dəfədən çox təkrarlana bilməz</string>
+    <string name="card_holder_error_blocked">Bu adın istifadəsinə icazə verilmir</string>
     <string name="tx_category_top_up">Köçürmə</string>
     <string name="tx_category_transfer">Köçürmələr</string>
     <string name="tx_title_top_up">Balansın artırılması (%1$s)</string>

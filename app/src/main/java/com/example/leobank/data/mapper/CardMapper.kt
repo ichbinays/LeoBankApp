@@ -12,7 +12,7 @@ fun CardEntity.toDomain(): CardInfo {
     }
     return CardInfo(
         cardId = cardId.ifEmpty { "card1" },
-        cardHolderName = cardHolderName.ifEmpty { "AYSUN AGHAZADE" },
+        cardHolderName = cardHolderName.ifEmpty { "KART SAHİBİ" },
         cardNumber = rawNumber,
         cardNumberMasked = maskedNumber,
         cvv = cvv.ifEmpty { "409" },

@@ -5,5 +5,6 @@ data class User(
     val email: String? = null,
     val displayName: String? = null,
     val photoUrl: String? = null,
-    val phone: String? = null
+    val phone: String? = null,
+    val cardHolderName: String? = null
 )

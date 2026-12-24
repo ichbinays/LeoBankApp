@@ -52,6 +52,7 @@ class SessionRepositoryImpl @Inject constructor(
         private val KEY_SHOW_IN_CONTACTS = booleanPreferencesKey("key_show_in_contacts")
         private val KEY_GOOGLE_LINKED = booleanPreferencesKey("key_google_linked")
         private val KEY_USER_EMAIL = stringPreferencesKey("key_user_email")
+        private val KEY_CARD_HOLDER_NAME = stringPreferencesKey("key_card_holder_name")
     }
 
     private val cachedPrefs = MutableStateFlow<Preferences>(emptyPreferences())
@@ -112,7 +113,8 @@ class SessionRepositoryImpl @Inject constructor(
         phoneNumber: String,
         userName: String,
         profileImageUrl: String,
-        createdAt: String
+        createdAt: String,
+        cardHolderName: String
     ) {
         val regDate = createdAt.ifEmpty {
             val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
@@ -125,6 +127,9 @@ class SessionRepositoryImpl @Inject constructor(
             prefs[KEY_USER_NAME] = userName
             prefs[KEY_PROFILE_IMAGE_URL] = profileImageUrl
             prefs[KEY_CREATED_AT] = regDate
+            if (cardHolderName.isNotEmpty()) {
+                prefs[KEY_CARD_HOLDER_NAME] = cardHolderName
+            }
         }
         _profileImageFlow.value = profileImageUrl
     }
@@ -142,7 +147,8 @@ class SessionRepositoryImpl @Inject constructor(
             language = getAppLanguage(),
             themeMode = getAppThemeMode(),
             showInContacts = isShowInContacts(),
-            isGoogleLinked = isGoogleLinked()
+            isGoogleLinked = isGoogleLinked(),
+            cardHolderName = getCardHolderName()
         )
     }
 
@@ -153,6 +159,14 @@ class SessionRepositoryImpl @Inject constructor(
 
     override fun getProfileImageUri(): String {
         return getPref(KEY_PROFILE_IMAGE_URL, "")
+    }
+
+    override fun saveCardHolderName(name: String) {
+        putPref { it[KEY_CARD_HOLDER_NAME] = name }
+    }
+
+    override fun getCardHolderName(): String {
+        return getPref(KEY_CARD_HOLDER_NAME, "")
     }
 
     override fun savePin(pin: String) {
@@ -248,15 +262,8 @@ class SessionRepositoryImpl @Inject constructor(
     }
 
     private fun hashPin(pin: String, salt: String): String {
-        return try {
-            val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt.toByteArray(Charsets.UTF_8), 10_000, 256)
-            val factory = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
-            val bytes = factory.generateSecret(spec).encoded
-            bytes.joinToString("") { "%02x".format(it) }
-        } catch (_: Exception) {
-            val combined = pin + salt
-            val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
-            bytes.joinToString("") { "%02x".format(it) }
-        }
+        val combined = pin + salt
+        val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 }

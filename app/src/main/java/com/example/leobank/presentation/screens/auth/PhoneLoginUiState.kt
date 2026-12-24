@@ -12,6 +12,7 @@ data class PhoneLoginUiState(
     val otpCode: String = "",
     val otpTimer: Int = 60,
     val isSuccess: Boolean = false,
+    val needsCardHolderName: Boolean = false,
     val pendingGoogleName: String = "",
     val pendingGoogleEmail: String = "",
     val pendingGooglePhotoUrl: String = "",
