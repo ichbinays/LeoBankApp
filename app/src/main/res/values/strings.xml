@@ -113,6 +113,10 @@
     <string name="pin_confirm_title">PIN kodu təkrarlayın</string>
     <string name="pin_unlock_title">Tətbiqə daxil olmaq üçün PIN kodu daxil edin</string>
     <string name="pin_forgot">PIN kodu unutmusunuz?</string>
+    <string name="pin_forgot_dialog_title">Yenidən giriş</string>
+    <string name="pin_forgot_dialog_msg">Yenidən daxil olmalısınız, davam edilsin?</string>
+    <string name="pin_forgot_dialog_confirm">Davam et</string>
+    <string name="pin_forgot_dialog_cancel">Ləğv et</string>
     <string name="pin_mismatch">PIN kodlar üst-üstə düşmür</string>
     <string name="biometric_title">LeoBank tətbiqinin biometrik eyniləşdirmədən istifadə etməsinə icazə verilsin?</string>
     <string name="biometric_desc">Tətbiqə daha sürətli və təhlükəsiz daxil olmaq üçün biometrik məlumatlarınızdan istifadə olunacaq.</string>

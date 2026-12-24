@@ -7,7 +7,7 @@ data class ProfileUiState(
     val profileImageUri: String = "",
     val isGoogleLinked: Boolean = false,
     val isGoogleLoading: Boolean = false,
-    val isBiometricEnabled: Boolean = true,
+    val isBiometricEnabled: Boolean = false,
     val showInContacts: Boolean = true,
     val isLoading: Boolean = false,
     val isImageLoading: Boolean = false,

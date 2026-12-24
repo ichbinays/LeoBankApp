@@ -56,9 +56,6 @@ class MainActivity : AppCompatActivity() {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
         }
 
-        val isLoggedIn = sessionRepository.isLoggedIn()
-        val hasPin = sessionRepository.hasPin()
-
         enableEdgeToEdge()
         setContent {
             val themeModeStr by sessionRepository.themeModeFlow.collectAsState()
@@ -68,20 +65,24 @@ class MainActivity : AppCompatActivity() {
                 else -> com.example.leobank.ui.theme.AppThemeMode.SYSTEM
             }
 
+            var isLoggedInState by remember { mutableStateOf(sessionRepository.isLoggedIn()) }
+            var hasPinState by remember { mutableStateOf(sessionRepository.hasPin()) }
             val isLocked by appLockManager.isLocked.collectAsState()
             var showSplash by remember { mutableStateOf(true) }
 
             LeoBankTheme(themeMode = appThemeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    LeoBankApp(isLoggedIn = isLoggedIn, hasPin = hasPin)
+                    LeoBankApp(isLoggedIn = isLoggedInState, hasPin = hasPinState)
 
-                    if (isLocked && isLoggedIn && hasPin) {
+                    if (isLocked && isLoggedInState && hasPinState) {
                         AppPinLockOverlay(
                             appLockManager = appLockManager,
                             sessionRepository = sessionRepository,
                             onLogoutRequired = {
                                 sessionRepository.clearSession()
                                 appLockManager.resetLockState()
+                                isLoggedInState = false
+                                hasPinState = false
                             }
                         )
                     }

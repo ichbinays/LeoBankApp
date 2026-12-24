@@ -1,6 +1,10 @@
 package com.example.leobank.presentation.components
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -9,11 +13,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
 import com.example.leobank.R
 import com.example.leobank.domain.repository.SessionRepository
+import com.example.leobank.ui.theme.DarkSurface
+import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.AppLockManager
 import com.example.leobank.util.BiometricHelper
 import kotlinx.coroutines.delay
@@ -36,10 +46,9 @@ fun AppPinLockOverlay(
     var isLoading by remember { mutableStateOf(false) }
     var errorText by remember { mutableStateOf<String?>(null) }
     var failedAttempts by remember { mutableIntStateOf(0) }
+    var showForgotPinDialog by remember { mutableStateOf(false) }
     val userProfileImage = sessionRepository.getProfileImageUri()
     val isBiometricEnabled = sessionRepository.isBiometricEnabled()
-
-    val maxAttemptsError = stringResource(R.string.pin_max_attempts_error)
     val incorrectPinError = stringResource(R.string.pin_error_incorrect)
 
     LaunchedEffect(Unit) {
@@ -90,7 +99,11 @@ fun AppPinLockOverlay(
                                     failedAttempts = newCount
                                     pinCode = ""
                                     isLoading = false
-                                    errorText = if (newCount >= 5) maxAttemptsError else incorrectPinError
+                                    if (newCount >= 5) {
+                                        onLogoutRequired()
+                                    } else {
+                                        errorText = incorrectPinError
+                                    }
                                 }
                             }
                         }
@@ -109,7 +122,59 @@ fun AppPinLockOverlay(
         showBiometric = isBiometricEnabled,
         onKeyClick = onKeyClick,
         onForgotPinClick = {
-            onLogoutRequired()
+            showForgotPinDialog = true
         }
     )
+
+    if (showForgotPinDialog) {
+        AlertDialog(
+            onDismissRequest = { showForgotPinDialog = false },
+            title = {
+                Text(
+                    text = stringResource(R.string.pin_forgot_dialog_title),
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = 22.sp
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.pin_forgot_dialog_msg),
+                    color = DarkTextSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showForgotPinDialog = false
+                        onLogoutRequired()
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.pin_forgot_dialog_confirm),
+                        color = Color(0xFF9E69FD),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showForgotPinDialog = false }
+                ) {
+                    Text(
+                        text = stringResource(R.string.pin_forgot_dialog_cancel),
+                        color = DarkTextSecondary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Normal
+                    )
+                }
+            },
+            containerColor = DarkSurface,
+            shape = RoundedCornerShape(24.dp)
+        )
+    }
 }

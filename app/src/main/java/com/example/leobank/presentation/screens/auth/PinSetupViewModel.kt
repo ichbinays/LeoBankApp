@@ -3,12 +3,14 @@ package com.example.leobank.presentation.screens.auth
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.leobank.domain.usecase.auth.LogoutUseCase
 import com.example.leobank.domain.usecase.session.CheckHasPinUseCase
 import com.example.leobank.domain.usecase.session.GetBiometricEnabledUseCase
 import com.example.leobank.domain.usecase.session.GetUserSessionUseCase
 import com.example.leobank.domain.usecase.session.SavePinUseCase
 import com.example.leobank.domain.usecase.session.SetBiometricEnabledUseCase
 import com.example.leobank.domain.usecase.session.VerifyPinUseCase
+import com.example.leobank.util.AppLockManager
 import com.example.leobank.util.BiometricHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -27,7 +29,9 @@ class PinSetupViewModel @Inject constructor(
     private val setBiometricEnabledUseCase: SetBiometricEnabledUseCase,
     private val getUserSessionUseCase: GetUserSessionUseCase,
     private val verifyPinUseCase: VerifyPinUseCase,
-    private val savePinUseCase: SavePinUseCase
+    private val savePinUseCase: SavePinUseCase,
+    private val logoutUseCase: LogoutUseCase,
+    private val appLockManager: AppLockManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PinSetupUiState())
@@ -77,20 +81,36 @@ class PinSetupViewModel @Inject constructor(
         }
     }
 
+    private var failedAttempts = 0
+
     private fun handlePinUnlock(enteredPin: String, onNavigateHome: () -> Unit) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorResId = null) }
             delay(300.milliseconds)
 
             if (verifyPinUseCase(enteredPin)) {
+                failedAttempts = 0
                 onNavigateHome()
             } else {
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        pinCode = "",
-                        errorResId = com.example.leobank.R.string.pin_mismatch
-                    )
+                failedAttempts++
+                if (failedAttempts >= 5) {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            pinCode = "",
+                            errorResId = com.example.leobank.R.string.pin_max_attempts_error
+                        )
+                    }
+                    logoutUseCase()
+                    appLockManager.resetLockState()
+                } else {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            pinCode = "",
+                            errorResId = com.example.leobank.R.string.pin_error_incorrect
+                        )
+                    }
                 }
             }
         }
@@ -148,7 +168,18 @@ class PinSetupViewModel @Inject constructor(
         }
     }
 
-    fun dismissError() {
-        _uiState.update { it.copy(errorResId = null) }
+    fun onForgotPinClick() {
+        _uiState.update { it.copy(showForgotPinDialog = true) }
+    }
+
+    fun dismissForgotPinDialog() {
+        _uiState.update { it.copy(showForgotPinDialog = false) }
+    }
+
+    fun confirmForgotPin(onNavigateToLogin: () -> Unit) {
+        _uiState.update { it.copy(showForgotPinDialog = false) }
+        logoutUseCase()
+        appLockManager.resetLockState()
+        onNavigateToLogin()
     }
 }

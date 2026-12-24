@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +24,7 @@ import com.example.leobank.ui.theme.DarkTextSecondary
 @Composable
 fun PinSetupScreen(
     onNavigateHome: () -> Unit,
+    onNavigateToLogin: () -> Unit = {},
     onSupportClick: () -> Unit,
     viewModel: PinSetupViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(
         checkNotNull(LocalViewModelStoreOwner.current) {
@@ -48,7 +48,9 @@ fun PinSetupScreen(
         isUnlockMode = viewModel.isUnlockMode,
         userProfileImage = viewModel.userProfileImage,
         onKeyClick = { key -> viewModel.onKeyClick(key, activity, onNavigateHome) },
-        onDismissError = { viewModel.dismissError() },
+        onForgotPinClick = { viewModel.onForgotPinClick() },
+        onConfirmForgotPin = { viewModel.confirmForgotPin(onNavigateToLogin) },
+        onDismissForgotPinDialog = { viewModel.dismissForgotPinDialog() },
         onBiometricChoice = { accepted ->
             viewModel.onBiometricConfirmationChoice(accepted, activity, onNavigateHome)
         },
@@ -62,7 +64,9 @@ fun PinSetupContent(
     isUnlockMode: Boolean = false,
     userProfileImage: String = "",
     onKeyClick: (String) -> Unit,
-    onDismissError: () -> Unit,
+    onForgotPinClick: () -> Unit = {},
+    onConfirmForgotPin: () -> Unit = {},
+    onDismissForgotPinDialog: () -> Unit = {},
     onBiometricChoice: (Boolean) -> Unit,
     onSupportClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -75,9 +79,58 @@ fun PinSetupContent(
         isLoading = uiState.isLoading,
         onKeyClick = onKeyClick,
         onSupportClick = onSupportClick,
-        onForgotPinClick = onDismissError,
+        onForgotPinClick = if (isUnlockMode) onForgotPinClick else null,
         modifier = modifier
     )
+
+    if (uiState.showForgotPinDialog) {
+        AlertDialog(
+            onDismissRequest = onDismissForgotPinDialog,
+            title = {
+                Text(
+                    text = stringResource(R.string.pin_forgot_dialog_title),
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = 22.sp
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.pin_forgot_dialog_msg),
+                    color = DarkTextSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = onConfirmForgotPin
+                ) {
+                    Text(
+                        text = stringResource(R.string.pin_forgot_dialog_confirm),
+                        color = Color(0xFF9E69FD),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = onDismissForgotPinDialog
+                ) {
+                    Text(
+                        text = stringResource(R.string.pin_forgot_dialog_cancel),
+                        color = DarkTextSecondary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Normal
+                    )
+                }
+            },
+            containerColor = DarkSurface,
+            shape = RoundedCornerShape(24.dp)
+        )
+    }
 
     if (uiState.showBiometricConfirmation) {
         AlertDialog(
