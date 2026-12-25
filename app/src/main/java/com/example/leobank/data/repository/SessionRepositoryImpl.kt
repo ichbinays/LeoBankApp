@@ -181,31 +181,24 @@ class SessionRepositoryImpl @Inject constructor(
         } else {
             salt
         }
-        val hashed = hashPinPbkdf2(pin, actualSalt)
+        val hashed = "v2:" + hashPinPbkdf2(pin, actualSalt)
         putPref { it[KEY_HASHED_PIN] = hashed }
     }
 
     override fun verifyPin(pin: String): Boolean {
-        val storedHash = getPref(KEY_HASHED_PIN, "")
+        val stored = getPref(KEY_HASHED_PIN, "")
         val salt = getPref(KEY_PIN_SALT, "")
-        if (storedHash.isEmpty()) return false
+        if (stored.isEmpty()) return false
 
-        try {
-            val pbkdf2Hash = hashPinPbkdf2(pin, salt)
-            if (storedHash == pbkdf2Hash) {
-                return true
-            }
-        } catch (_: Exception) {}
+        if (stored.startsWith("v2:")) {
+            return stored == "v2:" + hashPinPbkdf2(pin, salt)
+        }
 
-        try {
-            val sha256Hash = hashPinSha256(pin, salt)
-            if (storedHash == sha256Hash) {
-                savePin(pin)
-                return true
-            }
-        } catch (_: Exception) {}
-
-        return false
+        val matches = stored == hashPinPbkdf2(pin, salt) || stored == hashPinSha256(pin, salt)
+        if (matches) {
+            savePin(pin)
+        }
+        return matches
     }
 
     override fun hasPin(): Boolean = getPref(KEY_HASHED_PIN, "").isNotEmpty()
