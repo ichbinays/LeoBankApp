@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -18,6 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,6 +39,7 @@ import com.example.leobank.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CardHolderNameScreen(
     onNavigateNext: () -> Unit,
@@ -109,12 +114,12 @@ fun CardHolderNameScreen(
                     lineHeight = 28.sp
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = stringResource(R.string.card_holder_subtitle),
-                    color = DarkTextSecondary,
-                    fontSize = 14.sp,
+                    text = stringResource(R.string.card_holder_hint),
+                    color = DarkAccentPurple.copy(alpha = 0.8f),
+                    fontSize = 12.sp,
                     textAlign = TextAlign.Center
                 )
 
@@ -136,6 +141,17 @@ fun CardHolderNameScreen(
                         )
                     },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Ascii,
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {
+                            if (viewModel != null) {
+                                viewModel.onSaveName()
+                            }
+                        }
+                    ),
                     shape = RoundedCornerShape(16.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = DarkAccentPurple,
@@ -206,4 +222,5 @@ fun CardHolderNameScreen(
         }
     }
 }
+
 

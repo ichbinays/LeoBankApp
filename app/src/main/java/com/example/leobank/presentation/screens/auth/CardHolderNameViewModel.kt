@@ -57,12 +57,17 @@ class CardHolderNameViewModel @Inject constructor(
             return
         }
 
+        if (!normalized.all { it in 'A'..'Z' || it.isWhitespace() }) {
+            _uiState.update { it.copy(error = R.string.card_holder_error_latin) }
+            return
+        }
+
         if (Regex("(.)\\1{2,}").containsMatchIn(normalized)) {
             _uiState.update { it.copy(error = R.string.card_holder_error_repeated) }
             return
         }
 
-        if (words.any { it in blocklist } || blocklist.any { normalized.contains(it) }) {
+        if (words.any { it in blocklist }) {
             _uiState.update { it.copy(error = R.string.card_holder_error_blocked) }
             return
         }

@@ -67,12 +67,23 @@ class MainActivity : AppCompatActivity() {
 
             var isLoggedInState by remember { mutableStateOf(sessionRepository.isLoggedIn()) }
             var hasPinState by remember { mutableStateOf(sessionRepository.hasPin()) }
+            val session = remember { sessionRepository.getUserSession() }
+
+            if (isLoggedInState && session.cardHolderName.isEmpty()) {
+                sessionRepository.clearSession()
+                isLoggedInState = false
+                hasPinState = false
+            }
+
             val isLocked by appLockManager.isLocked.collectAsState()
             var showSplash by remember { mutableStateOf(true) }
 
             LeoBankTheme(themeMode = appThemeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    LeoBankApp(isLoggedIn = isLoggedInState, hasPin = hasPinState)
+                    LeoBankApp(
+                        isLoggedIn = isLoggedInState,
+                        hasPin = hasPinState
+                    )
 
                     if (isLocked && isLoggedInState && hasPinState) {
                         AppPinLockOverlay(

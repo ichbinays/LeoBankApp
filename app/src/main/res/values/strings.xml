@@ -694,10 +694,12 @@
     <string name="default_card_holder">KART SAHİBİ</string>
     <string name="card_holder_title">Kart üzərində ad və soyad</string>
     <string name="card_holder_subtitle">Plastik kartın və qəbzlərin üzərində yazılacaq</string>
+    <string name="card_holder_hint">Qeyd: Ad və soyad yalnız latın hərfləri ilə daxil edilməlidir</string>
     <string name="card_holder_placeholder">FULL NAME</string>
     <string name="card_holder_continue">Davam et</string>
     <string name="card_holder_error">Zəhmət olmasa Ad və Soyad daxil edin</string>
     <string name="card_holder_error_format">Zəhmət olmasa Ad və Soyad daxil edin (ən azı 2 söz, hər biri min. 2 hərf)</string>
+    <string name="card_holder_error_latin">Zəhmət olmasa adı yalnız latın hərfləri ilə daxil edin</string>
     <string name="card_holder_error_repeated">Eyni hərf ard-arda 3 dəfədən çox təkrarlana bilməz</string>
     <string name="card_holder_error_blocked">Bu adın istifadəsinə icazə verilmir</string>
     <string name="tx_category_top_up">Köçürmə</string>

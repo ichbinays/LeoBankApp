@@ -2,7 +2,12 @@ package com.example.leobank.util
 
 object CardNameNormalizer {
     fun normalize(input: String): String {
-        val filtered = input.filter { it.isLetter() || it.isWhitespace() }
+        val filtered = input.filter { char ->
+            char.isWhitespace() ||
+            char in 'a'..'z' || char in 'A'..'Z' ||
+            char in "ƏəĞğŞşÇçÖöÜüİı"
+        }
+
         val transliterated = filtered
             .replace('Ə', 'A')
             .replace('ə', 'A')
@@ -19,6 +24,7 @@ object CardNameNormalizer {
             .replace('İ', 'I')
             .replace('ı', 'I')
             .replace('i', 'I')
+
         return transliterated.replace("\\s+".toRegex(), " ").uppercase()
     }
 }

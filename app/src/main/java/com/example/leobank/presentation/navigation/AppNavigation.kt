@@ -70,9 +70,7 @@ fun LeoBankApp(
                     }
                 },
                 onNavigateToCardHolderName = {
-                    navController.navigate(Screens.CardHolderNameScreen) {
-                        popUpTo(Screens.PhoneLoginScreen) { inclusive = true }
-                    }
+                    navController.navigate(Screens.CardHolderNameScreen)
                 }
             )
         }
@@ -85,7 +83,9 @@ fun LeoBankApp(
                     }
                 },
                 onBack = {
-                    navController.popBackStack()
+                    navController.navigate(Screens.PhoneLoginScreen) {
+                        popUpTo(Screens.CardHolderNameScreen) { inclusive = true }
+                    }
                 },
                 onSupportClick = {
                     showSupportSheet = true
