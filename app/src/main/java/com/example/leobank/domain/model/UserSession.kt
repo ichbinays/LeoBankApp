@@ -12,5 +12,6 @@ data class UserSession(
     val language: String = "Azərbaycan dili",
     val themeMode: String = "SYSTEM",
     val showInContacts: Boolean = true,
-    val isGoogleLinked: Boolean = false
+    val isGoogleLinked: Boolean = false,
+    val cardHolderName: String = ""
 )

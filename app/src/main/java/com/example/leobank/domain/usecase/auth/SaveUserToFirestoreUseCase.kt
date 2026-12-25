@@ -11,8 +11,9 @@ class SaveUserToFirestoreUseCase @Inject constructor(
         email: String,
         name: String,
         phone: String,
-        photoUrl: String
+        photoUrl: String,
+        cardHolderName: String = ""
     ): Result<Unit> {
-        return authRepository.saveUserToFirestore(uid, email, name, phone, photoUrl)
+        return authRepository.saveUserToFirestore(uid, email, name, phone, photoUrl, cardHolderName)
     }
 }

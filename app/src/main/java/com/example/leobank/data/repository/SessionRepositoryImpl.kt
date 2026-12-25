@@ -1,6 +1,7 @@
 package com.example.leobank.data.repository
 
 import android.content.Context
+import android.util.Base64
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -25,6 +26,8 @@ import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -52,6 +55,7 @@ class SessionRepositoryImpl @Inject constructor(
         private val KEY_SHOW_IN_CONTACTS = booleanPreferencesKey("key_show_in_contacts")
         private val KEY_GOOGLE_LINKED = booleanPreferencesKey("key_google_linked")
         private val KEY_USER_EMAIL = stringPreferencesKey("key_user_email")
+        private val KEY_CARD_HOLDER_NAME = stringPreferencesKey("key_card_holder_name")
     }
 
     private val cachedPrefs = MutableStateFlow<Preferences>(emptyPreferences())
@@ -112,7 +116,8 @@ class SessionRepositoryImpl @Inject constructor(
         phoneNumber: String,
         userName: String,
         profileImageUrl: String,
-        createdAt: String
+        createdAt: String,
+        cardHolderName: String
     ) {
         val regDate = createdAt.ifEmpty {
             val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
@@ -125,6 +130,9 @@ class SessionRepositoryImpl @Inject constructor(
             prefs[KEY_USER_NAME] = userName
             prefs[KEY_PROFILE_IMAGE_URL] = profileImageUrl
             prefs[KEY_CREATED_AT] = regDate
+            if (cardHolderName.isNotEmpty()) {
+                prefs[KEY_CARD_HOLDER_NAME] = cardHolderName
+            }
         }
         _profileImageFlow.value = profileImageUrl
     }
@@ -142,7 +150,8 @@ class SessionRepositoryImpl @Inject constructor(
             language = getAppLanguage(),
             themeMode = getAppThemeMode(),
             showInContacts = isShowInContacts(),
-            isGoogleLinked = isGoogleLinked()
+            isGoogleLinked = isGoogleLinked(),
+            cardHolderName = getCardHolderName()
         )
     }
 
@@ -155,6 +164,14 @@ class SessionRepositoryImpl @Inject constructor(
         return getPref(KEY_PROFILE_IMAGE_URL, "")
     }
 
+    override fun saveCardHolderName(name: String) {
+        putPref { it[KEY_CARD_HOLDER_NAME] = name }
+    }
+
+    override fun getCardHolderName(): String {
+        return getPref(KEY_CARD_HOLDER_NAME, "")
+    }
+
     override fun savePin(pin: String) {
         val salt = getPref(KEY_PIN_SALT, "")
         val actualSalt = if (salt.isEmpty()) {
@@ -164,14 +181,24 @@ class SessionRepositoryImpl @Inject constructor(
         } else {
             salt
         }
-        val hashed = hashPin(pin, actualSalt)
+        val hashed = "v2:" + hashPinPbkdf2(pin, actualSalt)
         putPref { it[KEY_HASHED_PIN] = hashed }
     }
 
     override fun verifyPin(pin: String): Boolean {
-        val storedHash = getPref(KEY_HASHED_PIN, "")
+        val stored = getPref(KEY_HASHED_PIN, "")
         val salt = getPref(KEY_PIN_SALT, "")
-        return storedHash.isNotEmpty() && storedHash == hashPin(pin, salt)
+        if (stored.isEmpty()) return false
+
+        if (stored.startsWith("v2:")) {
+            return stored == "v2:" + hashPinPbkdf2(pin, salt)
+        }
+
+        val matches = stored == hashPinPbkdf2(pin, salt) || stored == hashPinSha256(pin, salt)
+        if (matches) {
+            savePin(pin)
+        }
+        return matches
     }
 
     override fun hasPin(): Boolean = getPref(KEY_HASHED_PIN, "").isNotEmpty()
@@ -247,16 +274,16 @@ class SessionRepositoryImpl @Inject constructor(
         _profileImageFlow.value = ""
     }
 
-    private fun hashPin(pin: String, salt: String): String {
-        return try {
-            val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt.toByteArray(Charsets.UTF_8), 10_000, 256)
-            val factory = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
-            val bytes = factory.generateSecret(spec).encoded
-            bytes.joinToString("") { "%02x".format(it) }
-        } catch (_: Exception) {
-            val combined = pin + salt
-            val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
-            bytes.joinToString("") { "%02x".format(it) }
-        }
+    private fun hashPinPbkdf2(pin: String, salt: String): String {
+        val spec = PBEKeySpec(pin.toCharArray(), salt.toByteArray(), 10000, 256)
+        val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+        val hash = factory.generateSecret(spec).encoded
+        return Base64.encodeToString(hash, Base64.NO_WRAP)
+    }
+
+    private fun hashPinSha256(pin: String, salt: String): String {
+        val combined = pin + salt
+        val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
+        return bytes.joinToString("") { "%02x".format(it) }
     }
 }
