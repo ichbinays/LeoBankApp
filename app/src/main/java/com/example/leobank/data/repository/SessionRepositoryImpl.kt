@@ -1,7 +1,6 @@
 package com.example.leobank.data.repository
 
 import android.content.Context
-import android.util.Base64
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -26,8 +25,6 @@ import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -181,24 +178,14 @@ class SessionRepositoryImpl @Inject constructor(
         } else {
             salt
         }
-        val hashed = "v2:" + hashPinPbkdf2(pin, actualSalt)
+        val hashed = hashPin(pin, actualSalt)
         putPref { it[KEY_HASHED_PIN] = hashed }
     }
 
     override fun verifyPin(pin: String): Boolean {
-        val stored = getPref(KEY_HASHED_PIN, "")
+        val storedHash = getPref(KEY_HASHED_PIN, "")
         val salt = getPref(KEY_PIN_SALT, "")
-        if (stored.isEmpty()) return false
-
-        if (stored.startsWith("v2:")) {
-            return stored == "v2:" + hashPinPbkdf2(pin, salt)
-        }
-
-        val matches = stored == hashPinPbkdf2(pin, salt) || stored == hashPinSha256(pin, salt)
-        if (matches) {
-            savePin(pin)
-        }
-        return matches
+        return storedHash.isNotEmpty() && storedHash == hashPin(pin, salt)
     }
 
     override fun hasPin(): Boolean = getPref(KEY_HASHED_PIN, "").isNotEmpty()
@@ -274,16 +261,16 @@ class SessionRepositoryImpl @Inject constructor(
         _profileImageFlow.value = ""
     }
 
-    private fun hashPinPbkdf2(pin: String, salt: String): String {
-        val spec = PBEKeySpec(pin.toCharArray(), salt.toByteArray(), 10000, 256)
-        val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
-        val hash = factory.generateSecret(spec).encoded
-        return Base64.encodeToString(hash, Base64.NO_WRAP)
-    }
-
-    private fun hashPinSha256(pin: String, salt: String): String {
-        val combined = pin + salt
-        val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
+    private fun hashPin(pin: String, salt: String): String {
+        return try {
+            val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt.toByteArray(Charsets.UTF_8), 10_000, 256)
+            val factory = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+            val bytes = factory.generateSecret(spec).encoded
+            bytes.joinToString("") { "%02x".format(it) }
+        } catch (_: Exception) {
+            val combined = pin + salt
+            val bytes = MessageDigest.getInstance("SHA-256").digest(combined.toByteArray())
+            bytes.joinToString("") { "%02x".format(it) }
+        }
     }
 }

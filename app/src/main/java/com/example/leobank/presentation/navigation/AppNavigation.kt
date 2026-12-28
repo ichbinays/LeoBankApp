@@ -18,8 +18,8 @@ import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
 
 @Composable
 fun LeoBankApp(
-    isLoggedIn: Boolean = false,
-    hasPin: Boolean = false
+    isLoggedIn: Boolean = true,
+    startDestination: Screens = Screens.OnboardingScreen
 ) {
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
@@ -29,16 +29,6 @@ fun LeoBankApp(
             navController.navigate(Screens.PhoneLoginScreen) {
                 popUpTo(0) { inclusive = true }
             }
-        }
-    }
-
-    val startDestination: Screens = remember(isLoggedIn, hasPin) {
-        if (!isLoggedIn) {
-            Screens.OnboardingScreen
-        } else if (!hasPin) {
-            Screens.PinSetupScreen
-        } else {
-            Screens.MainScreen
         }
     }
 

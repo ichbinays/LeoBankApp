@@ -1,7 +1,7 @@
 package com.example.leobank.util
 
 object CardNameNormalizer {
-    fun normalize(input: String): String {
+    fun normalizeForTyping(input: String): String {
         val filtered = input.filter { char ->
             char.isWhitespace() ||
             char in 'a'..'z' || char in 'A'..'Z' ||
@@ -25,6 +25,12 @@ object CardNameNormalizer {
             .replace('ı', 'I')
             .replace('i', 'I')
 
-        return transliterated.replace("\\s+".toRegex(), " ").uppercase()
+        val hasTrailingSpace = transliterated.endsWith(" ")
+        val processed = transliterated.replace("\\s+".toRegex(), " ").uppercase()
+        return if (hasTrailingSpace && !processed.endsWith(" ")) "$processed " else processed
+    }
+
+    fun normalize(input: String): String {
+        return normalizeForTyping(input).trim()
     }
 }
