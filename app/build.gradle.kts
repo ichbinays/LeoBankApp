@@ -24,7 +24,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        
+
         androidResources {
             localeFilters += listOf("en", "ru", "az")
         }
@@ -33,8 +33,21 @@ android {
         buildConfigField("String", "TWELVE_DATA_API_KEY", "\"demo\"")
     }
 
+    val keystorePath = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
