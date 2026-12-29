@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    id("dev.detekt") version "2.0.0-alpha.8"
 }
 
 kotlin {
@@ -50,6 +51,11 @@ android {
         compose = true
         buildConfig = true
     }
+}
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom("$rootDir/config/detekt/detekt.yml")
+    baseline = file("detekt-baseline.xml")
 }
 
 dependencies {

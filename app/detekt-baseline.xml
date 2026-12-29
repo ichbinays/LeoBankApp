@@ -1,0 +1,590 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:TransactionDetailOverlay.kt:transaction.category.contains("Xəzinə") || transaction.iconName == "ic_treasure" || transaction.title.contains("Artım") || transaction.title.contains("xəzinə")</ID>
+    <ID>CyclomaticComplexMethod:AppPinLockOverlay.kt:@Composable fun AppPinLockOverlay</ID>
+    <ID>CyclomaticComplexMethod:AuthRepositoryImpl.kt:AuthRepositoryImpl$override suspend fun getUserByEmail: Result&lt;User?&gt;</ID>
+    <ID>CyclomaticComplexMethod:AuthRepositoryImpl.kt:AuthRepositoryImpl$override suspend fun getUserByPhone: Result&lt;User?&gt;</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt:@Composable fun MainDashboardContent</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt:@Composable fun TransactionItemPlaceholder</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt:@Composable fun formatDateTitle: String</ID>
+    <ID>CyclomaticComplexMethod:LeoAmountInputScreen.kt:@Composable fun LeoAmountInputScreen</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt:MainActivity$override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:MainScreen.kt:@Composable fun MainScreen</ID>
+    <ID>CyclomaticComplexMethod:PhoneLoginScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PhoneLoginScreen</ID>
+    <ID>CyclomaticComplexMethod:PhoneLoginViewModel.kt:PhoneLoginViewModel$private fun processOtpConfirmation</ID>
+    <ID>CyclomaticComplexMethod:ProfileScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProfileScreen</ID>
+    <ID>CyclomaticComplexMethod:TopUpAmountScreen.kt:@Composable fun TopUpAmountScreen</ID>
+    <ID>CyclomaticComplexMethod:TopUpFromCardScreen.kt:@Composable private fun TopUpFromCardContent</ID>
+    <ID>CyclomaticComplexMethod:TransactionDetailOverlay.kt:@Composable fun TransactionDetailOverlay</ID>
+    <ID>CyclomaticComplexMethod:TransactionLocalization.kt:private fun getLocalizedTitle: String</ID>
+    <ID>CyclomaticComplexMethod:TreasureDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TreasureDetailScreen</ID>
+    <ID>EmptyCatchBlock:LeoBankApplication.kt:LeoBankApplication${ }</ID>
+    <ID>InvalidPackageDeclaration:CardSheetState.kt:package com.example.leobank.presentation.screens.home</ID>
+    <ID>InvalidPackageDeclaration:CreateTreasureScreen.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:CreateTreasureUiState.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:CreateTreasureViewModel.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:InvestFormatters.kt:package com.example.leobank.presentation.util</ID>
+    <ID>InvalidPackageDeclaration:OpenDepositScreen.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:TreasureDetailScreen.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:TreasureDetailUiState.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:TreasureDetailViewModel.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>InvalidPackageDeclaration:TreasureRulesScreen.kt:package com.example.leobank.presentation.screens.savings</ID>
+    <ID>LongMethod:AboutBankScreen.kt:@Composable fun AboutBankScreen</ID>
+    <ID>LongMethod:AccountRequisitesScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AccountRequisitesScreen</ID>
+    <ID>LongMethod:AppNavigation.kt:@Composable fun LeoBankApp</ID>
+    <ID>LongMethod:AppPinLockOverlay.kt:@Composable fun AppPinLockOverlay</ID>
+    <ID>LongMethod:AuthRepositoryImpl.kt:AuthRepositoryImpl$override suspend fun getUserByPhone: Result&lt;User?&gt;</ID>
+    <ID>LongMethod:AzeriCardVerificationScreen.kt:@Composable fun AzeriCardVerificationScreen</ID>
+    <ID>LongMethod:BlockableCard.kt:@Composable fun BlockableCard</ID>
+    <ID>LongMethod:ContactTransferAmountScreen.kt:@Composable fun ContactTransferAmountScreen</ID>
+    <ID>LongMethod:ContactsPermissionDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ContactsPermissionDialog</ID>
+    <ID>LongMethod:CreateTreasureScreen.kt:@Composable fun CreateTreasureFirstTopUpScreen</ID>
+    <ID>LongMethod:CreateTreasureScreen.kt:@Composable fun CreateTreasureNameScreen</ID>
+    <ID>LongMethod:CreateTreasureScreen.kt:@Composable fun CreateTreasureRulesScreen</ID>
+    <ID>LongMethod:CreateTreasureScreen.kt:@Composable fun CreateTreasureTargetScreen</ID>
+    <ID>LongMethod:FlippableCard.kt:@Composable fun CardBackFace</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable fun DashboardBottomSheet</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable fun HomeScreen</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable fun MainDashboardContent</ID>
+    <ID>LongMethod:HomeScreen.kt:@Composable fun TransactionItemPlaceholder</ID>
+    <ID>LongMethod:InvestScreen.kt:@Composable fun InvestScreen</ID>
+    <ID>LongMethod:InvestScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun InstrumentDetailSheet</ID>
+    <ID>LongMethod:LeoAmountInputScreen.kt:@Composable fun LeoAmountInputScreen</ID>
+    <ID>LongMethod:LeoBottomNavigationBar.kt:@Composable fun LeoBottomNavigationBar</ID>
+    <ID>LongMethod:LeoKeypad.kt:@Composable fun LeoKeypad</ID>
+    <ID>LongMethod:LeoSingleFieldEditScreen.kt:@Composable fun LeoSingleFieldEditScreen</ID>
+    <ID>LongMethod:LinkGoogleContent.kt:@Composable fun LinkGoogleContent</ID>
+    <ID>LongMethod:MainScreen.kt:@Composable fun MainScreen</ID>
+    <ID>LongMethod:MenuScreen.kt:@Composable fun MenuScreen</ID>
+    <ID>LongMethod:MenuScreen.kt:@Composable private fun MenuTopCard</ID>
+    <ID>LongMethod:NewCardTransferScreen.kt:@Composable fun NewCardTransferScreen</ID>
+    <ID>LongMethod:OnboardingIllustrations.kt:@Composable fun CashbackIllustration</ID>
+    <ID>LongMethod:OnboardingIllustrations.kt:@Composable private fun AnalyticsGraphCard</ID>
+    <ID>LongMethod:OnboardingScreen.kt:@Composable fun OnboardingScreen</ID>
+    <ID>LongMethod:OtherPaymentsScreen.kt:@Composable fun OtherPaymentsScreen</ID>
+    <ID>LongMethod:OtpContent.kt:@Composable fun OtpContent</ID>
+    <ID>LongMethod:PaymentCardComponent.kt:@Composable fun PaymentCardComponent</ID>
+    <ID>LongMethod:PhoneLoginScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PhoneLoginScreen</ID>
+    <ID>LongMethod:PhoneLoginViewModel.kt:PhoneLoginViewModel$fun onGoogleSignIn</ID>
+    <ID>LongMethod:PinSetupScreen.kt:@Composable fun PinSetupContent</ID>
+    <ID>LongMethod:ProfileScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProfileScreen</ID>
+    <ID>LongMethod:ProfileViewModel.kt:ProfileViewModel$fun loadProfile</ID>
+    <ID>LongMethod:RewardsScreen.kt:@Composable fun RewardsScreen</ID>
+    <ID>LongMethod:SavingsAboutScreen.kt:@Composable fun SavingsAboutScreen</ID>
+    <ID>LongMethod:SavingsDetailScreen.kt:@Composable fun SavingsDetailScreen</ID>
+    <ID>LongMethod:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun createTreasure: Result&lt;Treasure&gt;</ID>
+    <ID>LongMethod:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun topUpTreasure: Result&lt;Boolean&gt;</ID>
+    <ID>LongMethod:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun withdrawTreasure: Result&lt;Boolean&gt;</ID>
+    <ID>LongMethod:SavingsScreen.kt:@Composable fun SavingsScreen</ID>
+    <ID>LongMethod:SavingsScreen.kt:@Composable private fun SavingsHeader</ID>
+    <ID>LongMethod:SavingsScreen.kt:@Composable private fun TreasureItemRow</ID>
+    <ID>LongMethod:SupportOverlayScreen.kt:@Composable fun SupportOverlayScreen</ID>
+    <ID>LongMethod:TopUpAmountScreen.kt:@Composable fun TopUpAmountScreen</ID>
+    <ID>LongMethod:TopUpFromCardScreen.kt:@Composable private fun TopUpFromCardContent</ID>
+    <ID>LongMethod:TopUpFromOtherBankScreen.kt:@Composable fun TopUpFromOtherBankScreen</ID>
+    <ID>LongMethod:TopUpOptionsScreen.kt:@Composable fun TopUpOptionsScreen</ID>
+    <ID>LongMethod:TopUpSuccessScreenOverlay.kt:@Composable private fun ReceiptPanel</ID>
+    <ID>LongMethod:TransactionDetailOverlay.kt:@Composable fun TransactionDetailOverlay</ID>
+    <ID>LongMethod:TransferAmountScreen.kt:@Composable fun TransferAmountScreen</ID>
+    <ID>LongMethod:TransferMoneyScreen.kt:@Composable fun TransferMoneyScreen</ID>
+    <ID>LongMethod:TransferSuccessOverlay.kt:@Composable fun TransferSuccessOverlay</ID>
+    <ID>LongMethod:TreasureDetailScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TreasureDetailScreen</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFF333333</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFF5AB6E3</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFF888BF4</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFF90C25B</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFFD4A362</ID>
+    <ID>MagicNumber:AboutBankScreen.kt:0xFFEB6B5A</ID>
+    <ID>MagicNumber:AccountRequisitesScreen.kt:0xFF1C1C1E</ID>
+    <ID>MagicNumber:AccountRequisitesScreen.kt:0xFF27AE60</ID>
+    <ID>MagicNumber:AccountRequisitesScreen.kt:0xFF7B78EE</ID>
+    <ID>MagicNumber:AccountRequisitesScreen.kt:0xFFFA6880</ID>
+    <ID>MagicNumber:AppPinLockOverlay.kt:0xFF9E69FD</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF0D0D0E</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF10B981</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF141416</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF1F1F21</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF2C2C2E</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF3A3A3C</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF3B82F6</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFF9D84EC</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFFEB001B</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFFEF4444</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:0xFFF79E1B</ID>
+    <ID>MagicNumber:AzeriCardVerificationScreen.kt:1000L</ID>
+    <ID>MagicNumber:BankBinHelper.kt:BankBinHelper$16</ID>
+    <ID>MagicNumber:BlockableCard.kt:0.30f</ID>
+    <ID>MagicNumber:BlockableCard.kt:0.5f</ID>
+    <ID>MagicNumber:BlockableCard.kt:0.70f</ID>
+    <ID>MagicNumber:BlockableCard.kt:0.85f</ID>
+    <ID>MagicNumber:BlockableCard.kt:0xFF181818</ID>
+    <ID>MagicNumber:BlockableCard.kt:0xFF262626</ID>
+    <ID>MagicNumber:BlockableCard.kt:0xFF2A2A2A</ID>
+    <ID>MagicNumber:BlockableCard.kt:0xFF3D3D3D</ID>
+    <ID>MagicNumber:BlockableCard.kt:1.586f</ID>
+    <ID>MagicNumber:BlockableCard.kt:180f</ID>
+    <ID>MagicNumber:BlockableCard.kt:200</ID>
+    <ID>MagicNumber:BlockableCard.kt:300</ID>
+    <ID>MagicNumber:BlockableCard.kt:350</ID>
+    <ID>MagicNumber:BlockableCard.kt:450</ID>
+    <ID>MagicNumber:CardGenerator.kt:CardGenerator$10</ID>
+    <ID>MagicNumber:CardGenerator.kt:CardGenerator$100</ID>
+    <ID>MagicNumber:CardGenerator.kt:CardGenerator$1000</ID>
+    <ID>MagicNumber:CardGenerator.kt:CardGenerator$4</ID>
+    <ID>MagicNumber:CardGenerator.kt:CardGenerator$9</ID>
+    <ID>MagicNumber:CardValidator.kt:CardValidator$10</ID>
+    <ID>MagicNumber:CardValidator.kt:CardValidator$12</ID>
+    <ID>MagicNumber:CardValidator.kt:CardValidator$16</ID>
+    <ID>MagicNumber:CardValidator.kt:CardValidator$3</ID>
+    <ID>MagicNumber:CardValidator.kt:CardValidator$4</ID>
+    <ID>MagicNumber:ContactTransferAmountScreen.kt:0xFF38383A</ID>
+    <ID>MagicNumber:ContactTransferAmountScreen.kt:100</ID>
+    <ID>MagicNumber:ContactsPermissionDialog.kt:0xFF242426</ID>
+    <ID>MagicNumber:ContactsPermissionDialog.kt:0xFF38BDF8</ID>
+    <ID>MagicNumber:ContactsPermissionDialog.kt:0xFF9D84EC</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:0xFF1C1C1E</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:0xFFE0606E</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:10</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:10.0</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:100</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:1000</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:10000</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:200</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:3.0</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:5</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:5.0</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:50</ID>
+    <ID>MagicNumber:CreateTreasureScreen.kt:7.0</ID>
+    <ID>MagicNumber:CreateTreasureViewModel.kt:CreateTreasureViewModel$9</ID>
+    <ID>MagicNumber:FlippableCard.kt:0xFF1A171B</ID>
+    <ID>MagicNumber:FlippableCard.kt:0xFF1B1B1B</ID>
+    <ID>MagicNumber:FlippableCard.kt:0xFF353535</ID>
+    <ID>MagicNumber:FlippableCard.kt:180f</ID>
+    <ID>MagicNumber:HomeAnimations.kt:0.01f</ID>
+    <ID>MagicNumber:HomeAnimations.kt:0xFF2E2B2E</ID>
+    <ID>MagicNumber:HomeAnimations.kt:180f</ID>
+    <ID>MagicNumber:HomeAnimations.kt:300f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0.4f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0.6f</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFF00BFA5</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFF0EA5E9</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFF10B981</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFF3B82F6</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFF9D84EC</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFFA855F7</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFFD4A359</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFFEC4899</ID>
+    <ID>MagicNumber:HomeScreen.kt:0xFFFF9500</ID>
+    <ID>MagicNumber:HomeScreen.kt:1.5f</ID>
+    <ID>MagicNumber:HomeScreen.kt:10f</ID>
+    <ID>MagicNumber:HomeScreen.kt:3f</ID>
+    <ID>MagicNumber:HomeScreen.kt:4f</ID>
+    <ID>MagicNumber:HomeShimmer.kt:0.4f</ID>
+    <ID>MagicNumber:HomeShimmer.kt:0.6f</ID>
+    <ID>MagicNumber:HomeShimmer.kt:6</ID>
+    <ID>MagicNumber:InvestFormatters.kt:0.1</ID>
+    <ID>MagicNumber:InvestRemoteDataSource.kt:InvestRemoteDataSource$401</ID>
+    <ID>MagicNumber:InvestScreen.kt:0xFFD1D1D6</ID>
+    <ID>MagicNumber:InvestScreen.kt:0xFFD9CCF5</ID>
+    <ID>MagicNumber:InvestScreen.kt:50</ID>
+    <ID>MagicNumber:LeoBottomNavigationBar.kt:0xFFE5E5EA</ID>
+    <ID>MagicNumber:LeoCard.kt:0xFF121212</ID>
+    <ID>MagicNumber:LeoCard.kt:0xFF323232</ID>
+    <ID>MagicNumber:LeoPinScreen.kt:0xFF3A3A3C</ID>
+    <ID>MagicNumber:LeoPinScreen.kt:0xFFB497E7</ID>
+    <ID>MagicNumber:LeoPinScreen.kt:65f</ID>
+    <ID>MagicNumber:LeoPinScreen.kt:75f</ID>
+    <ID>MagicNumber:LinkGoogleContent.kt:0.9f</ID>
+    <ID>MagicNumber:MainScreen.kt:10f</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF1D1D1F</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF242426</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF261D12</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF38383A</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF3B2F1F</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF5A4428</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF5CCB82</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF6BB3F8</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF817EE3</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFF8E8E93</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFB497E7</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFDFAB56</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFE0B058</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFE86F88</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFFF3B30</ID>
+    <ID>MagicNumber:MenuScreen.kt:0xFFFFD700</ID>
+    <ID>MagicNumber:NetworkModule.kt:NetworkModule$15</ID>
+    <ID>MagicNumber:NetworkModule.kt:NetworkModule$30</ID>
+    <ID>MagicNumber:NewCardTransferScreen.kt:0xFF9D84EC</ID>
+    <ID>MagicNumber:NewCardTransferScreen.kt:100</ID>
+    <ID>MagicNumber:NewCardTransferScreen.kt:800L</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.25f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.40f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.46f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.50f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.60f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.75f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.92f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0.95f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:0xFFA200FF</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:12f</ID>
+    <ID>MagicNumber:OnboardingIllustrations.kt:6f</ID>
+    <ID>MagicNumber:OtpContent.kt:0xFF1C1C1E</ID>
+    <ID>MagicNumber:OtpContent.kt:3</ID>
+    <ID>MagicNumber:OtpContent.kt:4</ID>
+    <ID>MagicNumber:PaymentCardComponent.kt:1.586f</ID>
+    <ID>MagicNumber:PhoneLoginScreen.kt:0xFF1A1A1A</ID>
+    <ID>MagicNumber:PhoneLoginViewModel.kt:PhoneLoginViewModel$12</ID>
+    <ID>MagicNumber:PhoneLoginViewModel.kt:PhoneLoginViewModel$13</ID>
+    <ID>MagicNumber:PhoneLoginViewModel.kt:PhoneLoginViewModel$4</ID>
+    <ID>MagicNumber:PinSetupScreen.kt:0xFF9E69FD</ID>
+    <ID>MagicNumber:PinSetupViewModel.kt:PinSetupViewModel$4</ID>
+    <ID>MagicNumber:PinSetupViewModel.kt:PinSetupViewModel$5</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0.8f</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF10B981</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF242426</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF2C243B</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF3B1E22</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF6366F1</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF64748B</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFF8B5CF6</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFA855F7</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFB497E7</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFD97706</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFEC4899</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFEF4444</ID>
+    <ID>MagicNumber:ProfileScreen.kt:0xFFF2F2F7</ID>
+    <ID>MagicNumber:ProfileScreen.kt:10f</ID>
+    <ID>MagicNumber:ProfileScreen.kt:50</ID>
+    <ID>MagicNumber:ProfileViewModel.kt:ProfileViewModel$4</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0x1A000000</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0x33FFFFFF</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0x66FFFFFF</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0x80FFFFFF</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0xCCFFFFFF</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0xFF2B2B2E</ID>
+    <ID>MagicNumber:RewardsScreen.kt:0xFF3E3E42</ID>
+    <ID>MagicNumber:RewardsScreen.kt:4</ID>
+    <ID>MagicNumber:RewardsScreen.kt:76</ID>
+    <ID>MagicNumber:SavingsScreen.kt:0xFF333336</ID>
+    <ID>MagicNumber:SavingsScreen.kt:0xFFB497E7</ID>
+    <ID>MagicNumber:SplashScreenOverlay.kt:0.85f</ID>
+    <ID>MagicNumber:SplashScreenOverlay.kt:1200</ID>
+    <ID>MagicNumber:SplashScreenOverlay.kt:300</ID>
+    <ID>MagicNumber:SupportButton.kt:0xFF1C1C1E</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFF229ED9</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFF25D366</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFF475569</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFF8B5CF6</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFFD97706</ID>
+    <ID>MagicNumber:SupportOverlayScreen.kt:0xFFF43F5E</ID>
+    <ID>MagicNumber:TopSuccessBanner.kt:0xFF065F46</ID>
+    <ID>MagicNumber:TopSuccessBanner.kt:0xFFD1FAE5</ID>
+    <ID>MagicNumber:TopUpAmountScreen.kt:100</ID>
+    <ID>MagicNumber:TopUpFromCardScreen.kt:0xFF9D84EC</ID>
+    <ID>MagicNumber:TopUpFromCardScreen.kt:100</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0.95f</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0xFF22C55E</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0xFF2D2D30</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0xFF4C5FF5</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0xFFE0529C</ID>
+    <ID>MagicNumber:TopUpOptionsScreen.kt:0xFFE26A6D</ID>
+    <ID>MagicNumber:TopUpSuccessScreenOverlay.kt:0.7f</ID>
+    <ID>MagicNumber:TopUpSuccessScreenOverlay.kt:1200</ID>
+    <ID>MagicNumber:TopUpSuccessScreenOverlay.kt:50</ID>
+    <ID>MagicNumber:TransactionDetailOverlay.kt:0xFFD4A359</ID>
+    <ID>MagicNumber:TransactionLocalization.kt:10</ID>
+    <ID>MagicNumber:TransactionLocalization.kt:4</ID>
+    <ID>MagicNumber:TransferAmountScreen.kt:100</ID>
+    <ID>MagicNumber:TransferMoneyScreen.kt:0xFF1C1C1E</ID>
+    <ID>MagicNumber:TransferMoneyScreen.kt:6</ID>
+    <ID>MagicNumber:TransferSuccessOverlay.kt:0xFF45FCA5</ID>
+    <ID>MagicNumber:TransferSuccessOverlay.kt:4000L</ID>
+    <ID>MagicNumber:TransferViewModel.kt:TransferViewModel$16</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0.9f</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFF242426</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFF333336</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFF423732</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFF4FC3F7</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFF8E8E93</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:0xFFB497E7</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:10</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:100</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:20</ID>
+    <ID>MagicNumber:TreasureDetailScreen.kt:50</ID>
+    <ID>MagicNumber:TreasureRulesScreen.kt:0.3f</ID>
+    <ID>MagicNumber:TreasureRulesScreen.kt:0xFF3A3A3C</ID>
+    <ID>MagicNumber:TreasureRulesScreen.kt:0xFFD1D1D6</ID>
+    <ID>MatchingDeclarationName:AccountRequisitesScreen.kt:RequisiteInfo</ID>
+    <ID>MaxLineLength:AuthRepository.kt:AuthRepository$suspend fun saveUserToFirestore: Result&lt;Unit&gt;</ID>
+    <ID>MaxLineLength:AuthRepositoryImpl.kt:AuthRepositoryImpl$val shortDigits = if (digits.startsWith("994")) digits.substring(3) else if (digits.startsWith("0")) digits.substring(1) else digits</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text("**** **** **** $last4", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(currentDate, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(formattedAmount, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_desc_value), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_label_amount), color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_label_card_number), color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_label_date), color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_label_desc), color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_label_store), color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:AzeriCardVerificationScreen.kt:Text(stringResource(R.string.azericard_store_value), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:BankBinHelper.kt:BankBinHelper$"401862"</ID>
+    <ID>MaxLineLength:BankBinHelper.kt:BankBinHelper$"402865"</ID>
+    <ID>MaxLineLength:BankBinHelper.kt:BankBinHelper$"510222"</ID>
+    <ID>MaxLineLength:BankBinHelper.kt:BankBinHelper$"511776"</ID>
+    <ID>MaxLineLength:BankBinHelper.kt:BankBinHelper$"552209"</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.AccountBalance, stringResource(R.string.card_action_credit_limit), stringResource(R.string.card_action_credit_limit_subtitle), onCreditLimitClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Description, stringResource(R.string.card_action_statements), null, onStatementsClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Notifications, stringResource(R.string.card_action_subscriptions), stringResource(R.string.card_action_subscriptions_subtitle), onSubscriptionsClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Receipt, stringResource(R.string.card_action_account_details), null, onAccountDetailsClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Refresh, stringResource(R.string.card_action_reissue), stringResource(R.string.card_action_reissue_subtitle), onReissueClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Shield, stringResource(R.string.card_action_security), stringResource(R.string.card_action_security_subtitle), onSecuritySettingsClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:CardActionRow(Icons.Default.Tune, stringResource(R.string.card_action_limits), stringResource(R.string.card_action_limits_subtitle), onLimitsClick)</ID>
+    <ID>MaxLineLength:CardDetailsContent.kt:val blockTitle = if (isBlocked) stringResource(R.string.card_action_unblock) else stringResource(R.string.card_action_block)</ID>
+    <ID>MaxLineLength:ContactTransferAmountScreen.kt:val filtered = newValue.text.toAmountInput(maxIntegerDigits = 8, maxFractionDigits = 2)</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:Text("0 ₼", color = MutedColor, fontSize = 36.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:Text(stringResource(R.string.treasure_btn_skip), color = AccentColor, fontSize = 15.sp, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:Text(stringResource(R.string.treasure_rule_regular_payment), color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:Text(title, color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:listOf(BigDecimal(100) to "100 ₼", BigDecimal(1000) to "1 000 ₼", BigDecimal(10000) to "10 000 ₼")</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:listOf(BigDecimal(5) to "5 ₼", BigDecimal(10) to "10 ₼", BigDecimal(50) to "50 ₼", BigDecimal(100) to "100 ₼")</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:onClick = { if (regularPayment.compareTo(BigDecimal(5)) &gt;= 0) regularPayment = regularPayment.subtract(BigDecimal(5)) }</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:onNextClick: (balanceRounding: BigDecimal, expenseRounding: BigDecimal, expensePercentage: Double, regularPayment: BigDecimal) -&gt; Unit</ID>
+    <ID>MaxLineLength:CreateTreasureScreen.kt:options = listOf(BigDecimal.ZERO to "0 ₼", BigDecimal(1) to "1 ₼", BigDecimal(5) to "5 ₼", BigDecimal(10) to "10 ₼")</ID>
+    <ID>MaxLineLength:CreateTreasureUiState.kt:CreateTreasureUiState$get() = name.isNotBlank() &amp;&amp; (targetAmount.toBigDecimalOrNull() ?: BigDecimal.ZERO).compareTo(BigDecimal.ZERO) &gt; 0</ID>
+    <ID>MaxLineLength:GoogleAuthClient.kt:GoogleAuthClient$if</ID>
+    <ID>MaxLineLength:HomeScreen.kt:)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:Text(text = title, color = com.example.leobank.ui.theme.LeoTheme.colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:if (pagerState.currentPage == index) colorResource(R.color.dot_selected) else colorResource(R.color.dot_unselected)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:number = if (lastValidNumber.isNotEmpty()) lastValidNumber else uiState.card.cardNumber.ifEmpty { "4098 5844 7831 1465" }</ID>
+    <ID>MaxLineLength:HomeScreen.kt:return if (fallbackDate.isNotEmpty() &amp;&amp; fallbackDate != "BU GÜN") fallbackDate else stringResource(R.string.date_today)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:subtitle.contains("Kitab") || subtitle.contains("Books") -&gt; Icons.AutoMirrored.Filled.MenuBook to Color(0xFFA855F7)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:subtitle.contains("Nəqliyyat") || subtitle.contains("Transport") -&gt; Icons.Default.DirectionsCar to Color(0xFF3B82F6)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:subtitle.contains("Restoran") || subtitle.contains("Restaurants") -&gt; Icons.Default.Restaurant to Color(0xFFFF9500)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:subtitle.contains("Xəzinə") || iconName == "ic_treasure" || title.contains("Artım") -&gt; Icons.Outlined.ShoppingBag to Color(0xFFD4A359)</ID>
+    <ID>MaxLineLength:HomeScreen.kt:subtitle.contains("Ərzaq") || subtitle.contains("Groceries") -&gt; Icons.Default.ShoppingCart to Color(0xFF10B981)</ID>
+    <ID>MaxLineLength:HomeViewModel.kt:HomeViewModel$val totalExpense = list.filter { !it.isIncome &amp;&amp; !it.isDeclined }.fold(BigDecimal.ZERO) { acc, tx -&gt; acc.add(tx.amount) }</ID>
+    <ID>MaxLineLength:HomeViewModel.kt:HomeViewModel$val totalStr = if (totalExpense.compareTo(BigDecimal.ZERO) &gt; 0) String.format(Locale.US, "%.2f ₼", totalExpense) else null</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"AAPL" to QuoteDto(symbol = "AAPL", name = "Apple Inc.", close = "234.85", percentChange = "1.24", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"BTC/USD" to QuoteDto(symbol = "BTC/USD", name = "Bitcoin", close = "64250.00", percentChange = "2.84", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"DOGE/USD" to QuoteDto(symbol = "DOGE/USD", name = "Dogecoin", close = "0.1245", percentChange = "-1.45", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"ETH/USD" to QuoteDto(symbol = "ETH/USD", name = "Ethereum", close = "3480.50", percentChange = "1.92", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"HDV" to QuoteDto(symbol = "HDV", name = "iShares High Dividend ETF", close = "108.90", percentChange = "-0.12", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"IAU" to QuoteDto(symbol = "IAU", name = "iShares Gold Trust", close = "44.20", percentChange = "0.65", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"IBIT" to QuoteDto(symbol = "IBIT", name = "iShares Bitcoin Trust", close = "36.80", percentChange = "2.75", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"NVDA" to QuoteDto(symbol = "NVDA", name = "NVIDIA Corp.", close = "128.25", percentChange = "3.42", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"SOL/USD" to QuoteDto(symbol = "SOL/USD", name = "Solana", close = "148.90", percentChange = "5.30", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"TON/USD" to QuoteDto(symbol = "TON/USD", name = "TONCOIN", close = "6.85", percentChange = "4.12", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"TSLA" to QuoteDto(symbol = "TSLA", name = "Tesla Inc.", close = "218.40", percentChange = "-2.15", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"TTWO" to QuoteDto(symbol = "TTWO", name = "Take-Two Interactive", close = "158.10", percentChange = "-0.80", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"VNQ" to QuoteDto(symbol = "VNQ", name = "Vanguard Real Estate ETF", close = "86.40", percentChange = "0.22", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"VOOG" to QuoteDto(symbol = "VOOG", name = "Vanguard S&amp;P 500 Growth ETF", close = "312.50", percentChange = "1.10", status = "ok")</ID>
+    <ID>MaxLineLength:InvestRemoteDataSource.kt:MockData$"XRP/USD" to QuoteDto(symbol = "XRP/USD", name = "XRP", close = "0.5820", percentChange = "0.95", status = "ok")</ID>
+    <ID>MaxLineLength:InvestScreen.kt:IconButton(onBell) { Icon(Icons.Default.Notifications, stringResource(R.string.invest_notifications_desc), tint = InvestAccent) }</ID>
+    <ID>MaxLineLength:InvestScreen.kt:IconButton(onClose) { Icon(Icons.Default.Close, stringResource(R.string.invest_close_desc), tint = colors.accent) }</ID>
+    <ID>MaxLineLength:InvestScreen.kt:IconButton(onInfo) { Icon(Icons.Default.Info, stringResource(R.string.invest_info_desc), tint = InvestAccent) }</ID>
+    <ID>MaxLineLength:InvestScreen.kt:IconButton(onSearch) { Icon(Icons.Default.Search, stringResource(R.string.invest_search_desc), tint = InvestAccent) }</ID>
+    <ID>MaxLineLength:InvestScreen.kt:StartingStockCard(stock, logos[stock.apiSymbol], onItemShown, onItemClick, Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:InvestScreen.kt:Text(formatUsd(item.price), color = LeoTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:InvestScreen.kt:text = stringResource(R.string.invest_buy_amount_format, "").replace("50₼ dəyərində", "Almaq").replace("Buy 50$ worth of", "Buy").trim()</ID>
+    <ID>MaxLineLength:InvestScreen.kt:text = stringResource(R.string.invest_retry).replace("Yenidən", "Satmaq").replace("Retry", "Sell")</ID>
+    <ID>MaxLineLength:LeoAmountInputScreen.kt:val maxErrorMsg = stringResource(R.string.amount_input_error_max, String.format(Locale.US, "%.2f", effectiveMaxAmount))</ID>
+    <ID>MaxLineLength:LeoAmountInputScreen.kt:val minErrorMsg = stringResource(R.string.amount_input_error_min, String.format(Locale.US, "%.2f", minAmount))</ID>
+    <ID>MaxLineLength:LeoBottomNavigationBar.kt:if (LeoTheme.colors.isDark) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.06f)</ID>
+    <ID>MaxLineLength:LeoSingleFieldEditScreen.kt:KeyboardType.Number, KeyboardType.NumberPassword -&gt; newValue.text.filter { it.isDigit() }</ID>
+    <ID>MaxLineLength:MainScreen.kt:val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(backStackEntry)</ID>
+    <ID>MaxLineLength:MainScreen.kt:val topUpViewModel: TopUpViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(parentEntry)</ID>
+    <ID>MaxLineLength:MenuScreen.kt:color = if (com.example.leobank.ui.theme.LeoTheme.colors.isDark) Color(0xFF242426) else com.example.leobank.ui.theme.LeoTheme.colors.iconTileBg</ID>
+    <ID>MaxLineLength:NewCardTransferScreen.kt:!BankBinHelper.isKnownBin(cleanDigits) || !CardValidator.isCardNumberValid(cleanDigits) -&gt; errCardInvalid</ID>
+    <ID>MaxLineLength:OpenDepositScreen.kt:color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon else com.example.leobank.ui.theme.LeoTheme.colors.textPrimary</ID>
+    <ID>MaxLineLength:OpenDepositScreen.kt:color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.actionButtonIcon.copy(alpha = 0.7f) else com.example.leobank.ui.theme.LeoTheme.colors.textSecondary</ID>
+    <ID>MaxLineLength:PhoneLoginScreen.kt:tint = if (uiState.isLoading) DarkAccentPurple.copy(alpha = 0.5f) else DarkAccentPurple</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$"back" -&gt; if (current.isNotEmpty()) state.copy(phoneNumber = current.dropLast(1), error = null) else state</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$val currentPhone = _uiState.value.phoneNumber.takeIf { it.length &gt; 5 &amp;&amp; it != "+994" }.orEmpty()</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$val existingUserByEmail = if (googleEmail.isNotEmpty()) getUserByEmailUseCase(googleEmail).getOrNull() else null</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$val existingUserByPhone = if (currentPhone.isNotEmpty()) getUserByPhoneUseCase(currentPhone).getOrNull() else null</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$val finalPhone = existingUser?.phone?.takeIf { it.isNotEmpty() &amp;&amp; it != "+994" } ?: currentPhone</ID>
+    <ID>MaxLineLength:PhoneLoginViewModel.kt:PhoneLoginViewModel$val wasGoogleLinked = isGoogleLinkedUseCase() || currentState.isLinkingMode || googleEmail.isNotEmpty() || (user?.email?.isNotEmpty() == true)</ID>
+    <ID>MaxLineLength:ProfileScreen.kt:color = if (isSelected) com.example.leobank.ui.theme.LeoTheme.colors.textPrimary else com.example.leobank.ui.theme.LeoTheme.colors.textSecondary</ID>
+    <ID>MaxLineLength:ProfileScreen.kt:iconBgColor = if (com.example.leobank.ui.theme.LeoTheme.colors.isDark) Color(0xFF242426) else Color(0xFFF2F2F7)</ID>
+    <ID>MaxLineLength:ProfileScreen.kt:val photoModel: Any = if (uiState.profileImageUri.isNotEmpty()) uiState.profileImageUri else R.drawable.ic_lion</ID>
+    <ID>MaxLineLength:SavingsScreen.kt:HorizontalDivider(color = Color(0xFF333336), thickness = 0.8.dp, modifier = Modifier.padding(top = 8.dp, bottom = 12.dp))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt:treasure.currentAmount.divide(treasure.targetAmount, 4, java.math.RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f)</ID>
+    <ID>MaxLineLength:TopUpAmountScreen.kt:dateTime = SimpleDateFormat("H:mm, dd.MM.yyyy", androidx.compose.ui.text.intl.Locale.current.platformLocale).format(Date())</ID>
+    <ID>MaxLineLength:TopUpAmountScreen.kt:val filtered = newValue.text.toAmountInput(maxIntegerDigits = TopUpUiState.MAX_AMOUNT_DIGITS, maxFractionDigits = 2)</ID>
+    <ID>MaxLineLength:TopUpFromCardScreen.kt:!BankBinHelper.isKnownBin(cleanDigits) || !CardValidator.isCardNumberValid(cleanDigits) -&gt; errCardInvalid</ID>
+    <ID>MaxLineLength:TopUpViewModel.kt:TopUpUiState$val isCardNumberValid: Boolean get() = CardValidator.isCardNumberValid(otherCardNumber) &amp;&amp; BankBinHelper.isKnownBin(otherCardNumber)</ID>
+    <ID>MaxLineLength:TopUpViewModel.kt:TopUpViewModel$val cleanedAmount = amount.toAmountInput(maxIntegerDigits = TopUpUiState.MAX_AMOUNT_DIGITS, maxFractionDigits = 2)</ID>
+    <ID>MaxLineLength:TopUpViewModelTest.kt:TopUpViewModelTest$coEvery { getCardUseCase() } returns Result.success(CardInfo(cardNumber = "1111 2222 3333 4444", balance = BigDecimal("100.0"), currency = "₼"))</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:context.resources.getIdentifier(transaction.iconName, "drawable", context.packageName).takeIf { it != 0 } ?: 0</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:if</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Geyim") || transaction.category.contains("Clothing") -&gt; Icons.Default.Checkroom to PastelPink</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Kitab") || transaction.category.contains("Books") -&gt; Icons.AutoMirrored.Filled.MenuBook to PastelPurple</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Kommunal") || transaction.category.contains("Utilities") -&gt; Icons.Default.Home to PastelBlue</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Mobil") || transaction.category.contains("Mobile") -&gt; Icons.Default.Smartphone to PastelGreen</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Nəqliyyat") || transaction.category.contains("Transport") -&gt; Icons.Default.DirectionsCar to PastelBlue</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Restoran") || transaction.category.contains("Restaurants") -&gt; Icons.Default.Restaurant to PastelOrange</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Xəzinə") || transaction.iconName == "ic_treasure" || transaction.title.contains("Artım") -&gt; Icons.Outlined.ShoppingBag to Color(0xFFD4A359)</ID>
+    <ID>MaxLineLength:TransactionDetailOverlay.kt:transaction.category.contains("Ərzaq") || transaction.category.contains("Groceries") -&gt; Icons.Default.ShoppingCart to PastelGreen</ID>
+    <ID>MaxLineLength:TransactionLocalization.kt:val localizedSource = if (cardMask.isNotEmpty()) cardMask else context.getString(R.string.topup_source_other_card)</ID>
+    <ID>MaxLineLength:TransferAmountScreen.kt:val filtered = newValue.text.toAmountInput(maxIntegerDigits = TopUpUiState.MAX_AMOUNT_DIGITS, maxFractionDigits = 2)</ID>
+    <ID>MaxLineLength:TransferMoneyScreen.kt:text = stringResource(R.string.transfer_contacts_count_format, filteredContacts.size)</ID>
+    <ID>MaxLineLength:TransferMoneyUseCase.kt:TransferMoneyUseCase$suspend operator</ID>
+    <ID>MaxLineLength:TransferSuccessOverlay.kt:text = if (isContactSaved) "✓ Əlaqə saxlanıldı" else stringResource(R.string.transfer_btn_save_contact)</ID>
+    <ID>MaxLineLength:TransferViewModel.kt:TransferViewModel$_uiState.update { it.copy(isLoading = false, errorMessage = error.message ?: context.getString(R.string.transfer_error_generic)) }</ID>
+    <ID>MaxLineLength:TreasureDetailScreen.kt:TreasureTransactionType.INTEREST -&gt; stringResource(R.string.treasure_tx_interest)</ID>
+    <ID>MaxLineLength:TreasureDetailScreen.kt:TreasureTransactionType.WITHDRAWAL -&gt; stringResource(R.string.treasure_tx_withdrawal)</ID>
+    <ID>MaxLineLength:TreasureDetailScreen.kt:current.divide(target, 4, java.math.RoundingMode.HALF_UP).toFloat().coerceIn(0f, 1f)</ID>
+    <ID>MaxLineLength:TreasureDetailViewModel.kt:TreasureDetailViewModel$val sum = list.filter { dateFormat.format(Date(it.timestampMillis)).uppercase() == dateStr }.fold(BigDecimal.ZERO) { acc, t -&gt; acc.add(t.amount) }</ID>
+    <ID>NewLineAtEndOfFile:HomeScreen.kt:com.example.leobank.presentation.screens.home.HomeScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:OnboardingPageModel.kt:com.example.leobank.presentation.screens.onboarding.OnboardingPageModel.kt</ID>
+    <ID>NewLineAtEndOfFile:Type.kt:com.example.leobank.ui.theme.Type.kt</ID>
+    <ID>PrintStackTrace:GoogleAuthClient.kt:GoogleAuthClient$e</ID>
+    <ID>PrintStackTrace:ProfileScreen.kt:e</ID>
+    <ID>PrintStackTrace:SupportOverlayScreen.kt:e</ID>
+    <ID>PrintStackTrace:TransferViewModel.kt:TransferViewModel$e</ID>
+    <ID>ReturnCount:CardValidator.kt:CardValidator$fun isExpiryValid: Boolean</ID>
+    <ID>ReturnCount:ContactTransferAmountScreen.kt:private fun String.toAmountInput: String</ID>
+    <ID>ReturnCount:InvestRemoteDataSource.kt:InvestRemoteDataSource$private suspend fun fetchChunk: Map&lt;String, QuoteDto&gt;</ID>
+    <ID>ReturnCount:InvestRepositoryImpl.kt:InvestRepositoryImpl$override suspend fun getLogoUrl: String?</ID>
+    <ID>ReturnCount:LeoAmountInputScreen.kt:private fun String.toAmountInput: String</ID>
+    <ID>ReturnCount:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun getTreasureTransactions: Result&lt;List&lt;TreasureTransaction&gt;&gt;</ID>
+    <ID>ReturnCount:SessionRepositoryImpl.kt:SessionRepositoryImpl$override fun getUserId: String</ID>
+    <ID>ReturnCount:TopUpAmountScreen.kt:private fun String.toAmountInput: String</ID>
+    <ID>ReturnCount:TransactionLocalization.kt:private fun getLocalizedTitle: String</ID>
+    <ID>ReturnCount:TransferAmountScreen.kt:private fun String.toAmountInput: String</ID>
+    <ID>ReturnCount:TransferViewModel.kt:TransferViewModel$fun executeTransfer</ID>
+    <ID>SwallowedException:InvestRemoteDataSource.kt:InvestRemoteDataSource$e: Exception</ID>
+    <ID>SwallowedException:InvestRepositoryImpl.kt:InvestRepositoryImpl$e: Exception</ID>
+    <ID>SwallowedException:LeoBankApplication.kt:LeoBankApplication$e: Exception</ID>
+    <ID>SwallowedException:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$e: Exception</ID>
+    <ID>ThrowsCount:BankRepositoryImpl.kt:BankRepositoryImpl$private suspend fun changeBalance: CardEntity</ID>
+    <ID>ThrowsCount:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun breakTreasure: Result&lt;Boolean&gt;</ID>
+    <ID>ThrowsCount:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun createTreasure: Result&lt;Treasure&gt;</ID>
+    <ID>ThrowsCount:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun topUpTreasure: Result&lt;Boolean&gt;</ID>
+    <ID>ThrowsCount:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$override suspend fun withdrawTreasure: Result&lt;Boolean&gt;</ID>
+    <ID>TooGenericExceptionCaught:AuthRepositoryImpl.kt:AuthRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BankRepositoryImpl.kt:BankRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BaseViewModel.kt:BaseViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:EdvRepositoryImpl.kt:EdvRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GoogleAuthClient.kt:GoogleAuthClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:InvestRemoteDataSource.kt:InvestRemoteDataSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:InvestRepositoryImpl.kt:InvestRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LeoBankApplication.kt:LeoBankApplication$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ProfileScreen.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SavingsRepositoryImpl.kt:SavingsRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SupportOverlayScreen.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TransferViewModel.kt:TransferViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:runCatchingCancellable.kt:e: Exception</ID>
+    <ID>TooManyFunctions:BankRepositoryImpl.kt:BankRepositoryImpl : BankRepository</ID>
+    <ID>TooManyFunctions:HomeScreen.kt:com.example.leobank.presentation.screens.home.HomeScreen.kt</ID>
+    <ID>TooManyFunctions:InvestScreen.kt:com.example.leobank.presentation.screens.invest.InvestScreen.kt</ID>
+    <ID>TooManyFunctions:PhoneLoginViewModel.kt:PhoneLoginViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:ProfileViewModel.kt:ProfileViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SavingsRepositoryImpl.kt:SavingsRepositoryImpl : SavingsRepositoryTreasureRepository</ID>
+    <ID>TooManyFunctions:SessionRepository.kt:SessionRepository</ID>
+    <ID>TooManyFunctions:SessionRepositoryImpl.kt:SessionRepositoryImpl : SessionRepository</ID>
+    <ID>TooManyFunctions:TransferViewModel.kt:TransferViewModel : ViewModel</ID>
+    <ID>WildcardImport:AccountRequisitesScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:AccountRequisitesScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:AccountRequisitesScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:AnimatedBalanceText.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:AzeriCardVerificationScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:AzeriCardVerificationScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:AzeriCardVerificationScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:BlockableCard.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:CardDetailsContent.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:CardDetailsContent.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:CardSheetState.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ContactTransferAmountScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ContactTransferAmountScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ContactTransferAmountScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ContactsPermissionDialog.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ContactsPermissionDialog.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:CreateTreasureScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:CreateTreasureScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:CreateTreasureScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:CurrencyRatesBottomSheet.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:FlippableCard.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:HomeScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:HomeScreen.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:HomeScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:HomeShimmer.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:InvestScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:InvestScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:InvestScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:LeoAmountInputScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoAmountInputScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:LeoButton.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoCard.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoKeypad.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoPinScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoSingleFieldEditScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LeoSingleFieldEditScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:MenuScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:MenuScreen.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:NewCardTransferScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:NewCardTransferScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:NewCardTransferScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:OnboardingIllustrations.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:OnboardingIllustrations.kt:import com.example.leobank.ui.theme.*</ID>
+    <ID>WildcardImport:OnboardingScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:OnboardingScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:OnboardingScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:OtherPaymentsScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:OtherPaymentsScreen.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:OtherPaymentsScreen.kt:import com.example.leobank.ui.theme.*</ID>
+    <ID>WildcardImport:OtpContent.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:PaymentCardComponent.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ProfileScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ProfileScreen.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:ProfileScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:QuickActions.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:RewardsScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SavingsAboutScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SavingsDetailScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ShimmerEffect.kt:import androidx.compose.animation.core.*</ID>
+    <ID>WildcardImport:ShimmerEffect.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:StoryProgressBar.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SupportButton.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SupportOverlayScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SupportOverlayScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TopUpAmountScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopUpAmountScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TopUpAmountScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TopUpFromCardScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopUpFromCardScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TopUpFromCardScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TopUpFromOtherBankScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopUpOptionsScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopUpSuccessScreenOverlay.kt:import androidx.compose.animation.*</ID>
+    <ID>WildcardImport:TopUpSuccessScreenOverlay.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TopUpSuccessScreenOverlay.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TopUpSuccessScreenOverlay.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TopUpSuccessScreenOverlay.kt:import com.airbnb.lottie.compose.*</ID>
+    <ID>WildcardImport:TopUpViewModel.kt:import com.example.leobank.util.*</ID>
+    <ID>WildcardImport:TransactionDetailOverlay.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TransactionDetailOverlay.kt:import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:TransactionDetailOverlay.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TransferAmountScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TransferAmountScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TransferAmountScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TransferMoneyScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TransferMoneyScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TransferMoneyScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TransferSuccessOverlay.kt:import androidx.compose.animation.*</ID>
+    <ID>WildcardImport:TransferSuccessOverlay.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TransferSuccessOverlay.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TransferSuccessOverlay.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TransferSuccessOverlay.kt:import com.airbnb.lottie.compose.*</ID>
+    <ID>WildcardImport:TransferViewModel.kt:import com.example.leobank.util.*</ID>
+    <ID>WildcardImport:TreasureDetailScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:TreasureDetailScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:TreasureDetailScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:TreasureRulesScreen.kt:import androidx.compose.foundation.layout.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
