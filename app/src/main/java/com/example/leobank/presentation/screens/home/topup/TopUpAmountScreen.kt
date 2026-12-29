@@ -143,7 +143,7 @@ fun TopUpAmountScreen(
                 receiverBank = uiState.bankInfo.bankName.ifEmpty { "Kapital Bank" },
                 senderName = uiState.cardHolderName.ifEmpty { "İstifadəçi" },
                 senderAccount = "*$userLast4 | Leobank",
-                dateTime = SimpleDateFormat("H:mm, dd.MM.yyyy", Locale.getDefault()).format(Date()),
+                dateTime = SimpleDateFormat("H:mm, dd.MM.yyyy", androidx.compose.ui.text.intl.Locale.current.platformLocale).format(Date()),
                 isContactSaved = false
             )
 
