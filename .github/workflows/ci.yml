@@ -22,3 +22,15 @@ jobs:
 
       - name: Lint
         run: ./gradlew lintDebug
+
+      - name: Release build
+        run: ./gradlew assembleRelease
+
+      - name: Upload APK and mapping
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
