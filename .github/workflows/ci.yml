@@ -19,3 +19,6 @@ jobs:
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew lintDebug
