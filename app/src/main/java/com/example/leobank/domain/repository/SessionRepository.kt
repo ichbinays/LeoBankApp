@@ -9,11 +9,14 @@ interface SessionRepository {
         phoneNumber: String,
         userName: String,
         profileImageUrl: String = "",
-        createdAt: String = ""
+        createdAt: String = "",
+        cardHolderName: String = ""
     )
     fun getUserSession(): UserSession
     fun saveProfileImageUri(uri: String)
     fun getProfileImageUri(): String
+    fun saveCardHolderName(name: String)
+    fun getCardHolderName(): String
     fun savePin(pin: String)
     fun verifyPin(pin: String): Boolean
     fun hasPin(): Boolean

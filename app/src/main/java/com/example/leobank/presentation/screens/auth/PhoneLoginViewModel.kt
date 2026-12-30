@@ -9,13 +9,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.leobank.R
 import com.example.leobank.domain.repository.GoogleAuthProvider
+import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.domain.usecase.auth.GetUserByEmailUseCase
 import com.example.leobank.domain.usecase.auth.GetUserByPhoneUseCase
 import com.example.leobank.domain.usecase.auth.GoogleSignInUseCase
 import com.example.leobank.domain.usecase.auth.SaveUserToFirestoreUseCase
 import com.example.leobank.domain.usecase.session.IsGoogleLinkedUseCase
 import com.example.leobank.domain.usecase.session.SaveUserEmailUseCase
-import com.example.leobank.domain.usecase.session.SaveUserSessionUseCase
 import com.example.leobank.domain.usecase.session.SetGoogleLinkedUseCase
 import com.example.leobank.ui.theme.DarkTextSecondary
 import com.example.leobank.util.PhoneNumberFormatter
@@ -33,13 +33,13 @@ import kotlin.time.Duration.Companion.milliseconds
 class PhoneLoginViewModel @Inject constructor(
     private val googleSignInUseCase: GoogleSignInUseCase,
     private val getUserByPhoneUseCase: GetUserByPhoneUseCase,
-    private val saveUserSessionUseCase: SaveUserSessionUseCase,
     private val isGoogleLinkedUseCase: IsGoogleLinkedUseCase,
     private val saveUserEmailUseCase: SaveUserEmailUseCase,
     private val setGoogleLinkedUseCase: SetGoogleLinkedUseCase,
     private val getUserByEmailUseCase: GetUserByEmailUseCase,
     private val saveUserToFirestoreUseCase: SaveUserToFirestoreUseCase,
-    private val googleAuthProvider: GoogleAuthProvider
+    private val googleAuthProvider: GoogleAuthProvider,
+    private val sessionRepository: SessionRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PhoneLoginUiState(phoneNumber = "+994"))
@@ -167,11 +167,15 @@ class PhoneLoginViewModel @Inject constructor(
             val finalPhone = user?.phone?.takeIf { it.isNotEmpty() }
                 ?: formattedPhone
 
-            saveUserSessionUseCase(
+            val existingCardHolder = user?.cardHolderName.orEmpty()
+            val cardHolder = existingCardHolder.ifEmpty { finalName }
+
+            sessionRepository.saveUserSession(
                 userId = finalUserId,
                 phoneNumber = finalPhone,
                 userName = finalName,
-                profileImageUrl = finalPhoto
+                profileImageUrl = finalPhoto,
+                cardHolderName = cardHolder
             )
 
             if (finalEmail.isNotEmpty()) {
@@ -185,10 +189,12 @@ class PhoneLoginViewModel @Inject constructor(
                 email = finalEmail,
                 name = finalName,
                 phone = finalPhone,
-                photoUrl = finalPhoto
+                photoUrl = finalPhoto,
+                cardHolderName = cardHolder
             )
 
-            _uiState.update { it.copy(isSmsLoading = false, isSuccess = true) }
+            val needsName = cardHolder.isEmpty()
+            _uiState.update { it.copy(isSmsLoading = false, isSuccess = true, needsCardHolderName = needsName) }
         }
     }
 
@@ -226,34 +232,42 @@ class PhoneLoginViewModel @Inject constructor(
                             val finalPhoto = existingUser?.photoUrl?.takeIf { it.isNotEmpty() } ?: googlePhoto
                             val finalPhone = existingUser?.phone?.takeIf { it.isNotEmpty() && it != "+994" } ?: currentPhone
 
+                            val existingCardHolder = existingUser?.cardHolderName.orEmpty()
+                            val cardHolder = existingCardHolder.ifEmpty { finalName }
+
                             if (finalPhone.isNotEmpty()) {
-                                saveUserSessionUseCase(
+                                sessionRepository.saveUserSession(
                                     userId = finalUid,
                                     phoneNumber = finalPhone,
                                     userName = finalName,
-                                    profileImageUrl = finalPhoto
+                                    profileImageUrl = finalPhoto,
+                                    cardHolderName = cardHolder
                                 )
                                 saveUserToFirestoreUseCase(
                                     uid = finalUid,
                                     email = googleEmail,
                                     name = finalName,
                                     phone = finalPhone,
-                                    photoUrl = finalPhoto
+                                    photoUrl = finalPhoto,
+                                    cardHolderName = cardHolder
                                 )
-                                _uiState.update { it.copy(isGoogleLoading = false, isSuccess = true) }
+                                val needsName = cardHolder.isEmpty()
+                                _uiState.update { it.copy(isGoogleLoading = false, isSuccess = true, needsCardHolderName = needsName) }
                             } else {
-                                saveUserSessionUseCase(
+                                sessionRepository.saveUserSession(
                                     userId = finalUid,
                                     phoneNumber = "",
                                     userName = finalName,
-                                    profileImageUrl = finalPhoto
+                                    profileImageUrl = finalPhoto,
+                                    cardHolderName = cardHolder
                                 )
                                 saveUserToFirestoreUseCase(
                                     uid = finalUid,
                                     email = googleEmail,
                                     name = finalName,
                                     phone = "",
-                                    photoUrl = finalPhoto
+                                    photoUrl = finalPhoto,
+                                    cardHolderName = cardHolder
                                 )
                                 _uiState.update {
                                     it.copy(

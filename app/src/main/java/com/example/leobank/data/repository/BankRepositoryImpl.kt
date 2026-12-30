@@ -61,7 +61,9 @@ class BankRepositoryImpl @Inject constructor(
 
     private suspend fun loadOrCreateCard(link: CardLink): CardEntity {
         val ref = cardRef(link)
-        val holder = sessionRepository.getUserName()
+        val session = sessionRepository.getUserSession()
+        val holder = session.cardHolderName
+            .ifEmpty { session.userName }
             .ifEmpty { firebaseAuth.currentUser?.displayName.orEmpty() }
             .ifEmpty { context.getString(R.string.default_card_holder) }
 

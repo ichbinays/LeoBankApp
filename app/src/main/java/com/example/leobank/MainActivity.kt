@@ -20,6 +20,7 @@ import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.presentation.components.AppPinLockOverlay
 import com.example.leobank.presentation.components.SplashScreenOverlay
 import com.example.leobank.presentation.navigation.LeoBankApp
+import com.example.leobank.presentation.navigation.Screens
 import com.example.leobank.ui.theme.LeoBankTheme
 import com.example.leobank.util.AppLockManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -67,12 +68,28 @@ class MainActivity : AppCompatActivity() {
 
             var isLoggedInState by remember { mutableStateOf(sessionRepository.isLoggedIn()) }
             var hasPinState by remember { mutableStateOf(sessionRepository.hasPin()) }
+
+            val startDestination = remember {
+                val isLoggedIn = sessionRepository.isLoggedIn()
+                val hasPin = sessionRepository.hasPin()
+                val cardHolderName = sessionRepository.getCardHolderName()
+                when {
+                    !isLoggedIn -> Screens.OnboardingScreen
+                    hasPin -> Screens.MainScreen
+                    cardHolderName.isEmpty() -> Screens.CardHolderNameScreen
+                    else -> Screens.PinSetupScreen
+                }
+            }
+
             val isLocked by appLockManager.isLocked.collectAsState()
             var showSplash by remember { mutableStateOf(true) }
 
             LeoBankTheme(themeMode = appThemeMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
-                    LeoBankApp(isLoggedIn = isLoggedInState, hasPin = hasPinState)
+                    LeoBankApp(
+                        isLoggedIn = isLoggedInState,
+                        startDestination = startDestination
+                    )
 
                     if (isLocked && isLoggedInState && hasPinState) {
                         AppPinLockOverlay(

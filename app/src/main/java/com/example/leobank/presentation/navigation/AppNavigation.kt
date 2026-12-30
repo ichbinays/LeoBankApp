@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.leobank.presentation.components.SupportBottomSheet
 import com.example.leobank.presentation.screens.auth.AboutBankScreen
+import com.example.leobank.presentation.screens.auth.CardHolderNameScreen
 import com.example.leobank.presentation.screens.auth.PhoneLoginScreen
 import com.example.leobank.presentation.screens.auth.PinSetupScreen
 import com.example.leobank.presentation.screens.main.MainScreen
@@ -17,8 +18,8 @@ import com.example.leobank.presentation.screens.onboarding.OnboardingScreen
 
 @Composable
 fun LeoBankApp(
-    isLoggedIn: Boolean = false,
-    hasPin: Boolean = false
+    isLoggedIn: Boolean = true,
+    startDestination: Screens = Screens.OnboardingScreen
 ) {
     val navController = rememberNavController()
     var showSupportSheet by remember { mutableStateOf(false) }
@@ -28,16 +29,6 @@ fun LeoBankApp(
             navController.navigate(Screens.PhoneLoginScreen) {
                 popUpTo(0) { inclusive = true }
             }
-        }
-    }
-
-    val startDestination: Screens = remember(isLoggedIn, hasPin) {
-        if (!isLoggedIn) {
-            Screens.OnboardingScreen
-        } else if (!hasPin) {
-            Screens.PinSetupScreen
-        } else {
-            Screens.MainScreen
         }
     }
 
@@ -67,6 +58,27 @@ fun LeoBankApp(
                     navController.navigate(Screens.PinSetupScreen) {
                         popUpTo(Screens.PhoneLoginScreen) { inclusive = true }
                     }
+                },
+                onNavigateToCardHolderName = {
+                    navController.navigate(Screens.CardHolderNameScreen)
+                }
+            )
+        }
+
+        composable<Screens.CardHolderNameScreen> {
+            CardHolderNameScreen(
+                onNavigateNext = {
+                    navController.navigate(Screens.PinSetupScreen) {
+                        popUpTo(Screens.CardHolderNameScreen) { inclusive = true }
+                    }
+                },
+                onBack = {
+                    navController.navigate(Screens.PhoneLoginScreen) {
+                        popUpTo(Screens.CardHolderNameScreen) { inclusive = true }
+                    }
+                },
+                onSupportClick = {
+                    showSupportSheet = true
                 }
             )
         }
