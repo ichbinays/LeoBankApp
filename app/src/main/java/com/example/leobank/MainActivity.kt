@@ -68,13 +68,17 @@ class MainActivity : AppCompatActivity() {
 
             var isLoggedInState by remember { mutableStateOf(sessionRepository.isLoggedIn()) }
             var hasPinState by remember { mutableStateOf(sessionRepository.hasPin()) }
-            val cardHolderName = sessionRepository.getCardHolderName()
 
-            val startDestination = when {
-                !isLoggedInState -> Screens.OnboardingScreen
-                hasPinState -> Screens.MainScreen
-                cardHolderName.isEmpty() -> Screens.CardHolderNameScreen
-                else -> Screens.PinSetupScreen
+            val startDestination = remember {
+                val isLoggedIn = sessionRepository.isLoggedIn()
+                val hasPin = sessionRepository.hasPin()
+                val cardHolderName = sessionRepository.getCardHolderName()
+                when {
+                    !isLoggedIn -> Screens.OnboardingScreen
+                    hasPin -> Screens.MainScreen
+                    cardHolderName.isEmpty() -> Screens.CardHolderNameScreen
+                    else -> Screens.PinSetupScreen
+                }
             }
 
             val isLocked by appLockManager.isLocked.collectAsState()

@@ -702,6 +702,7 @@
     <string name="card_holder_error_latin">Zəhmət olmasa adı yalnız latın hərfləri ilə daxil edin</string>
     <string name="card_holder_error_repeated">Eyni hərf ard-arda 3 dəfədən çox təkrarlana bilməz</string>
     <string name="card_holder_error_blocked">Bu adın istifadəsinə icazə verilmir</string>
+    <string name="card_holder_save_error">Ad yadda saxlanılmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin</string>
     <string name="tx_category_top_up">Köçürmə</string>
     <string name="tx_category_transfer">Köçürmələr</string>
     <string name="tx_title_top_up">Balansın artırılması (%1$s)</string>

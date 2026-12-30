@@ -703,6 +703,7 @@
     <string name="card_holder_error_latin">Пожалуйста, введите имя только латинскими буквами</string>
     <string name="card_holder_error_repeated">Символ не может повторяться более 3 раз подряд</string>
     <string name="card_holder_error_blocked">Это имя не разрешено</string>
+    <string name="card_holder_save_error">Имя не удалось сохранить. Проверьте интернет-соединение и попробуйте снова</string>
     <string name="tx_category_top_up">Пополнение</string>
     <string name="tx_category_transfer">Переводы</string>
     <string name="tx_title_top_up">Пополнение баланса (%1$s)</string>

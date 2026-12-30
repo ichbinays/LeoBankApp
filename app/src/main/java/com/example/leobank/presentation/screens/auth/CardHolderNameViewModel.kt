@@ -6,6 +6,7 @@ import com.example.leobank.R
 import com.example.leobank.domain.usecase.auth.SaveUserToFirestoreUseCase
 import com.example.leobank.domain.repository.SessionRepository
 import com.example.leobank.util.CardNameNormalizer
+import com.example.leobank.util.CardNameValidator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,11 +31,6 @@ class CardHolderNameViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(CardHolderNameUiState())
     val uiState: StateFlow<CardHolderNameUiState> = _uiState.asStateFlow()
 
-    private val blocklist = setOf(
-        "TEST", "ADMIN", "USER", "DEFAULT", "NULL", "NONE", "ISTIFADECI", "KART", "SAHIBI",
-        "ROOT", "SUPER", "SYSTEM", "MODERATOR", "BOT", "AXMAQ", "MAL", "PIDAS", "SERVER"
-    )
-
     init {
         val currentSession = sessionRepository.getUserSession()
         if (currentSession.cardHolderName.isNotEmpty()) {
@@ -43,35 +39,21 @@ class CardHolderNameViewModel @Inject constructor(
     }
 
     fun onNameChange(newName: String) {
-        val normalized = CardNameNormalizer.normalize(newName)
+        val normalized = CardNameNormalizer.normalizeForTyping(newName)
         _uiState.update { it.copy(name = normalized, error = null) }
     }
 
     fun onSaveName() {
         val rawName = _uiState.value.name
+        when (val validationResult = CardNameValidator.validate(rawName)) {
+            is CardNameValidator.ValidationResult.Error -> {
+                _uiState.update { it.copy(error = validationResult.messageResId) }
+                return
+            }
+            is CardNameValidator.ValidationResult.Success -> {}
+        }
+
         val normalized = CardNameNormalizer.normalize(rawName)
-
-        val words = normalized.split(" ").filter { it.isNotEmpty() }
-        if (words.size < 2 || words.any { it.length < 2 }) {
-            _uiState.update { it.copy(error = R.string.card_holder_error_format) }
-            return
-        }
-
-        if (!normalized.all { it in 'A'..'Z' || it.isWhitespace() }) {
-            _uiState.update { it.copy(error = R.string.card_holder_error_latin) }
-            return
-        }
-
-        if (Regex("(.)\\1{2,}").containsMatchIn(normalized)) {
-            _uiState.update { it.copy(error = R.string.card_holder_error_repeated) }
-            return
-        }
-
-        if (words.any { it in blocklist }) {
-            _uiState.update { it.copy(error = R.string.card_holder_error_blocked) }
-            return
-        }
-
         _uiState.update { it.copy(isLoading = true, error = null) }
 
         viewModelScope.launch {
@@ -85,7 +67,7 @@ class CardHolderNameViewModel @Inject constructor(
                 cardHolderName = normalized
             )
 
-            saveUserToFirestoreUseCase(
+            val firestoreResult = saveUserToFirestoreUseCase(
                 uid = session.userId,
                 email = session.userEmail,
                 name = session.userName.ifEmpty { normalized },
@@ -94,7 +76,12 @@ class CardHolderNameViewModel @Inject constructor(
                 cardHolderName = normalized
             )
 
-            _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+            if (firestoreResult.isSuccess) {
+                _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+            } else {
+                _uiState.update { it.copy(isLoading = false, error = R.string.card_holder_save_error) }
+                return@launch
+            }
         }
     }
 

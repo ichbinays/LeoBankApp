@@ -703,6 +703,7 @@
     <string name="card_holder_error_latin">Please enter the name using only Latin letters</string>
     <string name="card_holder_error_repeated">A character cannot repeat more than 3 times consecutively</string>
     <string name="card_holder_error_blocked">This name is not allowed</string>
+    <string name="card_holder_save_error">Name could not be saved. Please check your internet connection and try again</string>
     <string name="tx_category_top_up">Top-up</string>
     <string name="tx_category_transfer">Transfers</string>
     <string name="tx_title_top_up">Balance top-up (%1$s)</string>
