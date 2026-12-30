@@ -26,6 +26,7 @@ class TopUpBalanceUseCaseTest {
         val result = useCase(amount, description)
 
         assertTrue(result.isSuccess)
+        assertEquals(1, 2)
         assertEquals(expectedCard, result.getOrNull())
         coVerify(exactly = 1) { bankRepository.topUpBalance(amount, description) }
     }
