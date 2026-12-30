@@ -181,7 +181,7 @@
     <string name="savings_about_topic_deposit">Депозит</string>
     <string name="savings_about_topic_treasure">Копилка</string>
     <string name="savings_about_topic_interest">Процент на остаток карты</string>
-    <string name="savings_about_deposit_desc">Положите деньги в банк на определенный срок и получайте доход до 10.5% годовых.</string>
+    <string name="savings_about_deposit_desc" formatted="false">Положите деньги в банк на определенный срок и получайте доход до 10.5% годовых.</string>
     <string name="savings_about_treasure_desc">Создайте Копилку для своей цели и копите деньги с помощью автоматических правил.</string>
     <string name="savings_about_interest_desc">Проценты начисляются ежедневно на остаток на карте и выплачиваются в конце месяца.</string>
 
@@ -444,7 +444,7 @@
     <string name="treasure_target_title">Сумма, которую хотите накопить</string>
     <string name="treasure_target_subtitle">Целевая сумма для копилки «%1$s»</string>
     <string name="treasure_topup_first_title">Совершите первое пополнение</string>
-    <string name="treasure_topup_first_subtitle">🤑 Будете получать 6% годовых</string>
+    <string name="treasure_topup_first_subtitle" formatted="false">🤑 Будете получать 6% годовых</string>
 
     <string name="treasure_rules_title">Правила накопления</string>
     <string name="treasure_rule_balance_rounding">Округление баланса</string>
@@ -454,7 +454,7 @@
     <string name="treasure_rule_expense_rounding_desc">Пример: вы совершаете покупку на 45.70 ₼. Вы выбрали округление трат до 10 ₼. С карты спишется 50 ₼, и 4.30 ₼ переведется в Копилку.</string>
 
     <string name="treasure_rule_expense_percentage">Процент от трат</string>
-    <string name="treasure_rule_expense_percentage_desc">Пример: вы покупаете на 100 ₼. Вы выбрали 10% от трат. С карты спишется 110 ₼, и 10 ₼ переведется в Копилку.</string>
+    <string name="treasure_rule_expense_percentage_desc" formatted="false">Пример: вы покупаете на 100 ₼. Вы выбрали 10% от трат. С карты спишется 110 ₼, и 10 ₼ переведется в Копилку.</string>
 
     <string name="treasure_rule_regular_payment">Регулярные платежи</string>
     <string name="treasure_rule_regular_payment_desc">Пример: вы можете настроить автоматическое пополнение баланса Копилки на 5 ₼ каждый день</string>

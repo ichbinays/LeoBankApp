@@ -181,7 +181,7 @@
     <string name="savings_about_topic_deposit">Deposit</string>
     <string name="savings_about_topic_treasure">Treasure</string>
     <string name="savings_about_topic_interest">Interest on card balance</string>
-    <string name="savings_about_deposit_desc">Deposit money in the bank for a fixed period and earn high interest up to 10.5% annually.</string>
+    <string name="savings_about_deposit_desc" formatted="false">Deposit money in the bank for a fixed period and earn high interest up to 10.5% annually.</string>
     <string name="savings_about_treasure_desc">Create a special Vault for your goal and save money with automatic rules.</string>
     <string name="savings_about_interest_desc">Interest is calculated daily on your card balance and paid out at the end of the month.</string>
 
@@ -444,7 +444,7 @@
     <string name="treasure_target_title">Target amount you want to save</string>
     <string name="treasure_target_subtitle">Target amount for vault "%1$s"</string>
     <string name="treasure_topup_first_title">Make your first deposit</string>
-    <string name="treasure_topup_first_subtitle">🤑 You will earn 6% annually</string>
+    <string name="treasure_topup_first_subtitle" formatted="false">🤑 You will earn 6% annually</string>
 
     <string name="treasure_rules_title">Savings rules</string>
     <string name="treasure_rule_balance_rounding">Balance rounding</string>
@@ -454,7 +454,7 @@
     <string name="treasure_rule_expense_rounding_desc">Example: you spend 45.70 ₼. You selected rounding up to 10 ₼. 50 ₼ will be charged and 4.30 ₼ transferred to Vault.</string>
 
     <string name="treasure_rule_expense_percentage">Percentage from expenses</string>
-    <string name="treasure_rule_expense_percentage_desc">Example: you purchase 100 ₼. You set 10%. 110 ₼ will be deducted and 10 ₼ transferred to Vault.</string>
+    <string name="treasure_rule_expense_percentage_desc" formatted="false">Example: you purchase 100 ₼. You set 10%. 110 ₼ will be deducted and 10 ₼ transferred to Vault.</string>
 
     <string name="treasure_rule_regular_payment">Regular payments</string>
     <string name="treasure_rule_regular_payment_desc">Example: you can set automatic daily top-up of 5 ₼ to your Vault</string>

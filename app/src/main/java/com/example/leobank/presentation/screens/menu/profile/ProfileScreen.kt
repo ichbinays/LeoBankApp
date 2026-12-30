@@ -80,6 +80,12 @@ fun ProfileScreen(
     val uiState by viewModel.uiState.collectAsState()
     val scrollState = rememberScrollState()
     val context = LocalContext.current
+    val msgSynced = stringResource(R.string.profile_contacts_synced)
+    val msgPermRequired = stringResource(R.string.profile_contacts_perm_required)
+    val msgBiometricError = stringResource(R.string.biometric_error)
+    val biometricPromptTitle = stringResource(R.string.biometric_prompt_title)
+    val biometricPromptSubtitle = stringResource(R.string.biometric_prompt_subtitle)
+    val profileCancel = stringResource(R.string.profile_cancel)
     val activity = context as? FragmentActivity
     val webClientId = stringResource(R.string.default_web_client_id)
 
@@ -144,10 +150,10 @@ fun ProfileScreen(
         if (granted) {
             viewModel.onContactsToggled(true)
             viewModel.syncContacts(context)
-            viewModel.showSuccessMessage(context.getString(R.string.profile_contacts_synced))
+            viewModel.showSuccessMessage(msgSynced)
         } else {
             viewModel.onContactsToggled(false)
-            viewModel.showErrorMessage(context.getString(R.string.profile_contacts_perm_required))
+            viewModel.showErrorMessage(msgPermRequired)
         }
     }
 
@@ -312,14 +318,14 @@ fun ProfileScreen(
                         if (checked) {
                             val isAvail = activity != null && BiometricHelper.isBiometricAvailable(activity)
                             if (!isAvail) {
-                                viewModel.showErrorMessage(context.getString(R.string.biometric_error))
+                                viewModel.showErrorMessage(msgBiometricError)
                                 viewModel.onBiometricToggled(false)
                             } else {
                                 BiometricHelper.showBiometricPrompt(
                                     activity = activity,
-                                    title = context.getString(R.string.biometric_prompt_title),
-                                    subtitle = context.getString(R.string.biometric_prompt_subtitle),
-                                    negativeButtonText = context.getString(R.string.profile_cancel),
+                                    title = biometricPromptTitle,
+                                    subtitle = biometricPromptSubtitle,
+                                    negativeButtonText = profileCancel,
                                     onSuccess = {
                                         viewModel.onBiometricToggled(true)
                                     },
